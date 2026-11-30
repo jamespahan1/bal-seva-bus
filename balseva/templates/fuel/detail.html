@@ -18,10 +18,10 @@
         {% if e.status == 'pending' and can('fuel.approve') %}
         <form method="post" data-once>{{ csrf() }}
           <div class="row g-3">
-            <div class="col-md-4"><label class="form-label">Litres {{ conf(ocr, 'litres') }}</label><input class="form-control" name="litres" type="number" step="0.001" value="{{ e.litres or '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Litres {{ conf(ocr, 'litres') }}</label><input class="form-control" name="litres" type="number" step="0.001" value="{{ e.litres|qty }}" required></div>
             <div class="col-md-4"><label class="form-label">Amount {{ conf(ocr, 'amount') }}</label><input class="form-control" name="amount" type="number" step="0.01" value="{{ e.amount or '' }}" required></div>
-            <div class="col-md-4"><label class="form-label">Rate/litre {{ conf(ocr, 'rate') }}</label><input class="form-control" name="rate" type="number" step="0.001" value="{{ e.rate or '' }}"></div>
-            <div class="col-md-4"><label class="form-label">Odometer km {{ conf(ocr, 'odometer_km') }}</label><input class="form-control" name="odometer_km" type="number" step="0.1" value="{{ e.odometer_km or '' }}" required></div>
+            <div class="col-md-4"><label class="form-label">Rate/litre {{ conf(ocr, 'rate') }}</label><input class="form-control" name="rate" type="number" step="0.001" value="{{ e.rate|qty }}"></div>
+            <div class="col-md-4"><label class="form-label">Odometer km {{ conf(ocr, 'odometer_km') }}</label><input class="form-control" name="odometer_km" type="number" step="0.1" value="{{ e.odometer_km|qty }}" required></div>
             <div class="col-md-4"><label class="form-label">Date {{ conf(ocr, 'date') }}</label><input class="form-control" type="date" name="fill_date" value="{{ e.fill_date.isoformat() if e.fill_date }}" required></div>
             <div class="col-md-4"><label class="form-label">Full tank</label><select class="form-select" name="full_tank"><option value="yes" {{ 'selected' if e.full_tank }}>Yes</option><option value="no" {{ 'selected' if e.full_tank == false }}>No</option></select></div>
             <div class="col-md-4"><label class="form-label">Bill no {{ conf(ocr, 'bill_no') }}</label><input class="form-control" name="bill_no" value="{{ e.bill_no or '' }}"></div>
@@ -37,8 +37,8 @@
         <form method="post" class="collapse mt-2" id="rej">{{ csrf() }}<input type="hidden" name="action" value="reject"><div class="input-group"><input class="form-control" name="reason" placeholder="Reason (shown to the driver)" required><button class="btn btn-danger-ghost">Reject</button></div></form>
         {% else %}
         <dl class="kv">
-          <dt>Date</dt><dd>{{ e.fill_date|d }}</dd><dt>Litres</dt><dd>{{ e.litres or '-' }}</dd><dt>Amount</dt><dd>{{ e.amount|inr if e.amount else '-' }}</dd>
-          <dt>Rate</dt><dd>{{ e.rate or '-' }}</dd><dt>Odometer</dt><dd>{{ e.odometer_km or '-' }} km</dd><dt>Full tank</dt><dd>{{ {True: 'Yes', False: 'No', None: 'Unknown'}[e.full_tank] }}</dd>
+          <dt>Date</dt><dd>{{ e.fill_date|d }}</dd><dt>Litres</dt><dd>{{ e.litres|qty or '-' }}</dd><dt>Amount</dt><dd>{{ e.amount|inr if e.amount else '-' }}</dd>
+          <dt>Rate</dt><dd>{{ e.rate|qty or '-' }}</dd><dt>Odometer</dt><dd>{{ e.odometer_km|qty or '-' }} km</dd><dt>Full tank</dt><dd>{{ {True: 'Yes', False: 'No', None: 'Unknown'}[e.full_tank] }}</dd>
           <dt>Bill no</dt><dd>{{ e.bill_no or '-' }}</dd><dt>Pump</dt><dd>{{ e.pump_name or '-' }}</dd>
           {% if e.reviewed_by %}<dt>Reviewed</dt><dd>{{ e.reviewed_by.name }} · {{ e.reviewed_at|dt }}</dd>{% endif %}
           {% if e.reject_reason %}<dt>Rejected</dt><dd>{{ e.reject_reason }}</dd>{% endif %}

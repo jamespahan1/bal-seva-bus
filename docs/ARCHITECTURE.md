@@ -50,3 +50,31 @@
 - **WhatsApp.** `Student.parent_phone` is normalised to 10 digits. The dashboard counts students without a phone, and senders must skip and flag those students. Receipt PDFs are produced on demand by `receipt_pdf(payment)`.
 - **AI assistant.** Read-only service functions (`student_balance`, `ledger`, `collection_statement`, `dashboard.summary`) are the natural tools. Scope them by role the way `scope.py` does.
 - **PWA.** All assets are already self-hosted, and the driver screens are phone-first.
+
+## Milestone 2
+
+- **Uploads** (`services/storage.py`, `services/uploads.py`):
+  - The `Storage` interface has `LocalStorage` now; an S3-compatible backend plugs in later through `STORAGE_BACKEND`.
+  - File type is sniffed from the bytes. Images are re-encoded as JPEG, which applies EXIF rotation and strips metadata, and are downscaled to at most 2000 px. PDFs are accepted for bills only. The limit is 10 MB per file.
+  - The SHA-256 of the original upload is kept for duplicate detection.
+  - Files are served only through `/files/<id>` (staff with `files.view`) and `/driver/files/<id>` (the uploader).
+- **OCR** (`services/ocr.py`):
+  - An `OcrProvider` interface with `ClaudeVisionProvider`. It sends one image or PDF per call to `claude-haiku-5-5` and gets structured JSON output (`output_config.format`, json_schema) with a value and a confidence for every field.
+  - With no key, or on any error, `NoProvider` returns an explanatory message and the form falls back to manual entry. Tests inject fakes with `set_provider`.
+- **Fuel** (`services/fuel.py`): draft (photos plus OCR) → the driver reviews → pending → the admin approves (with corrections) or rejects.
+  - Approval creates the fuel `Expense` and its journal posting.
+  - An odometer reading lower than the previous approved one, or a duplicate bill (same bus + bill no + date, or the same image hash), blocks approval until the admin gives a reason.
+  - Mileage is full tank to full tank: litres = every fill after the previous full tank, up to and including this one. A reading that goes backwards restarts the chain. Fills with an unknown full-tank flag (legacy) never anchor a segment.
+- **Expenses** (`services/expenses.py`):
+  - Driver bills arrive as pending; admin entries are approved at once.
+  - A correction is a reversal plus a new linked expense; a reversal keeps the row and posts a reversing entry.
+  - Categories with `document_field` (insurance, permit, fitness, PUC) update the bus's number and expiry on approval.
+- **Accounts** (`services/ledger.py`, `services/accounts.py`): a double-entry journal.
+  - Every fee receipt, receipt reversal, credit refund, approved expense, expense reversal and transfer posts one balanced `JournalEntry`. Its `source` is unique, which makes posting idempotent (`post_all_missing`).
+  - Asset balances are the session opening balance plus postings. Income and expense figures come from the income and expense accounts.
+  - Net operating surplus = income − expenses. Receivables are computed from the fee engine and shown separately.
+  - Reconciliation records the counted amount, the system balance and the difference; it never changes the books.
+- **Stop fees** (`services/stopfees.py`):
+  - The fee for a month is: the student override, else the latest `StopFee` of the pickup stop on or before that month, else the km slab when `fee_slabs_enabled` is on.
+- **Held credit** (`services/heldcredit.py`):
+  - Over-settlement is grouped per student and session. The owner can apply it to the next dues (release the hold), refund it (a `CreditSettlement` plus a journal refund from the chosen account), write it off (a `CreditSettlement`; the money stays income), or reverse a wholly-duplicate receipt.

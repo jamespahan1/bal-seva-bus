@@ -10,6 +10,13 @@ def register_filters(app):
     app.jinja_env.filters["inr"] = inr
     app.jinja_env.filters["month"] = month_label
     app.jinja_env.filters["mode"] = lambda m: PAYMENT_MODES.get(m, m)
+    def qty(v):
+        if v is None or v == "":
+            return ""
+        from decimal import Decimal
+        t = format(Decimal(str(v)).normalize(), "f")
+        return t
+    app.jinja_env.filters["qty"] = qty
     app.jinja_env.filters["d"] = lambda d: d.strftime("%d %b %Y") if d else "-"
     app.jinja_env.filters["dt"] = lambda d: d.strftime("%d %b %Y %H:%M") if d else "-"
 

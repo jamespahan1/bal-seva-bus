@@ -52,6 +52,11 @@ def seed(start_year=None):
         db.session.add_all(stops)
         stops_by_bus.append((route, stops))
     db.session.flush()
+    from .models import StopFee
+    for route, stops in stops_by_bus:
+        for st in stops:
+            db.session.add(StopFee(stop_id=st.id, monthly_fee=D(900 + 100 * st.sequence), effective_from=sess.start_date))
+    db.session.flush()
     students = []
     for n in range(36):
         bus = buses[n % 3]
@@ -83,7 +88,8 @@ def seed(start_year=None):
         paid_months = max(0, months_elapsed - (i % 4))
         for k in range(paid_months):
             pay_day = min(t, sess.months[k] + timedelta(days=rnd.randint(2, 20)))
-            amount = {0: 900, 1: 1300, 2: 1700, 3: 2200}.get(i % 4, 1300)
+            from .services.fees import rate_for
+            amount = rate_for(s, sess.months[k]).net
             mode = rnd.choice(["cash", "upi", "upi", "bank_transfer"])
             record_payment(s, amount, mode, paid_on=pay_day,
                            reference=f"UTR-DEMO-{i}-{k}" if mode in ("bank_transfer", "upi") else None,
@@ -91,3 +97,98 @@ def seed(start_year=None):
     for s in students[:6:3]:
         submit_collection(drv, s, 1300, "cash", paid_on=t)
     return sess
+
+
+# ---------------------------------------------------------------- Milestone 2 demo data (synthetic)
+
+def _photo(lines, size=(900, 1200), bg=(236, 233, 224), fg=(30, 30, 30)):
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGB", size, bg)
+    d = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.load_default(size=44)
+    except TypeError:
+        font = ImageFont.load_default()
+    y = 60
+    for line in lines:
+        d.text((60, y), line, fill=fg, font=font)
+        y += 70
+    buf = io.BytesIO()
+    img.save(buf, "JPEG")
+    buf.seek(0)
+    return buf
+
+
+def seed_m2():
+    """Fuel history, expenses, a transfer, stop fees and one fuel submission awaiting review."""
+    import json
+    from datetime import date as _date
+    from .models import Bus, FuelEntry, Route, User
+    from .services import accounts as acc, expenses as exp, fuel, ledger, stopfees
+    from .services.uploads import store_upload
+    t = today()
+    admin = db.session.scalar(db.select(User).where(User.username == "demo-admin"))
+    drv = db.session.scalar(db.select(User).where(User.username == "demo-driver"))
+    buses = db.session.scalars(db.select(Bus).order_by(Bus.name)).all()
+    rnd = random.Random(7)
+    sess_start = _date(t.year if t.month >= 6 else t.year - 1, 6, 1)
+    # Fuel: a fill roughly every 9 days per bus since June, full tank every other fill
+    for bi, bus in enumerate(buses):
+        odo = 41000 + 9000 * bi
+        day = sess_start
+        n = 0
+        while day < t - timedelta(days=4):
+            km = rnd.randint(230, 330)
+            odo += km
+            full = n % 2 == 0
+            litres = round(km / rnd.uniform(5.6, 6.6) * (1 if full else 0.6), 2)
+            rate = 90.5 + (n % 5) * 0.3
+            e = FuelEntry(bus_id=bus.id, driver_id=bus.driver_id, status="approved", fill_date=day,
+                          pump_name=["Demo Fuels Wakad", "Sample Petro Hinjewadi"][n % 2], bill_no=f"D{bi}{n:03d}",
+                          fuel_type="Diesel", litres=litres, rate=rate, amount=D(round(litres * rate, 2)),
+                          odometer_km=odo, full_tank=full, submitted_by_id=drv.id if bi == 0 else None,
+                          reviewed_by_id=admin.id)
+            db.session.add(e)
+            db.session.flush()
+            exp.create_fuel_expense(e, admin, ledger.account("cash"))
+            day += timedelta(days=rnd.randint(8, 11))
+            n += 1
+    # Other expenses
+    cats = {c.name: c for c in exp.categories()}
+    for i, (name, amt, bus) in enumerate([("Servicing", 6400, 0), ("Tyres", 18500, 1), ("Batteries", 7200, 2),
+                                          ("Engine repairs", 12800, 1), ("Maintenance", 2300, 0),
+                                          ("Insurance", 38500, 2), ("Miscellaneous", 900, None)]):
+        d = sess_start + timedelta(days=20 + 23 * i)
+        if d > t:
+            d = t
+        exp.create_by_admin(admin, {"expense_date": d.isoformat(), "amount": str(amt), "category_id": str(cats[name].id),
+                                    "bus_id": str(buses[bus].id) if bus is not None else "", "vendor": "Demo Garage",
+                                    "description": f"{name} (demo)", "paid_from": "bank" if amt > 10000 else "cash",
+                                    "document_no": "POL-DEMO-1" if name == "Insurance" else "",
+                                    "document_expiry": (t + timedelta(days=330)).isoformat() if name == "Insurance" else ""})
+    acc.make_transfer(admin, "cash", "bank", 60000, t - timedelta(days=12), "Deposit slip DEMO-17")
+    acc.make_transfer(admin, "upi", "bank", 40000, t - timedelta(days=6), "UPI settlement DEMO")
+    # One pending driver submission and one draft awaiting the driver's review
+    bus = buses[0]
+    last = db.session.scalars(db.select(FuelEntry).where(FuelEntry.bus_id == bus.id).order_by(FuelEntry.fill_date.desc())).first()
+    bill = store_upload(_photo(["DEMO FUELS WAKAD", "TAX INVOICE  No. B-4471", f"Date: {t:%d/%m/%Y}", "Product: DIESEL",
+                                "Rate: 92.40 /L", "Volume: 43.20 L", "AMOUNT: Rs 3991.68", "Thank you"]), "fuel_bill", user=drv)
+    odo_img = store_upload(_photo([f"ODO  {int(last.odometer_km) + 286:06d} km", "TRIP 286.0"], size=(1200, 700),
+                                  bg=(18, 20, 24), fg=(120, 240, 160)), "odometer", user=drv)
+    ocr_fields = {"pump_name": {"value": "Demo Fuels Wakad", "confidence": 0.94}, "bill_no": {"value": "B-4471", "confidence": 0.91},
+                  "date": {"value": t.isoformat(), "confidence": 0.88}, "fuel_type": {"value": "Diesel", "confidence": 0.97},
+                  "litres": {"value": "43.20", "confidence": 0.93}, "rate": {"value": "92.40", "confidence": 0.9},
+                  "amount": {"value": "3991.68", "confidence": 0.95},
+                  "odometer_km": {"value": str(int(last.odometer_km) + 286), "confidence": 0.71}}
+    for status in ("pending", "draft"):
+        e = FuelEntry(bus_id=bus.id, driver_id=bus.driver_id, submitted_by_id=drv.id, status=status, fill_date=t,
+                      pump_name="Demo Fuels Wakad", bill_no="B-4471" if status == "pending" else "B-4472",
+                      fuel_type="Diesel", litres=43.2, rate=92.4, amount=D("3991.68"),
+                      odometer_km=int(last.odometer_km) + 286, full_tank=True if status == "pending" else None,
+                      bill_file_id=bill.id, odometer_file_id=odo_img.id, ocr_provider="claude",
+                      ocr_json=json.dumps(ocr_fields))
+        db.session.add(e)
+    db.session.flush()
+    exp.submit_by_driver(drv, bus, {"expense_date": t.isoformat(), "amount": "1850", "vendor": "Demo Auto Works",
+                                    "category_id": str(cats["Maintenance"].id), "description": "Brake pads"}, None)

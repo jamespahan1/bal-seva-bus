@@ -89,7 +89,9 @@ def register_cli(app):
     @app.cli.command("seed-demo")
     def seed_demo():
         """Load SYNTHETIC demo data (fake names) for trying the app. Never use with real data."""
-        from .demo import seed
+        from .demo import seed, seed_m2
         seed()
+        db.session.flush()
+        seed_m2()
         db.session.commit()
         click.echo("Demo data loaded. Logins: demo-admin / demo-driver (password: Demo-pass-2026).")

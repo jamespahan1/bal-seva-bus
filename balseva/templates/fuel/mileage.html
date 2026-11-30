@@ -12,17 +12,17 @@
 {% for r in reports %}{% set t = r.totals %}
 <div class="card-x mb-3">
   <div class="hd"><h2><i class="bi bi-bus-front text-success"></i> {{ r.bus.label }}</h2>
-    <div class="d-flex gap-2"><span class="chip">{{ t.litres }} L</span><span class="chip">{{ t.spend|inr }}</span><span class="chip"><span class="dot"></span>{{ (t.kmpl ~ ' km/L') if t.kmpl else 'no full-to-full yet' }}</span></div></div>
+    <div class="d-flex gap-2"><span class="chip">{{ t.litres|qty }} L</span><span class="chip">{{ t.spend|inr }}</span><span class="chip"><span class="dot"></span>{{ (t.kmpl ~ ' km/L') if t.kmpl else 'no full-to-full yet' }}</span></div></div>
   <div class="table-wrap"><table class="table-x"><thead><tr><th>Date</th><th class="num">Odometer</th><th class="num">Distance</th><th class="num">Litres</th><th class="num">Amount</th><th>Full</th><th class="num">Full→full km</th><th class="num">Full→full L</th><th class="num">km / L</th><th class="num">Rs / km</th><th>Note</th></tr></thead><tbody>
   {% for row in r.rows %}{% set e = row.entry %}<tr>
-    <td><a href="{{ url_for('fuel.detail', entry_id=e.id) }}">{{ e.fill_date|d }}</a></td><td class="num">{{ e.odometer_km or '-' }}</td><td class="num">{{ row.distance if row.distance is not none else '' }}</td>
-    <td class="num">{{ e.litres or '-' }}</td><td class="num">{{ e.amount|inr if e.amount else '-' }}</td><td>{{ {True: 'Yes', False: 'No', None: '?'}[e.full_tank] }}</td>
-    <td class="num">{{ row.segment_km if row.segment_km is not none else '' }}</td><td class="num">{{ row.segment_litres if row.segment_litres is not none else '' }}</td>
+    <td><a href="{{ url_for('fuel.detail', entry_id=e.id) }}">{{ e.fill_date|d }}</a></td><td class="num">{{ e.odometer_km|qty or '-' }}</td><td class="num">{{ row.distance|qty }}</td>
+    <td class="num">{{ e.litres|qty or '-' }}</td><td class="num">{{ e.amount|inr if e.amount else '-' }}</td><td>{{ {True: 'Yes', False: 'No', None: '?'}[e.full_tank] }}</td>
+    <td class="num">{{ row.segment_km|qty }}</td><td class="num">{{ row.segment_litres|qty }}</td>
     <td class="num fw-bold text-success">{{ row.mileage if row.mileage is not none else '' }}</td><td class="num">{{ row.cost_per_km if row.cost_per_km is not none else '' }}</td><td class="small text-muted">{{ row.note }}</td></tr>
   {% else %}<tr><td colspan="11"><div class="empty py-3">No approved fuel entries in this period</div></td></tr>{% endfor %}
   </tbody></table></div>
   {% if r.months %}<div class="table-wrap border-top" style="border-color:var(--line)!important"><table class="table-x"><thead><tr><th>Month</th><th class="num">Fills</th><th class="num">Distance km</th><th class="num">Litres</th><th class="num">Spend</th><th class="num">km / L</th><th class="num">Rs / km</th></tr></thead><tbody>
-  {% for m in r.months %}<tr><td>{{ m.month|month }}</td><td class="num">{{ m.fills }}</td><td class="num">{{ m.km }}</td><td class="num">{{ m.litres }}</td><td class="num">{{ m.spend|inr }}</td><td class="num">{{ m.kmpl or '-' }}</td><td class="num">{{ m.cost_per_km or '-' }}</td></tr>{% endfor %}
+  {% for m in r.months %}<tr><td>{{ m.month|month }}</td><td class="num">{{ m.fills }}</td><td class="num">{{ m.km|qty }}</td><td class="num">{{ m.litres|qty }}</td><td class="num">{{ m.spend|inr }}</td><td class="num">{{ m.kmpl or '-' }}</td><td class="num">{{ m.cost_per_km or '-' }}</td></tr>{% endfor %}
   </tbody></table></div>{% endif %}
 </div>
 {% else %}<div class="card-x"><div class="empty">No buses</div></div>{% endfor %}

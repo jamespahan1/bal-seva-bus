@@ -14,15 +14,15 @@
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <div class="hd"><h2>Check the details</h2><span class="small text-muted">{{ e.bus.name }}</span></div>
   <div class="bd"><div class="row g-3">
-    <div class="col-6"><label class="form-label">Litres {{ conf(ocr, 'litres') }}</label><input class="form-control big-input" name="litres" type="number" step="0.001" min="0" inputmode="decimal" value="{{ e.litres if e.litres is not none else '' }}" required></div>
+    <div class="col-6"><label class="form-label">Litres {{ conf(ocr, 'litres') }}</label><input class="form-control big-input" name="litres" type="number" step="0.001" min="0" inputmode="decimal" value="{{ e.litres|qty }}" required></div>
     <div class="col-6"><label class="form-label">Amount Rs {{ conf(ocr, 'amount') }}</label><input class="form-control big-input" name="amount" type="number" step="0.01" min="0" inputmode="decimal" value="{{ e.amount if e.amount is not none else '' }}" required></div>
-    <div class="col-12"><label class="form-label">Odometer km {{ conf(ocr, 'odometer_km') }}</label><input class="form-control big-input" name="odometer_km" type="number" step="0.1" min="0" inputmode="decimal" value="{{ e.odometer_km if e.odometer_km is not none else '' }}" required></div>
+    <div class="col-12"><label class="form-label">Odometer km {{ conf(ocr, 'odometer_km') }}</label><input class="form-control big-input" name="odometer_km" type="number" step="0.1" min="0" inputmode="decimal" value="{{ e.odometer_km|qty }}" required></div>
     <div class="col-12"><label class="form-label">Tank filled full?</label><div class="mode-pills">
       <input type="radio" name="full_tank" id="ftY" value="yes" required {{ 'checked' if e.full_tank == true }}><label for="ftY"><i class="bi bi-fuel-pump-fill"></i> Yes, full tank</label>
       <input type="radio" name="full_tank" id="ftN" value="no" {{ 'checked' if e.full_tank == false }}><label for="ftN">No, partial</label></div></div>
     <div class="col-6"><label class="form-label">Bill date {{ conf(ocr, 'date') }}</label><input class="form-control" type="date" name="fill_date" value="{{ e.fill_date.isoformat() if e.fill_date else today.isoformat() }}" max="{{ today.isoformat() }}" required></div>
     <div class="col-6"><label class="form-label">Bill no {{ conf(ocr, 'bill_no') }}</label><input class="form-control" name="bill_no" value="{{ e.bill_no or '' }}"></div>
-    <div class="col-6"><label class="form-label">Rate / litre {{ conf(ocr, 'rate') }}</label><input class="form-control" name="rate" type="number" step="0.001" min="0" inputmode="decimal" value="{{ e.rate if e.rate is not none else '' }}"></div>
+    <div class="col-6"><label class="form-label">Rate / litre {{ conf(ocr, 'rate') }}</label><input class="form-control" name="rate" type="number" step="0.001" min="0" inputmode="decimal" value="{{ e.rate|qty }}"></div>
     <div class="col-6"><label class="form-label">Fuel {{ conf(ocr, 'fuel_type') }}</label><select class="form-select" name="fuel_type"><option value="">-</option>{% for f in fuel_types %}<option {{ 'selected' if e.fuel_type == f or (not e.fuel_type and f == 'Diesel') }}>{{ f }}</option>{% endfor %}</select></div>
     <div class="col-12"><label class="form-label">Pump {{ conf(ocr, 'pump_name') }}</label><input class="form-control" name="pump_name" value="{{ e.pump_name or '' }}"></div>
     <div class="col-12"><label class="form-label">Note (optional)</label><input class="form-control" name="notes"></div>

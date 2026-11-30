@@ -2,6 +2,8 @@
 
 School bus management, fees and accounts web app. It replaces the old single-page app at wolf.gamer.gd.
 
+Milestone 2 adds: secure uploads, fuel entries with bill/odometer photo OCR and full-tank mileage, the expense register, double-entry accounts (cash/bank/UPI balances, transfers, reconciliation, income/expense/cash-flow/P&L reports), fees per stop, and held-credit review.
+
 Milestone 1 covers: logins and roles, masters (sessions, buses, drivers, conductors, routes and stops, fee slabs, students), the fee engine, payments and receipts, the driver collection and approval flow, the ledger and collection statement, bulk entry of parent details, the audit log, the legacy importer, the dashboard and backups.
 
 **Stack:** Python 3.12, Flask (app factory), SQLAlchemy 2, Alembic (Flask-Migrate), Flask-Login, Flask-WTF CSRF, argon2. Pages are server-rendered with Jinja and HTMX. Bootstrap 5, Chart.js, Bootstrap Icons and the Inter font are all vendored. PDFs use reportlab and Excel files use openpyxl. PostgreSQL 16 is the production database; development and tests run on SQLite.
@@ -80,6 +82,21 @@ If anything differs, it prints `VERIFICATION FAILED`, saves nothing and exits wi
 
 Imported users keep their old password hash but **have no role**, so they cannot log in until a superadmin assigns one. They must change their password at the first login.
 
+## 4b. Fuel bill OCR (optional)
+
+Drivers photograph the fuel bill and the odometer. Claude vision reads the values; the driver checks them, and an admin approves them.
+
+- To turn OCR on, set `ANTHROPIC_API_KEY` in `.env`. The key is read from the environment only and is never stored in the database.
+- The model comes from `OCR_MODEL` (default `claude-haiku-5-5`).
+- With no key, or `OCR_PROVIDER=none`, the same screens work with manual entry and say so.
+- Uploaded files are stored under `UPLOAD_DIR/files`, which is never served directly: only permission-checked routes can read them.
+
+## 4c. Fees and accounts setup
+
+- **Fees:** enter the fee list under *Fleet & setup → Stop fees*, on screen or by Excel. A student pays their pickup stop's fee unless they have an override. Imported students keep their old fee as an override; *Students whose fee differs from their stop fee* lists them, and nothing is changed automatically. Distance (km) slabs are off by default; a switch on the Stop fees screen turns them on.
+- **Accounts:** enter each account's opening balance per session under *Accounts & reports*. Until you do, balances start at 0 and the screens say so. Balances are always derived from postings.
+- **UPI:** whether UPI receipts settle straight into Bank is a switch on the same screen.
+
 ## 5. Backup and restore
 
 ```bash
@@ -94,7 +111,7 @@ Imported users keep their old password hash but **have no role**, so they cannot
 ## 6. Tests
 
 ```bash
-.venv/bin/pytest            # 54 tests, synthetic fixtures only
+.venv/bin/pytest            # 89 tests, synthetic fixtures only; the OCR provider is mocked (no real API calls)
 ```
 
 The suite covers:

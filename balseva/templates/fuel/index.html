@@ -9,7 +9,7 @@
   <td class="text-muted">{{ e.id }}</td>
   <td style="width:64px">{% if e.bill_file and e.bill_file.content_type != 'application/pdf' %}<img src="{{ url_for('files.view', file_id=e.bill_file_id) }}" style="width:48px;height:48px;object-fit:cover;border-radius:8px" alt="">{% elif e.bill_file %}<span class="badge-x b-muted">PDF</span>{% else %}<span class="text-muted small">none</span>{% endif %}</td>
   <td>{{ e.fill_date|d }}</td><td>{{ e.bus.name }}</td><td>{{ e.submitted_by.name if e.submitted_by else (e.driver.name if e.driver else 'legacy') }}</td>
-  <td class="num">{{ e.litres or '-' }}</td><td class="num">{{ e.amount|inr if e.amount else '-' }}</td><td class="num">{{ e.odometer_km or '-' }}</td>
+  <td class="num">{{ e.litres|qty or '-' }}</td><td class="num">{{ e.amount|inr if e.amount else '-' }}</td><td class="num">{{ e.odometer_km|qty or '-' }}</td>
   <td>{{ {True: 'Yes', False: 'No', None: '?'}[e.full_tank] }}</td><td>{{ badge(e.status) }}</td>
   <td>{% for k, w in warns.get(e.id, {}).items() %}<span class="badge-x b-due" title="{{ w }}"><i class="bi bi-exclamation-triangle"></i> {{ k }}</span> {% endfor %}{% if e.ocr_provider == 'claude' %}<span class="badge-x b-upcoming" title="Values pre-filled by OCR"><i class="bi bi-magic"></i> OCR</span>{% endif %}</td>
   <td><a class="btn btn-sm {{ 'btn-brand' if e.status == 'pending' else 'btn-ghost' }}" href="{{ url_for('fuel.detail', entry_id=e.id) }}">{{ 'Review' if e.status == 'pending' else 'Open' }}</a></td></tr>
