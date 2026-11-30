@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <meta name="theme-color" content="#070c16">
+  <meta name="theme-color" content="#e9eef5">
+  <meta name="color-scheme" content="light">
   <title>{% block title %}{% endblock %} · Bal Seva</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/porcelain.css') }}">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='icons/favicon-32.png') }}">
@@ -16,7 +18,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bal Seva">
 </head>
-<body class="{% block body_class %}{% endblock %}" data-bs-theme="dark">
+<body class="{% block body_class %}{% endblock %}{{ ' driver-ui' if current_user.is_authenticated and current_user.role == 'driver' }}" data-bs-theme="light">
 {% set ep = request.endpoint or '' %}
 <div class="app">
   <aside class="sidebar" id="sidebar">
@@ -87,18 +89,24 @@
       <a class="side-link {{ 'active' if ep=='ai.audit_log' }}" href="{{ url_for('ai.audit_log') }}"><i class="bi bi-robot"></i><span>AI audit</span></a>{% endif %}
     </div>
     {% endif %}
+    {% set initials = (current_user.name or current_user.username)|initials %}
+    <div class="sidebar-foot desktop-only"><span class="avatar">{{ initials[:2] }}</span><div><b>{{ current_user.name }}</b><small>{{ ROLE_LABELS.get(current_user.role, '') }}</small></div></div>
   </aside>
   <div class="sidebar-backdrop" onclick="document.body.classList.remove('sidebar-open')"></div>
   <div class="main">
     <header class="topbar">
       <button class="icon-btn" type="button" id="sidebarToggle" aria-label="Toggle menu"><i class="bi bi-layout-sidebar"></i></button>
+      {% set section = {'payments': 'Fees', 'approvals': 'Fees', 'reports': 'Fees', 'feeadmin': 'Fees', 'accounts': 'Accounts',
+         'fuel': 'Fleet costs', 'expenses': 'Fleet costs', 'masters': 'Setup', 'students': 'Students', 'bulk': 'Students',
+         'whatsapp': 'Parents', 'ai': 'Assistant', 'admin': 'Admin'}.get(ep.split('.')[0]) %}
+      {% if section and current_user.role != 'driver' and section != self.title()|trim %}<span class="crumb desktop-only">{{ section }}</span>{% endif %}
       <h1>{% block heading %}{{ self.title() }}{% endblock %}</h1>
       <div class="ms-auto d-flex align-items-center gap-2">
         <button class="btn btn-ghost btn-sm d-none" id="installBtn" type="button"><i class="bi bi-download"></i> <span class="desktop-only">Install app</span></button>
-        {% if can('ai.use') or can('ai.driver') %}<button class="btn btn-ghost btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="Ask the assistant"><i class="bi bi-stars"></i> <span class="desktop-only">Ask</span></button>{% endif %}
-        {% if active_session %}<span class="chip desktop-only"><span class="dot"></span>Session {{ active_session.label }}</span>{% endif %}
+        {% if can('ai.use') or can('ai.driver') %}<button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="Ask the assistant" aria-label="Ask the assistant"><i class="bi bi-stars"></i></button>{% endif %}
+        {% if active_session %}<span class="chip desktop-only"><span class="dot"></span>Session {{ active_session.label|replace('-20', '–') }}</span>{% endif %}
         <div class="dropdown">
-          <button class="btn btn-ghost btn-sm dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> <span class="desktop-only">{{ current_user.name }}</span></button>
+          <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-label="Account menu"><span class="avatar sm">{{ initials[:2] }}</span><span class="desktop-only">{{ (current_user.name or current_user.username).split()[0] }}</span><i class="bi bi-chevron-down small text-muted desktop-only"></i></button>
           <ul class="dropdown-menu dropdown-menu-end">
             <li><span class="dropdown-item-text small text-muted">{{ ROLE_LABELS.get(current_user.role, '') }}</span></li>
             <li><a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><i class="bi bi-key"></i> Change password</a></li>
@@ -109,28 +117,31 @@
       </div>
     </header>
     <main class="content">
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for cat, msg in messages %}
-          <div class="alert alert-{{ cat }} alert-dismissible fade show py-2" role="alert">{{ msg }}<button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button></div>
-        {% endfor %}
-      {% endwith %}
+      {% block page_head %}<div class="page-head"><div>{% block eyebrow %}{% endblock %}<h2>{{ self.title() }}</h2>{% block lede %}{% endblock %}</div>{% block head_actions %}{% endblock %}</div>{% endblock %}
       {% block content %}{% endblock %}
     </main>
   </div>
 </div>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}
+<div class="toast-stack" role="status" aria-live="polite">
+  {% for cat, msg in messages %}{% set kind = {'success': 'ok', 'danger': 'err', 'warning': 'warn'}.get(cat, 'info') %}
+  <div class="toast-x {{ kind }}" data-autohide="{{ 'no' if kind == 'err' else 'yes' }}"><span class="ti"><i class="bi {{ {'ok': 'bi-check-lg', 'err': 'bi-exclamation-lg', 'warn': 'bi-exclamation-lg'}.get(kind, 'bi-info-lg') }}"></i></span>
+    <div class="flex-grow-1">{{ msg }}</div><button type="button" class="x" aria-label="Dismiss" onclick="this.closest('.toast-x').remove()">&times;</button></div>
+  {% endfor %}
+</div>{% endif %}{% endwith %}
 {% if current_user.role == 'driver' %}
 <nav class="bottom-nav mobile-only">
   <a class="{{ 'active' if ep=='driver.home' }}" href="{{ url_for('driver.home') }}"><i class="bi bi-house"></i>Home</a>
   <a class="{{ 'active' if ep=='driver.students' }}" href="{{ url_for('driver.students') }}"><i class="bi bi-people"></i>Students</a>
-  <a class="{{ 'active' if ep=='driver.collect' }}" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i>Collect</a>
+  <a class="{{ 'active' if ep=='driver.collect' }}" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle-fill"></i>Collect</a>
   <a class="{{ 'active' if ep.startswith('driver_ops.fuel') }}" href="{{ url_for('driver_ops.fuel_list') }}"><i class="bi bi-fuel-pump"></i>Fuel</a>
   <a class="{{ 'active' if ep.startswith('driver_ops.expense') }}" href="{{ url_for('driver_ops.expense_list') }}"><i class="bi bi-wrench"></i>Bills</a>
 </nav>
 {% endif %}
 <div class="offline-banner"><i class="bi bi-wifi-off"></i> Offline: entries are saved on this phone and sent when you're back online</div>
 {% if can('ai.use') or can('ai.driver') %}
-<div class="offcanvas offcanvas-end" tabindex="-1" id="aiPanel" style="width:min(520px,100vw);background:var(--bg-2);color:var(--text)">
-  <div class="offcanvas-header border-bottom" style="border-color:var(--line)!important"><h5 class="offcanvas-title"><i class="bi bi-stars text-success"></i> Assistant</h5>
+<div class="offcanvas offcanvas-end ai-panel" tabindex="-1" id="aiPanel" style="width:min(520px,100vw)">
+  <div class="offcanvas-header"><h5 class="offcanvas-title"><i class="bi bi-stars text-primary"></i> Assistant</h5>
     <div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('ai.page') }}">Full page</a><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div></div>
   <div class="offcanvas-body d-flex flex-column">{% include "ai/_chat.html" %}</div></div>
 {% endif %}

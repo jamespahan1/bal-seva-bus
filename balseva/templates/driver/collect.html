@@ -1,22 +1,45 @@
 {% extends "base.html" %}
-{% block title %}Record collection<div id="offline-saved" class="alert alert-warning mt-3 d-none" style="max-width:560px"><i class="bi bi-cloud-arrow-up"></i> Saved on this phone. It will be sent automatically when you are back online (see Home).</div>
-{% endblock %}
+{% block title %}Record collection{% endblock %}
+{% block eyebrow %}<div class="eyebrow">{% for b in buses %}{{ b.name }}{{ ' · ' if not loop.last }}{% endfor %}</div>{% endblock %}
 {% block content %}
-<form method="post" class="card-x" data-once data-offline-queue data-offline-label="Fee collection" style="max-width:560px">
+<form method="post" class="d-grid gap-3" data-once data-offline-queue data-offline-label="Fee collection" style="max-width:560px">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="idempotency_key" value="{{ key }}">
-  <div class="hd"><h2>Fee collected</h2></div>
-  <div class="bd d-grid gap-3">
-    <div><label class="form-label">Student</label>
-      <select class="form-select" name="student_id" required onchange="location.href='?student_id='+this.value">
-        <option value="">Choose a student…</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if student and s.id == student.id }}>{{ s.name }}{{ ' · ' ~ s.pickup_stop.name if s.pickup_stop }}</option>{% endfor %}</select>
-      {% if balance %}<div class="small mt-1 {{ 'text-danger' if balance.net_due > 0 else 'text-success' }}">Pending: {{ balance.net_due|inr }}</div>{% endif %}</div>
-    <div><label class="form-label">Amount received (Rs)</label><input class="form-control big-input" type="number" name="amount" min="1" step="1" inputmode="numeric" value="{{ (balance.net_due|int) if balance and balance.net_due > 0 else '' }}" required></div>
-    <div><label class="form-label">Paid by</label><div class="mode-pills">{% for v, l in modes %}<input type="radio" name="mode" id="m{{ v }}" value="{{ v }}" {{ 'checked' if v == 'cash' }}><label for="m{{ v }}">{{ l }}</label>{% endfor %}</div></div>
-    <div class="row g-2"><div class="col-6"><label class="form-label">Date</label><input class="form-control" type="date" name="paid_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></div>
-      <div class="col-6"><label class="form-label">UPI / cheque ref</label><input class="form-control" name="reference"></div></div>
-    <div><label class="form-label">Note (optional)</label><input class="form-control" name="notes"></div>
-    <div class="small text-muted"><i class="bi bi-info-circle"></i> This goes to the office for verification. The receipt is issued after approval.</div>
-    <button class="btn btn-brand py-3 fs-6" type="submit"><i class="bi bi-send"></i> Send for approval</button>
+  {% if student %}
+  <input type="hidden" name="student_id" value="{{ student.id }}">
+  <div class="card-x"><div class="student-card">
+    <span class="avatar c2">{{ student.name|initials }}</span>
+    <div style="min-width:0"><div class="t text-truncate">{{ student.name }}</div><div class="s">{{ student.class_division }}{% if student.pickup_stop %} · {{ student.pickup_stop.name }}{% endif %}</div></div>
+    <div class="end">{% if balance.net_due > 0 %}<span class="due-pill">{{ balance.net_due|inr }} due</span>{% else %}<span class="due-pill ok">Paid up</span>{% endif %}
+      <div><a class="small" href="{{ url_for('driver.collect') }}">Change</a></div></div>
+  </div></div>
+  {% else %}
+  <div><label class="form-label" for="studentPick">Student</label>
+    <select class="form-select" id="studentPick" name="student_id" required onchange="location.href='?student_id='+this.value">
+      <option value="">Choose a student…</option>{% for s in students %}<option value="{{ s.id }}">{{ s.name }}{{ ' · ' ~ s.pickup_stop.name if s.pickup_stop }}</option>{% endfor %}</select></div>
+  {% endif %}
+  <div><label class="form-label" for="amt">Amount received</label>
+    <div class="money-input"><span class="cur">₹</span><input class="form-control big-input" id="amt" type="number" name="amount" min="1" step="1" inputmode="numeric" value="{{ (balance.net_due|int) if balance and balance.net_due > 0 else '' }}" required></div>
+    {% if balance %}<div class="quick-chips">
+      {% if balance.net_due > 0 %}<button type="button" class="on" data-amt="{{ balance.net_due|int }}">Full due {{ balance.net_due|inr }}</button>{% endif %}
+      {% if month_fee %}<button type="button" data-amt="{{ month_fee|int }}">1 month {{ month_fee|inr }}</button>{% endif %}
+    </div>{% endif %}</div>
+  <div><span class="form-label d-block">Paid by</span>
+    <div class="mode-pills" role="radiogroup" aria-label="Paid by">{% for v, l in modes %}<input type="radio" name="mode" id="m{{ v }}" value="{{ v }}" {{ 'checked' if v == 'cash' }}><label for="m{{ v }}"><i class="bi {{ {'cash': 'bi-cash', 'upi': 'bi-qr-code', 'bank_transfer': 'bi-bank', 'cheque': 'bi-journal-check'}.get(v, 'bi-credit-card') }}"></i>{{ {'bank_transfer': 'Bank'}.get(v, l) }}</label>{% endfor %}</div></div>
+  <div class="row g-2">
+    <div class="col-6"><label class="form-label">Date</label><input class="form-control" type="date" name="paid_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></div>
+    <div class="col-6"><label class="form-label">Note</label><input class="form-control" name="notes" placeholder="Optional"></div>
+    <div class="col-12"><label class="form-label">UPI / cheque reference</label><input class="form-control" name="reference" placeholder="Optional for cash"></div>
   </div>
+  <div class="small text-muted"><i class="bi bi-info-circle"></i> Goes to the office for approval. The receipt is issued after approval.</div>
+  <button class="btn btn-brand btn-lg w-100" type="submit"><i class="bi bi-send"></i> Send for approval</button>
 </form>
+<div id="offline-saved" class="alert alert-warning d-none" style="max-width:560px"><i class="bi bi-cloud-arrow-up"></i><div>Saved on this phone. It will be sent automatically when you are back online (see Home).</div></div>
 {% endblock %}
+{% block scripts %}<script>
+document.querySelectorAll('.quick-chips button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.getElementById('amt').value = b.dataset.amt;
+    document.querySelectorAll('.quick-chips button').forEach(function (x) { x.classList.toggle('on', x === b); });
+  });
+});
+</script>{% endblock %}

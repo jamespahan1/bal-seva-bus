@@ -8,7 +8,7 @@
   {% set stop = s.pickup_stop.name if s.pickup_stop else 'No stop' %}
   {% if stop != ns.stop %}<div class="px-3 pt-3 pb-1 small-caps"><i class="bi bi-geo-alt"></i> {{ stop }}{% if s.pickup_stop and s.pickup_stop.distance_km %} · {{ s.pickup_stop.distance_km }} km{% endif %}</div>{% set ns.stop = stop %}{% endif %}
   <div class="student-card">
-    <div class="avatar">{{ s.name[:1] }}</div>
+    <div class="avatar">{{ s.name|initials }}</div>
     <div class="flex-grow-1" style="min-width:0"><div class="fw-semibold text-truncate">{{ s.name }}</div>
       <div class="small text-muted text-truncate">{{ s.class_division }} · {{ s.trip_type }}{% if s.parent_name %} · {{ s.parent_name }}{% endif %}</div>
       {% if b.net_due > 0 %}<div class="small"><span class="text-danger fw-semibold">{{ b.net_due|inr }} pending</span> · <a href="{{ url_for('driver.collect', student_id=s.id) }}">collect</a></div>{% else %}<div class="small text-success">Fees clear</div>{% endif %}</div>

@@ -15,7 +15,7 @@ def manifest():
                                          "type": "image/png", "purpose": purpose}
     data = {
         "name": "Bal Seva Bus", "short_name": "Bal Seva", "id": "/", "start_url": "/?source=pwa", "scope": "/",
-        "display": "standalone", "orientation": "portrait", "background_color": "#070c16", "theme_color": "#070c16",
+        "display": "standalone", "orientation": "portrait", "background_color": "#e9eef5", "theme_color": "#e9eef5",
         "description": "School bus fees, fuel and accounts",
         "icons": [icon("icon-192.png", "192x192"), icon("icon-512.png", "512x512"),
                   icon("maskable-512.png", "512x512", "maskable")],

@@ -61,7 +61,7 @@ def export_xlsx(students) -> BytesIO:
     ws.append(head)
     for c in ws[1]:
         c.font = Font(bold=True, color="FFFFFF")
-        c.fill = PatternFill("solid", fgColor="0B1424")
+        c.fill = PatternFill("solid", fgColor="0A64E6")
     for s in students:
         ws.append([s.id, s.name, s.bus.name if s.bus else "", s.route.name if s.route else ""]
                   + [getattr(s, f) or "" for f, _ in BULK_FIELDS])

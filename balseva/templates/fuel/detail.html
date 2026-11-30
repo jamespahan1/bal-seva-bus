@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge, csrf %}
 {% from "driver/_conf.html" import conf %}
-{% block title %}Fuel entry #{{ e.id }}{% endblock %}
+{% block title %}Fuel fill #{{ e.id }}{% endblock %}
+{% block lede %}<p>{{ e.bus.label }} · {{ e.fill_date|d if e.fill_date else "date not set" }}{% if e.status == "pending" %} · check the photos against the values, then approve or reject{% endif %}</p>{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-lg-5 d-flex flex-column gap-3">
@@ -31,7 +32,7 @@
             {% if warn.odometer %}<div class="col-md-6"><label class="form-label text-danger">Odometer override reason</label><input class="form-control" name="odometer_override_reason" placeholder="e.g. meter replaced"></div>{% endif %}
             {% if warn.duplicate %}<div class="col-md-6"><label class="form-label text-danger">Not a duplicate because…</label><input class="form-control" name="duplicate_override_reason"></div>{% endif %}
           </div>
-          <div class="d-flex gap-2 mt-3"><button class="btn btn-brand" name="action" value="approve"><i class="bi bi-check2-circle"></i> Approve &amp; post expense</button>
+          <div class="d-flex gap-2 mt-3"><button class="btn btn-success-x" name="action" value="approve"><i class="bi bi-check2-circle"></i> Approve &amp; post expense</button>
             <button class="btn btn-danger-ghost ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#rej">Reject…</button></div>
         </form>
         <form method="post" class="collapse mt-2" id="rej">{{ csrf() }}<input type="hidden" name="action" value="reject"><div class="input-group"><input class="form-control" name="reason" placeholder="Reason (shown to the driver)" required><button class="btn btn-danger-ghost">Reject</button></div></form>

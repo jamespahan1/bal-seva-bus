@@ -1,57 +1,68 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge, csrf %}
 {% block title %}Collect fee{% endblock %}
+{% block lede %}<p>Office counter receipt: issued immediately, no approval needed.</p>{% endblock %}
 {% block content %}
 <div class="row g-3">
-  <div class="col-lg-5">
-    <div class="card-x mb-3"><div class="hd"><h2><i class="bi bi-search text-success"></i> Student</h2></div>
-      <div class="bd position-relative">
-        <input class="form-control" type="search" name="q" placeholder="Type a name, admission no or phone…" autocomplete="off" {{ 'autofocus' if not student }}
-               hx-get="{{ url_for('payments.student_search') }}" hx-trigger="input changed delay:200ms" hx-target="#results">
-        <div id="results"></div>
+  <div class="col-xl-7">
+    <div class="card-x">
+      <div class="hd"><h2>Payment details</h2></div>
+      <div class="bd d-grid gap-3">
+        <div class="position-relative"><label class="form-label" for="studentSearch">Student</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input class="form-control" id="studentSearch" type="search" name="q" placeholder="Type a name, admission no or phone…" autocomplete="off" {{ 'autofocus' if not student }}
+                 hx-get="{{ url_for('payments.student_search') }}" hx-trigger="input changed delay:200ms" hx-target="#results"></div>
+          <div id="results"></div></div>
         {% if student %}
-        <div class="mt-3 d-flex justify-content-between align-items-start">
-          <div><a class="h6 mb-0 d-block" href="{{ url_for('students.detail', student_id=student.id) }}">{{ student.name }}</a><div class="small text-muted">{{ student.class_division }} · {{ student.bus.name if student.bus else 'no bus' }} · {{ student.parent_phone or 'no phone' }}</div></div>
-          <span class="badge-x b-{{ student.status }}">{{ student.status|capitalize }}</span>
-        </div>
+        <div class="amount-hero"><span class="avatar">{{ student.name|initials }}</span>
+          <div><a class="fw-semibold text-reset" href="{{ url_for('students.detail', student_id=student.id) }}">{{ student.name }}</a>
+            <div class="small text-muted">{{ student.class_division }} · {{ student.bus.name if student.bus else 'no bus' }} · {{ student.parent_phone or 'no phone' }}</div></div>
+          <div class="end">{% if balance.net_due > 0 %}<span class="due-pill">{{ balance.net_due|inr }} due</span>{% else %}<span class="due-pill ok">Paid up</span>{% endif %}</div></div>
+        <div><div class="form-label">Open months <span class="text-muted fw-normal">· payments settle the oldest first</span></div>
+          <div class="card-x" style="box-shadow:none"><div class="table-wrap"><table class="table-x table-dense"><thead><tr><th>Month</th><th>Status</th><th class="num">Charge</th><th class="num">Outstanding</th></tr></thead><tbody>
+          {% for r in rows %}<tr><td>{{ r.label }}</td><td>{{ badge(r.status) }}</td><td class="num">{{ r.billed|inr }}</td><td class="num {{ 'text-danger' if r.status in ('due', 'partial') }}">{{ r.outstanding|inr }}</td></tr>
+          {% else %}<tr><td colspan="4" class="text-muted text-center py-3">Nothing open</td></tr>{% endfor %}</tbody></table></div></div></div>
+        {% if duplicate %}
+        <div class="alert alert-warning"><i class="bi bi-exclamation-triangle"></i><div><strong>Possible duplicate.</strong> Receipt <a href="{{ url_for('payments.view', payment_id=duplicate.id) }}">{{ duplicate.receipt_no }}</a> already records {{ duplicate.amount|inr }} by {{ duplicate.mode_label }} on {{ duplicate.paid_on|d }} for this student. Save again only if this is a separate payment.</div></div>
         {% endif %}
-      </div></div>
-    {% if student %}
-    <div class="card-x"><div class="hd"><h3>Open months</h3><span class="small text-muted">Payments settle the oldest first</span></div>
-      <div class="table-wrap"><table class="table-x"><thead><tr><th>Month</th><th class="num">Billed</th><th class="num">Outstanding</th><th>Status</th></tr></thead><tbody>
-      {% for r in rows %}<tr class="{{ 'text-muted' if r.status == 'upcoming' }}"><td>{{ r.label }}</td><td class="num">{{ r.billed|inr }}</td><td class="num">{{ r.outstanding|inr }}</td><td>{{ badge(r.status) }}</td></tr>
-      {% else %}<tr><td colspan="4"><div class="empty py-3">Nothing open</div></td></tr>{% endfor %}
-      </tbody></table></div></div>
-    {% endif %}
-  </div>
-  <div class="col-lg-7">
-    {% if student %}
-    <div class="row g-3 mb-3">
-      <div class="col-4"><div class="card-x stat accent-red"><div class="label">Due today</div><div class="value" style="font-size:1.25rem">{{ balance.due|inr }}</div></div></div>
-      <div class="col-4"><div class="card-x stat"><div class="label">Credit</div><div class="value" style="font-size:1.25rem">{{ balance.credit|inr }}</div></div></div>
-      <div class="col-4"><div class="card-x stat accent-cyan"><div class="label">Upcoming</div><div class="value" style="font-size:1.25rem">{{ balance.upcoming|inr }}</div></div></div>
+        <form method="post" id="collectForm" class="d-grid gap-3" data-once>{{ csrf() }}
+          <input type="hidden" name="student_id" value="{{ student.id }}"><input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+          {% if duplicate %}<input type="hidden" name="confirm_duplicate" value="1">{% endif %}
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="amt">Amount received</label>
+              <div class="money-input"><span class="cur">₹</span><input class="form-control big-input" id="amt" type="number" name="amount" min="0" step="0.01" inputmode="decimal" value="{{ form.get('amount', balance.net_due if balance.net_due > 0 else '') }}" required></div>
+              <div class="form-text">More than the due is kept as advance credit.</div></div>
+            <div class="col-md-6"><label class="form-label">Mode</label>
+              <div class="mode-pills">{% for v, l in modes %}<input type="radio" name="mode" id="m{{ v }}" value="{{ v }}" {{ 'checked' if form.get('mode') == v }} required><label for="m{{ v }}"><i class="bi {{ {'cash': 'bi-cash', 'upi': 'bi-qr-code', 'bank_transfer': 'bi-bank', 'cheque': 'bi-journal-check'}.get(v, 'bi-credit-card') }}"></i>{{ {'bank_transfer': 'Bank'}.get(v, l) }}</label>{% endfor %}</div></div>
+            <div class="col-md-6"><label class="form-label">Reference (UPI / cheque / bank)</label><input class="form-control" name="reference" value="{{ form.get('reference', '') }}" placeholder="Required for cheque and bank transfer"></div>
+            <div class="col-md-6"><label class="form-label">Payment date</label><input class="form-control" type="date" name="paid_on" value="{{ form.get('paid_on', today.isoformat()) }}" max="{{ today.isoformat() }}"></div>
+            <div class="col-md-6"><label class="form-label">Discount (optional)</label><input class="form-control" type="number" name="discount" min="0" step="0.01" value="{{ form.get('discount', '') }}"><div class="form-text">One-off, at most the amount due.</div></div>
+            <div class="col-md-6"><label class="form-label">Note</label><input class="form-control" name="notes" value="{{ form.get('notes', '') }}"></div>
+          </div>
+        </form>
+        {% else %}
+        <div class="empty"><i class="bi bi-cash-coin"></i><b>Find a student</b><p>Search by name, admission number or parent phone to see their open months.</p></div>
+        {% endif %}
+      </div>
     </div>
-    {% if duplicate %}
-    <div class="alert alert-warning"><strong>Possible duplicate.</strong> Receipt <a href="{{ url_for('payments.view', payment_id=duplicate.id) }}">{{ duplicate.receipt_no }}</a> already records {{ duplicate.amount|inr }} by {{ duplicate.mode_label }} on {{ duplicate.paid_on|d }} for this student. Save again only if this is a separate payment.</div>
-    {% endif %}
-    <form method="post" class="card-x" data-once>{{ csrf() }}
-      <input type="hidden" name="student_id" value="{{ student.id }}"><input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
-      {% if duplicate %}<input type="hidden" name="confirm_duplicate" value="1">{% endif %}
-      <div class="hd"><h2>Record payment</h2></div>
-      <div class="bd"><div class="row g-3">
-        <div class="col-md-6"><label class="form-label">Amount received</label><input class="form-control big-input" type="number" name="amount" min="0" step="0.01" value="{{ form.get('amount', balance.net_due if balance.net_due > 0 else '') }}" required autofocus>
-          <div class="form-text small">More than the due is kept as advance credit.</div></div>
-        <div class="col-md-6"><label class="form-label">Discount (optional)</label><input class="form-control" type="number" name="discount" min="0" step="0.01" value="{{ form.get('discount', '') }}"><div class="form-text small">One-off, max the amount due.</div></div>
-        <div class="col-12"><label class="form-label">Mode</label><div class="mode-pills" style="grid-template-columns:repeat(4,1fr)">
-          {% for v, l in modes %}<input type="radio" name="mode" id="m{{ v }}" value="{{ v }}" {{ 'checked' if form.get('mode') == v }} required><label for="m{{ v }}">{{ l }}</label>{% endfor %}</div></div>
-        <div class="col-md-6"><label class="form-label">Reference (UPI / cheque / bank)</label><input class="form-control" name="reference" value="{{ form.get('reference', '') }}" placeholder="Required for cheque and bank transfer"></div>
-        <div class="col-md-6"><label class="form-label">Payment date</label><input class="form-control" type="date" name="paid_on" value="{{ form.get('paid_on', today.isoformat()) }}" max="{{ today.isoformat() }}"></div>
-        <div class="col-12"><label class="form-label">Note</label><input class="form-control" name="notes" value="{{ form.get('notes', '') }}"></div>
-      </div></div>
-      <div class="hd border-0" style="border-top:1px solid var(--line)"><span class="small text-muted">A receipt number is issued on save.</span><button class="btn btn-brand px-4" type="submit"><i class="bi bi-check2-circle"></i> {{ 'Save anyway' if duplicate else 'Save & issue receipt' }}</button></div>
-    </form>
+  </div>
+  <div class="col-xl-5">
+    {% if student %}
+    <div class="card-x" style="position:sticky;top:76px">
+      <div class="hd"><h2>Receipt preview</h2><span class="right"><span class="badge-x b-brand">Draft</span></span></div>
+      <div class="bd d-grid gap-3">
+        <dl class="facts">
+          <div><dt>Due as of today</dt><dd class="{{ 'text-danger' if balance.due > 0 }}">{{ balance.due|inr }}</dd></div>
+          <div><dt>Advance credit</dt><dd>{{ balance.credit|inr }}</dd></div>
+          <div><dt>Upcoming (not yet due)</dt><dd>{{ balance.upcoming|inr }}</dd></div>
+          <div><dt>Previous balance</dt><dd>{{ balance.previous_balance|inr }}</dd></div>
+        </dl>
+        <div class="small text-muted">A receipt number is issued when you save. Payments settle the oldest open month first.</div>
+        <button class="btn btn-brand btn-lg w-100" type="submit" form="collectForm"><i class="bi bi-check2-circle"></i> {{ 'Save anyway' if duplicate else 'Save & issue receipt' }}</button>
+      </div>
+    </div>
     {% else %}
-    <div class="card-x"><div class="empty"><i class="bi bi-cash-coin"></i>Search for a student to collect a fee.</div></div>
+    <div class="card-x"><div class="empty"><i class="bi bi-receipt"></i><b>Receipt preview</b><p>Choose a student to see what is due and issue a receipt.</p></div></div>
     {% endif %}
   </div>
 </div>

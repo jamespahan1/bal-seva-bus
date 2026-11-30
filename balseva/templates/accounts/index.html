@@ -1,9 +1,11 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf, badge %}
 {% block title %}Accounts{% endblock %}
+{% block page_head %}{% include "accounts/_nav.html" %}
+<div class="page-head"><div><h2>Accounts</h2><p>Balances are worked out from every posting; nothing is typed in by hand.</p></div></div>{% endblock %}
 {% block content %}
 {% set reports = {'income': 'Income register', 'expenses': 'Expense register', 'cashflow': 'Cash flow', 'monthly': 'Monthly income vs expenses', 'buspnl': 'Bus-wise P&L', 'yearly': 'Yearly summary', 'modes': 'Collections by mode'} %}{% set name = '' %}
-{% include "accounts/_nav.html" %}
+
 <div class="row g-3 mb-3">
   {% for a, ob, entered, bal in rows %}
   <div class="col-6 col-lg-3"><div class="card-x stat {{ ['', 'accent-cyan', 'accent-violet'][loop.index0 % 3] }}"><div class="ico"><i class="bi {{ {'cash': 'bi-cash-stack', 'bank': 'bi-bank', 'upi': 'bi-phone', 'director': 'bi-person-vcard', 'unclassified': 'bi-question-circle'}.get(a.code, 'bi-wallet2') }}"></i></div>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Check fuel fill · Bal Seva</title>
+<link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../porcelain.css">
+<style>
+  /* Stand-ins for the two uploaded photos */
+  .bill { background: linear-gradient(170deg, #fbfaf6, #ecebe4); padding: 12px 14px; font: 500 10.5px/1.55 var(--font-mono); color: #2b2b2b; }
+  .bill b { display: block; font-size: 11.5px; margin-bottom: 4px; }
+  .odo { background: radial-gradient(circle at 50% 40%, #2a2f36, #111418); display: grid; place-items: center; }
+  .odo span { font: 700 24px var(--font-mono); color: #f5f1e6; letter-spacing: .06em; background: #000; padding: 4px 10px; border-radius: 6px; box-shadow: inset 0 0 0 1px #444; }
+  .odo span em { color: #ff8b6b; font-style: normal; }
+</style>
+</head>
+<body data-bs-theme="light" data-shell="driver" data-active="fuel" data-title="Check fuel fill" data-back="Fuel">
+<main class="content">
+  <div class="row g-2">
+    <div class="col-6"><div class="thumb bill"><b>DEMO FUELS · WAKAD</b>Bill B-4472<br>30/11/2026 07:58<br>DIESEL @ 92.40/L<br>Vol 43.20 L<br>AMT ₹3,991.68<span class="cap"><i class="bi bi-receipt"></i> Bill</span></div></div>
+    <div class="col-6"><div class="thumb odo"><span>04685<em>9</em></span><span class="cap"><i class="bi bi-speedometer2"></i> Odometer</span></div></div>
+  </div>
+
+  <div class="alert alert-info m-0"><i class="bi bi-magic"></i><div>Values were read from your photos. <b>Check every number</b> before sending.</div></div>
+  <div class="alert alert-warning m-0"><i class="bi bi-exclamation-triangle"></i><div>Possible duplicate of fuel entry #59 (pending).</div></div>
+
+  <div class="card-x">
+    <div class="hd"><h3>Check the details</h3><span class="right badge-x b-muted no-dot">Bus 4</span></div>
+    <div class="bd" style="display:grid;gap:14px">
+      <div class="row g-2">
+        <div class="col-6"><label class="form-label">Litres<span class="conf hi">93%</span></label><input class="form-control big-input" style="font-size:22px;min-height:50px" value="43.2"></div>
+        <div class="col-6"><label class="form-label">Amount ₹<span class="conf hi">95%</span></label><input class="form-control big-input" style="font-size:22px;min-height:50px" value="3,991.68"></div>
+      </div>
+      <div><label class="form-label">Odometer km<span class="conf mid">check · 71%</span></label><input class="form-control big-input" style="font-size:22px;min-height:50px;border-color:var(--warning-fill);box-shadow:0 0 0 4px var(--warning-soft)" value="46,859"><div class="form-text">Last fill: 46,612 km → 247 km since, 5.7 km/L</div></div>
+      <div><label class="form-label">Tank filled full?</label><div class="seg lg block"><a href="#" class="on"><i class="bi bi-fuel-pump-fill"></i> Yes, full tank</a><a href="#">No, partial</a></div></div>
+      <div class="row g-2">
+        <div class="col-6"><label class="form-label">Bill date<span class="conf hi">88%</span></label><input class="form-control" value="30/11/2026"></div>
+        <div class="col-6"><label class="form-label">Bill no.<span class="conf hi">91%</span></label><input class="form-control" value="B-4472"></div>
+      </div>
+    </div>
+  </div>
+  <button class="btn btn-brand btn-lg w-100"><i class="bi bi-send"></i>Send for approval</button>
+</main>
+<script src="../js/shell.js"></script>
+</body>
+</html>

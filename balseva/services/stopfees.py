@@ -69,7 +69,7 @@ def export_xlsx() -> BytesIO:
     ws.append(["Stop ID", "Route", "Stop", "Current fee", "New fee"])
     for c in ws[1]:
         c.font = Font(bold=True, color="FFFFFF")
-        c.fill = PatternFill("solid", fgColor="0B1424")
+        c.fill = PatternFill("solid", fgColor="0A64E6")
     month = current_month()
     for s in stops():
         cur = stop_fee(s, month)

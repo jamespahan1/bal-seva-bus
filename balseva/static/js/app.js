@@ -8,6 +8,10 @@
     body.classList.toggle('sidebar-mini');
     try { localStorage.setItem('sidebar-mini', body.classList.contains('sidebar-mini') ? '1' : '0'); } catch (e) {}
   });
+  // Flash toasts: success/info hide after 6 s; errors stay until dismissed.
+  document.querySelectorAll('.toast-x[data-autohide="yes"]').forEach(function (t) {
+    setTimeout(function () { t.classList.add('hide'); setTimeout(function () { t.remove(); }, 260); }, 6000);
+  });
   // CSRF header for HTMX requests.
   document.body.addEventListener('htmx:configRequest', function (evt) {
     var m = document.querySelector('meta[name="csrf-token"]');

@@ -75,7 +75,14 @@ def collect():
             db.session.rollback()
             flash(str(exc), "danger")
     balance = student_balance(student) if student else None
+    month_fee = None
+    if student:
+        from ..services.fees import current_month, rate_for
+        r = rate_for(student, current_month())
+        month_fee = r.net if r else None
+    buses = db.session.scalars(select(Bus).where(Bus.id.in_(driver_bus_ids(current_user) or [-1]))).all()
     return render_template("driver/collect.html", student=student, students=_my_students(), balance=balance,
+                           month_fee=month_fee, buses=buses,
                            modes=selectable_modes(), key=uuid.uuid4().hex)
 
 

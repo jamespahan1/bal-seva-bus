@@ -10,7 +10,7 @@
     <div class="bd"><div class="row g-2 mb-2"><div class="col-7"><label class="form-label">Meta template name</label><input class="form-control form-control-sm" name="name_{{ key }}" value="{{ t.meta_name or '' }}" placeholder="{{ s.suggested_name }}"></div>
       <div class="col-3"><label class="form-label">Language</label><input class="form-control form-control-sm" name="lang_{{ key }}" value="{{ t.language }}"></div>
       <div class="col-2 d-flex align-items-end"><div class="form-check"><input class="form-check-input" type="checkbox" name="active_{{ key }}" {{ 'checked' if t.active }}><label class="form-check-label small">On</label></div></div></div>
-      <div class="small-caps mb-1">Text to submit{% if s.header %} (+ {{ s.header|lower }} header){% endif %}</div><pre class="small mb-2 p-2" style="white-space:pre-wrap;background:#0a1322;border-radius:8px">{{ s.body }}</pre>
+      <div class="small-caps mb-1">Text to submit{% if s.header %} (+ {{ s.header|lower }} header){% endif %}</div><pre class="small mb-2 p-2" style="white-space:pre-wrap;background:var(--surface-sunken);border:1px solid var(--hairline);border-radius:10px">{{ s.body }}</pre>
       <div class="small-caps mb-1">Preview</div><div class="wa-bubble">{{ previews[key] }}</div>
       <div class="small text-muted mt-1">Variables: {% for v in s.vars %}{{ '{{' ~ loop.index ~ '}}' }} {{ v }}{{ ', ' if not loop.last }}{% endfor %}</div></div></div></div>
 {% endfor %}</div>

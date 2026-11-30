@@ -124,7 +124,7 @@ def statement_xlsx(st: Statement) -> BytesIO:
     ws.append(HEAD)
     for cell in ws[3]:
         cell.font = Font(bold=True, color="FFFFFF")
-        cell.fill = PatternFill("solid", fgColor="0B1424")
+        cell.fill = PatternFill("solid", fgColor="0A64E6")
     for i, r in enumerate(st.rows, 1):
         ws.append(_row_values(i, r))
     t = st.totals
@@ -171,13 +171,13 @@ def statement_pdf(st: Statement, school_name: str) -> BytesIO:
     table = Table(data, repeatRows=1, colWidths=[8 * mm, 62 * mm, 16 * mm, 26 * mm, 22 * mm, 22 * mm, 22 * mm,
                                                   20 * mm, 22 * mm, 20 * mm, 22 * mm])
     table.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0b1424")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a64e6")),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONT", (0, 0), (-1, -1), "Helvetica", 8),
         ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8),
         ("FONT", (0, -1), (-1, -1), "Helvetica-Bold", 8),
         ("ALIGN", (5, 1), (8, -1), "RIGHT"), ("ALIGN", (10, 1), (10, -1), "RIGHT"),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -2), [colors.white, colors.HexColor("#f2f5f4")]),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -2), [colors.white, colors.HexColor("#f4f7fb")]),
         ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#d5dbe3")),
     ]))
     story += [table, Spacer(1, 6),

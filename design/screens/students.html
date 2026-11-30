@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Students · Bal Seva</title>
+<link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../porcelain.css">
+</head>
+<!-- Shown with the sidebar collapsed to its icon rail (body.sidebar-mini). -->
+<body class="sidebar-mini" data-bs-theme="light" data-shell="admin" data-active="students" data-title="Students">
+<main class="content">
+  <div class="page-head">
+    <div><h2>Students</h2><p>412 active · 9 paused · 23 left this session</p></div>
+    <div class="actions">
+      <a class="btn btn-ghost" href="#"><i class="bi bi-download"></i>Export</a>
+      <a class="btn btn-ghost" href="#"><i class="bi bi-table"></i>Bulk entry</a>
+      <a class="btn btn-brand" href="#"><i class="bi bi-person-plus"></i>Add student</a>
+    </div>
+  </div>
+
+  <div class="card-x">
+    <div class="hd" style="flex-wrap:wrap;gap:10px">
+      <div class="input-group" style="width:300px">
+        <span class="input-group-text" style="border-right:0;border-radius:11px 0 0 11px;background:rgba(255,255,255,.85)"><i class="bi bi-search"></i></span>
+        <input class="form-control" style="border-left:0" placeholder="Name, class, parent phone…" value="">
+      </div>
+      <select class="form-select" style="width:150px"><option>All buses</option></select>
+      <select class="form-select" style="width:150px"><option>All stops</option></select>
+      <div class="seg"><a href="#" class="on">All</a><a href="#">With dues</a><a href="#">Paid up</a><a href="#">Paused</a></div>
+      <div class="right"><span class="sub">Showing 1–12 of 412</span></div>
+    </div>
+    <div class="table-wrap" style="max-height:610px">
+      <table class="table-x">
+        <thead><tr>
+          <th style="width:36px"><span class="check"></span></th><th>Student</th><th>Class</th><th>Bus · Stop</th><th>Parent</th><th class="num">Monthly fee</th><th class="num">Paid (session)</th><th class="num">Due today</th><th>Status</th><th></th>
+        </tr></thead>
+        <tbody>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm">AD</span><div><b>Aarav Deshmukh</b><span class="sub">ADM-2391</span></div></div></td><td>6-B</td><td>Bus 3 · Baner Rd</td><td>98220 41187</td><td class="num">₹1,100</td><td class="num">₹6,600</td><td class="num">₹0</td><td><span class="badge-x b-paid">Paid up</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check on"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c3">IJ</span><div><b>Ishita Joshi</b><span class="sub">ADM-2417</span></div></div></td><td>3-A</td><td>Bus 1 · Aundh</td><td>98901 22314</td><td class="num">₹1,200</td><td class="num">₹4,000</td><td class="num neg">₹3,200</td><td><span class="badge-x b-due">Due</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check on"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c2">KN</span><div><b>Kabir Naik</b><span class="sub">ADM-2208</span></div></div></td><td>9-C</td><td>Bus 5 · Wakad</td><td>97655 30902</td><td class="num">₹1,650</td><td class="num">₹9,900</td><td class="num">₹0</td><td><span class="badge-x b-paid">Paid up</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c4">MP</span><div><b>Meera Patil</b><span class="sub">ADM-2455</span></div></div></td><td>1-A</td><td>Bus 2 · Pashan</td><td><span class="text-muted">— missing</span></td><td class="num">₹850</td><td class="num">₹4,250</td><td class="num neg">₹850</td><td><span class="badge-x b-partial">Partial</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm">VK</span><div><b>Vihaan Kale</b><span class="sub">ADM-2302</span></div></div></td><td>7-A</td><td>Bus 3 · Baner Rd</td><td>98500 77120</td><td class="num">₹1,100</td><td class="num">₹4,400</td><td class="num neg">₹2,200</td><td><span class="badge-x b-due">Due</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c2">SG</span><div><b>Saanvi Gokhale</b><span class="sub">ADM-2289</span></div></div></td><td>4-B</td><td>Bus 4 · Sus Gaon</td><td>99700 18843</td><td class="num">₹1,300</td><td class="num">₹7,800</td><td class="num">₹0</td><td><span class="badge-x b-paid">Paid up</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c3">RB</span><div><b>Reyansh Bhosale</b><span class="sub">ADM-2350</span></div></div></td><td>2-C</td><td>Bus 6 · Balewadi</td><td>98810 64521</td><td class="num">₹1,000</td><td class="num">₹6,000</td><td class="num">₹0</td><td><span class="badge-x b-upcoming">Advance ₹1,000</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c4">AK</span><div><b>Anaya Kulkarni</b><span class="sub">ADM-2198</span></div></div></td><td>10-A</td><td>Bus 5 · Hinjewadi Ph 1</td><td>90281 55603</td><td class="num">₹1,800</td><td class="num">₹5,400</td><td class="num neg">₹5,400</td><td><span class="badge-x b-due">Due</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm">DS</span><div><b>Dhruv Shinde</b><span class="sub">ADM-2366</span></div></div></td><td>5-B</td><td>Bus 1 · Aundh</td><td>98232 90017</td><td class="num">₹1,200</td><td class="num">₹0</td><td class="num">—</td><td><span class="badge-x b-paused">Paused</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c2">TM</span><div><b>Tara More</b><span class="sub">ADM-2440</span></div></div></td><td>8-A</td><td>Bus 2 · Pashan</td><td>97302 44108</td><td class="num">₹850</td><td class="num">₹5,100</td><td class="num">₹0</td><td><span class="badge-x b-paid">Paid up</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c3">AR</span><div><b>Arjun Rane</b><span class="sub">ADM-2271</span></div></div></td><td>11-Sci</td><td>Bus 6 · Balewadi</td><td>99236 01775</td><td class="num">₹1,000</td><td class="num">₹5,000</td><td class="num neg">₹1,000</td><td><span class="badge-x b-partial">Partial</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+          <tr><td><span class="check"></span></td><td><div class="d-flex align-items-center gap-2"><span class="avatar sm c4">ZS</span><div><b>Zoya Shaikh</b><span class="sub">ADM-2402</span></div></div></td><td>3-C</td><td>Bus 4 · Sus Gaon</td><td>98605 31290</td><td class="num">₹1,300</td><td class="num">₹7,800</td><td class="num">₹0</td><td><span class="badge-x b-paid">Paid up</span></td><td><i class="bi bi-three-dots text-muted"></i></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <span><b style="color:var(--text)">2 selected</b> · <a href="#">Send reminder</a> · <a href="#">Move bus</a></span>
+      <div class="right"><button class="btn btn-ghost btn-sm" disabled><i class="bi bi-chevron-left"></i></button><span class="align-self-center px-2">Page 1 of 35</span><button class="btn btn-ghost btn-sm"><i class="bi bi-chevron-right"></i></button></div>
+    </div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+</body>
+</html>

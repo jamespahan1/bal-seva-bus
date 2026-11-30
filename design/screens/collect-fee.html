@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collect fee · Bal Seva</title>
+<link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../porcelain.css">
+</head>
+<body data-bs-theme="light" data-shell="admin" data-active="collect" data-title="Collect fee" data-crumb="Fees">
+<main class="content">
+  <div class="page-head">
+    <div><h2>Collect fee</h2><p>Office counter receipt — issued immediately, no approval needed.</p></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start">
+    <div class="card-x">
+      <div class="hd"><h3>Payment details</h3></div>
+      <div class="bd" style="display:grid;gap:16px">
+        <div style="position:relative">
+          <label class="form-label">Student</label>
+          <div class="input-group">
+            <span class="input-group-text" style="border-right:0;border-radius:11px 0 0 11px;background:#fff"><i class="bi bi-search"></i></span>
+            <input class="form-control" style="border-left:0;border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-ring)" value="ish">
+          </div>
+          <div class="search-results">
+            <a href="#" class="on"><span class="avatar sm c3">IJ</span><div><div style="font-weight:600">Ishita Joshi</div><div class="s">3-A · Bus 1 · Aundh</div></div><div class="r"><span class="badge-x b-due">₹3,200 due</span></div></a>
+            <a href="#"><span class="avatar sm">IK</span><div><div style="font-weight:600">Ishaan Kadam</div><div class="s">8-B · Bus 4 · Sus Gaon</div></div><div class="r"><span class="badge-x b-paid">Paid up</span></div></a>
+            <a href="#"><span class="avatar sm c4">IS</span><div><div style="font-weight:600">Isha Sawant</div><div class="s">5-A · Bus 6 · Balewadi</div></div><div class="r"><span class="badge-x b-partial">₹500 due</span></div></a>
+          </div>
+        </div>
+
+        <div style="margin-top:178px">
+          <label class="form-label">Months being paid</label>
+          <div class="card-x" style="box-shadow:none;border-color:var(--hairline);background:rgba(255,255,255,.6)">
+            <table class="table-x table-dense">
+              <thead><tr><th style="width:36px"></th><th>Month</th><th>Status</th><th class="num">Charge</th><th class="num">Paid</th><th class="num">Balance</th></tr></thead>
+              <tbody>
+                <tr><td><span class="check on"></span></td><td>September 2026</td><td><span class="badge-x b-partial">Partial</span></td><td class="num">₹1,200</td><td class="num">₹400</td><td class="num neg">₹800</td></tr>
+                <tr><td><span class="check on"></span></td><td>October 2026</td><td><span class="badge-x b-due">Due</span></td><td class="num">₹1,200</td><td class="num">₹0</td><td class="num neg">₹1,200</td></tr>
+                <tr><td><span class="check on"></span></td><td>November 2026</td><td><span class="badge-x b-due">Due</span></td><td class="num">₹1,200</td><td class="num">₹0</td><td class="num neg">₹1,200</td></tr>
+                <tr><td><span class="check"></span></td><td>December 2026</td><td><span class="badge-x b-upcoming">Upcoming</span></td><td class="num">₹1,200</td><td class="num">₹0</td><td class="num">₹1,200</td></tr>
+              </tbody>
+              <tfoot><tr><td></td><td colspan="4">Selected (3 months)</td><td class="num">₹3,200</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-5"><label class="form-label">Amount received</label>
+            <div class="input-group"><span class="input-group-text" style="font-size:20px;font-weight:600">₹</span><input class="form-control big-input" style="min-height:52px;font-size:22px" value="3,200"></div></div>
+          <div class="col-7"><label class="form-label">Mode</label>
+            <div class="seg lg block"><a href="#">Cash</a><a href="#" class="on">UPI</a><a href="#">Bank</a><a href="#">Cheque</a></div></div>
+          <div class="col-5"><label class="form-label">Date</label><input class="form-control" value="30/11/2026"></div>
+          <div class="col-7"><label class="form-label">UPI reference</label><input class="form-control is-invalid" value="4471 902"><div class="invalid-msg"><i class="bi bi-exclamation-circle"></i>UPI reference must be 12 digits.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-x" style="position:sticky;top:84px">
+      <div class="hd"><h3>Receipt preview</h3><span class="right badge-x b-brand no-dot">Draft</span></div>
+      <div class="bd" style="display:grid;gap:14px">
+        <div class="amount-hero"><span class="avatar c3">IJ</span><div><div style="font-weight:650">Ishita Joshi</div><div class="text-muted" style="font-size:12.5px">3-A · Bus 1 · Aundh</div></div><div class="end"><div class="v">₹3,200</div></div></div>
+        <dl class="kv">
+          <dt>Receipt no.</dt><dd class="tabular">BS/26-27/00413</dd>
+          <dt>Covers</dt><dd>Sep (balance), Oct, Nov</dd>
+          <dt>Mode</dt><dd>UPI</dd>
+          <dt>Balance after</dt><dd style="color:var(--success)">₹0 · paid up to Nov</dd>
+          <dt>Parent SMS</dt><dd><div class="form-check form-switch m-0 d-flex align-items-center gap-2"><input class="form-check-input" type="checkbox" checked style="margin-left:-2.5em"> <span class="text-muted" style="font-size:12.5px">98901 22314</span></div></dd>
+        </dl>
+        <button class="btn btn-brand btn-lg w-100" disabled><i class="bi bi-check2-circle"></i>Issue receipt</button>
+        <div class="form-text text-center">Fix the UPI reference to continue.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack">
+    <div class="toast-x ok"><span class="ti"><i class="bi bi-check-lg"></i></span><div><b>Receipt BS/26-27/00412 issued</b><span class="s">Aarav Deshmukh · ₹2,200 · UPI</span><div class="mt-1"><a href="#">Print</a> · <a href="#">Share on WhatsApp</a></div></div><i class="bi bi-x-lg x"></i></div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+</body>
+</html>

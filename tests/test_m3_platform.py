@@ -209,7 +209,7 @@ def test_collection_whatsapp_text(world, db, client):
 def test_dashboard_has_every_card(world, db, client):
     login(client, "office")
     html = client.get("/dashboard").get_data(as_text=True)
-    for label in ("Students", "Buses", "Active drivers", "This month&#39;s collections", "Outstanding (as of today)",
-                  "Expenses this month", "Fuel expenditure", "Net surplus / deficit", "Recent payments",
+    for label in ("Active students", "Buses", "active drivers", "This month's collections", "Outstanding as of today",
+                  "Monthly expenses", "Fuel spend", "Net surplus", "Recent payments",
                   "Recent fuel submissions", "Pending approvals"):
         assert label in html, label

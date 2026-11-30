@@ -18,11 +18,14 @@ from ..models import Payment
 from ..money import inr
 from .payments import payment_breakdown
 
-NAVY = colors.HexColor("#0b1424")
-GREEN = colors.HexColor("#12a46b")
-GREY = colors.HexColor("#5f6b7a")
-LINE = colors.HexColor("#d5dbe3")
-PAPER = colors.HexColor("#f4f7f6")
+# Porcelain Light palette (light paper, navy text, blue accent)
+NAVY = colors.HexColor("#0d1b33")      # text
+BLUE = colors.HexColor("#0a64e6")      # accent
+BLUE_SOFT = colors.HexColor("#e7f0fd")  # header band / highlight
+GREY = colors.HexColor("#525e74")      # labels (AA on white)
+LINE = colors.HexColor("#d5dce7")
+PAPER = colors.HexColor("#f4f7fb")
+GREEN = colors.HexColor("#0b6e3e")
 
 
 def logo_path() -> str | None:
@@ -55,36 +58,39 @@ def receipt_pdf(payment: Payment) -> BytesIO:
         c.setStrokeColor(LINE)
         c.setLineWidth(0.8)
         c.roundRect(x0, y0, x1 - x0, copy_h, 4 * mm, stroke=1, fill=0)
-        # header band
-        c.setFillColor(NAVY)
+        # header band: light blue wash with a blue accent rule underneath
+        c.setFillColor(BLUE_SOFT)
         c.roundRect(x0, top - 26 * mm, x1 - x0, 26 * mm, 4 * mm, stroke=0, fill=1)
         c.rect(x0, top - 26 * mm, x1 - x0, 8 * mm, stroke=0, fill=1)
+        c.setFillColor(BLUE)
+        c.rect(x0, top - 26 * mm, x1 - x0, 0.9 * mm, stroke=0, fill=1)
         lx, ly, ls = x0 + 5 * mm, top - 22 * mm, 18 * mm
         if logo:
             c.drawImage(ImageReader(logo), lx, ly, ls, ls, preserveAspectRatio=True, mask="auto")
         else:
-            c.setStrokeColor(colors.HexColor("#3c4a5f"))
+            c.setStrokeColor(colors.HexColor("#9fb4d6"))
             c.setDash(2, 2)
             c.rect(lx, ly, ls, ls, stroke=1, fill=0)
             c.setDash()
-            c.setFillColor(colors.HexColor("#8a97aa"))
+            c.setFillColor(GREY)
             c.setFont("Helvetica", 6)
             c.drawCentredString(lx + ls / 2, ly + ls / 2 - 2, "LOGO")
-        c.setFillColor(colors.white)
+        c.setFillColor(NAVY)
         c.setFont("Helvetica-Bold", 15)
         c.drawString(lx + ls + 5 * mm, top - 11 * mm, cfg["SCHOOL_NAME"])
         c.setFont("Helvetica", 8)
-        c.setFillColor(colors.HexColor("#c9d4e3"))
+        c.setFillColor(GREY)
         addr = cfg["SCHOOL_ADDRESS"] + (f"  |  Ph: {cfg['SCHOOL_PHONE']}" if cfg.get("SCHOOL_PHONE") else "")
         c.drawString(lx + ls + 5 * mm, top - 16.5 * mm, addr)
-        c.setFillColor(GREEN)
+        c.setFillColor(BLUE)
         c.setFont("Helvetica-Bold", 8)
         c.drawString(lx + ls + 5 * mm, top - 21.5 * mm, "TRANSPORT FEE RECEIPT")
-        c.setFillColor(colors.white)
-        c.setFont("Helvetica", 7.5)
+        c.setFillColor(GREY)
+        c.setFont("Helvetica-Bold", 7)
         c.drawRightString(x1 - 5 * mm, top - 8 * mm, label)
         c.setFont("Helvetica", 7.5)
         c.drawRightString(x1 - 5 * mm, top - 14 * mm, "Receipt No.")
+        c.setFillColor(NAVY)
         c.setFont("Helvetica-Bold", 12)
         c.drawRightString(x1 - 5 * mm, top - 20 * mm, payment.receipt_no)
 
@@ -135,7 +141,7 @@ def receipt_pdf(payment: Payment) -> BytesIO:
         for i, (k, v, hl) in enumerate(lines):
             ry = by - i * 6.5 * mm
             if hl:
-                c.setFillColor(colors.HexColor("#e3f6ee"))
+                c.setFillColor(BLUE_SOFT)
                 c.rect(bx, ry - 2 * mm, bw, 6.5 * mm, stroke=0, fill=1)
             c.setFillColor(NAVY)
             c.setFont("Helvetica-Bold" if hl else "Helvetica", 9 if not hl else 10)

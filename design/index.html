@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porcelain Light · Bal Seva design system</title>
+<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="porcelain.css">
+<style>
+  .ds { max-width: 1240px; margin: 0 auto; padding: 40px 28px 80px; display: grid; gap: 28px; }
+  .ds-hero h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.035em; margin: 6px 0 6px; }
+  .ds-hero p { color: var(--text-2); font-size: 15px; max-width: 760px; margin: 0; }
+  .ds h2.sec { font-size: 20px; font-weight: 700; margin: 8px 0 0; }
+  .ds .sec-sub { color: var(--text-2); margin: 2px 0 0; font-size: 13.5px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .shot { display: block; color: var(--text); padding: 10px; }
+  .shot img { width: 100%; border-radius: 10px; border: 1px solid var(--hairline); display: block; aspect-ratio: 1440/900; object-fit: cover; object-position: top; }
+  .shot.ph img { aspect-ratio: 390/844; }
+  .shot b { display: block; margin: 10px 4px 0; font-size: 13.5px; }
+  .shot span { display: block; margin: 0 4px 2px; color: var(--text-3); font-size: 12px; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .sw div { padding: 10px; }
+  .sw i { display: block; height: 46px; border-radius: 10px; border: 1px solid var(--hairline); margin-bottom: 8px; }
+  .sw b { display: block; font-size: 12.5px; } .sw code { font-size: 11.5px; color: var(--text-3); }
+  .row-c { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .demo { padding: 18px; display: grid; gap: 14px; align-content: start; }
+  .demo h4 { font-size: 13px; font-weight: 650; margin: 0; color: var(--text-2); text-transform: uppercase; letter-spacing: .05em; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .type div { display: flex; align-items: baseline; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--hairline); }
+  .type code { width: 150px; flex: none; color: var(--text-3); font-size: 12px; }
+  .mini-side { width: 220px; padding: 10px 0; border-radius: 16px; }
+  .mini-side.rail { width: 64px; }
+  .mini-side.rail .side-link { justify-content: center; } .mini-side.rail .side-link span { display: none; }
+  .static-sheet { position: relative; width: 100%; animation: none; }
+  pre.code { background: #0d1b33; color: #dbe6ff; border-radius: 14px; padding: 16px 18px; font-size: 12.5px; margin: 0; overflow: auto; }
+  @media (max-width: 900px) { .shots, .g3 { grid-template-columns: 1fr 1fr; } .phones { grid-template-columns: 1fr 1fr; } .g2 { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .shots, .g3, .phones { grid-template-columns: 1fr; } .ds { padding: 24px 16px 60px; } }
+</style>
+</head>
+<body data-bs-theme="light">
+<div class="ds">
+  <header class="ds-hero">
+    <div class="d-flex align-items-center gap-2"><span class="brand-mark"><i class="bi bi-bus-front-fill"></i></span><span class="small-caps">Bal Seva · design system v1</span></div>
+    <h1>Porcelain Light</h1>
+    <p>Apple-style light mode for the whole app: white frosted glass over a soft blue-grey mesh, deep navy text, one blue primary, and green / amber / red reserved for money-in, pending and dues. Built as a drop-in replacement for <code>static/css/app.css</code> that keeps the app's existing class names.</p>
+  </header>
+
+  <section>
+    <h2 class="sec">Screens</h2><p class="sec-sub">Click any screen to open the live mockup. Desktop at 1440 × 900, phone at 390 × 844.</p>
+  </section>
+  <div class="shots">
+    <a class="card-x shot lift" href="screens/dashboard.html"><img src="screenshots/porcelain-dashboard.png" alt="Admin dashboard"><b>Admin dashboard</b><span>8 KPIs · collections chart · documents · payments</span></a>
+    <a class="card-x shot lift" href="screens/students.html"><img src="screenshots/porcelain-students.png" alt="Students list"><b>Students list</b><span>Collapsed sidebar · filters · selectable table</span></a>
+    <a class="card-x shot lift" href="screens/collect-fee.html"><img src="screenshots/porcelain-collect-fee.png" alt="Collect fee"><b>Collect fee</b><span>Search popover · month picker · validation · toast</span></a>
+    <a class="card-x shot lift" href="screens/cash-flow.html"><img src="screenshots/porcelain-cash-flow.png" alt="Cash flow statement"><b>Cash flow statement</b><span>Dense accounts tables · sticky header · print-ready</span></a>
+    <a class="card-x shot lift" href="screens/approval.html"><img src="screenshots/porcelain-approval.png" alt="Approval sheet"><b>Approval sheet</b><span>Glass modal over blurred page</span></a>
+    <a class="card-x shot lift" href="screens/login.html"><img src="screenshots/porcelain-login.png" alt="Login"><b>Login</b><span>Frosted card over floating orbs</span></a>
+  </div>
+  <div class="phones">
+    <a class="card-x shot ph lift" href="screens/driver-collect.html"><img src="screenshots/porcelain-driver-collect.png" alt="Driver record collection"><b>Driver · Record collection</b><span>Floating glass tab bar</span></a>
+    <a class="card-x shot ph lift" href="screens/driver-fuel-review.html"><img src="screenshots/porcelain-driver-fuel-review.png" alt="Driver fuel photo review"><b>Driver · Fuel photo review</b><span>OCR confidence pills</span></a>
+    <div class="card-x demo" style="grid-column: span 2">
+      <h4>Glass, used sparingly</h4>
+      <p class="m-0 text-2" style="font-size:13.5px">Blur (<code>backdrop-filter</code>) runs on only four layers: <b>sidebar</b>, <b>top bar</b>, <b>phone tab bar</b> and <b>floating sheets / toasts / menus</b>. Cards are translucent white over a fixed gradient: they look like glass without the GPU cost, so budget Android phones stay smooth.</p>
+      <p class="m-0 text-2" style="font-size:13.5px">Without <code>backdrop-filter</code> support, the <code>@supports not</code> block swaps every blurred layer to the solid <code>--surface-solid</code>, so text contrast never depends on blur.</p>
+      <p class="m-0 text-2" style="font-size:13.5px">Motion: hover lift 2px / 220 ms, sheet rise with a light spring (380 ms), toasts slide in. All of it is switched off under <code>prefers-reduced-motion</code>.</p>
+    </div>
+  </div>
+
+  <section><h2 class="sec">Colour</h2><p class="sec-sub">Contrast is measured worst case: a glass card over the bluest part of the mesh. Every text token passes WCAG AA (4.5:1).</p></section>
+  <div class="sw">
+    <div class="card-x"><i style="background:#0d1b33"></i><b>Text</b><code>--text #0d1b33 · 15.0:1</code></div>
+    <div class="card-x"><i style="background:#3f4d66"></i><b>Text secondary</b><code>--text-2 #3f4d66 · 7.4:1</code></div>
+    <div class="card-x"><i style="background:#525e74"></i><b>Text muted</b><code>--text-3 #525e74 · 5.7:1</code></div>
+    <div class="card-x"><i style="background:linear-gradient(180deg,#1873f0,#0052c7)"></i><b>Primary</b><code>--primary #0a64e6 · white 5.3:1</code></div>
+    <div class="card-x"><i style="background:#0a5ad0"></i><b>Link</b><code>--primary-text #0a5ad0 · 5.4:1</code></div>
+    <div class="card-x"><i style="background:#16a35e"></i><b>Money in / paid</b><code>--success #0b6e3e (text)</code></div>
+    <div class="card-x"><i style="background:#e69614"></i><b>Pending</b><code>--warning #8f4f00 (text)</code></div>
+    <div class="card-x"><i style="background:#dc3a30"></i><b>Dues / expired</b><code>--danger #b42820 (text)</code></div>
+    <div class="card-x"><i style="background:#0e9ab8"></i><b>Info / upcoming</b><code>--info #076a82 (text)</code></div>
+    <div class="card-x"><i style="background:radial-gradient(60% 80% at 10% 0%,rgba(120,165,255,.6),transparent 70%),radial-gradient(50% 80% at 100% 10%,rgba(150,215,240,.6),transparent 70%),#e9eef5"></i><b>Canvas mesh</b><code>--bg #e9eef5 + 4 radials</code></div>
+    <div class="card-x"><i style="background:rgba(255,255,255,.72)"></i><b>Glass card</b><code>--surface white @ 72%</code></div>
+    <div class="card-x"><i style="background:#eef2f8"></i><b>Sunken / table head</b><code>--surface-sunken</code></div>
+  </div>
+
+  <div class="g2">
+    <div class="card-x demo">
+      <h4>Chart colours (Chart.js)</h4>
+      <div class="row-c">
+        <span class="badge-x b-muted no-dot"><i style="width:10px;height:10px;border-radius:3px;background:#0a64e6;display:inline-block"></i>chart-1 Collections</span>
+        <span class="badge-x b-muted no-dot"><i style="width:10px;height:10px;border-radius:3px;background:#16a35e;display:inline-block"></i>chart-2 Bank</span>
+        <span class="badge-x b-muted no-dot"><i style="width:10px;height:10px;border-radius:3px;background:#e69614;display:inline-block"></i>chart-3 Cash</span>
+        <span class="badge-x b-muted no-dot"><i style="width:10px;height:10px;border-radius:3px;background:#7a5af5;display:inline-block"></i>chart-4 UPI</span>
+        <span class="badge-x b-muted no-dot"><i style="width:10px;height:10px;border-radius:3px;background:#0e9ab8;display:inline-block"></i>chart-5 Cheque</span>
+        <span class="badge-x b-muted no-dot"><i style="width:10px;height:10px;border-radius:3px;background:#c3d3ea;display:inline-block"></i>muted Expected</span>
+      </div>
+      <p class="m-0 text-2" style="font-size:13px">Include <code>js/chart-theme.js</code> after Chart.js. It reads the tokens and sets fonts, grid, tooltip glass, 6px bar radius, and <code>BS_CHART.inr()</code> / <code>inrShort()</code> for ₹ and lakh formatting. Payment modes always keep the same colour, wherever they appear.</p>
+    </div>
+    <div class="card-x demo">
+      <h4>Type: system SF stack, Inter fallback</h4>
+      <div class="type">
+        <div><code>Hero 30 / 700 / -0.03em</code><span style="font-size:30px;font-weight:700;letter-spacing:-.03em">₹2,14,600</span></div>
+        <div><code>H1 26 / 700</code><span style="font-size:26px;font-weight:700;letter-spacing:-.028em">Cash flow statement</span></div>
+        <div><code>Card title 15 / 650</code><span style="font-size:15px;font-weight:650">Recent payments</span></div>
+        <div><code>Body 14 / 400</code><span>Dues count months up to November.</span></div>
+        <div><code>Label 11 caps / 600</code><span class="small-caps">Outstanding as of today</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section><h2 class="sec">Components</h2><p class="sec-sub">The app's existing class names, restyled. New classes are marked <span class="badge-x b-brand no-dot">new</span>.</p></section>
+  <div class="g3">
+    <div class="card-x demo">
+      <h4>Buttons</h4>
+      <div class="row-c"><button class="btn btn-brand"><i class="bi bi-plus-lg"></i>Collect fee</button><button class="btn btn-ghost">Statement</button><button class="btn btn-plain">Cancel</button></div>
+      <div class="row-c"><button class="btn btn-success-x"><i class="bi bi-check2"></i>Approve</button><button class="btn btn-danger-ghost">Reject</button><button class="btn btn-brand" disabled>Disabled</button></div>
+      <div class="row-c"><button class="icon-btn"><i class="bi bi-layout-sidebar"></i></button><button class="icon-btn"><i class="bi bi-bell"></i><span class="pip"></span></button><span class="chip"><span class="dot"></span>Session 2026–27</span></div>
+    </div>
+    <div class="card-x demo">
+      <h4>Badges &amp; status pills</h4>
+      <div class="row-c"><span class="badge-x b-paid">Paid</span><span class="badge-x b-partial">Partial</span><span class="badge-x b-due">Due</span><span class="badge-x b-upcoming">Upcoming</span><span class="badge-x b-void">Void</span></div>
+      <div class="row-c"><span class="badge-x b-approved">Approved</span><span class="badge-x b-pending">Pending</span><span class="badge-x b-rejected">Rejected</span><span class="badge-x b-brand no-dot">Draft</span></div>
+      <div class="row-c"><span>OCR:</span><span class="conf hi">93%</span><span class="conf mid">check 71%</span><span class="conf lo">low 38%</span><span class="delta up"><i class="bi bi-arrow-up-short"></i>8.4%</span><span class="delta down"><i class="bi bi-arrow-down-short"></i>3.1%</span></div>
+    </div>
+    <div class="card-x demo">
+      <h4>Segmented controls <span class="badge-x b-brand no-dot">new</span></h4>
+      <div class="seg"><a href="#" class="on">Month</a><a href="#">Bus</a><a href="#">Mode</a></div>
+      <div class="seg lg block"><a href="#">Cash</a><a href="#" class="on">UPI</a><a href="#">Bank</a><a href="#">Cheque</a></div>
+      <div class="mode-pills"><input type="radio" name="dm" id="d1" checked><label for="d1"><i class="bi bi-cash-stack"></i>Cash</label><input type="radio" name="dm" id="d2"><label for="d2"><i class="bi bi-qr-code"></i>UPI</label><input type="radio" name="dm" id="d3"><label for="d3"><i class="bi bi-bank"></i>Bank</label><input type="radio" name="dm" id="d4"><label for="d4"><i class="bi bi-journal-check"></i>Cheque</label></div>
+    </div>
+
+    <div class="card-x demo">
+      <h4>Form fields</h4>
+      <div><label class="form-label">Student</label><select class="form-select"><option>Ishita Joshi · 3-A</option></select></div>
+      <div><label class="form-label">Amount received</label><input class="form-control" value="₹1,200" style="border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-ring)"></div>
+      <div><label class="form-label">UPI reference</label><input class="form-control is-invalid" value="4471 902"><div class="invalid-msg"><i class="bi bi-exclamation-circle"></i>Must be 12 digits.</div></div>
+      <div class="row-c"><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">SMS parent</label></div><div class="form-check m-0"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Full tank</label></div></div>
+    </div>
+    <div class="card-x demo">
+      <h4>KPI card</h4>
+      <div class="card-x stat lift accent-red" style="box-shadow:var(--shadow-1)">
+        <div class="label"><span class="ico"><i class="bi bi-exclamation-diamond"></i></span>Outstanding as of today</div>
+        <div class="value"><span class="cur">₹</span>1,25,700</div>
+        <div class="sub">48 students · ₹2,94,500 not yet due</div>
+      </div>
+      <h4>Alerts</h4>
+      <div class="alert alert-success m-0"><i class="bi bi-check-circle"></i>Receipt BS/26-27/00412 issued.</div>
+      <div class="alert alert-warning m-0"><i class="bi bi-exclamation-triangle"></i>Possible duplicate of fuel entry #59.</div>
+    </div>
+    <div class="card-x demo">
+      <h4>Toasts <span class="badge-x b-brand no-dot">new</span></h4>
+      <div class="toast-x ok" style="animation:none"><span class="ti"><i class="bi bi-check-lg"></i></span><div><b>Payment approved</b><span class="s">Saanvi Gokhale · ₹2,600</span></div><i class="bi bi-x-lg x"></i></div>
+      <div class="toast-x warn" style="animation:none"><span class="ti"><i class="bi bi-hourglass-split"></i></span><div><b>Sent for approval</b><span class="s">The office will verify it today</span></div></div>
+      <div class="toast-x err" style="animation:none"><span class="ti"><i class="bi bi-wifi-off"></i></span><div><b>No connection</b><span class="s">Saved on phone · will retry</span></div></div>
+    </div>
+
+    <div class="card-x demo">
+      <h4>Sidebar: expanded and collapsed</h4>
+      <div class="d-flex gap-3">
+        <div class="mini-side frost glass">
+          <div class="nav-group"><div class="nav-group-title">Fees</div>
+            <a class="side-link active" href="#"><i class="bi bi-cash-coin"></i><span>Collect fee</span></a>
+            <a class="side-link" href="#"><i class="bi bi-patch-check"></i><span>Approvals</span><span class="count">3</span></a>
+            <a class="side-link" href="#"><i class="bi bi-receipt"></i><span>Payments</span></a></div>
+        </div>
+        <div class="mini-side rail frost glass">
+          <div class="nav-group" style="padding:10px 8px">
+            <a class="side-link active" href="#"><i class="bi bi-cash-coin"></i><span>Collect fee</span></a>
+            <a class="side-link" href="#"><i class="bi bi-patch-check"></i><span>Approvals</span></a>
+            <a class="side-link" href="#"><i class="bi bi-receipt"></i><span>Payments</span></a></div>
+        </div>
+      </div>
+      <p class="m-0 text-muted" style="font-size:12.5px">Toggle with <code>body.sidebar-mini</code> (already in base.html). Open <a href="screens/dashboard.html?mini=1">dashboard collapsed</a>.</p>
+    </div>
+    <div class="card-x demo" style="padding:0">
+      <div class="empty">
+        <span class="eic"><i class="bi bi-inbox"></i></span>
+        <b>No pending approvals</b>
+        <p>When drivers record a collection or a fuel fill, it shows up here for you to check.</p>
+        <a class="btn btn-ghost btn-sm" href="#">View approved</a>
+      </div>
+    </div>
+    <div class="card-x demo">
+      <h4>Dense accounts table <span class="badge-x b-brand no-dot">new</span></h4>
+      <div class="card-x" style="box-shadow:none;border-color:var(--hairline)">
+        <div class="table-wrap" style="max-height:150px">
+          <table class="table-x table-dense">
+            <thead><tr><th>Head</th><th class="num">Oct</th><th class="num">Nov</th></tr></thead>
+            <tbody>
+              <tr><td>Fuel</td><td class="num">₹82,400</td><td class="num">₹82,300</td></tr>
+              <tr><td>Salaries</td><td class="num">₹42,000</td><td class="num">₹42,000</td></tr>
+              <tr><td>Maintenance</td><td class="num">₹1,05,200</td><td class="num">₹8,600</td></tr>
+              <tr><td>Insurance</td><td class="num">₹0</td><td class="num">₹0</td></tr>
+              <tr><td>Other</td><td class="num">₹3,995</td><td class="num">₹5,710</td></tr>
+            </tbody>
+            <tfoot><tr><td>Total</td><td class="num">₹2,33,595</td><td class="num">₹1,38,610</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <p class="m-0 text-muted" style="font-size:12.5px"><code>.table-x.table-dense</code>: 32px rows, zebra, sticky header, right-aligned tabular ₹ figures with rules between money columns.</p>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card-x demo">
+      <h4>Sheet / modal <span class="badge-x b-brand no-dot">new</span></h4>
+      <div class="sheet static-sheet">
+        <div class="sheet-head"><div><h3>Reverse receipt?</h3><p>BS/26-27/00398 · Tara More · ₹850</p></div><button class="btn-close" aria-label="Close"></button></div>
+        <div class="sheet-body"><div class="alert alert-danger m-0"><i class="bi bi-exclamation-octagon"></i>This marks November as due again and is recorded in the audit log.</div></div>
+        <div class="sheet-foot"><button class="btn btn-ghost">Keep</button><button class="btn btn-danger-ghost">Reverse receipt</button></div>
+      </div>
+      <p class="m-0 text-muted" style="font-size:12.5px">Centred dialog on desktop; under 992px it docks to the bottom as an iOS sheet with a grabber. The <code>.modal-content</code> of Bootstrap modals gets the same look.</p>
+    </div>
+    <div class="card-x demo">
+      <h4>Apply to the app</h4>
+<pre class="code">&lt;!-- base.html --&gt;
+&lt;meta name="theme-color" content="#e9eef5"&gt;
+&lt;link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css"&gt;
+&lt;link rel="stylesheet" href="vendor/bootstrap-icons/…"&gt;
+&lt;link rel="stylesheet" href="css/fonts.css"&gt;
+&lt;link rel="stylesheet" href="css/tokens.css"&gt;     &lt;!-- new --&gt;
+&lt;link rel="stylesheet" href="css/porcelain.css"&gt;  &lt;!-- replaces app.css --&gt;
+&lt;body data-bs-theme="light"&gt;                 &lt;!-- was "dark" --&gt;
+
+&lt;!-- pages with charts, after chart.umd.min.js --&gt;
+&lt;script src="js/chart-theme.js"&gt;&lt;/script&gt;
+&lt;!-- then delete the inline Chart.defaults lines --&gt;</pre>
+      <p class="m-0 text-muted" style="font-size:12.5px">The tokens map onto Bootstrap 5.3's <code>--bs-*</code> variables, so stock Bootstrap components (dropdowns, modals, form checks, alerts) follow the theme. Print styles hide the app chrome and produce clean A4 statements from the browser, with no PDF step.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

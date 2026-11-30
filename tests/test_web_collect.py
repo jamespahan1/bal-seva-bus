@@ -7,7 +7,7 @@ def test_counter_collection_flow(world, db, client):
     a = world["a"]
     login(client, "accounts")  # accountant may record counter collections
     page = client.get(f"/payments/collect?student_id={a.id}").get_data(as_text=True)
-    assert "Record payment" in page and "idempotency_key" in page
+    assert "Payment details" in page and "idempotency_key" in page
     form = {"student_id": a.id, "amount": "2400", "mode": "upi", "reference": "UTR-77", "paid_on": "2026-11-12",
             "idempotency_key": "form-token-1"}
     r = client.post("/payments/collect", data=form)

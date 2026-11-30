@@ -1,0 +1,145 @@
+/* =====================================================================
+   Bal Seva — "Porcelain Light" design tokens
+   Apple-like light mode: white/frosted glass over a soft blue-grey mesh,
+   deep navy text, blue primary, green / amber / red semantics.
+
+   Load order in the app (base.html):
+     bootstrap.min.css → fonts.css → tokens.css → porcelain.css
+   and set <body data-bs-theme="light">.
+   Contrast figures are WORST CASE: glass card composited over the
+   bluest part of the mesh (≈ #e9f0fe). Verified with a WCAG script.
+   ===================================================================== */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("fonts/inter-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Type ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: 11.5px; --fs-sm: 12.5px; --fs-base: 14px; --fs-md: 15px; --fs-lg: 18px;
+  --fs-h1: 26px; --fs-hero: 30px;
+  --tracking-tight: -0.022em;
+  --tracking-display: -0.03em;
+
+  /* ---------- Canvas / mesh ---------- */
+  --bg: #e9eef5;
+  --mesh-1: rgba(120, 165, 255, 0.50);   /* top-left blue */
+  --mesh-2: rgba(150, 215, 240, 0.50);   /* top-right aqua */
+  --mesh-3: rgba(190, 180, 255, 0.38);   /* bottom-right lilac */
+  --mesh-4: rgba(244, 247, 252, 0.95);   /* bottom-left porcelain */
+
+  /* ---------- Surfaces ---------- */
+  --surface: rgba(255, 255, 255, 0.72);          /* cards: translucent, NO blur (fast) */
+  --surface-frost: rgba(255, 255, 255, 0.60);    /* blurred chrome: sidebar, topbar, tab bar */
+  --surface-raised: rgba(255, 255, 255, 0.86);   /* sheets, modals, toasts, popovers (blurred) */
+  --surface-solid: #f8fafd;                      /* @supports fallback + print */
+  --surface-sunken: rgba(232, 238, 247, 0.80);   /* inputs, table headers, wells */
+  --surface-hover: rgba(10, 100, 230, 0.05);
+  --hairline: rgba(15, 35, 75, 0.09);            /* dividers, table rules */
+  --border-glass: rgba(255, 255, 255, 0.80);     /* outer edge of glass */
+  --border-strong: rgba(15, 35, 75, 0.16);       /* inputs */
+  --highlight: rgba(255, 255, 255, 0.95);        /* 1px inner top highlight */
+
+  /* ---------- Text (AA on all surfaces above) ---------- */
+  --text: #0d1b33;          /* 15.0:1 */
+  --text-2: #3f4d66;        /*  7.4:1 */
+  --text-3: #525e74;        /*  5.7:1 — smallest allowed muted text */
+  --text-disabled: #8a95a8; /*  3.0:1 — disabled/decorative only */
+
+  /* ---------- Brand ---------- */
+  --primary: #0a64e6;        /* buttons, active tab — white text 5.3:1 */
+  --primary-strong: #0052c7; /* gradient bottom / pressed */
+  --primary-text: #0a5ad0;   /* links on glass 5.4:1 */
+  --on-primary: #ffffff;
+  --primary-soft: rgba(10, 100, 230, 0.10);
+  --primary-ring: rgba(10, 100, 230, 0.28);
+
+  /* ---------- Semantics (text colour ≥4.7:1 on its own soft pill fill) ---------- */
+  --success: #0b6e3e;  --success-soft: rgba(22, 163, 94, 0.12);  --success-line: rgba(22, 163, 94, 0.30);
+  --warning: #8f4f00;  --warning-soft: rgba(230, 150, 20, 0.16); --warning-line: rgba(200, 130, 10, 0.35);
+  --danger:  #b42820;  --danger-soft:  rgba(220, 50, 40, 0.10);  --danger-line:  rgba(220, 50, 40, 0.28);
+  --info:    #076a82;  --info-soft:    rgba(10, 150, 180, 0.11); --info-line:    rgba(10, 150, 180, 0.28);
+  --neutral: #4a576d;  --neutral-soft: rgba(15, 35, 75, 0.06);   --neutral-line: rgba(15, 35, 75, 0.12);
+  /* Saturated fills for marks/dots (non-text) */
+  --success-fill: #16a35e; --warning-fill: #e69614; --danger-fill: #dc3a30; --info-fill: #0e9ab8;
+
+  /* ---------- Charts (Chart.js reads these via chart-theme.js) ---------- */
+  --chart-1: #0a64e6;   /* primary series: collections */
+  --chart-2: #16a35e;   /* money in / bank */
+  --chart-3: #e69614;   /* cash */
+  --chart-4: #7a5af5;   /* UPI */
+  --chart-5: #0e9ab8;   /* cheque / other */
+  --chart-muted: #c3d3ea;          /* expected / not-yet-due bars */
+  --chart-grid: rgba(15, 35, 75, 0.07);
+  --chart-axis: #525e74;
+
+  /* ---------- Shape, depth, motion ---------- */
+  --radius-xs: 8px; --radius-sm: 10px; --radius: 14px; --radius-lg: 18px; --radius-xl: 22px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(20, 40, 80, 0.05), 0 6px 20px -10px rgba(20, 40, 80, 0.16);
+  --shadow-2: 0 2px 6px rgba(20, 40, 80, 0.06), 0 18px 40px -14px rgba(20, 40, 80, 0.24);
+  --shadow-3: 0 4px 12px rgba(20, 40, 80, 0.08), 0 36px 80px -20px rgba(20, 40, 80, 0.38);
+  --blur: 22px;
+  --saturate: 180%;
+  --scrim: rgba(30, 45, 70, 0.22);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.32, 1.25, .5, 1);
+  --dur-fast: 140ms; --dur: 220ms; --dur-slow: 380ms;
+
+  /* ---------- Layout ---------- */
+  --sidebar: 252px; --sidebar-mini: 72px; --topbar-h: 60px; --tabbar-h: 64px;
+}
+
+/* =====================================================================
+   Bootstrap 5.3 bridge — Bootstrap components pick these up directly.
+   ===================================================================== */
+:root, [data-bs-theme="light"] {
+  --bs-font-sans-serif: var(--font-sans);
+  --bs-font-monospace: var(--font-mono);
+  --bs-body-font-size: var(--fs-base);
+  --bs-body-color: var(--text);
+  --bs-body-color-rgb: 13, 27, 51;
+  --bs-body-bg: var(--bg);
+  --bs-emphasis-color: var(--text);
+  --bs-secondary-color: var(--text-2);
+  --bs-tertiary-color: var(--text-3);
+  --bs-secondary-bg: var(--surface-sunken);
+  --bs-tertiary-bg: var(--surface-solid);
+  --bs-border-color: var(--hairline);
+  --bs-border-color-translucent: var(--hairline);
+  --bs-border-radius: var(--radius-sm);
+  --bs-border-radius-sm: var(--radius-xs);
+  --bs-border-radius-lg: var(--radius);
+  --bs-border-radius-xl: var(--radius-lg);
+  --bs-border-radius-pill: var(--radius-pill);
+  --bs-box-shadow: var(--shadow-1);
+  --bs-box-shadow-lg: var(--shadow-3);
+  --bs-link-color: var(--primary-text);
+  --bs-link-color-rgb: 10, 90, 208;
+  --bs-link-hover-color: var(--primary-strong);
+  --bs-link-hover-color-rgb: 0, 82, 199;
+  --bs-focus-ring-color: var(--primary-ring);
+  --bs-primary: #0a64e6;      --bs-primary-rgb: 10, 100, 230;
+  --bs-success: #16a35e;      --bs-success-rgb: 22, 163, 94;
+  --bs-warning: #e69614;      --bs-warning-rgb: 230, 150, 20;
+  --bs-danger: #dc3a30;       --bs-danger-rgb: 220, 58, 48;
+  --bs-info: #0e9ab8;         --bs-info-rgb: 14, 154, 184;
+  --bs-primary-text-emphasis: var(--primary-text);
+  --bs-success-text-emphasis: var(--success);
+  --bs-warning-text-emphasis: var(--warning);
+  --bs-danger-text-emphasis: var(--danger);
+  --bs-info-text-emphasis: var(--info);
+  --bs-primary-bg-subtle: var(--primary-soft);
+  --bs-success-bg-subtle: var(--success-soft);
+  --bs-warning-bg-subtle: var(--warning-soft);
+  --bs-danger-bg-subtle: var(--danger-soft);
+  --bs-info-bg-subtle: var(--info-soft);
+  --bs-success-border-subtle: var(--success-line);
+  --bs-warning-border-subtle: var(--warning-line);
+  --bs-danger-border-subtle: var(--danger-line);
+  --bs-info-border-subtle: var(--info-line);
+}

@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
 {% block title %}Payment modes &amp; accounts{% endblock %}
+{% block page_head %}{% include "accounts/_nav.html" %}
+<div class="page-head"><div><h2>Payment modes &amp; accounts</h2><p>Which account each way of paying posts to.</p></div></div>{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-xl-8"><div class="card-x"><div class="hd"><h2>Payment modes</h2><span class="small text-muted">A mapping change applies to receipts recorded from now on; use “Change payment mode” on a receipt to move an old one.</span></div>

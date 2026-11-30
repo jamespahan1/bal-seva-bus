@@ -170,7 +170,7 @@ def modes():
 
 REPORTS = {
     "income": "Income register", "expenses": "Expense register", "cashflow": "Cash flow statement",
-    "monthly": "Monthly income vs expenses", "buspnl": "Bus-wise profit and loss", "yearly": "Yearly summary",
+    "monthly": "Income vs expenses", "buspnl": "Bus-wise profit and loss", "yearly": "Yearly summary",
     "modes": "Collections by mode",
 }
 

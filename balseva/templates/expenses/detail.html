@@ -24,7 +24,7 @@
     <form method="post" class="card-x" data-once>{{ csrf() }}<input type="hidden" name="action" value="approve">
       <div class="hd"><h3>Approve (correct if needed)</h3></div>
       <div class="bd"><div class="row g-2">{% set v = {'expense_date': e.expense_date.isoformat(), 'category_id': e.category_id, 'amount': e.amount, 'bus_id': e.bus_id, 'driver_id': e.driver_id, 'vendor': e.vendor or '', 'description': e.description or '', 'paid_from': 'cash'} %}{% include "expenses/_fields.html" %}</div>
-      <button class="btn btn-brand mt-3">Approve &amp; post</button></div></form>
+      <button class="btn btn-success-x mt-3"><i class="bi bi-check2-circle"></i> Approve &amp; post</button></div></form>
     <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="reject"><div class="bd"><label class="form-label">Reject with reason</label><div class="input-group"><input class="form-control" name="reason" required><button class="btn btn-danger-ghost">Reject</button></div></div></form>
     {% elif e.status == 'approved' %}
     <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="correct"><div class="hd"><h3>Correct</h3></div>

@@ -5,7 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
 from ..extensions import db
-from ..models import Bus, Driver, Payment, PaymentSubmission, Student
+from ..models import Bus, Driver, Payment, PaymentSubmission, Student, mode_label
 from ..money import ZERO, D
 from .fees import current_month, current_session, student_balance, today
 
@@ -36,14 +36,29 @@ def summary() -> dict:
         select(Payment.mode, func.sum(Payment.amount)).where(Payment.status == "active", Payment.paid_on >= month,
                                                              Payment.paid_on < _next_month(month))
         .group_by(Payment.mode))}
+    # Collections by month: received for months up to now; for later months of the session the fee
+    # expected from current students (shown as "upcoming", never as collected or due).
+    from .fees import chargeable_months, rate_for
+    expected = {}
+    if sess:
+        for st in students:
+            for enr in st.enrolments:
+                if enr.session_id != sess.id:
+                    continue
+                for cm in chargeable_months(enr):
+                    if cm > month:
+                        r = rate_for(st, cm)
+                        if r is not None:
+                            expected[cm] = expected.get(cm, ZERO) + r.net
     trend = []
     if sess:
         for m in sess.months:
             if m > month:
-                break
+                trend.append((m.strftime("%b"), 0.0, m.strftime("%Y-%m"), float(expected.get(m, ZERO))))
+                continue
             total = db.session.scalar(select(func.coalesce(func.sum(Payment.amount), 0)).where(
                 Payment.status == "active", Payment.paid_on >= m, Payment.paid_on < _next_month(m)))
-            trend.append((m.strftime("%b %y"), float(D(total)), m.strftime("%Y-%m")))
+            trend.append((m.strftime("%b"), float(D(total)), m.strftime("%Y-%m"), 0.0))
     from ..models import Expense, ExpenseCategory, FuelEntry, JournalEntry, JournalLine
     from . import accounts as acc, ledger
     month_end = _next_month(month) - timedelta(days=1)
@@ -63,13 +78,34 @@ def summary() -> dict:
                 break
             expense_trend.append(float(acc.summary(mm, _next_month(mm) - timedelta(days=1))["expenses"]))
     soon = today() + timedelta(days=30)
-    expiring = []
+    expiring = []  # (title, subtitle, date, state, icon) state: expired | soon (<=14 days) | later
+    icons = {"Insurance": "bi-shield-check", "Permit": "bi-file-earmark-text", "Fitness": "bi-clipboard-check",
+             "PUC": "bi-cloud-haze2", "Licence": "bi-person-vcard"}
+
+    def _state(d):
+        return "expired" if d < today() else ("soon" if (d - today()).days <= 14 else "later")
     for bus in db.session.scalars(select(Bus).where(Bus.active.is_(True))):
         for label, attr in (("Insurance", "insurance_expiry"), ("Permit", "permit_expiry"),
                             ("Fitness", "fitness_expiry"), ("PUC", "puc_expiry")):
             d = getattr(bus, attr)
             if d and d <= soon:
-                expiring.append((bus.label, label, d, d < today()))
+                expiring.append((f"{label} · {bus.name}", bus.registration_no or "", d, _state(d), icons[label]))
+    for drv in db.session.scalars(select(Driver).where(Driver.active.is_(True), Driver.license_expiry.is_not(None))):
+        if drv.license_expiry <= soon:
+            expiring.append((f"Licence · {drv.name}", "Driver", drv.license_expiry, _state(drv.license_expiry),
+                             icons["Licence"]))
+
+    # Month-on-month deltas for the KPI cards
+    prev = date(month.year - (month.month == 1), (month.month - 2) % 12 + 1, 1)
+    prev_total = D(db.session.scalar(select(func.coalesce(func.sum(Payment.amount), 0)).where(
+        Payment.status == "active", Payment.paid_on >= prev, Payment.paid_on < month)))
+    prev_exp = acc.summary(prev, month - timedelta(days=1))["expenses"]
+
+    def _delta(now, before):
+        if not before:
+            return None
+        return float(round((D(now) - D(before)) / D(before) * 100, 1))
+    joined = sum(1 for st in active if st.created_at and st.created_at.date() >= month)
     out = {
         "session": sess, "month": month,
         "students": len(active), "students_left": len(students) - len(active),
@@ -88,6 +124,14 @@ def summary() -> dict:
         "recent": db.session.scalars(select(Payment).order_by(Payment.created_at.desc(), Payment.id.desc()).limit(8)).all(),
         "trend": trend, "by_bus": sorted(((k[0], float(v), k[1]) for k, v in by_bus.items()), key=lambda x: -x[1]),
         "expiring": sorted(expiring, key=lambda x: x[2]),
+        "prev_month": prev, "collections_delta": _delta(month_total, prev_total),
+        "expenses_delta": _delta(m["expenses"], prev_exp), "joined": joined,
+        "mode_rows": sorted(((k, mode_label(k), v) for k, v in modes.items()), key=lambda x: -x[2]),
+        "mode_counts": dict(db.session.execute(select(Payment.mode, func.count(Payment.id)).where(
+            Payment.status == "active", Payment.paid_on >= month, Payment.paid_on < _next_month(month))
+            .group_by(Payment.mode)).all()),
+        "oldest_pending": db.session.scalar(select(func.min(PaymentSubmission.created_at)).where(
+            PaymentSubmission.status == "pending")),
     }
     out["pending"] = out["fee_pending"] + fuel_pending + expense_pending
     return out

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cash flow statement · Bal Seva</title>
+<link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../porcelain.css">
+</head>
+<body data-bs-theme="light" data-shell="admin" data-active="accounts" data-title="Cash flow statement" data-crumb="Accounts">
+<main class="content">
+  <div class="print-only"><b>Bal Seva Bus Service — Cash flow statement, 01 Jun 2026 to 30 Nov 2026</b></div>
+  <div class="seg lg no-print" style="justify-self:start">
+    <a href="#">Balances</a><a href="#">Income register</a><a href="#">Expense register</a><a href="#" class="on">Cash flow</a><a href="#">Income vs expenses</a><a href="#">Bus-wise P&amp;L</a><a href="#">Yearly summary</a><a href="#">By mode</a>
+  </div>
+
+  <div class="page-head">
+    <div><h2>Cash flow statement</h2><p>01 Jun 2026 – 30 Nov 2026 · Session 2026–27</p></div>
+    <div class="actions">
+      <select class="form-select" style="width:130px"><option>2026–27</option></select>
+      <input class="form-control" style="width:132px" value="01/06/2026">
+      <span class="text-muted">to</span>
+      <input class="form-control" style="width:132px" value="30/11/2026">
+      <a class="btn btn-ghost" href="#"><i class="bi bi-printer"></i>Print</a>
+      <a class="btn btn-ghost" href="#"><i class="bi bi-file-earmark-spreadsheet"></i>Excel</a>
+    </div>
+  </div>
+
+  <section class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card-x stat accent-green"><div class="label"><span class="ico"><i class="bi bi-arrow-down-left"></i></span>Income received</div><div class="value"><span class="cur">₹</span>15,62,400</div><div class="sub">Fees ₹15,48,900 · other ₹13,500</div></div>
+    <div class="card-x stat accent-red"><div class="label"><span class="ico"><i class="bi bi-arrow-up-right"></i></span>Expenses paid</div><div class="value"><span class="cur">₹</span>10,46,725.50</div><div class="sub">Fuel ₹4,96,820 · salaries ₹2,52,000 · other ₹2,97,905.50</div></div>
+    <div class="card-x stat accent-green"><div class="label"><span class="ico"><i class="bi bi-graph-up-arrow"></i></span>Net operating surplus</div><div class="value" style="color:var(--success)"><span class="cur">₹</span>5,15,674.50</div><div class="sub">Outstanding fees are receivables, not income</div></div>
+  </section>
+
+  <div class="card-x">
+    <div class="hd"><h3>By account</h3><span class="sub">Opening balances entered 01 Jun 2026</span></div>
+    <table class="table-x table-dense">
+      <thead><tr><th>Account</th><th class="num">Opening</th><th class="num">Received</th><th class="num">Transfers in</th><th class="num">Spent</th><th class="num">Transfers out</th><th class="num">Closing</th></tr></thead>
+      <tbody>
+        <tr><td><i class="bi bi-cash-stack text-muted me-2"></i>Cash in hand</td><td class="num">₹18,500.00</td><td class="num">₹4,12,600.00</td><td class="num">₹0.00</td><td class="num">₹1,46,215.50</td><td class="num">₹2,60,000.00</td><td class="num">₹24,884.50</td></tr>
+        <tr><td><i class="bi bi-bank text-muted me-2"></i>SBI current a/c ••4417</td><td class="num">₹2,40,000.00</td><td class="num">₹5,48,300.00</td><td class="num">₹2,60,000.00</td><td class="num">₹8,40,510.00</td><td class="num">₹0.00</td><td class="num">₹2,07,790.00</td></tr>
+        <tr><td><i class="bi bi-phone text-muted me-2"></i>UPI (settles to SBI)</td><td class="num">₹0.00</td><td class="num">₹6,01,500.00</td><td class="num">₹0.00</td><td class="num">₹60,000.00</td><td class="num">₹0.00</td><td class="num">₹5,41,500.00</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td class="num">₹2,58,500.00</td><td class="num">₹15,62,400.00</td><td class="num">₹2,60,000.00</td><td class="num">₹10,46,725.50</td><td class="num">₹2,60,000.00</td><td class="num">₹7,74,174.50</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="card-x">
+    <div class="hd"><h3>Month by month</h3><span class="sub">Header stays pinned while scrolling</span></div>
+    <div class="table-wrap" style="max-height:236px">
+      <table class="table-x table-dense">
+        <thead><tr><th>Month</th><th class="num">Fees received</th><th class="num">Other income</th><th class="num">Fuel</th><th class="num">Salaries</th><th class="num">Maintenance</th><th class="num">Other</th><th class="num">Net</th><th class="num">Running</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="9">Quarter 1</td></tr>
+          <tr><td>Jun 2026</td><td class="num">₹3,42,000</td><td class="num">₹4,500</td><td class="num">₹84,110</td><td class="num">₹42,000</td><td class="num">₹6,800</td><td class="num">₹4,210.50</td><td class="num pos">₹2,09,379.50</td><td class="num">₹4,67,879.50</td></tr>
+          <tr><td>Jul 2026</td><td class="num">₹2,96,000</td><td class="num">₹0</td><td class="num">₹81,940</td><td class="num">₹42,000</td><td class="num">₹22,400</td><td class="num">₹3,600</td><td class="num pos">₹1,46,060</td><td class="num">₹6,13,939.50</td></tr>
+          <tr><td>Aug 2026</td><td class="num">₹2,71,000</td><td class="num">₹0</td><td class="num">₹83,600</td><td class="num">₹42,000</td><td class="num">₹9,150</td><td class="num">₹5,900</td><td class="num pos">₹1,30,350</td><td class="num">₹7,44,289.50</td></tr>
+          <tr class="group"><td colspan="9">Quarter 2</td></tr>
+          <tr><td>Sep 2026</td><td class="num">₹2,38,000</td><td class="num">₹9,000</td><td class="num">₹82,470</td><td class="num">₹42,000</td><td class="num">₹1,18,000</td><td class="num">₹4,340</td><td class="num pos">₹190</td><td class="num">₹7,44,479.50</td></tr>
+          <tr><td>Oct 2026</td><td class="num">₹1,98,000</td><td class="num">₹0</td><td class="num">₹82,400</td><td class="num">₹42,000</td><td class="num">₹1,05,200</td><td class="num">₹3,995</td><td class="num neg">−₹35,595</td><td class="num">₹7,08,884.50</td></tr>
+          <tr><td>Nov 2026</td><td class="num">₹2,03,900</td><td class="num">₹0</td><td class="num">₹82,300</td><td class="num">₹42,000</td><td class="num">₹8,600</td><td class="num">₹5,710</td><td class="num pos">₹65,290</td><td class="num">₹7,74,174.50</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="num">₹15,48,900</td><td class="num">₹13,500</td><td class="num">₹4,96,820</td><td class="num">₹2,52,000</td><td class="num">₹2,70,150</td><td class="num">₹27,755.50</td><td class="num pos">₹5,15,674.50</td><td class="num">₹7,74,174.50</td></tr></tfoot>
+      </table>
+    </div>
+    <div class="ft">Received/spent include transfers between accounts (e.g. cash deposited to bank). Figures in ₹, Indian grouping.</div>
+  </div>
+</main>
+<script src="../js/shell.js"></script>
+</body>
+</html>

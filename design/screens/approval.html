@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Approvals · Bal Seva</title>
+<link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../porcelain.css">
+</head>
+<body data-bs-theme="light" data-shell="admin" data-active="approvals" data-title="Approvals" data-crumb="Fees">
+<main class="content">
+  <div class="page-head">
+    <div><h2>Approvals</h2><p>Driver submissions waiting for the office. Receipts are issued on approval.</p></div>
+    <div class="actions"><div class="seg lg"><a href="#" class="on">Pending · 3</a><a href="#">Approved</a><a href="#">Rejected</a></div></div>
+  </div>
+  <div class="card-x">
+    <table class="table-x">
+      <thead><tr><th>Submitted</th><th>Type</th><th>Driver · Bus</th><th>Details</th><th>Mode</th><th class="num">Amount</th><th></th></tr></thead>
+      <tbody>
+        <tr style="background:var(--primary-soft)"><td>Today, 8:42 am<span class="sub">2 hours ago</span></td><td><span class="badge-x b-brand no-dot"><i class="bi bi-cash-coin"></i>Fee</span></td><td>Suresh Pawar<span class="sub">Bus 4</span></td><td>Saanvi Gokhale · Oct + Nov</td><td>Cash</td><td class="num">₹2,600</td><td class="num"><a class="btn btn-ghost btn-sm" href="#">Review</a></td></tr>
+        <tr><td>Yesterday, 4:15 pm<span class="sub">1 day ago</span></td><td><span class="badge-x b-brand no-dot"><i class="bi bi-cash-coin"></i>Fee</span></td><td>Ganesh Jadhav<span class="sub">Bus 2</span></td><td>Meera Patil · Nov</td><td>UPI</td><td class="num">₹850</td><td class="num"><a class="btn btn-ghost btn-sm" href="#">Review</a></td></tr>
+        <tr><td>28 Nov, 7:05 am<span class="sub">2 days ago</span></td><td><span class="badge-x b-pending no-dot"><i class="bi bi-fuel-pump"></i>Fuel</span></td><td>Suresh Pawar<span class="sub">Bus 4</span></td><td>43.2 L diesel · odo 46,859</td><td>Cash</td><td class="num">₹3,991.68</td><td class="num"><a class="btn btn-ghost btn-sm" href="#">Review</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<div class="scrim">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <span class="avatar c2">SG</span>
+      <div><h3 id="sheetTitle">Approve fee collection</h3><p>Submitted by Suresh Pawar (Bus 4) · today 8:42 am</p></div>
+      <button class="btn-close" aria-label="Close"></button>
+    </div>
+    <div class="sheet-body">
+      <div class="amount-hero">
+        <div><div class="small-caps">Cash received</div><div class="v">₹2,600</div></div>
+        <div class="end"><span class="badge-x b-pending">Awaiting approval</span><div class="text-muted mt-1" style="font-size:12.5px">Matches 2 months due</div></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Student</dt><dd>Saanvi Gokhale · 4-B</dd></div>
+        <div><dt>Stop</dt><dd>Sus Gaon</dd></div>
+        <div><dt>Covers</dt><dd>October, November 2026</dd></div>
+        <div><dt>Balance after</dt><dd style="color:var(--success)">₹0 — paid up to Nov</dd></div>
+        <div><dt>Collected on</dt><dd>30 Nov 2026</dd></div>
+        <div><dt>Receipt on approval</dt><dd class="tabular">BS/26-27/00413</dd></div>
+      </dl>
+      <div class="alert alert-info m-0"><i class="bi bi-info-circle"></i><div>Driver's cash in hand becomes <b>₹4,850</b> after this. Deposit due by Friday.</div></div>
+      <div><label class="form-label">Note to driver (optional)</label><input class="form-control" placeholder="e.g. Hand over cash at the office on Friday"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-danger-ghost"><i class="bi bi-x-circle"></i>Reject</button>
+      <button class="btn btn-success-x"><i class="bi bi-check2-circle"></i>Approve &amp; issue receipt</button>
+    </div>
+  </div>
+</div>
+<script src="../js/shell.js"></script>
+</body>
+</html>

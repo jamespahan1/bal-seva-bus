@@ -7,7 +7,29 @@ from .permissions import ROLE_LABELS, can
 
 
 def register_filters(app):
-    app.jinja_env.filters["inr"] = inr
+    from markupsafe import Markup
+
+    def inr_screen(value, symbol=True, paise=False):
+        """On-screen money: ₹ with Indian grouping (PDFs keep 'Rs' because their fonts lack ₹)."""
+        text = inr(value, symbol=False, paise=paise)
+        if not symbol:
+            return text
+        return ("−₹" + text[1:]) if text.startswith("-") else "₹" + text
+
+    def money_big(value):
+        """Large KPI figure with a smaller currency mark (Porcelain .stat .value .cur)."""
+        text = inr(value, symbol=False)
+        neg = text.startswith("-")
+        return Markup(('−' if neg else '') + '<span class="cur">₹</span>' + (text[1:] if neg else text))
+
+    app.jinja_env.filters["inr"] = inr_screen
+    app.jinja_env.filters["money"] = money_big
+
+    def initials(name):
+        """Up to two initials from the alphabetic words of a name ('Aarav Demo 1' -> 'AD')."""
+        words = [w for w in str(name or "").split() if w[:1].isalpha()]
+        return "".join(w[0] for w in words[:2]).upper() or "?"
+    app.jinja_env.filters["initials"] = initials
     app.jinja_env.filters["month"] = month_label
     app.jinja_env.filters["mode"] = lambda m: PAYMENT_MODES.get(m, m)
     def qty(v):
@@ -57,7 +79,8 @@ def register_filters(app):
             held_count = len({(p.student_id, p.session_id) for p in db.session.scalars(select(Payment).where(
                 Payment.credit_hold.is_(True), Payment.status == "active")) if p.unallocated > 0})
             slabs_on = slabs_enabled()
-        return {"can": lambda perm: can(current_user, perm), "ROLE_LABELS": ROLE_LABELS, "pending_count": pending, "fuel_pending": fuel_pending,
+        from datetime import datetime as _dt
+        return {"now_local": _dt.now(), "can": lambda perm: can(current_user, perm), "ROLE_LABELS": ROLE_LABELS, "pending_count": pending, "fuel_pending": fuel_pending,
                 "expense_pending": expense_pending, "held_count": held_count, "slabs_on": slabs_on,
                 "school_name": app.config["SCHOOL_NAME"], "today": today(),
                 "active_session": current_session() if current_user.is_authenticated else None}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9eef5">
+<title>Dashboard · Bal Seva</title>
+<link rel="stylesheet" href="../vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../vendor/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../porcelain.css">
+</head>
+<body data-bs-theme="light" data-shell="admin" data-active="dashboard" data-title="Dashboard">
+<main class="content">
+  <div class="page-head">
+    <div>
+      <div class="small-caps">Monday, 30 November 2026</div>
+      <h2>Good morning, Rekha</h2>
+      <p>Dues count months up to November 2026; December onwards is shown as upcoming.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-ghost" href="#"><i class="bi bi-file-earmark-text"></i>Monthly statement</a>
+      <a class="btn btn-brand" href="#"><i class="bi bi-plus-lg"></i>Collect fee</a>
+    </div>
+  </div>
+
+  <section class="kpi-grid">
+    <div class="card-x stat lift accent-green">
+      <div class="label"><span class="ico"><i class="bi bi-wallet2"></i></span>This month's collections</div>
+      <div class="value"><span class="cur">₹</span>2,14,600</div>
+      <div class="sub"><span class="delta up"><i class="bi bi-arrow-up-short"></i>8.4%</span>vs October</div>
+    </div>
+    <div class="card-x stat lift accent-red">
+      <div class="label"><span class="ico"><i class="bi bi-exclamation-diamond"></i></span>Outstanding as of today</div>
+      <div class="value"><span class="cur">₹</span>1,25,700</div>
+      <div class="sub">48 students · ₹2,94,500 not yet due</div>
+    </div>
+    <div class="card-x stat lift accent-amber">
+      <div class="label"><span class="ico"><i class="bi bi-patch-check"></i></span>Pending approvals</div>
+      <div class="value">3</div>
+      <div class="sub">2 fee · 1 fuel · oldest 2 days</div>
+    </div>
+    <div class="card-x stat lift">
+      <div class="label"><span class="ico"><i class="bi bi-people"></i></span>Active students</div>
+      <div class="value">412</div>
+      <div class="sub"><span class="delta up"><i class="bi bi-arrow-up-short"></i>6</span>joined this month</div>
+    </div>
+    <div class="card-x stat lift accent-cyan">
+      <div class="label"><span class="ico"><i class="bi bi-bus-front"></i></span>Buses</div>
+      <div class="value">6</div>
+      <div class="sub">6 on road · 7 drivers</div>
+    </div>
+    <div class="card-x stat lift accent-violet">
+      <div class="label"><span class="ico"><i class="bi bi-receipt-cutoff"></i></span>Monthly expenses</div>
+      <div class="value"><span class="cur">₹</span>1,38,450</div>
+      <div class="sub"><span class="delta down"><i class="bi bi-arrow-up-short"></i>3.1%</span>vs October</div>
+    </div>
+    <div class="card-x stat lift accent-amber">
+      <div class="label"><span class="ico"><i class="bi bi-fuel-pump"></i></span>Fuel spend</div>
+      <div class="value"><span class="cur">₹</span>82,300</div>
+      <div class="sub">891 L · avg ₹92.37/L · 5.8 km/L</div>
+    </div>
+    <div class="card-x stat lift accent-green">
+      <div class="label"><span class="ico"><i class="bi bi-graph-up-arrow"></i></span>Net surplus</div>
+      <div class="value" style="color:var(--success)"><span class="cur">₹</span>76,150</div>
+      <div class="sub">Collections − expenses, November</div>
+    </div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:14px">
+    <div class="card-x">
+      <div class="hd">
+        <h3>Collections by month</h3><span class="sub">Session 2026–27</span>
+        <div class="right">
+          <div class="legend"><span><i style="background:var(--chart-1)"></i>Collected</span><span><i style="background:var(--chart-muted)"></i>Expected</span></div>
+          <div class="seg"><a href="#" class="on">Month</a><a href="#">Bus</a><a href="#">Mode</a></div>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="byMonth" aria-label="Collections by month, June 2026 to March 2027" role="img"></canvas></div>
+    </div>
+    <div class="card-x">
+      <div class="hd"><h3>Documents expiring</h3><span class="sub">next 30 days</span><a class="right" href="#">All documents</a></div>
+      <ul class="list-x">
+        <li><span class="lic"><i class="bi bi-file-earmark-text"></i></span><div><div class="t">Permit · Bus 2</div><div class="s">MH14 DM 1002</div></div><span class="end badge-x b-expired">Expired 27 Nov</span></li>
+        <li><span class="lic"><i class="bi bi-cloud-haze2"></i></span><div><div class="t">PUC · Bus 1</div><div class="s">MH14 DM 1001</div></div><span class="end badge-x b-pending">12 Dec</span></li>
+        <li><span class="lic"><i class="bi bi-shield-check"></i></span><div><div class="t">Insurance · Bus 1</div><div class="s">MH14 DM 1001</div></div><span class="end badge-x b-pending">20 Dec</span></li>
+        <li><span class="lic"><i class="bi bi-person-vcard"></i></span><div><div class="t">Licence · Suresh Pawar</div><div class="s">Driver, Bus 4</div></div><span class="end badge-x b-upcoming">27 Dec</span></li>
+        <li><span class="lic"><i class="bi bi-clipboard-check"></i></span><div><div class="t">Fitness · Bus 5</div><div class="s">MH14 DM 1005</div></div><span class="end badge-x b-upcoming">29 Dec</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:14px">
+    <div class="card-x">
+      <div class="hd"><h3>Recent payments</h3><a class="right" href="#">All payments <i class="bi bi-arrow-right"></i></a></div>
+      <div class="table-wrap">
+        <table class="table-x">
+          <thead><tr><th>Receipt</th><th>Student</th><th>Bus</th><th>Date</th><th>Mode</th><th>Status</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td class="rcpt"><a href="#">BS/26-27/00412</a></td><td>Aarav Deshmukh<span class="sub">Class 6 · Baner Rd</span></td><td>Bus 3</td><td>30 Nov</td><td>UPI</td><td><span class="badge-x b-paid">Paid</span></td><td class="num">₹2,200</td></tr>
+            <tr><td class="rcpt"><a href="#">BS/26-27/00411</a></td><td>Ishita Joshi<span class="sub">Class 3 · Aundh</span></td><td>Bus 1</td><td>30 Nov</td><td>Cash</td><td><span class="badge-x b-partial">Partial</span></td><td class="num">₹1,000</td></tr>
+            <tr><td class="rcpt"><a href="#">BS/26-27/00410</a></td><td>Kabir Naik<span class="sub">Class 9 · Wakad</span></td><td>Bus 5</td><td>29 Nov</td><td>Bank</td><td><span class="badge-x b-paid">Paid</span></td><td class="num">₹6,600</td></tr>
+            <tr><td class="rcpt"><a href="#">BS/26-27/00409</a></td><td>Meera Patil<span class="sub">Class 1 · Pashan</span></td><td>Bus 2</td><td>29 Nov</td><td>UPI</td><td><span class="badge-x b-paid">Paid</span></td><td class="num">₹1,700</td></tr>
+            <tr><td class="rcpt"><a href="#">BS/26-27/00408</a></td><td>Vihaan Kale<span class="sub">Class 7 · Baner Rd</span></td><td>Bus 3</td><td>28 Nov</td><td>Cheque</td><td><span class="badge-x b-pending">Clearing</span></td><td class="num">₹4,400</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card-x">
+      <div class="hd"><h3>November by mode</h3><span class="right sub">₹2,14,600</span></div>
+      <div class="bd" style="display:grid;gap:14px">
+        <div class="meter" style="height:12px"><span style="width:41%;background:var(--chart-4)"></span><span style="width:27%;background:var(--chart-3)"></span><span style="width:24%;background:var(--chart-2)"></span><span style="width:8%;background:var(--chart-5)"></span></div>
+        <table class="table-x table-dense">
+          <tbody>
+            <tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--chart-4);margin-right:8px"></i>UPI</td><td class="num">142</td><td class="num">₹87,990</td></tr>
+            <tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--chart-3);margin-right:8px"></i>Cash</td><td class="num">96</td><td class="num">₹57,940</td></tr>
+            <tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--chart-2);margin-right:8px"></i>Bank transfer</td><td class="num">31</td><td class="num">₹51,500</td></tr>
+            <tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--chart-5);margin-right:8px"></i>Cheque</td><td class="num">6</td><td class="num">₹17,170</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="../js/shell.js"></script>
+<script src="../vendor/chartjs/chart.umd.min.js"></script>
+<script src="../js/chart-theme.js"></script>
+<script>
+(function () {
+  var T = window.BS_CHART;
+  var labels = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+  var collected = [3.42, 2.96, 2.71, 2.38, 1.98, 2.146, null, null, null, null].map(function (x) { return x && Math.round(x * 100000); });
+  var expected = [null, null, null, null, null, null, 2.45, 2.45, 2.45, 2.40].map(function (x) { return x && Math.round(x * 100000); });
+  new Chart(document.getElementById('byMonth'), {
+    type: 'bar',
+    data: { labels: labels, datasets: [
+      { label: 'Collected', data: collected, backgroundColor: T.series[0], hoverBackgroundColor: '#0052c7', maxBarThickness: 34, stack: 's' },
+      { label: 'Expected', data: expected, backgroundColor: T.muted, maxBarThickness: 34, stack: 's' }
+    ] },
+    options: {
+      animation: false,
+      plugins: { tooltip: { callbacks: { label: function (c) { return ' ' + c.dataset.label + ': ' + T.inr(c.raw); } } } },
+      scales: { x: { grid: { display: false } }, y: { ticks: { callback: T.inrShort, maxTicksLimit: 5 } } }
+    }
+  });
+})();
+</script>
+</body>
+</html>

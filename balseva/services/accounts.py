@@ -273,7 +273,7 @@ def table_xlsx(t: Table):
     ws.append(t.columns)
     for c in ws[3]:
         c.font = Font(bold=True, color="FFFFFF")
-        c.fill = PatternFill("solid", fgColor="0B1424")
+        c.fill = PatternFill("solid", fgColor="0A64E6")
     for row in t.rows + ([t.totals] if t.totals else []):
         ws.append([float(v) if isinstance(v, Decimal) else _cell(v) for v in row])
     if t.totals:
@@ -310,9 +310,9 @@ def table_pdf(t: Table, school_name: str):
     if t.totals:
         data.append([fmt(i, v) for i, v in enumerate(t.totals)])
     tbl = RLTable(data, repeatRows=1)
-    style = [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0b1424")), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+    style = [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a64e6")), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
              ("FONT", (0, 0), (-1, -1), "Helvetica", 8), ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8),
-             ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f5f4")]),
+             ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f4f7fb")]),
              ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#d5dbe3"))]
     if t.totals:
         style.append(("FONT", (0, -1), (-1, -1), "Helvetica-Bold", 8))
