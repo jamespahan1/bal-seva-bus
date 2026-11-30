@@ -464,8 +464,13 @@ class Payment(db.Model):
         return sum((a.amount for a in self.allocations if a.released_at is None), D(0))
 
     @property
+    def settled_credit(self) -> Decimal:
+        """Held credit refunded or written off (CreditSettlement)."""
+        return sum((s.amount for s in getattr(self, "settlements", []) or []), D(0))
+
+    @property
     def unallocated(self) -> Decimal:
-        return D(0) if self.status != "active" else self.amount - self.allocated
+        return D(0) if self.status != "active" else self.amount - self.allocated - self.settled_credit
 
 
 class PaymentAllocation(db.Model):
@@ -761,3 +766,44 @@ class Reconciliation(db.Model):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     account = relationship("Account")
     created_by = relationship("User")
+
+
+class StopFee(db.Model):
+    """Monthly fee for a stop, versioned by effective-from month (the owner's fixed fee list).
+    A student's fee = their override if they have one, otherwise their pickup stop's fee."""
+    __tablename__ = "stop_fees"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    stop_id: Mapped[int] = mapped_column(ForeignKey("stops.id"), index=True)
+    monthly_fee: Mapped[Decimal] = mapped_column(Money)
+    effective_from: Mapped[date] = mapped_column(Date)
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    stop = relationship("Stop", back_populates="fees")
+    __table_args__ = (CheckConstraint("monthly_fee >= 0", name="fee_nonneg"),)
+
+
+Stop.fees = relationship("StopFee", back_populates="stop", order_by="StopFee.effective_from")
+
+
+class CreditSettlement(db.Model):
+    """How held credit on a payment was settled: refunded to the parent (money out of an account)
+    or written off (kept as income). Reduces the payment's unallocated credit; never deleted."""
+    __tablename__ = "credit_settlements"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    payment_id: Mapped[int] = mapped_column(ForeignKey("payments.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(10))  # refund | write_off
+    amount: Mapped[Decimal] = mapped_column(Money)
+    account_id: Mapped[int | None] = mapped_column(ForeignKey("accounts.id"))
+    reference: Mapped[str | None] = mapped_column(String(120))
+    reason: Mapped[str] = mapped_column(String(255))
+    settled_on: Mapped[date] = mapped_column(Date)
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    payment = relationship("Payment", back_populates="settlements")
+    account = relationship("Account")
+    created_by = relationship("User")
+    __table_args__ = (CheckConstraint("amount > 0", name="amount_pos"),
+                      CheckConstraint("kind IN ('refund','write_off')", name="kind_valid"))
+
+
+Payment.settlements = relationship("CreditSettlement", back_populates="payment")

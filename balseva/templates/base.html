@@ -44,6 +44,7 @@
       <a class="side-link {{ 'active' if ep.startswith('approvals.') }}" href="{{ url_for('approvals.index') }}"><i class="bi bi-patch-check"></i><span>Approvals</span>{% if pending_count %}<span class="count">{{ pending_count }}</span>{% endif %}</a>
       <a class="side-link {{ 'active' if ep in ('payments.index','payments.view') }}" href="{{ url_for('payments.index') }}"><i class="bi bi-receipt"></i><span>Payments</span></a>
       <a class="side-link {{ 'active' if ep.startswith('reports.') }}" href="{{ url_for('reports.collection') }}"><i class="bi bi-bar-chart-line"></i><span>Collection statement</span></a>
+      <a class="side-link {{ 'active' if ep.startswith('feeadmin.held') }}" href="{{ url_for('feeadmin.held_credit') }}"><i class="bi bi-hourglass"></i><span>Held credit review</span>{% if held_count %}<span class="count">{{ held_count }}</span>{% endif %}</a>
     </div>
     <div class="nav-group">
       <div class="nav-group-title">Fleet costs &amp; accounts</div>
@@ -63,7 +64,8 @@
       <a class="side-link {{ 'active' if request.view_args and request.view_args.get('kind')=='drivers' }}" href="{{ url_for('masters.master_list', kind='drivers') }}"><i class="bi bi-person-badge"></i><span>Drivers</span></a>
       <a class="side-link {{ 'active' if request.view_args and request.view_args.get('kind')=='conductors' }}" href="{{ url_for('masters.master_list', kind='conductors') }}"><i class="bi bi-person-vcard"></i><span>Conductors</span></a>
       <a class="side-link {{ 'active' if (request.view_args and request.view_args.get('kind')=='routes') or ep=='masters.route_stops' }}" href="{{ url_for('masters.master_list', kind='routes') }}"><i class="bi bi-signpost-split"></i><span>Routes &amp; stops</span></a>
-      <a class="side-link {{ 'active' if ep=='masters.fee_slabs' }}" href="{{ url_for('masters.fee_slabs') }}"><i class="bi bi-rulers"></i><span>Fee slabs</span></a>
+      <a class="side-link {{ 'active' if ep in ('feeadmin.stop_fees', 'feeadmin.differs') }}" href="{{ url_for('feeadmin.stop_fees') }}"><i class="bi bi-geo-alt"></i><span>Stop fees</span></a>
+      {% if slabs_on %}<a class="side-link {{ 'active' if ep=='masters.fee_slabs' }}" href="{{ url_for('masters.fee_slabs') }}"><i class="bi bi-rulers"></i><span>Fee slabs (km)</span></a>{% endif %}
       <a class="side-link {{ 'active' if ep=='masters.sessions' }}" href="{{ url_for('masters.sessions') }}"><i class="bi bi-calendar3"></i><span>Sessions</span></a>
     </div>
     <div class="nav-group">

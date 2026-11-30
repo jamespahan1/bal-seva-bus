@@ -91,16 +91,39 @@ def effective_terms(student: Student, month: date) -> StudentFeeRate | None:
     return max(rates, key=lambda r: (r.effective_from, r.id)) if rates else None
 
 
+def slabs_enabled() -> bool:
+    """Distance slabs are kept in code but off by default (owner uses a fixed fee per stop)."""
+    s = db.session.get(AppSetting, "fee_slabs_enabled")
+    return s is not None and s.value == "1"
+
+
+def stop_fee(stop, month: date):
+    """(fee, StopFee) for a stop in a month: the latest version effective on or before the month."""
+    if stop is None:
+        return None
+    versions = [f for f in stop.fees if f.effective_from <= month]
+    if not versions:
+        return None
+    best = max(versions, key=lambda f: (f.effective_from, f.id))
+    return best.monthly_fee, best
+
+
 def rate_for(student: Student, month: date, slabs=None) -> Rate | None:
+    """Monthly fee: per-student override if set, else the pickup stop's fee, else (only when the
+    distance-slab setting is on) the km slab."""
     terms = effective_terms(student, month)
     discount = terms.monthly_discount if terms else ZERO
     if terms is not None and terms.monthly_fee is not None:
         base, source = terms.monthly_fee, "override"
     else:
-        found = slab_fee(student_distance(student), month, slabs)
-        if found is None:
-            return None
-        base, source = found[0], f"slab:{found[1].id}"
+        found = stop_fee(student.pickup_stop, month)
+        if found is not None:
+            base, source = found[0], f"stop:{found[1].id}"
+        else:
+            found = slab_fee(student_distance(student), month, slabs) if slabs_enabled() else None
+            if found is None:
+                return None
+            base, source = found[0], f"slab:{found[1].id}"
     return Rate(base=D(base), discount=min(D(discount), D(base)), source=source)
 
 

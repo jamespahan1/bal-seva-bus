@@ -122,7 +122,8 @@ def income_register(start, end) -> Table:
         p = e.payment
         amt = _amount(e, "fee_income")
         asset = next((l.account.name for l in e.lines if l.account.kind == "asset"), "")
-        t.rows.append([e.entry_date, p.receipt_no + (" (cancelled)" if e.kind == "fee_reversal" else ""),
+        suffix = {"fee_reversal": " (cancelled)", "fee_refund": " (credit refund)"}.get(e.kind, "")
+        t.rows.append([e.entry_date, p.receipt_no + suffix,
                        p.student.name, e.bus.name if e.bus else "-", p.mode_label, asset, amt])
         total += amt
     t.totals = ["", "", "", "", "", "Total", total]
@@ -166,7 +167,7 @@ def cash_flow_table(sess, start, end) -> Table:
 def _income_expense_by(start, end, key):
     income, expense = defaultdict(lambda: ZERO), defaultdict(lambda: ZERO)
     q = select(JournalEntry).where(JournalEntry.entry_date >= start, JournalEntry.entry_date <= end,
-                                   JournalEntry.kind.in_(("fee", "fee_reversal", "expense", "expense_reversal")))
+                                   JournalEntry.kind.in_(("fee", "fee_reversal", "fee_refund", "expense", "expense_reversal")))
     for e in db.session.scalars(q):
         k = key(e)
         if e.kind.startswith("fee"):

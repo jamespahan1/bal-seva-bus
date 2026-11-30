@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Stop fees{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-xl-8">
+    <form method="post" class="card-x" data-once>{{ csrf() }}
+      <div class="hd flex-wrap"><h2><i class="bi bi-geo-alt text-success"></i> Monthly fee per stop</h2>
+        {% if can('fees.edit') %}<div class="d-flex gap-2 align-items-end"><div><label class="form-label">New fees apply from</label><input class="form-control form-control-sm" type="month" name="effective_from" value="{{ month.isoformat()[:7] }}" required></div><button class="btn btn-brand btn-sm">Save changed fees</button></div>{% endif %}</div>
+      <div class="bd pt-2 pb-0 small text-muted">A student pays their pickup stop's fee unless they have their own override. Changing a fee here never changes a student's override. <kbd>Enter</kbd>/<kbd>↓</kbd> moves down.</div>
+      <div class="table-wrap"><table class="table-x"><thead><tr><th>Route</th><th>Stop</th><th class="num">Current fee ({{ month.strftime('%b %Y') }})</th><th>Last change</th><th style="width:160px">New fee</th></tr></thead><tbody>
+      {% for s, cur, last in rows %}<tr><td class="text-muted">{{ s.route.name }}</td><td><strong>{{ s.name }}</strong></td><td class="num">{{ cur[0]|inr if cur else '—' }}</td>
+        <td class="small text-muted">{{ (last.effective_from|month) if last else 'not set' }}</td>
+        <td>{% if can('fees.edit') %}<input class="grid-input text-end" name="fee_{{ s.id }}" type="number" step="1" min="0" inputmode="numeric" placeholder="{{ cur[0]|int if cur else '' }}">{% endif %}</td></tr>
+      {% else %}<tr><td colspan="5"><div class="empty">No stops</div></td></tr>{% endfor %}</tbody></table></div>
+    </form>
+  </div>
+  <div class="col-xl-4 d-flex flex-column gap-3">
+    <div class="card-x"><div class="hd"><h3>Excel fee list</h3></div><div class="bd">
+      <a class="btn btn-ghost btn-sm mb-2" href="{{ url_for('feeadmin.stop_fees_export') }}"><i class="bi bi-download"></i> Download stop list</a>
+      {% if can('fees.edit') %}<form method="post" action="{{ url_for('feeadmin.stop_fees_import') }}" enctype="multipart/form-data" class="d-grid gap-2">{{ csrf() }}
+        <input class="form-control form-control-sm" type="month" name="effective_from" value="{{ month.isoformat()[:7] }}" required>
+        <input class="form-control form-control-sm" type="file" name="file" accept=".xlsx" required><button class="btn btn-brand btn-sm">Upload fee list</button></form>
+      <div class="form-text small">Fill the “New fee” column. All rows are checked first; nothing is saved if any row is wrong.</div>{% endif %}</div></div>
+    <div class="card-x"><div class="bd"><a class="btn btn-ghost w-100" href="{{ url_for('feeadmin.differs') }}"><i class="bi bi-arrow-left-right"></i> Students whose fee differs from their stop fee</a></div></div>
+    {% if can('fees.edit') %}<form method="post" action="{{ url_for('feeadmin.slabs_setting') }}" class="card-x">{{ csrf() }}<div class="bd"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="enabled" id="sl" {{ 'checked' if slabs_on }} onchange="this.form.submit()"><label class="form-check-label" for="sl">Use distance (km) slabs for students without a stop fee</label></div><div class="form-text small">Off by default. When on, the “Fee slabs” screen appears in the menu.</div></div></form>{% endif %}
+  </div>
+</div>
+{% endblock %}

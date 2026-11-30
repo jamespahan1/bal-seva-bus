@@ -141,6 +141,15 @@ def post_transfer_reversal(t: Transfer):
                  [(t.from_account, t.amount, 0), (t.to_account, 0, t.amount)], transfer_id=t.id, bus_id=t.bus_id)
 
 
+def post_refund(settlement):
+    """Held credit refunded to the parent: fee income is reduced and money leaves the account."""
+    p = settlement.payment
+    return _post(f"refund:{settlement.id}", settlement.settled_on, "fee_refund",
+                 f"Refund of credit on {p.receipt_no}" + (f" ({settlement.reference})" if settlement.reference else ""),
+                 [(account("fee_income"), settlement.amount, 0), (settlement.account, 0, settlement.amount)],
+                 payment_id=p.id, bus_id=payment_bus_id(p))
+
+
 def post_all_missing() -> int:
     """Idempotently post every financial event that has no journal entry yet."""
     ensure_accounts()
@@ -153,6 +162,9 @@ def post_all_missing() -> int:
         post_expense(e)
         if e.status == "reversed":
             post_expense_reversal(e)
+    from ..models import CreditSettlement
+    for cs in db.session.scalars(select(CreditSettlement).where(CreditSettlement.kind == "refund")):
+        post_refund(cs)
     for t in db.session.scalars(select(Transfer)):
         post_transfer(t)
         if t.status == "reversed":

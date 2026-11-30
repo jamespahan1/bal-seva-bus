@@ -30,7 +30,14 @@ def test_slab_ranges_and_versions(world, db):
     assert slab_fee(D(3), date(2027, 3, 1), slabs)[0] == D(1100)
 
 
+def enable_slabs(db):
+    from balseva.models import AppSetting
+    db.session.merge(AppSetting(key="fee_slabs_enabled", value="1"))
+    db.session.flush()
+
+
 def test_slab_fee_from_distance_and_stop(world, db):
+    enable_slabs(db)
     s = make_student("Distance Kid", world["bus1"], world["session"], distance=7)
     assert rate_for(s, date(2026, 6, 1)).base == D(1500)
     s.distance_km = None
@@ -39,6 +46,7 @@ def test_slab_fee_from_distance_and_stop(world, db):
 
 
 def test_override_and_recurring_discount_are_versioned(world, db):
+    enable_slabs(db)
     s = make_student("Override Kid", world["bus1"], world["session"], distance=3)
     sync_student(s)
     assert rate_for(s, date(2026, 6, 1)).net == D(1000)  # slab
