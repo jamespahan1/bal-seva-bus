@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, badge %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+{% set reports = {'income': 'Income register', 'expenses': 'Expense register', 'cashflow': 'Cash flow', 'monthly': 'Monthly income vs expenses', 'buspnl': 'Bus-wise P&L', 'yearly': 'Yearly summary', 'modes': 'Collections by mode'} %}{% set name = '' %}
+{% include "accounts/_nav.html" %}
+<div class="row g-3 mb-3">
+  {% for a, ob, entered, bal in rows %}
+  <div class="col-6 col-lg-3"><div class="card-x stat {{ ['', 'accent-cyan', 'accent-violet'][loop.index0 % 3] }}"><div class="ico"><i class="bi {{ {'cash': 'bi-cash-stack', 'bank': 'bi-bank', 'upi': 'bi-phone'}.get(a.code, 'bi-wallet2') }}"></i></div>
+    <div class="label">{{ a.name }} balance</div><div class="value">{{ bal|inr }}</div><div class="sub">opening {{ ob|inr }}{% if not entered %} <span class="text-warning">(not entered)</span>{% endif %}</div></div></div>
+  {% endfor %}
+  <div class="col-6 col-lg-3"><div class="card-x stat {{ 'accent-red' if summary.net < 0 }}"><div class="ico"><i class="bi bi-graph-up-arrow"></i></div><div class="label">Net operating surplus {{ sess.label }}</div><div class="value">{{ summary.net|inr }}</div><div class="sub">income {{ summary.income|inr }} − expenses {{ summary.expenses|inr }}</div></div></div>
+</div>
+{% if missing_opening %}<div class="alert alert-warning py-2">Opening balances for {{ sess.label }} have not been entered, so they count as Rs 0. Balances below start from zero until the owner enters the real figures.</div>{% endif %}
+<div class="row g-3">
+  <div class="col-xl-7 d-flex flex-column gap-3">
+    <div class="card-x"><div class="hd"><h3>Transfers</h3></div><div class="table-wrap"><table class="table-x"><thead><tr><th>Date</th><th>From</th><th>To</th><th>Reference</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody>
+      {% for t in transfers %}<tr><td>{{ t.transfer_date|d }}</td><td>{{ t.from_account.name }}</td><td>{{ t.to_account.name }}</td><td class="small">{{ t.reference or '' }}{% if t.bus %} · {{ t.bus.name }}{% endif %}</td><td class="num">{{ t.amount|inr }}</td><td>{{ badge(t.status) }}</td>
+        <td>{% if t.status == 'active' and can('accounts.edit') %}<form method="post" action="{{ url_for('accounts.transfer_reverse', tid=t.id) }}" class="d-flex gap-1">{{ csrf() }}<input class="form-control form-control-sm" name="reason" placeholder="reason" required style="width:110px"><button class="btn btn-ghost btn-sm">Reverse</button></form>{% endif %}</td></tr>
+      {% else %}<tr><td colspan="7"><div class="empty py-3">No transfers</div></td></tr>{% endfor %}</tbody></table></div></div>
+    <div class="card-x"><div class="hd"><h3>Reconciliations</h3></div><div class="table-wrap"><table class="table-x"><thead><tr><th>As of</th><th>Account</th><th class="num">Counted</th><th class="num">System</th><th class="num">Difference</th><th>By</th><th>Note</th></tr></thead><tbody>
+      {% for r in recs %}<tr><td>{{ r.as_of|d }}</td><td>{{ r.account.name }}</td><td class="num">{{ r.counted_amount|inr }}</td><td class="num">{{ r.system_balance|inr }}</td><td class="num {{ 'text-success' if r.difference == 0 else 'text-danger' }}">{{ r.difference|inr }}</td><td>{{ r.created_by.name if r.created_by }}</td><td class="small">{{ r.note or '' }}</td></tr>
+      {% else %}<tr><td colspan="7"><div class="empty py-3">No reconciliations yet</div></td></tr>{% endfor %}</tbody></table></div></div>
+  </div>
+  <div class="col-xl-5 d-flex flex-column gap-3">
+  {% if can('accounts.edit') %}
+    <form method="post" action="{{ url_for('accounts.transfer') }}" class="card-x" data-once>{{ csrf() }}<div class="hd"><h3>Record a transfer</h3></div><div class="bd"><div class="row g-2">
+      <div class="col-6"><label class="form-label">From</label><select class="form-select" name="from">{% for a in targets if a.kind == 'asset' %}<option value="{{ a.code }}">{{ a.name }}</option>{% endfor %}</select></div>
+      <div class="col-6"><label class="form-label">To</label><select class="form-select" name="to">{% for a in targets %}<option value="{{ a.code }}" {{ 'selected' if a.code == 'bank' }}>{{ a.name }}</option>{% endfor %}</select></div>
+      <div class="col-6"><label class="form-label">Amount</label><input class="form-control" name="amount" type="number" step="0.01" min="0.01" required></div>
+      <div class="col-6"><label class="form-label">Date</label><input class="form-control" type="date" name="date" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></div>
+      <div class="col-6"><label class="form-label">Reference</label><input class="form-control" name="reference" placeholder="deposit slip / UTR"></div>
+      <div class="col-6"><label class="form-label">Bus (cash from)</label><select class="form-select" name="bus_id"><option value="">-</option>{% for b in buses %}<option value="{{ b.id }}">{{ b.name }}</option>{% endfor %}</select></div>
+      <div class="col-12"><button class="btn btn-brand w-100 mt-1">Record transfer</button></div></div><div class="form-text small">Use “Owner drawings” for cash handed to the owner.</div></div></form>
+    <form method="post" action="{{ url_for('accounts.reconcile') }}" class="card-x" data-once>{{ csrf() }}<input type="hidden" name="session" value="{{ sess.id }}"><div class="hd"><h3>Reconcile</h3></div><div class="bd"><div class="row g-2">
+      <div class="col-6"><label class="form-label">Account</label><select class="form-select" name="account">{% for a, ob, entered, bal in rows %}<option value="{{ a.code }}">{{ a.name }}</option>{% endfor %}</select></div>
+      <div class="col-6"><label class="form-label">As of</label><input class="form-control" type="date" name="as_of" value="{{ today.isoformat() }}"></div>
+      <div class="col-6"><label class="form-label">Counted / statement</label><input class="form-control" name="counted" type="number" step="0.01" required></div>
+      <div class="col-6"><label class="form-label">Note</label><input class="form-control" name="note"></div>
+      <div class="col-12"><button class="btn btn-ghost w-100 mt-1">Save reconciliation</button></div></div></div></form>
+    <form method="post" action="{{ url_for('accounts.opening') }}" class="card-x">{{ csrf() }}<input type="hidden" name="session" value="{{ sess.id }}"><div class="hd"><h3>Opening balances · {{ sess.label }}</h3></div><div class="bd"><div class="row g-2">
+      {% for a, ob, entered, bal in rows %}<div class="col-4"><label class="form-label">{{ a.name }}</label><input class="form-control" name="opening_{{ a.code }}" type="number" step="0.01" value="{{ ob if entered else '' }}" placeholder="0 (not entered)"></div>{% endfor %}
+      <div class="col-12"><button class="btn btn-ghost w-100 mt-1">Save opening balances</button></div></div></div></form>
+    <form method="post" action="{{ url_for('accounts.settings') }}" class="card-x">{{ csrf() }}<div class="bd"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="upi_to_bank" id="u2b" {{ 'checked' if upi_to_bank }} onchange="this.form.submit()"><label class="form-check-label" for="u2b">UPI collections settle straight into the Bank account</label></div><div class="form-text small">Off: UPI has its own account; move it to Bank with a transfer when it settles.</div></div></form>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

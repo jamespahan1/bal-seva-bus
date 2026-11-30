@@ -1,0 +1,4 @@
+<div class="d-flex flex-wrap gap-1 mb-3">
+  <a class="btn btn-sm {{ 'btn-brand' if request.endpoint == 'accounts.index' else 'btn-ghost' }}" href="{{ url_for('accounts.index') }}"><i class="bi bi-bank"></i> Balances</a>
+  {% for key, label in reports.items() %}<a class="btn btn-sm {{ 'btn-brand' if name == key else 'btn-ghost' }}" href="{{ url_for('accounts.report', name=key) }}">{{ label }}</a>{% endfor %}
+</div>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ reports[name] }}{% endblock %}
+{% block content %}
+{% include "accounts/_nav.html" %}
+{% set qs = request.query_string.decode() %}
+<div class="card-x mb-3"><div class="hd flex-wrap"><form class="d-flex flex-wrap gap-2 align-items-end">
+  <div><label class="form-label">Session</label><select class="form-select form-select-sm" name="session">{% for s in sessions %}<option value="{{ s.id }}" {{ 'selected' if s.id == sess.id }}>{{ s.label }}</option>{% endfor %}</select></div>
+  {% if name not in ('monthly', 'yearly') %}<div><label class="form-label">From</label><input class="form-control form-control-sm" type="date" name="from" value="{{ start.isoformat() }}"></div><div><label class="form-label">To</label><input class="form-control form-control-sm" type="date" name="to" value="{{ end.isoformat() }}"></div>{% endif %}
+  {% if name == 'expenses' %}<div><label class="form-label">Bus</label><select class="form-select form-select-sm" name="bus"><option value="">All</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if request.args.get('bus') == b.id|string }}>{{ b.name }}</option>{% endfor %}</select></div>
+  <div><label class="form-label">Category</label><select class="form-select form-select-sm" name="category"><option value="">All</option>{% for c in cats %}<option value="{{ c.id }}" {{ 'selected' if request.args.get('category') == c.id|string }}>{{ c.name }}</option>{% endfor %}</select></div>{% endif %}
+  <button class="btn btn-ghost btn-sm">Show</button></form>
+  {% if can('reports.export') %}<div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('accounts.report_export', name=name, fmt='xlsx') }}?{{ qs }}"><i class="bi bi-file-earmark-excel"></i> Excel</a><a class="btn btn-ghost btn-sm" href="{{ url_for('accounts.report_export', name=name, fmt='pdf') }}?{{ qs }}"><i class="bi bi-file-earmark-pdf"></i> PDF</a></div>{% endif %}</div></div>
+{% if name not in ('yearly', 'monthly') %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card-x stat"><div class="label">Income received</div><div class="value">{{ summary.income|inr }}</div></div></div>
+  <div class="col-md-4"><div class="card-x stat accent-amber"><div class="label">Expenses</div><div class="value">{{ summary.expenses|inr }}</div></div></div>
+  <div class="col-md-4"><div class="card-x stat {{ 'accent-red' if summary.net < 0 else 'accent-cyan' }}"><div class="label">Net operating surplus / (deficit)</div><div class="value">{{ summary.net|inr }}</div><div class="sub">outstanding fees are receivables, not income</div></div></div>
+</div>{% endif %}
+<div class="card-x"><div class="hd"><h2>{{ t.title }}</h2><span class="small text-muted">{{ t.rows|length }} rows</span></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr>{% for c in t.columns %}<th class="{{ 'num' if loop.index0 in t.numeric }}">{{ c }}</th>{% endfor %}</tr></thead><tbody>
+  {% for r in t.rows %}<tr>{% for v in r %}<td class="{{ 'num' if loop.index0 in t.numeric }}{{ ' text-danger' if loop.index0 in t.numeric and v is number and v < 0 }}">{% if loop.index0 in t.numeric and v is not none and v != '' %}{{ v|inr }}{% elif v is not none and v.__class__.__name__ == 'date' %}{{ v|d }}{% else %}{{ v if v is not none else '' }}{% endif %}</td>{% endfor %}</tr>
+  {% else %}<tr><td colspan="{{ t.columns|length }}"><div class="empty">Nothing in this period</div></td></tr>{% endfor %}
+  </tbody>{% if t.totals %}<tfoot><tr>{% for v in t.totals %}<td class="{{ 'num' if loop.index0 in t.numeric }}">{% if loop.index0 in t.numeric and v is not none and v != '' %}{{ v|inr }}{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr></tfoot>{% endif %}</table></div>
+  {% for n in t.notes %}<div class="bd py-2 small text-muted border-top" style="border-color:var(--line)!important">{{ n }}</div>{% endfor %}</div>
+{% endblock %}

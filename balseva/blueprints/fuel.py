@@ -1,0 +1,114 @@
+"""Admin: fuel approvals and the mileage report."""
+from datetime import date
+
+from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, send_file, url_for
+from flask_login import current_user
+from sqlalchemy import select
+
+from ..extensions import db
+from ..models import Bus, FuelEntry
+from ..money import ZERO
+from ..permissions import require
+from ..services import fuel, ledger
+from ..services.accounts import Table, table_pdf, table_xlsx
+from ..services.fees import current_session, today
+
+bp = Blueprint("fuel", __name__, url_prefix="/fuel")
+
+
+@bp.route("/")
+@require("fuel.view")
+def index():
+    status = request.args.get("status", "pending")
+    q = select(FuelEntry).where(FuelEntry.status != "draft").order_by(FuelEntry.created_at.desc())
+    if status in ("pending", "approved", "rejected"):
+        q = q.where(FuelEntry.status == status)
+    rows = db.session.scalars(q.limit(300)).all()
+    warns = {e.id: fuel.warnings(e) for e in rows if e.status == "pending"}
+    return render_template("fuel/index.html", rows=rows, status=status, warns=warns)
+
+
+@bp.route("/<int:entry_id>", methods=["GET", "POST"])
+@require("fuel.view")
+def detail(entry_id):
+    e = db.session.get(FuelEntry, entry_id) or abort(404)
+    if e.status == "draft":
+        abort(404)
+    if request.method == "POST":
+        from ..permissions import can
+        if not can(current_user, "fuel.approve"):
+            abort(403)
+        try:
+            if request.form.get("action") == "reject":
+                fuel.reject(e, current_user, request.form.get("reason", ""))
+                flash(f"Fuel entry #{e.id} rejected.", "info")
+            else:
+                code = request.form.get("paid_from", "cash")
+                if code not in ledger.ASSET_CODES:
+                    raise fuel.FuelError("Choose the account it was paid from")
+                fuel.approve(e, current_user, request.form, ledger.account(code))
+                flash(f"Fuel entry #{e.id} approved and posted as an expense.", "success")
+            db.session.commit()
+            return redirect(url_for("fuel.index"))
+        except fuel.FuelError as exc:
+            db.session.rollback()
+            e = db.session.get(FuelEntry, entry_id)
+            flash(str(exc), "danger")
+    return render_template("fuel/detail.html", e=e, ocr=fuel.ocr_fields(e), warn=fuel.warnings(e),
+                           fuel_types=fuel.FUEL_TYPES, accounts=ledger.asset_accounts())
+
+
+def _period():
+    sess = current_session()
+    s0, s1 = ledger.session_range(sess)
+    try:
+        start = date.fromisoformat(request.args["from"]) if request.args.get("from") else s0
+        end = date.fromisoformat(request.args["to"]) if request.args.get("to") else min(s1, today())
+    except ValueError:
+        start, end = s0, min(s1, today())
+    return start, end
+
+
+def _mileage(start, end):
+    bus_id = request.args.get("bus", type=int)
+    buses = db.session.scalars(select(Bus).where(Bus.active.is_(True)).order_by(Bus.name)).all()
+    chosen = [b for b in buses if not bus_id or b.id == bus_id]
+    return buses, bus_id, [fuel.bus_mileage(b, start, end) for b in chosen]
+
+
+@bp.route("/mileage")
+@require("fuel.view")
+def mileage():
+    start, end = _period()
+    buses, bus_id, reports = _mileage(start, end)
+    return render_template("fuel/mileage.html", buses=buses, bus_id=bus_id, reports=reports, start=start, end=end)
+
+
+@bp.route("/mileage.<fmt>")
+@require("reports.export")
+def mileage_export(fmt):
+    start, end = _period()
+    _, _, reports = _mileage(start, end)
+    t = Table(f"Fuel and mileage {start:%d %b %Y} - {end:%d %b %Y}",
+              ["Bus", "Date", "Odometer km", "Distance km", "Litres", "Amount", "Full tank",
+               "Full-to-full km", "Full-to-full litres", "km/litre", "Cost per km", "Note"], numeric={5, 10})
+    for r in reports:
+        for row in r.rows:
+            e = row.entry
+            t.rows.append([r.bus.name, e.fill_date, e.odometer_km, row.distance, e.litres, e.amount or ZERO,
+                           {True: "Yes", False: "No", None: "Unknown"}[e.full_tank], row.segment_km,
+                           row.segment_litres, row.mileage, row.cost_per_km, row.note])
+    t.rows.append([])
+    t.rows.append(["Monthly", "Month", "Fills", "Distance km", "Litres", "Spend", "", "", "", "km/litre", "Cost per km", ""])
+    for r in reports:
+        for m in r.months:
+            t.rows.append([r.bus.name, m.month.strftime("%b %Y"), m.fills, m.km, m.litres, m.spend, "", "", "",
+                           m.kmpl, m.cost_per_km, ""])
+    t.notes.append("Mileage is full tank to full tank: all litres filled after the previous full tank up to this one, "
+                   "divided into the km between the two full-tank readings.")
+    if fmt == "xlsx":
+        return send_file(table_xlsx(t), as_attachment=True, download_name="fuel-mileage.xlsx")
+    if fmt == "pdf":
+        return send_file(table_pdf(t, current_app.config["SCHOOL_NAME"]), as_attachment=True,
+                         download_name="fuel-mileage.pdf", mimetype="application/pdf")
+    abort(404)

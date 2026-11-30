@@ -10,7 +10,7 @@ from .conftest import PASSWORD, login, make_user
 def _all_staff_get_urls(app, ids):
     urls = []
     for rule in app.url_map.iter_rules():
-        if "GET" not in rule.methods or rule.endpoint.startswith(("static", "auth.", "driver.")) \
+        if "GET" not in rule.methods or rule.endpoint.startswith(("static", "auth.", "driver.", "driver_ops.")) \
                 or rule.endpoint in ("index", "health"):
             continue
         values = {}

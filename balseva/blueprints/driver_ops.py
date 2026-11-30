@@ -1,0 +1,117 @@
+"""Driver portal: fuel fills (bill + odometer photo, OCR, review) and maintenance bills.
+Everything is scoped to the driver's buses and to entries the driver submitted."""
+from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask_login import current_user
+from sqlalchemy import select
+
+from ..extensions import db
+from ..models import Bus, Expense, FuelEntry, StoredFile
+from ..permissions import require
+from ..services import expenses as exp
+from ..services import fuel
+from ..services.scope import driver_bus_ids
+from ..services.uploads import UploadError, store_upload
+from .files import send_stored
+
+bp = Blueprint("driver_ops", __name__, url_prefix="/driver")
+
+
+def _my_buses():
+    return db.session.scalars(select(Bus).where(Bus.id.in_(driver_bus_ids(current_user) or [-1]))
+                              .order_by(Bus.name)).all()
+
+
+def _bus_from_form():
+    buses = _my_buses()
+    bid = request.form.get("bus_id", type=int) or (buses[0].id if len(buses) == 1 else None)
+    bus = next((b for b in buses if b.id == bid), None)
+    if bus is None:
+        abort(403)
+    return bus
+
+
+def _own_fuel(entry_id) -> FuelEntry:
+    e = db.session.get(FuelEntry, entry_id) or abort(404)
+    if e.submitted_by_id != current_user.id or e.bus_id not in driver_bus_ids(current_user):
+        abort(403)
+    return e
+
+
+@bp.route("/fuel")
+@require("driver.portal")
+def fuel_list():
+    rows = db.session.scalars(select(FuelEntry).where(FuelEntry.submitted_by_id == current_user.id)
+                              .order_by(FuelEntry.created_at.desc()).limit(100)).all()
+    return render_template("driver/fuel_list.html", rows=rows)
+
+
+@bp.route("/fuel/new", methods=["GET", "POST"])
+@require("driver.portal")
+def fuel_new():
+    buses = _my_buses()
+    if request.method == "POST":
+        bus = _bus_from_form()
+        try:
+            entry = fuel.start_submission(current_user, bus, request.files.get("bill_photo"),
+                                          request.files.get("odometer_photo"))
+            db.session.commit()
+            return redirect(url_for("driver_ops.fuel_review", entry_id=entry.id))
+        except (fuel.FuelError, UploadError) as exc:
+            db.session.rollback()
+            flash(str(exc), "danger")
+    return render_template("driver/fuel_new.html", buses=buses)
+
+
+@bp.route("/fuel/<int:entry_id>", methods=["GET", "POST"])
+@require("driver.portal")
+def fuel_review(entry_id):
+    entry = _own_fuel(entry_id)
+    if request.method == "POST":
+        try:
+            fuel.submit(entry, current_user, request.form)
+            db.session.commit()
+            flash("Fuel entry sent for office approval.", "success")
+            return redirect(url_for("driver_ops.fuel_list"))
+        except fuel.FuelError as exc:
+            db.session.rollback()
+            entry = _own_fuel(entry_id)
+            flash(str(exc), "danger")
+    return render_template("driver/fuel_review.html", e=entry, ocr=fuel.ocr_fields(entry), fuel_types=fuel.FUEL_TYPES,
+                           warn=fuel.warnings(entry) if entry.fill_date else {})
+
+
+@bp.route("/expenses")
+@require("driver.portal")
+def expense_list():
+    rows = db.session.scalars(select(Expense).where(Expense.submitted_by_id == current_user.id,
+                                                    Expense.source == "driver")
+                              .order_by(Expense.created_at.desc()).limit(100)).all()
+    return render_template("driver/expense_list.html", rows=rows)
+
+
+@bp.route("/expenses/new", methods=["GET", "POST"])
+@require("driver.portal")
+def expense_new():
+    cats = [c for c in exp.categories() if not c.is_fuel]
+    if request.method == "POST":
+        bus = _bus_from_form()
+        try:
+            upload = request.files.get("bill_photo")
+            sf = store_upload(upload, "expense_bill", allow_pdf=True, user=current_user) if upload and upload.filename else None
+            exp.submit_by_driver(current_user, bus, request.form, sf)
+            db.session.commit()
+            flash("Bill sent for office approval.", "success")
+            return redirect(url_for("driver_ops.expense_list"))
+        except (exp.ExpenseError, UploadError) as exc:
+            db.session.rollback()
+            flash(str(exc), "danger")
+    return render_template("driver/expense_new.html", buses=_my_buses(), cats=cats, form=request.form)
+
+
+@bp.route("/files/<int:file_id>")
+@require("driver.portal")
+def file(file_id):
+    sf = db.session.get(StoredFile, file_id) or abort(404)
+    if sf.uploaded_by_id != current_user.id:
+        abort(403)
+    return send_stored(sf)

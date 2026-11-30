@@ -8,12 +8,14 @@ from flask import abort
 from flask_login import current_user, login_required
 
 _STAFF_READ = {"masters.view", "students.view", "fees.view", "payments.view", "reports.view",
-               "reports.export", "dashboard.view", "audit.view"}
+               "reports.export", "dashboard.view", "audit.view", "accounts.view", "expenses.view", "fuel.view",
+               "files.view"}
 
 PERMISSIONS = {
     "superadmin": {"*"},
     "admin": _STAFF_READ | {"masters.edit", "students.edit", "fees.edit", "payments.collect",
-                            "payments.reverse", "approvals.manage", "bulk.edit", "sessions.manage"},
+                            "payments.reverse", "approvals.manage", "bulk.edit", "sessions.manage",
+                            "fuel.approve", "expenses.manage", "accounts.edit"},
     # Read-mostly: sees everything, exports reports, may record counter collections.
     # Cannot edit masters/fees, approve driver submissions or reverse payments.
     "accountant": _STAFF_READ | {"payments.collect"},

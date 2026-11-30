@@ -82,7 +82,7 @@ def create_app(overrides: dict | None = None) -> Flask:
         if current_user.role is None:
             abort(403)
         # Drivers are confined to the driver portal, whatever URL they try.
-        if current_user.role == "driver" and not endpoint.startswith("driver."):
+        if current_user.role == "driver" and endpoint.split(".")[0] not in ("driver", "driver_ops"):
             if endpoint in ("dashboard.index", "index"):
                 return redirect(url_for("driver.home"))
             abort(403)

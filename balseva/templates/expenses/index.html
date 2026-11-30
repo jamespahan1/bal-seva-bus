@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}Expenses{% endblock %}
+{% block content %}
+<div class="card-x">
+  <div class="hd flex-wrap"><form class="d-flex flex-wrap gap-2">
+    <select class="form-select form-select-sm" style="width:140px" name="status"><option value="">Any status</option>{% for s in ['pending','approved','rejected','reversed'] %}<option value="{{ s }}" {{ 'selected' if status == s }}>{{ s|capitalize }}</option>{% endfor %}</select>
+    <select class="form-select form-select-sm" style="width:150px" name="bus"><option value="">All buses</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if args.get('bus') == b.id|string }}>{{ b.name }}</option>{% endfor %}</select>
+    <select class="form-select form-select-sm" style="width:180px" name="category"><option value="">All categories</option>{% for c in cats %}<option value="{{ c.id }}" {{ 'selected' if args.get('category') == c.id|string }}>{{ c.name }}</option>{% endfor %}</select>
+    <button class="btn btn-ghost btn-sm">Filter</button></form>
+    <div class="d-flex gap-2 align-items-center">{% if pending %}<a class="chip" href="?status=pending"><i class="bi bi-hourglass"></i> {{ pending }} pending</a>{% endif %}<span class="chip">Approved {{ total|inr }}</span>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('expenses.categories') }}">Categories</a>
+      {% if can('expenses.manage') %}<a class="btn btn-brand btn-sm" href="{{ url_for('expenses.new') }}"><i class="bi bi-plus-lg"></i> Add expense</a>{% endif %}</div></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>#</th><th>Date</th><th>Category</th><th>Bus</th><th>Vendor / details</th><th>Paid from</th><th>Source</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for e in rows %}<tr class="{{ 'text-muted' if e.status in ('reversed', 'rejected') }}"><td>{{ e.id }}</td><td>{{ e.expense_date|d }}</td><td>{{ e.category.name }}</td><td>{{ e.bus.name if e.bus else 'General' }}</td><td class="small">{{ e.vendor or '' }}{% if e.description %}<div class="text-muted">{{ e.description }}</div>{% endif %}</td><td>{{ e.paid_from.name if e.paid_from else '-' }}</td><td>{{ e.source }}</td><td class="num">{{ e.amount|inr }}</td><td>{{ badge(e.status) }}</td><td><a class="btn btn-sm {{ 'btn-brand' if e.status == 'pending' else 'btn-ghost' }}" href="{{ url_for('expenses.detail', expense_id=e.id) }}">{{ 'Review' if e.status == 'pending' else 'Open' }}</a></td></tr>
+  {% else %}<tr><td colspan="10"><div class="empty"><i class="bi bi-wallet"></i>No expenses</div></td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

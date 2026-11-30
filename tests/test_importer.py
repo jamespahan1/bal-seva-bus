@@ -155,7 +155,7 @@ def test_import_and_verify(app, db, export):
     ghost = db.session.scalar(db.select(Student).where(Student.legacy_id.like("orphan-%")))
     assert ghost.status == "left" and not ghost.enrolments
     # Diesel is reported but not imported in this milestone.
-    assert "[SKIP] DIESEL" in text
+    assert "[OK] DIESEL -: expected 1, got 1" in text and "[OK] diesel amount" in text
     assert "3 owing" not in text and "1 owing Rs 2,700" in text
 
 

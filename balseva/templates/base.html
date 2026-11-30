@@ -26,7 +26,12 @@
       <a class="side-link {{ 'active' if ep=='driver.home' }}" href="{{ url_for('driver.home') }}"><i class="bi bi-house"></i><span>Home</span></a>
       <a class="side-link {{ 'active' if ep=='driver.students' }}" href="{{ url_for('driver.students') }}"><i class="bi bi-people"></i><span>Students</span></a>
       <a class="side-link {{ 'active' if ep=='driver.collect' }}" href="{{ url_for('driver.collect') }}"><i class="bi bi-cash-coin"></i><span>Record collection</span></a>
-      <a class="side-link {{ 'active' if ep=='driver.submissions' }}" href="{{ url_for('driver.submissions') }}"><i class="bi bi-hourglass-split"></i><span>My submissions</span></a>
+      <a class="side-link {{ 'active' if ep=='driver.submissions' }}" href="{{ url_for('driver.submissions') }}"><i class="bi bi-hourglass-split"></i><span>My fee submissions</span></a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Bus running</div>
+      <a class="side-link {{ 'active' if ep.startswith('driver_ops.fuel') }}" href="{{ url_for('driver_ops.fuel_list') }}"><i class="bi bi-fuel-pump"></i><span>Fuel fills</span></a>
+      <a class="side-link {{ 'active' if ep.startswith('driver_ops.expense') }}" href="{{ url_for('driver_ops.expense_list') }}"><i class="bi bi-wrench-adjustable"></i><span>Maintenance bills</span></a>
     </div>
     {% else %}
     <div class="nav-group">
@@ -39,6 +44,13 @@
       <a class="side-link {{ 'active' if ep.startswith('approvals.') }}" href="{{ url_for('approvals.index') }}"><i class="bi bi-patch-check"></i><span>Approvals</span>{% if pending_count %}<span class="count">{{ pending_count }}</span>{% endif %}</a>
       <a class="side-link {{ 'active' if ep in ('payments.index','payments.view') }}" href="{{ url_for('payments.index') }}"><i class="bi bi-receipt"></i><span>Payments</span></a>
       <a class="side-link {{ 'active' if ep.startswith('reports.') }}" href="{{ url_for('reports.collection') }}"><i class="bi bi-bar-chart-line"></i><span>Collection statement</span></a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Fleet costs &amp; accounts</div>
+      <a class="side-link {{ 'active' if ep in ('fuel.index', 'fuel.detail') }}" href="{{ url_for('fuel.index') }}"><i class="bi bi-fuel-pump"></i><span>Fuel</span>{% if fuel_pending %}<span class="count">{{ fuel_pending }}</span>{% endif %}</a>
+      <a class="side-link {{ 'active' if ep=='fuel.mileage' }}" href="{{ url_for('fuel.mileage') }}"><i class="bi bi-speedometer"></i><span>Mileage</span></a>
+      <a class="side-link {{ 'active' if ep.startswith('expenses.') }}" href="{{ url_for('expenses.index') }}"><i class="bi bi-wallet2"></i><span>Expenses</span>{% if expense_pending %}<span class="count">{{ expense_pending }}</span>{% endif %}</a>
+      <a class="side-link {{ 'active' if ep.startswith('accounts.') }}" href="{{ url_for('accounts.index') }}"><i class="bi bi-bank"></i><span>Accounts &amp; reports</span></a>
     </div>
     <div class="nav-group">
       <div class="nav-group-title">Students</div>
@@ -93,7 +105,8 @@
   <a class="{{ 'active' if ep=='driver.home' }}" href="{{ url_for('driver.home') }}"><i class="bi bi-house"></i>Home</a>
   <a class="{{ 'active' if ep=='driver.students' }}" href="{{ url_for('driver.students') }}"><i class="bi bi-people"></i>Students</a>
   <a class="{{ 'active' if ep=='driver.collect' }}" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i>Collect</a>
-  <a class="{{ 'active' if ep=='driver.submissions' }}" href="{{ url_for('driver.submissions') }}"><i class="bi bi-hourglass-split"></i>Status</a>
+  <a class="{{ 'active' if ep.startswith('driver_ops.fuel') }}" href="{{ url_for('driver_ops.fuel_list') }}"><i class="bi bi-fuel-pump"></i>Fuel</a>
+  <a class="{{ 'active' if ep.startswith('driver_ops.expense') }}" href="{{ url_for('driver_ops.expense_list') }}"><i class="bi bi-wrench"></i>Bills</a>
 </nav>
 {% endif %}
 <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>

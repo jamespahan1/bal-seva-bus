@@ -11,19 +11,21 @@
   {% set cards = [
     ("This month's collections", s.month_total|inr, s.month|month, 'bi-wallet2', ''),
     ('Outstanding (as of today)', s.outstanding|inr, 'upcoming ' ~ (s.upcoming|inr) ~ ' not yet due', 'bi-exclamation-diamond', 'accent-red'),
-    ('Pending approvals', s.pending, 'driver submissions', 'bi-patch-check', 'accent-amber'),
+    ('Expenses this month', s.month_expenses|inr, 'fuel ' ~ (s.fuel_spend|inr), 'bi-wallet', 'accent-amber'),
+    ('Net surplus this month', s.month_net|inr, 'session ' ~ (s.session_net|inr) ~ ' (receipts − expenses)', 'bi-graph-up-arrow', 'accent-red' if s.month_net < 0 else 'accent-cyan'),
+    ('Pending approvals', s.pending, s.fee_pending ~ ' fees · ' ~ s.fuel_pending ~ ' fuel · ' ~ s.expense_pending ~ ' bills', 'bi-patch-check', 'accent-amber'),
     ('Active students', s.students, (s.no_phone ~ ' without parent phone'), 'bi-people', 'accent-cyan'),
     ('Buses', s.buses, (s.drivers ~ ' active drivers'), 'bi-bus-front', 'accent-violet'),
     ('Advance credit', s.credit|inr, ('held ' ~ (s.held_credit|inr)) if s.held_credit else 'auto-applies to next charges', 'bi-piggy-bank', ''),
   ] %}
   {% for label, value, sub, icon, accent in cards %}
-  <div class="col-6 col-lg-4 col-xxl-2 fade-in" style="animation-delay: {{ loop.index0 * 40 }}ms">
+  <div class="col-6 col-lg-4 col-xxl-3 fade-in" style="animation-delay: {{ loop.index0 * 40 }}ms">
     <div class="card-x stat {{ accent }}"><div class="ico"><i class="bi {{ icon }}"></i></div><div class="label">{{ label }}</div><div class="value">{{ value }}</div><div class="sub">{{ sub }}</div></div>
   </div>
   {% endfor %}
 </div>
 <div class="row g-3 mb-3">
-  <div class="col-lg-8"><div class="card-x h-100"><div class="hd"><h2>Collections by month · {{ s.session.label if s.session }}</h2></div><div class="bd" style="height:280px"><canvas id="trendChart"></canvas></div></div></div>
+  <div class="col-lg-8"><div class="card-x h-100"><div class="hd"><h2>Collections vs expenses · {{ s.session.label if s.session }}</h2></div><div class="bd" style="height:280px"><canvas id="trendChart"></canvas></div></div></div>
   <div class="col-lg-4"><div class="card-x h-100"><div class="hd"><h2>This month by mode</h2></div><div class="bd" style="height:280px">{% if s.modes %}<canvas id="modeChart"></canvas>{% else %}<div class="empty"><i class="bi bi-pie-chart"></i>No collections yet this month</div>{% endif %}</div></div></div>
 </div>
 <div class="row g-3">
@@ -35,6 +37,8 @@
     </tbody></table></div></div></div>
   <div class="col-lg-5 d-flex flex-column gap-3">
     <div class="card-x"><div class="hd"><h2>Outstanding by bus</h2></div><div class="bd" style="height:{{ 70 + 34 * (s.by_bus|length) }}px"><canvas id="busChart"></canvas></div></div>
+    <div class="card-x"><div class="hd"><h2>Recent fuel submissions</h2><a class="small" href="{{ url_for('fuel.index') }}">Fuel →</a></div>
+      <div class="bd p-0">{% for f in s.recent_fuel %}<a class="d-flex justify-content-between px-3 py-2 border-bottom text-reset" style="border-color:var(--line)!important" href="{{ url_for('fuel.detail', entry_id=f.id) }}"><span>{{ f.bus.name }} · {{ f.fill_date|d }}<span class="small text-muted"> · {{ f.litres or '-' }} L{% if f.full_tank %} · full{% endif %}</span></span><span>{{ f.amount|inr if f.amount else '' }} <span class="badge-x b-{{ f.status }}">{{ f.status|capitalize }}</span></span></a>{% else %}<div class="empty py-3">No fuel submissions yet</div>{% endfor %}</div></div>
     <div class="card-x"><div class="hd"><h2>Documents expiring (30 days)</h2></div>
       <div class="bd p-0">{% for bus, what, d, expired in s.expiring %}<div class="d-flex justify-content-between px-3 py-2 border-bottom" style="border-color:var(--line)!important"><span>{{ bus }} · {{ what }}</span><span class="badge-x {{ 'b-expired' if expired else 'b-pending' }}">{{ 'Expired ' if expired else '' }}{{ d|d }}</span></div>{% else %}<div class="empty py-3">Nothing expiring soon</div>{% endfor %}</div></div>
   </div>
@@ -47,8 +51,11 @@ const css = getComputedStyle(document.documentElement);
 Chart.defaults.color = '#8a99b2'; Chart.defaults.borderColor = 'rgba(38,52,77,.6)'; Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
 const inr = v => 'Rs ' + Number(v).toLocaleString('en-IN');
 const trend = {{ s.trend|tojson }};
-new Chart(document.getElementById('trendChart'), {type: 'bar', data: {labels: trend.map(t => t[0]), datasets: [{label: 'Collected', data: trend.map(t => t[1]), borderRadius: 8, backgroundColor: ctx => { const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, 'rgba(25,195,125,.95)'); g.addColorStop(1, 'rgba(25,195,125,.25)'); return g; }, hoverBackgroundColor: '#38d6f5'}]},
-  options: {maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => inr(c.parsed.y)}}}, scales: {y: {ticks: {callback: inr}}, x: {grid: {display: false}}}}});
+const exps = {{ s.expense_trend|tojson }};
+new Chart(document.getElementById('trendChart'), {type: 'bar', data: {labels: trend.map(t => t[0]), datasets: [
+    {label: 'Fees received', data: trend.map(t => t[1]), borderRadius: 8, backgroundColor: ctx => { const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, 'rgba(25,195,125,.95)'); g.addColorStop(1, 'rgba(25,195,125,.25)'); return g; }, hoverBackgroundColor: '#38d6f5'},
+    {label: 'Expenses', data: exps, borderRadius: 8, backgroundColor: 'rgba(245,181,68,.75)'}]},
+  options: {maintainAspectRatio: false, plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {label: c => c.dataset.label + ': ' + inr(c.parsed.y)}}}, scales: {y: {ticks: {callback: inr}}, x: {grid: {display: false}}}}});
 {% if s.modes %}
 const modes = {{ s.modes|dictsort|map('list')|list|tojson }};
 new Chart(document.getElementById('modeChart'), {type: 'doughnut', data: {labels: modes.map(m => ({cash:'Cash',upi:'UPI',bank_transfer:'Bank transfer',cheque:'Cheque',other:'Other'})[m[0]] || m[0]), datasets: [{data: modes.map(m => Number(m[1])), backgroundColor: ['#19c37d','#38d6f5','#8b7cf6','#f5b544','#f06272'], borderWidth: 0, hoverOffset: 6}]},

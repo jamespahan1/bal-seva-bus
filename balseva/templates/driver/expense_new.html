@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Repair / maintenance bill{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card-x" style="max-width:560px" data-once>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="hd"><h2><i class="bi bi-wrench-adjustable text-success"></i> Maintenance bill</h2></div>
+  <div class="bd d-grid gap-3">
+    {% if buses|length > 1 %}<div><label class="form-label">Bus</label><select class="form-select" name="bus_id">{% for b in buses %}<option value="{{ b.id }}">{{ b.label }}</option>{% endfor %}</select></div>{% elif buses %}<input type="hidden" name="bus_id" value="{{ buses[0].id }}">{% endif %}
+    <label class="photo-drop" for="bill_photo"><i class="bi bi-camera"></i><span><strong>Photo of the bill</strong><br><small class="text-muted">Tap to open the camera (PDF also accepted)</small></span>
+      <input id="bill_photo" type="file" name="bill_photo" accept="image/*,application/pdf" capture="environment"></label>
+    <div><label class="form-label">What was it for?</label><select class="form-select" name="category_id" required><option value="">Choose…</option>{% for c in cats %}<option value="{{ c.id }}" {{ 'selected' if form.get('category_id') == c.id|string }}>{{ c.name }}</option>{% endfor %}</select></div>
+    <div class="row g-2"><div class="col-6"><label class="form-label">Amount Rs</label><input class="form-control big-input" name="amount" type="number" step="0.01" min="1" inputmode="decimal" value="{{ form.get('amount', '') }}" required></div>
+      <div class="col-6"><label class="form-label">Date</label><input class="form-control" type="date" name="expense_date" value="{{ form.get('expense_date', today.isoformat()) }}" max="{{ today.isoformat() }}" required></div></div>
+    <div><label class="form-label">Garage / shop</label><input class="form-control" name="vendor" value="{{ form.get('vendor', '') }}"></div>
+    <div><label class="form-label">Details</label><textarea class="form-control" name="description" rows="2">{{ form.get('description', '') }}</textarea></div>
+    <button class="btn btn-brand py-3 fs-6"><i class="bi bi-send"></i> Send for approval</button>
+  </div>
+</form>
+{% endblock %}

@@ -8,7 +8,9 @@
   <div class="col-6"><div class="card-x stat"><div class="label">Students</div><div class="value">{{ students|length }}</div></div></div>
   <div class="col-6"><div class="card-x stat accent-red"><div class="label">Pending fees</div><div class="value" style="font-size:1.25rem">{{ pending_total|inr }}</div><div class="sub">{{ dues_count }} students</div></div></div>
 </div>
-<a class="btn btn-brand w-100 py-3 mb-3 fs-6" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i> Record a fee collection</a>
+<a class="btn btn-brand w-100 py-3 mb-2 fs-6" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i> Record a fee collection</a>
+<div class="row g-2 mb-3"><div class="col-6"><a class="btn btn-ghost w-100 py-3" href="{{ url_for('driver_ops.fuel_new') }}"><i class="bi bi-fuel-pump"></i> Fuel fill</a></div>
+  <div class="col-6"><a class="btn btn-ghost w-100 py-3" href="{{ url_for('driver_ops.expense_new') }}"><i class="bi bi-wrench-adjustable"></i> Repair bill</a></div></div>
 <div class="card-x mb-3"><div class="hd"><h3>Fees pending</h3><a class="small" href="{{ url_for('driver.students', due=1) }}">All →</a></div>
   {% for s in students if balances[s.id].net_due > 0 %}{% if loop.index <= 6 %}
   <div class="student-card"><div class="avatar">{{ s.name[:1] }}</div><div class="flex-grow-1 min-w-0"><div class="fw-semibold text-truncate">{{ s.name }}</div><div class="small text-muted">{{ s.pickup_stop.name if s.pickup_stop else '' }}</div></div>
