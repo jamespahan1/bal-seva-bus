@@ -1,0 +1,11 @@
+{% for s in students %}{% set b = balances[s.id] %}
+<tr>
+  <td><a href="{{ url_for('students.detail', student_id=s.id) }}"><strong>{{ s.name }}</strong></a>{% if s.admission_no %}<div class="small text-muted">{{ s.admission_no }}</div>{% endif %}</td>
+  <td>{{ s.class_division }}</td>
+  <td>{{ s.bus.name if s.bus else '-' }}<div class="small text-muted">{{ s.route.name if s.route else '' }}</div></td>
+  <td>{% if s.parent_phone %}<a href="tel:{{ s.parent_phone }}">{{ s.parent_phone }}</a>{% else %}<span class="badge-x b-pending">no phone</span>{% endif %}</td>
+  <td class="num {{ 'text-danger' if b.net_due > 0 }}">{{ b.net_due|inr }}</td>
+  <td class="num text-muted">{{ b.upcoming|inr }}</td>
+  <td><span class="badge-x b-{{ s.status }}">{{ s.status|capitalize }}</span>{% if b.credit > 0 %} <span class="badge-x b-upcoming">credit {{ b.credit|inr }}</span>{% endif %}{% if b.held_credit > 0 %} <span class="badge-x b-pending">held {{ b.held_credit|inr }}</span>{% endif %}</td>
+</tr>
+{% else %}<tr><td colspan="7"><div class="empty"><i class="bi bi-people"></i>No students match</div></td></tr>{% endfor %}

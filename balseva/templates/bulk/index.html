@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Bulk details entry{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-lg-8"><div class="card-x h-100"><div class="bd d-flex flex-wrap gap-3 align-items-center">
+    <form class="d-flex gap-2 align-items-end">
+      <div><label class="form-label">Bus</label><select class="form-select form-select-sm" name="bus" onchange="this.form.submit()"><option value="">All buses</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if b.id == bus_id }}>{{ b.label }}</option>{% endfor %}</select></div>
+      <div class="form-check mb-1"><input class="form-check-input" type="checkbox" name="missing" value="1" id="mi" {{ 'checked' if missing }} onchange="this.form.submit()"><label class="form-check-label small" for="mi">Only missing phone/class</label></div>
+    </form>
+    <div class="ms-auto text-end"><div class="small-caps">Parent phones</div><div class="fw-bold">{{ total - no_phone }} / {{ total }} entered</div></div>
+  </div></div></div>
+  <div class="col-lg-4"><div class="card-x h-100"><div class="bd">
+    <div class="small-caps mb-2">Excel round trip</div>
+    <a class="btn btn-ghost btn-sm mb-2" href="{{ url_for('bulk.export', bus=bus_id or '') }}"><i class="bi bi-download"></i> Download {{ 'this bus' if bus_id else 'all buses' }}</a>
+    <form method="post" action="{{ url_for('bulk.upload') }}" enctype="multipart/form-data" class="d-flex gap-2">{{ csrf() }}<input class="form-control form-control-sm" type="file" name="file" accept=".xlsx" required><button class="btn btn-brand btn-sm">Upload</button></form>
+    <div class="form-text small">All rows are validated first; nothing is saved if any row has an error.</div>
+  </div></div></div>
+</div>
+<div class="card-x"><div class="hd"><h2>{{ students|length }} students</h2><span class="small text-muted"><kbd>Tab</kbd> next field · <kbd>Enter</kbd>/<kbd>↓</kbd> next student · saves automatically</span></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>Student</th><th>Bus</th>{% for f, label in fields %}<th>{{ label }}</th>{% endfor %}<th style="width:28px"></th></tr></thead>
+  <tbody>{% for s in students %}{% include "bulk/_row.html" %}{% else %}<tr><td colspan="8"><div class="empty">No students</div></td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

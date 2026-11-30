@@ -1,0 +1,96 @@
+"""User management (superadmin) and audit log."""
+import json
+
+from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask_login import current_user
+from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
+
+from ..extensions import db
+from ..models import ROLES, AuditLog, Driver, User
+from ..permissions import require
+from ..security import hash_password, password_problem
+from ..services import audit
+
+bp = Blueprint("admin", __name__, url_prefix="/admin")
+
+
+@bp.route("/users")
+@require("users.manage")
+def users():
+    rows = db.session.scalars(select(User).order_by(User.role.is_(None).desc(), User.username)).all()
+    from ..models import utcnow
+    return render_template("admin/users.html", users=rows, now_utc=utcnow())
+
+
+@bp.route("/users/new", methods=["GET", "POST"])
+@bp.route("/users/<int:user_id>", methods=["GET", "POST"])
+@require("users.manage")
+def user_edit(user_id=None):
+    user = db.session.get(User, user_id) if user_id else None
+    if user_id and user is None:
+        abort(404)
+    drivers = db.session.scalars(select(Driver).where(Driver.active.is_(True)).order_by(Driver.name)).all()
+    if request.method == "POST":
+        f = request.form
+        role = f.get("role") or None
+        if role not in ROLES and role is not None:
+            abort(400)
+        driver_id = f.get("driver_id", type=int) if role == "driver" else None
+        if role == "driver" and not driver_id:
+            flash("Link a driver record to a driver login (it decides which bus they can see).", "danger")
+            return render_template("admin/user_form.html", user=user, drivers=drivers, roles=ROLES, form=f)
+        if user is not None and user.id == current_user.id and role != "superadmin":
+            flash("You cannot remove your own superadmin role.", "danger")
+            return redirect(url_for("admin.user_edit", user_id=user.id))
+        password = f.get("password", "")
+        if (user is None or password) and (problem := password_problem(password)):
+            flash(problem, "danger")
+            return render_template("admin/user_form.html", user=user, drivers=drivers, roles=ROLES, form=f)
+        before = audit.snapshot(user) if user else None
+        if user is None:
+            user = User(username=f.get("username", "").strip(), password_hash=hash_password(password),
+                        must_change_password=True)
+            db.session.add(user)
+        elif password:
+            user.password_hash = hash_password(password)
+            user.must_change_password = True
+            user.locked_until = None
+            user.failed_login_count = 0
+        user.name = f.get("name", "").strip() or user.username
+        user.phone = f.get("phone", "").strip() or None
+        user.role = role
+        user.driver_id = driver_id
+        user.active = bool(f.get("active")) if user.id != current_user.id else True
+        if not user.username:
+            flash("Username is required.", "danger")
+            db.session.rollback()
+            return render_template("admin/user_form.html", user=None, drivers=drivers, roles=ROLES, form=f)
+        try:
+            db.session.flush()
+            audit.record("update" if before else "create", user, f"User {user.username} saved", before=before)
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            flash("That username is taken.", "danger")
+            return render_template("admin/user_form.html", user=None, drivers=drivers, roles=ROLES, form=f)
+        flash("User saved." + (" They must change the password at next login." if password else ""), "success")
+        return redirect(url_for("admin.users"))
+    return render_template("admin/user_form.html", user=user, drivers=drivers, roles=ROLES, form={})
+
+
+@bp.route("/audit")
+@require("audit.view")
+def audit_log():
+    stmt = select(AuditLog).order_by(AuditLog.id.desc())
+    entity = request.args.get("entity")
+    action = request.args.get("action")
+    if entity:
+        stmt = stmt.where(AuditLog.entity_type == entity)
+    if action:
+        stmt = stmt.where(AuditLog.action == action)
+    page = max(1, request.args.get("page", 1, type=int))
+    rows = db.session.scalars(stmt.limit(100).offset((page - 1) * 100)).all()
+    entities = [e for (e,) in db.session.execute(select(AuditLog.entity_type).distinct().order_by(AuditLog.entity_type))]
+    return render_template("admin/audit.html", rows=rows, entities=entities, entity=entity, action=action, page=page,
+                           loads=lambda s: json.loads(s) if s else None)

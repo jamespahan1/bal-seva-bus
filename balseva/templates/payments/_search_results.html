@@ -1,0 +1,1 @@
+{% if results %}<div class="search-results">{% for s in results %}<a href="{{ url_for('payments.collect', student_id=s.id) }}"><span><strong>{{ s.name }}</strong> <span class="small text-muted">{{ s.class_division }}</span></span><span class="small text-muted">{{ s.bus.name if s.bus else '' }}{% if s.status == 'left' %} · left{% endif %}</span></a>{% endfor %}</div>{% endif %}

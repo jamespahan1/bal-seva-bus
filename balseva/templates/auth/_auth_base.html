@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Sign in{% endblock %} · Bal Seva</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head><body data-bs-theme="dark">
+<div class="auth-wrap"><div class="auth-card fade-in">
+  <div class="text-center mb-4">
+    <div class="brand-mark mx-auto mb-3" style="width:54px;height:54px;font-size:1.5rem"><i class="bi bi-bus-front-fill"></i></div>
+    <h1 class="h4 fw-bold mb-1">{{ school_name }}</h1>
+    <div class="text-muted small">School Bus Management &amp; Accounts</div>
+  </div>
+  <div class="card-x"><div class="glow-line"></div><div class="bd p-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}<div class="alert alert-{{ cat }} py-2 small">{{ msg }}</div>{% endfor %}{% endwith %}
+    {% block content %}{% endblock %}
+  </div></div>
+</div></div></body></html>

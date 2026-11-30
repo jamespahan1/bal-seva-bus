@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, csrf %}
+{% block title %}Receipt {{ payment.receipt_no }}{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card-x">
+    <div class="hd"><h2>{{ payment.receipt_no }} {{ badge(payment.status) }}</h2>
+      <div class="d-flex gap-2"><a class="btn btn-brand btn-sm" href="{{ url_for('payments.receipt', payment_id=payment.id) }}" target="_blank"><i class="bi bi-printer"></i> PDF receipt</a>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('payments.receipt', payment_id=payment.id, download=1) }}"><i class="bi bi-download"></i></a></div></div>
+    <div class="bd"><dl class="kv">
+      <dt>Student</dt><dd><a href="{{ url_for('students.detail', student_id=payment.student_id) }}">{{ payment.student.name }}</a> · {{ payment.student.class_division }}</dd>
+      <dt>Bus</dt><dd>{{ payment.student.bus.label if payment.student.bus else '-' }}</dd>
+      <dt>Date</dt><dd>{{ payment.paid_on|d }}</dd>
+      <dt>Amount</dt><dd class="fs-5 fw-bold">{{ payment.amount|inr }}</dd>
+      {% if payment.discount %}<dt>Discount</dt><dd>{{ payment.discount|inr }}</dd>{% endif %}
+      <dt>Mode</dt><dd>{{ payment.mode_label }}{% if payment.reference %} · {{ payment.reference }}{% endif %}</dd>
+      <dt>Fee months</dt><dd>{{ breakdown.months|join(', ') or '-' }}{% if breakdown.advance > 0 %} <span class="badge-x {{ 'b-pending' if payment.credit_hold else 'b-upcoming' }}">{{ 'held' if payment.credit_hold else 'advance' }} credit {{ breakdown.advance|inr }}</span>{% endif %}</dd>
+      <dt>Balance before</dt><dd>{{ payment.balance_before|inr if payment.balance_before is not none else '-' }}</dd>
+      <dt>Balance after</dt><dd>{{ payment.balance_after|inr if payment.balance_after is not none else '-' }}</dd>
+      <dt>Source</dt><dd>{{ payment.source }}{% if payment.submission %} · driver submission #{{ payment.submission.id }}{% endif %}</dd>
+      <dt>Collected by</dt><dd>{{ payment.collected_by_name or '-' }}</dd>
+      <dt>Recorded</dt><dd>{{ payment.created_at|dt }}{% if payment.created_by %} by {{ payment.created_by.name }}{% endif %}</dd>
+      {% if payment.notes %}<dt>Note</dt><dd>{{ payment.notes }}</dd>{% endif %}
+    </dl></div></div></div>
+  <div class="col-lg-5 d-flex flex-column gap-3">
+    {% if payment.reversal %}
+    <div class="card-x"><div class="hd"><h3 class="text-danger"><i class="bi bi-x-octagon"></i> Cancelled</h3></div><div class="bd"><dl class="kv">
+      <dt>When</dt><dd>{{ payment.reversal.reversed_at|dt }}</dd><dt>By</dt><dd>{{ payment.reversal.reversed_by.name if payment.reversal.reversed_by else (payment.reversal.reversed_by_name or '-') }}</dd><dt>Reason</dt><dd>{{ payment.reversal.reason }}</dd>
+      {% if payment.reversal.legacy %}<dt>Origin</dt><dd>Deleted in the old app</dd>{% endif %}</dl></div></div>
+    {% elif can('payments.reverse') %}
+    <form method="post" action="{{ url_for('payments.reverse', payment_id=payment.id) }}" class="card-x">{{ csrf() }}
+      <div class="hd"><h3>Cancel this receipt</h3></div>
+      <div class="bd"><p class="small text-muted">The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again.</p>
+      <label class="form-label">Reason</label><input class="form-control" name="reason" required minlength="4">
+      <button class="btn btn-danger-ghost mt-3" data-confirm="Cancel receipt {{ payment.receipt_no }}?">Reverse payment</button></div></form>
+      {% if payment.credit_hold and payment.unallocated > 0 %}
+      <form method="post" action="{{ url_for('payments.release_credit', payment_id=payment.id) }}" class="card-x">{{ csrf() }}<div class="bd"><p class="small mb-2">{{ payment.unallocated|inr }} of this payment is <strong>held credit</strong> (settled above the fee in the old app). Release it to auto-apply to open months.</p><button class="btn btn-ghost btn-sm" data-confirm="Release held credit?">Release held credit</button></div></form>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Record collection{% endblock %}
+{% block content %}
+<form method="post" class="card-x" data-once style="max-width:560px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="idempotency_key" value="{{ key }}">
+  <div class="hd"><h2>Fee collected</h2></div>
+  <div class="bd d-grid gap-3">
+    <div><label class="form-label">Student</label>
+      <select class="form-select" name="student_id" required onchange="location.href='?student_id='+this.value">
+        <option value="">Choose a student…</option>{% for s in students %}<option value="{{ s.id }}" {{ 'selected' if student and s.id == student.id }}>{{ s.name }}{{ ' · ' ~ s.pickup_stop.name if s.pickup_stop }}</option>{% endfor %}</select>
+      {% if balance %}<div class="small mt-1 {{ 'text-danger' if balance.net_due > 0 else 'text-success' }}">Pending: {{ balance.net_due|inr }}</div>{% endif %}</div>
+    <div><label class="form-label">Amount received (Rs)</label><input class="form-control big-input" type="number" name="amount" min="1" step="1" inputmode="numeric" value="{{ (balance.net_due|int) if balance and balance.net_due > 0 else '' }}" required></div>
+    <div><label class="form-label">Paid by</label><div class="mode-pills">{% for v, l in modes %}<input type="radio" name="mode" id="m{{ v }}" value="{{ v }}" {{ 'checked' if v == 'cash' }}><label for="m{{ v }}">{{ l }}</label>{% endfor %}</div></div>
+    <div class="row g-2"><div class="col-6"><label class="form-label">Date</label><input class="form-control" type="date" name="paid_on" value="{{ today.isoformat() }}" max="{{ today.isoformat() }}"></div>
+      <div class="col-6"><label class="form-label">UPI / cheque ref</label><input class="form-control" name="reference"></div></div>
+    <div><label class="form-label">Note (optional)</label><input class="form-control" name="notes"></div>
+    <div class="small text-muted"><i class="bi bi-info-circle"></i> This goes to the office for verification. The receipt is issued after approval.</div>
+    <button class="btn btn-brand py-3 fs-6" type="submit"><i class="bi bi-send"></i> Send for approval</button>
+  </div>
+</form>
+{% endblock %}

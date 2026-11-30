@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, csrf %}
+{% block title %}{{ student.name }}{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-lg-4"><div class="card-x h-100">
+    <div class="hd"><h2>{{ student.name }} <span class="badge-x b-{{ student.status }}">{{ student.status|capitalize }}</span></h2>
+      {% if can('students.edit') %}<a class="btn btn-ghost btn-sm" href="{{ url_for('students.edit', student_id=student.id) }}"><i class="bi bi-pencil"></i> Edit</a>{% endif %}</div>
+    <div class="bd"><dl class="kv">
+      <dt>Admission no</dt><dd>{{ student.admission_no or '-' }}</dd>
+      <dt>Class</dt><dd>{{ student.class_division }}</dd>
+      <dt>Parent</dt><dd>{{ student.parent_name or '-' }}</dd>
+      <dt>Parent phone</dt><dd>{% if student.parent_phone %}<a href="tel:{{ student.parent_phone }}">{{ student.parent_phone }}</a>{% else %}<span class="badge-x b-pending">missing</span>{% endif %}</dd>
+      <dt>Bus</dt><dd>{{ student.bus.label if student.bus else '-' }}</dd>
+      <dt>Route</dt><dd>{{ student.route.name if student.route else '-' }}</dd>
+      <dt>Pickup / drop</dt><dd>{{ student.pickup_stop.name if student.pickup_stop else '-' }} / {{ student.drop_stop.name if student.drop_stop else '-' }}</dd>
+      <dt>Trip type</dt><dd>{{ student.trip_type }}</dd>
+      <dt>Distance</dt><dd>{{ (student.distance_km ~ ' km') if student.distance_km is not none else (('stop: ' ~ student.pickup_stop.distance_km ~ ' km') if student.pickup_stop and student.pickup_stop.distance_km is not none else '-') }}</dd>
+    </dl>{% if student.notes %}<div class="small text-muted mt-2">{{ student.notes }}</div>{% endif %}</div></div></div>
+  <div class="col-lg-8"><div class="row g-3">
+    {% for label, value, sub, accent in [('Due as of today', balance.due|inr, 'incl. previous balance ' ~ (balance.previous_balance|inr), 'accent-red'), ('Upcoming (not yet due)', balance.upcoming|inr, 'rest of the session', 'accent-cyan'), ('Advance credit', balance.credit|inr, ('held ' ~ (balance.held_credit|inr)) if balance.held_credit else 'applied to next charges', ''), ('Net payable now', balance.net_due|inr, 'due minus credit', 'accent-amber')] %}
+    <div class="col-6 col-md-3"><div class="card-x stat {{ accent }}"><div class="label">{{ label }}</div><div class="value" style="font-size:1.3rem">{{ value }}</div><div class="sub">{{ sub }}</div></div></div>
+    {% endfor %}
+    <div class="col-12 d-flex gap-2 flex-wrap">
+      {% if can('payments.collect') %}<a class="btn btn-brand" href="{{ url_for('payments.collect', student_id=student.id) }}"><i class="bi bi-cash-coin"></i> Collect fee</a>{% endif %}
+      {% if balance.missing_fee_months %}<span class="alert alert-warning py-1 px-2 m-0 small">No fee configured for {{ balance.missing_fee_months }} month(s): add a slab or an override.</span>{% endif %}
+    </div>
+  </div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card-x mb-3"><div class="hd"><h2>Ledger</h2><span class="small text-muted">Months after {{ today|month }} are upcoming, not due</span></div>
+      <div class="table-wrap"><table class="table-x"><thead><tr><th>Month</th><th>Session</th><th class="num">Billed</th><th class="num">Paid</th><th class="num">Discount</th><th class="num">Carried</th><th class="num">Outstanding</th><th>Status</th><th>Receipts</th></tr></thead><tbody>
+      {% for r in rows %}<tr class="{{ 'text-muted' if r.status in ('void', 'upcoming') }}"><td>{{ r.label }}</td><td>{{ r.session_label }}</td><td class="num">{{ r.billed|inr }}</td><td class="num">{{ r.paid|inr }}</td><td class="num">{{ r.discount|inr if r.discount else '' }}</td><td class="num">{{ r.carried|inr if r.carried else '' }}</td><td class="num">{{ r.outstanding|inr if r.status != 'void' else '' }}</td><td>{{ badge(r.status) }}</td><td class="small">{{ r.receipts|join(', ') }}</td></tr>
+      {% else %}<tr><td colspan="9"><div class="empty">No charges yet</div></td></tr>{% endfor %}
+      </tbody></table></div></div>
+    <div class="card-x"><div class="hd"><h2>Payments</h2></div>
+      <div class="table-wrap"><table class="table-x"><thead><tr><th>Receipt</th><th>Date</th><th>Mode</th><th class="num">Amount</th><th class="num">Discount</th><th>Source</th><th>Status</th></tr></thead><tbody>
+      {% for p in payments %}<tr><td><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.paid_on|d }}</td><td>{{ p.mode_label }}{% if p.reference %} <span class="small text-muted">{{ p.reference }}</span>{% endif %}</td><td class="num">{{ p.amount|inr }}</td><td class="num">{{ p.discount|inr if p.discount else '' }}</td><td>{{ p.source }}</td><td>{{ badge(p.status) }}{% if p.credit_hold and p.unallocated > 0 %} <span class="badge-x b-pending">held {{ p.unallocated|inr }}</span>{% endif %}</td></tr>
+      {% else %}<tr><td colspan="7"><div class="empty">No payments yet</div></td></tr>{% endfor %}
+      </tbody></table></div></div>
+  </div>
+  <div class="col-xl-4 d-flex flex-column gap-3">
+    {% if enrolment and can('students.edit') %}
+    <form method="post" action="{{ url_for('students.billing', student_id=student.id) }}" class="card-x">{{ csrf() }}
+      <div class="hd"><h3>Billing · {{ session.label }}</h3></div>
+      <div class="bd d-grid gap-2">
+        <div class="row g-2"><div class="col-6"><label class="form-label">Joining month</label><select class="form-select form-select-sm" name="join_month">{% for m in session.months %}<option value="{{ m.isoformat()[:7] }}" {{ 'selected' if m == enrolment.join_month }}>{{ m|month }}</option>{% endfor %}</select></div>
+        <div class="col-6"><label class="form-label">Fee till</label><select class="form-select form-select-sm" name="end_month"><option value="">April (full session)</option>{% for m in session.months %}<option value="{{ m.isoformat()[:7] }}" {{ 'selected' if m == enrolment.end_month }}>{{ m|month }}</option>{% endfor %}</select></div></div>
+        <label class="form-label mb-0 mt-1">Paused months</label>
+        <div class="d-flex flex-wrap gap-1">{% for m in session.months %}<input type="checkbox" class="btn-check" name="paused" id="p{{ loop.index }}" value="{{ m.isoformat()[:7] }}" {{ 'checked' if m in enrolment.paused_months }}><label class="btn btn-ghost btn-sm py-0 px-2" for="p{{ loop.index }}">{{ m.strftime('%b') }}</label>{% endfor %}</div>
+        <div class="row g-2 mt-1"><div class="col-6"><label class="form-label">Status</label><select class="form-select form-select-sm" name="status"><option value="active">Active</option><option value="left" {{ 'selected' if enrolment.status == 'left' }}>Left</option></select></div>
+        <div class="col-6"><label class="form-label">Left month (last billed)</label><select class="form-select form-select-sm" name="left_month"><option value="">-</option>{% for m in session.months %}<option value="{{ m.isoformat()[:7] }}" {{ 'selected' if m == enrolment.left_month }}>{{ m|month }}</option>{% endfor %}</select></div></div>
+        {% if enrolment.left_month_inferred %}<div class="small text-warning">Left month was inferred from the last payment during import. Please confirm.</div>{% endif %}
+        <div class="small text-muted">A student who left keeps all unpaid months up to the left month.</div>
+        <button class="btn btn-ghost btn-sm mt-1">Save billing settings</button>
+      </div></form>
+    {% endif %}
+    <div class="card-x"><div class="hd"><h3>Fee history</h3></div>
+      <div class="bd p-0">{% for r in student.fee_rates|reverse %}<div class="px-3 py-2 border-bottom" style="border-color:var(--line)!important"><div class="d-flex justify-content-between"><strong>{{ r.effective_from|month }}</strong><span>{{ (r.monthly_fee|inr) if r.monthly_fee is not none else 'slab fee' }}{% if r.monthly_discount %} − {{ r.monthly_discount|inr }}/mo{% endif %}</span></div><div class="small text-muted">{{ r.reason or '' }}{% if r.created_by %} · {{ r.created_by.name }}{% endif %}</div></div>{% else %}<div class="empty py-3">Using slab fee by distance</div>{% endfor %}</div>
+      {% if can('fees.edit') %}
+      <form method="post" action="{{ url_for('students.fee_terms', student_id=student.id) }}" class="bd border-top" style="border-color:var(--line)!important">{{ csrf() }}
+        <div class="small-caps mb-2">New fee terms</div>
+        <div class="row g-2">
+          <div class="col-6"><label class="form-label">From month</label><input class="form-control form-control-sm" type="month" name="effective_from" value="{{ today.isoformat()[:7] }}" required></div>
+          <div class="col-6"><label class="form-label">Fee override</label><input class="form-control form-control-sm" type="number" min="0" step="0.01" name="monthly_fee" placeholder="blank = slab"></div>
+          <div class="col-6"><label class="form-label">Discount / month</label><input class="form-control form-control-sm" type="number" min="0" step="0.01" name="monthly_discount" value="0"></div>
+          <div class="col-6"><label class="form-label">Reason</label><input class="form-control form-control-sm" name="reason" placeholder="e.g. sibling"></div>
+        </div><button class="btn btn-ghost btn-sm mt-2">Add version</button></form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

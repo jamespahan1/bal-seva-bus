@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}My submissions{% endblock %}
+{% block content %}
+<div class="card-x">
+{% for sub in subs %}
+  <div class="student-card"><div class="flex-grow-1" style="min-width:0"><div class="fw-semibold text-truncate">{{ sub.student.name }}</div>
+    <div class="small text-muted">{{ sub.paid_on|d }} · {{ sub.mode_label }}{% if sub.reference %} · {{ sub.reference }}{% endif %}</div>
+    {% if sub.status == 'rejected' %}<div class="small text-danger">Rejected: {{ sub.reject_reason }}</div>{% elif sub.status == 'approved' %}<div class="small text-success">Receipt {{ sub.payment.receipt_no if sub.payment }}{% if sub.approved_amount != sub.amount %} · office corrected to {{ sub.approved_amount|inr }}{% endif %}</div>{% endif %}</div>
+    <div class="text-end"><div class="fw-bold">{{ sub.amount|inr }}</div>{{ badge(sub.status) }}</div></div>
+{% else %}<div class="empty"><i class="bi bi-hourglass"></i>No submissions yet</div>{% endfor %}
+</div>
+{% endblock %}

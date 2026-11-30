@@ -1,0 +1,46 @@
+(function () {
+  // Sidebar: collapsible on desktop (remembered), off-canvas on mobile.
+  var body = document.body;
+  try { if (localStorage.getItem('sidebar-mini') === '1') body.classList.add('sidebar-mini'); } catch (e) {}
+  var t = document.getElementById('sidebarToggle');
+  if (t) t.addEventListener('click', function () {
+    if (window.matchMedia('(max-width: 991.98px)').matches) { body.classList.toggle('sidebar-open'); return; }
+    body.classList.toggle('sidebar-mini');
+    try { localStorage.setItem('sidebar-mini', body.classList.contains('sidebar-mini') ? '1' : '0'); } catch (e) {}
+  });
+  // CSRF header for HTMX requests.
+  document.body.addEventListener('htmx:configRequest', function (evt) {
+    var m = document.querySelector('meta[name="csrf-token"]');
+    if (m) evt.detail.headers['X-CSRFToken'] = m.content;
+  });
+  // Prevent double submits on forms marked data-once.
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (f.hasAttribute('data-once')) {
+      if (f.dataset.sent) { e.preventDefault(); return; }
+      f.dataset.sent = '1';
+      f.querySelectorAll('button[type=submit],button:not([type])').forEach(function (b) { b.disabled = true; b.dataset.orig = b.innerHTML; b.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Saving…'; });
+    }
+  });
+  // Confirm prompts.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-confirm]');
+    if (el && !confirm(el.getAttribute('data-confirm'))) e.preventDefault();
+  });
+  // Bulk grid keyboard navigation: Enter/ArrowDown = next row, ArrowUp = previous row.
+  document.addEventListener('keydown', function (e) {
+    var inp = e.target;
+    if (!inp.classList || !inp.classList.contains('grid-input')) return;
+    var cell = inp.closest('td'), row = inp.closest('tr');
+    if (!cell || !row) return;
+    var idx = Array.prototype.indexOf.call(row.children, cell), target = null;
+    if (e.key === 'Enter' || e.key === 'ArrowDown') target = row.nextElementSibling;
+    else if (e.key === 'ArrowUp') target = row.previousElementSibling;
+    if (!target && e.key !== 'Enter') return;
+    if (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+      if (target) { var next = target.children[idx] && target.children[idx].querySelector('input'); if (next) { next.focus(); next.select(); } }
+    }
+  });
+})();

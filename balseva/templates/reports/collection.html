@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}Collection statement{% endblock %}
+{% block content %}
+{% set qs = 'session=' ~ sess.id ~ '&month=' ~ month.isoformat()[:7] ~ ('&bus=' ~ bus_id if bus_id else '') ~ ('&driver=' ~ driver_id if driver_id else '') %}
+<div class="card-x mb-3"><div class="hd flex-wrap">
+  <form class="d-flex flex-wrap gap-2 align-items-end">
+    <div><label class="form-label">Session</label><select class="form-select form-select-sm" name="session" onchange="this.form.submit()">{% for s in sessions %}<option value="{{ s.id }}" {{ 'selected' if s.id == sess.id }}>{{ s.label }}</option>{% endfor %}</select></div>
+    <div><label class="form-label">Month</label><select class="form-select form-select-sm" name="month">{% for m in sess.months %}<option value="{{ m.isoformat()[:7] }}" {{ 'selected' if m == month }}>{{ m|month }}</option>{% endfor %}</select></div>
+    <div><label class="form-label">Bus</label><select class="form-select form-select-sm" name="bus"><option value="">All buses</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if b.id == bus_id }}>{{ b.label }}</option>{% endfor %}</select></div>
+    <div><label class="form-label">Driver</label><select class="form-select form-select-sm" name="driver"><option value="">Any driver</option>{% for d in drivers %}<option value="{{ d.id }}" {{ 'selected' if d.id == driver_id }}>{{ d.name }}</option>{% endfor %}</select></div>
+    <button class="btn btn-ghost btn-sm">Show</button>
+  </form>
+  {% if can('reports.export') %}<div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('reports.collection_export', fmt='xlsx') }}?{{ qs }}"><i class="bi bi-file-earmark-excel"></i> Excel</a><a class="btn btn-ghost btn-sm" href="{{ url_for('reports.collection_export', fmt='pdf') }}?{{ qs }}"><i class="bi bi-file-earmark-pdf"></i> PDF</a></div>{% endif %}
+</div></div>
+{% set t = st.totals %}
+<div class="row g-3 mb-3">
+  {% for label, value, accent in [('Billed for ' ~ month.strftime('%b'), t.fee|inr, ''), ('Settled', (t.paid + t.discount)|inr, 'accent-cyan'), ('Pending', t.pending|inr, 'accent-red'), ('Received during ' ~ month.strftime('%b %Y'), st.collected_in_month|inr, 'accent-violet')] %}
+  <div class="col-6 col-lg-3"><div class="card-x stat {{ accent }}"><div class="label">{{ label }}</div><div class="value">{{ value }}</div></div></div>
+  {% endfor %}
+</div>
+<div class="card-x"><div class="hd"><h2>{{ month|month }} · {{ st.bus.label if st.bus else 'All buses' }}</h2><span class="small text-muted">{{ st.rows|length }} students{% if month > today %} · future month: shown as upcoming{% endif %}</span></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>#</th><th>Student</th><th>Class</th><th>Parent phone</th><th>Bus</th><th class="num">Monthly fee</th><th class="num">Paid</th><th class="num">Discount</th><th class="num">Pending</th><th>Status</th><th class="num">Prev. balance</th></tr></thead><tbody>
+  {% for r in st.rows %}<tr><td class="text-muted">{{ loop.index }}</td><td><a href="{{ url_for('students.detail', student_id=r.student.id) }}">{{ r.student.name }}</a></td><td>{{ r.student.class_division }}</td><td>{{ r.student.parent_phone or '-' }}</td><td>{{ r.bus.name if r.bus else '-' }}</td><td class="num">{{ r.fee|inr }}</td><td class="num">{{ r.paid|inr }}</td><td class="num">{{ r.discount|inr if r.discount else '' }}</td><td class="num {{ 'text-danger' if r.pending > 0 and r.status != 'upcoming' }}">{{ r.pending|inr }}</td><td>{{ badge(r.status) }}</td><td class="num">{{ r.previous_balance|inr if r.previous_balance else '' }}</td></tr>
+  {% else %}<tr><td colspan="11"><div class="empty">No students for this filter</div></td></tr>{% endfor %}
+  </tbody><tfoot><tr><td></td><td>Total</td><td></td><td></td><td></td><td class="num">{{ t.fee|inr }}</td><td class="num">{{ t.paid|inr }}</td><td class="num">{{ t.discount|inr }}</td><td class="num">{{ t.pending|inr }}</td><td></td><td class="num">{{ t.previous_balance|inr }}</td></tr></tfoot></table></div></div>
+{% endblock %}

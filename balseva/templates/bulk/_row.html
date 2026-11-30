@@ -1,0 +1,8 @@
+<tr id="row-{{ s.id }}" class="{{ 'saved' if saved }}{{ ' row-error' if error }}" hx-post="{{ url_for('bulk.save_row', student_id=s.id) }}" hx-trigger="change" hx-include="this" hx-swap="outerHTML" hx-target="this">
+  <td class="text-nowrap"><strong>{{ s.name }}</strong></td><td class="text-muted">{{ s.bus.name if s.bus else '-' }}</td>
+  {% for f, label in fields %}{% set val = posted.get(f) if posted else s[f] %}
+  <td><input class="grid-input" name="{{ f }}" value="{{ val or '' }}" {% if f == 'parent_phone' %}inputmode="numeric" maxlength="14"{% elif f == 'division' %}maxlength="10" style="width:60px"{% elif f == 'class_name' %}style="width:70px"{% endif %} autocomplete="off"></td>
+  {% endfor %}
+  <td>{% if error %}<i class="bi bi-exclamation-triangle text-danger" title="{{ error }}"></i>{% elif saved %}<i class="bi bi-check2 text-success"></i>{% endif %}</td>
+</tr>
+{% if error %}<tr class="row-error"><td colspan="{{ fields|length + 3 }}" class="small text-danger py-1">{{ error }}</td></tr>{% endif %}

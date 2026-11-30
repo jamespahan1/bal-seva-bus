@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}My bus{% endblock %}
+{% block content %}
+<div class="mb-3"><div class="small-caps">Hello</div><div class="h5 mb-0">{{ current_user.name }}</div>
+  <div class="text-muted small">{% for b in buses %}{{ b.label }}{{ ', ' if not loop.last }}{% else %}No bus assigned yet. Ask the office.{% endfor %}</div></div>
+<div class="row g-2 mb-3">
+  <div class="col-6"><div class="card-x stat"><div class="label">Students</div><div class="value">{{ students|length }}</div></div></div>
+  <div class="col-6"><div class="card-x stat accent-red"><div class="label">Pending fees</div><div class="value" style="font-size:1.25rem">{{ pending_total|inr }}</div><div class="sub">{{ dues_count }} students</div></div></div>
+</div>
+<a class="btn btn-brand w-100 py-3 mb-3 fs-6" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i> Record a fee collection</a>
+<div class="card-x mb-3"><div class="hd"><h3>Fees pending</h3><a class="small" href="{{ url_for('driver.students', due=1) }}">All →</a></div>
+  {% for s in students if balances[s.id].net_due > 0 %}{% if loop.index <= 6 %}
+  <div class="student-card"><div class="avatar">{{ s.name[:1] }}</div><div class="flex-grow-1 min-w-0"><div class="fw-semibold text-truncate">{{ s.name }}</div><div class="small text-muted">{{ s.pickup_stop.name if s.pickup_stop else '' }}</div></div>
+    <div class="text-end"><div class="fw-bold text-danger">{{ balances[s.id].net_due|inr }}</div><a class="small" href="{{ url_for('driver.collect', student_id=s.id) }}">Collect</a></div></div>
+  {% endif %}{% else %}<div class="empty py-3"><i class="bi bi-emoji-smile"></i>No pending fees</div>{% endfor %}
+</div>
+<div class="card-x"><div class="hd"><h3>Recent submissions</h3><a class="small" href="{{ url_for('driver.submissions') }}">All →</a></div>
+  {% for sub in subs %}<div class="student-card"><div class="flex-grow-1"><div class="fw-semibold">{{ sub.student.name }}</div><div class="small text-muted">{{ sub.paid_on|d }} · {{ sub.mode_label }}</div></div><div class="text-end"><div class="fw-bold">{{ sub.amount|inr }}</div>{{ badge(sub.status) }}</div></div>
+  {% else %}<div class="empty py-3">Nothing submitted yet</div>{% endfor %}
+</div>
+{% endblock %}

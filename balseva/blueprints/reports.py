@@ -1,0 +1,46 @@
+from flask import Blueprint, current_app, render_template, request, send_file
+from sqlalchemy import select
+
+from ..extensions import db
+from ..models import AcademicSession, Bus, Driver
+from ..months import month_label, parse_month
+from ..permissions import require
+from ..services.fees import current_month, current_session
+from ..services.reports import collection_statement, statement_pdf, statement_xlsx
+
+bp = Blueprint("reports", __name__, url_prefix="/reports")
+
+
+def _params():
+    sess = db.session.get(AcademicSession, request.args.get("session", type=int) or 0) or current_session()
+    month = parse_month(request.args.get("month"))
+    if month not in sess.months:
+        month = current_month() if current_month() in sess.months else sess.months[0]
+    return sess, month, request.args.get("bus", type=int), request.args.get("driver", type=int)
+
+
+@bp.route("/collection")
+@require("reports.view")
+def collection():
+    sess, month, bus_id, driver_id = _params()
+    st = collection_statement(sess, month, bus_id, driver_id)
+    return render_template("reports/collection.html", st=st, sess=sess, month=month, bus_id=bus_id,
+                           driver_id=driver_id,
+                           sessions=db.session.scalars(select(AcademicSession).order_by(AcademicSession.start_year.desc())).all(),
+                           buses=db.session.scalars(select(Bus).order_by(Bus.name)).all(),
+                           drivers=db.session.scalars(select(Driver).order_by(Driver.name)).all())
+
+
+@bp.route("/collection.<fmt>")
+@require("reports.export")
+def collection_export(fmt):
+    sess, month, bus_id, driver_id = _params()
+    st = collection_statement(sess, month, bus_id, driver_id)
+    name = f"collection-{month:%Y-%m}" + (f"-{st.bus.name}" if st.bus else "")
+    if fmt == "xlsx":
+        return send_file(statement_xlsx(st), as_attachment=True, download_name=name + ".xlsx",
+                         mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    if fmt == "pdf":
+        return send_file(statement_pdf(st, current_app.config["SCHOOL_NAME"]), as_attachment=True,
+                         download_name=name + ".pdf", mimetype="application/pdf")
+    return ("Unknown format", 404)

@@ -1,0 +1,95 @@
+"""Flask CLI commands: create-admin, import-legacy, generate-charges, backup, restore, seed-demo."""
+import sys
+from datetime import date
+
+import click
+from flask import current_app
+from sqlalchemy import func, select
+
+from .extensions import db
+from .models import User
+from .security import hash_password, password_problem
+
+
+def register_cli(app):
+    @app.cli.command("create-admin")
+    @click.option("--username", prompt=True)
+    @click.option("--name", prompt="Full name")
+    @click.option("--role", type=click.Choice(["superadmin", "admin"]), default="superadmin", show_default=True)
+    @click.password_option(prompt="Password (min 10 chars, letters and digits)")
+    def create_admin(username, name, role, password):
+        """Create an administrator login (there is no default admin password)."""
+        if problem := password_problem(password):
+            raise click.ClickException(problem)
+        if db.session.scalar(select(User).where(func.lower(User.username) == username.lower())):
+            raise click.ClickException(f"User {username} already exists")
+        user = User(username=username.strip(), name=name.strip(), role=role, password_hash=hash_password(password))
+        db.session.add(user)
+        from .services import audit
+        db.session.flush()
+        audit.record("create", user, f"{role} {username} created from the command line", actor=user)
+        db.session.commit()
+        click.echo(f"Created {role} '{username}'.")
+
+    @app.cli.command("import-legacy")
+    @click.argument("csv_path", type=click.Path(exists=True, dir_okay=False))
+    @click.option("--dry-run", is_flag=True, help="Import and verify, then roll back.")
+    def import_legacy_cmd(csv_path, dry_run):
+        """Import the old app's transfer CSV and verify it against the old formulas."""
+        from .legacy.importer import VerificationFailed, import_legacy
+        try:
+            run, rep = import_legacy(csv_path, commit=not dry_run)
+        except VerificationFailed as exc:
+            rep = exc.args[0]
+            click.echo(rep.text())
+            click.echo("\nVERIFICATION FAILED - nothing was saved:", err=True)
+            for f in rep.failures:
+                click.echo(f"  - {f}", err=True)
+            sys.exit(2)
+        if dry_run:
+            db.session.rollback()
+        click.echo("Created this run: " + (", ".join(f"{k}={v}" for k, v in sorted(run.created.items())) or "nothing (already imported)"))
+        click.echo(rep.text())
+        click.echo("\nVERIFICATION PASSED" + (" (dry run, rolled back)" if dry_run else ""))
+
+    @app.cli.command("generate-charges")
+    @click.option("--as-of", default=None, help="YYYY-MM-DD (default today)")
+    def generate_charges(as_of):
+        """Materialise monthly charges up to a month and auto-apply credit (safe to run daily)."""
+        from .services.fees import sync_all
+        n = sync_all(date.fromisoformat(as_of) if as_of else None)
+        db.session.commit()
+        click.echo(f"Synced charges for {n} students.")
+
+    @app.cli.command("backup")
+    @click.option("--label", default=None)
+    def backup_cmd(label):
+        """Write database + uploads to BACKUP_DIR/balseva-backup-<timestamp>.tar.gz."""
+        from .services.backup import create_backup
+        path = create_backup(current_app.config["SQLALCHEMY_DATABASE_URI"], current_app.config["UPLOAD_DIR"],
+                             current_app.config["BACKUP_DIR"], label)
+        click.echo(f"Backup written: {path}")
+
+    @app.cli.command("restore")
+    @click.argument("archive", type=click.Path(exists=True, dir_okay=False))
+    @click.option("--yes", is_flag=True, help="Confirm overwriting the current database and uploads.")
+    def restore_cmd(archive, yes):
+        """Restore database + uploads from a backup archive (takes a safety backup first)."""
+        from .services.backup import create_backup, restore_backup
+        if not yes:
+            raise click.ClickException("This replaces the current database and uploads. Re-run with --yes.")
+        cfg = current_app.config
+        db.session.remove()
+        db.engine.dispose()
+        safety = create_backup(cfg["SQLALCHEMY_DATABASE_URI"], cfg["UPLOAD_DIR"], cfg["BACKUP_DIR"], "pre-restore")
+        click.echo(f"Safety backup of the current state: {safety}")
+        result = restore_backup(archive, cfg["SQLALCHEMY_DATABASE_URI"], cfg["UPLOAD_DIR"])
+        click.echo(f"Restored backup from {result['manifest']['created_at']} (uploads restored: {result['uploads']}).")
+
+    @app.cli.command("seed-demo")
+    def seed_demo():
+        """Load SYNTHETIC demo data (fake names) for trying the app. Never use with real data."""
+        from .demo import seed
+        seed()
+        db.session.commit()
+        click.echo("Demo data loaded. Logins: demo-admin / demo-driver (password: Demo-pass-2026).")

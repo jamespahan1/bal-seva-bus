@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}Academic sessions{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card-x">
+    <div class="hd"><h2><i class="bi bi-calendar3 text-success"></i> Sessions (June – April)</h2></div>
+    <div class="table-wrap"><table class="table-x"><thead><tr><th>Session</th><th>Months</th><th>Receipt series</th><th>Status</th><th></th></tr></thead><tbody>
+    {% for s in rows %}<tr><td><strong>{{ s.label }}</strong></td><td>{{ s.months[0]|month }} – {{ s.months[-1]|month }}</td><td><code>BS/{{ s.short }}/…</code></td>
+      <td>{% if s.is_current %}<span class="badge-x b-paid">Current</span>{% endif %} {% if s.is_closed %}<span class="badge-x b-muted">Closed</span>{% endif %}</td>
+      <td class="text-end text-nowrap">{% if can('sessions.manage') and not s.is_closed %}
+        {% if not s.is_current %}<form class="d-inline" method="post">{{ csrf() }}<input type="hidden" name="action" value="current"><input type="hidden" name="session_id" value="{{ s.id }}"><button class="btn btn-ghost btn-sm">Make current</button></form>{% endif %}
+        <button class="btn btn-ghost btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#carry{{ s.id }}">Close &amp; carry forward…</button>
+      {% endif %}</td></tr>
+      {% if can('sessions.manage') and not s.is_closed %}<tr class="collapse" id="carry{{ s.id }}"><td colspan="5"><form method="post" class="d-flex flex-wrap gap-2 align-items-end p-2">{{ csrf() }}
+        <input type="hidden" name="action" value="carry"><input type="hidden" name="session_id" value="{{ s.id }}">
+        <div class="small text-muted" style="max-width:520px">Bills every remaining month of {{ s.label }}, moves each student's outstanding into {{ s.start_year + 1 }}-{{ s.start_year + 2 }} as an opening balance, brings active students forward, and closes {{ s.label }}. Students who left are brought forward only if they still owe money.</div>
+        <div><label class="form-label">Type <code>{{ s.label }}</code> to confirm</label><input class="form-control form-control-sm" name="confirm" required></div>
+        <button class="btn btn-danger-ghost btn-sm">Close session</button></form></td></tr>{% endif %}
+    {% else %}<tr><td colspan="5"><div class="empty">No sessions yet</div></td></tr>{% endfor %}
+    </tbody></table></div></div></div>
+  {% if can('sessions.manage') %}
+  <div class="col-lg-4"><form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="create">
+    <div class="hd"><h3>New session</h3></div>
+    <div class="bd d-grid gap-3"><div><label class="form-label">Starting year (June)</label><input class="form-control" name="start_year" type="number" min="2020" max="2100" placeholder="2027" required></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" name="make_current" id="mc"><label class="form-check-label" for="mc">Make it the current session</label></div>
+    <button class="btn btn-brand">Create</button></div></form></div>
+  {% endif %}
+</div>
+{% endblock %}

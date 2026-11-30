@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, csrf %}
+{% block title %}Collect fee{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card-x mb-3"><div class="hd"><h2><i class="bi bi-search text-success"></i> Student</h2></div>
+      <div class="bd position-relative">
+        <input class="form-control" type="search" name="q" placeholder="Type a name, admission no or phone…" autocomplete="off" {{ 'autofocus' if not student }}
+               hx-get="{{ url_for('payments.student_search') }}" hx-trigger="input changed delay:200ms" hx-target="#results">
+        <div id="results"></div>
+        {% if student %}
+        <div class="mt-3 d-flex justify-content-between align-items-start">
+          <div><a class="h6 mb-0 d-block" href="{{ url_for('students.detail', student_id=student.id) }}">{{ student.name }}</a><div class="small text-muted">{{ student.class_division }} · {{ student.bus.name if student.bus else 'no bus' }} · {{ student.parent_phone or 'no phone' }}</div></div>
+          <span class="badge-x b-{{ student.status }}">{{ student.status|capitalize }}</span>
+        </div>
+        {% endif %}
+      </div></div>
+    {% if student %}
+    <div class="card-x"><div class="hd"><h3>Open months</h3><span class="small text-muted">Payments settle the oldest first</span></div>
+      <div class="table-wrap"><table class="table-x"><thead><tr><th>Month</th><th class="num">Billed</th><th class="num">Outstanding</th><th>Status</th></tr></thead><tbody>
+      {% for r in rows %}<tr class="{{ 'text-muted' if r.status == 'upcoming' }}"><td>{{ r.label }}</td><td class="num">{{ r.billed|inr }}</td><td class="num">{{ r.outstanding|inr }}</td><td>{{ badge(r.status) }}</td></tr>
+      {% else %}<tr><td colspan="4"><div class="empty py-3">Nothing open</div></td></tr>{% endfor %}
+      </tbody></table></div></div>
+    {% endif %}
+  </div>
+  <div class="col-lg-7">
+    {% if student %}
+    <div class="row g-3 mb-3">
+      <div class="col-4"><div class="card-x stat accent-red"><div class="label">Due today</div><div class="value" style="font-size:1.25rem">{{ balance.due|inr }}</div></div></div>
+      <div class="col-4"><div class="card-x stat"><div class="label">Credit</div><div class="value" style="font-size:1.25rem">{{ balance.credit|inr }}</div></div></div>
+      <div class="col-4"><div class="card-x stat accent-cyan"><div class="label">Upcoming</div><div class="value" style="font-size:1.25rem">{{ balance.upcoming|inr }}</div></div></div>
+    </div>
+    {% if duplicate %}
+    <div class="alert alert-warning"><strong>Possible duplicate.</strong> Receipt <a href="{{ url_for('payments.view', payment_id=duplicate.id) }}">{{ duplicate.receipt_no }}</a> already records {{ duplicate.amount|inr }} by {{ duplicate.mode_label }} on {{ duplicate.paid_on|d }} for this student. Save again only if this is a separate payment.</div>
+    {% endif %}
+    <form method="post" class="card-x" data-once>{{ csrf() }}
+      <input type="hidden" name="student_id" value="{{ student.id }}"><input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+      {% if duplicate %}<input type="hidden" name="confirm_duplicate" value="1">{% endif %}
+      <div class="hd"><h2>Record payment</h2></div>
+      <div class="bd"><div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Amount received</label><input class="form-control big-input" type="number" name="amount" min="0" step="0.01" value="{{ form.get('amount', balance.net_due if balance.net_due > 0 else '') }}" required autofocus>
+          <div class="form-text small">More than the due is kept as advance credit.</div></div>
+        <div class="col-md-6"><label class="form-label">Discount (optional)</label><input class="form-control" type="number" name="discount" min="0" step="0.01" value="{{ form.get('discount', '') }}"><div class="form-text small">One-off, max the amount due.</div></div>
+        <div class="col-12"><label class="form-label">Mode</label><div class="mode-pills" style="grid-template-columns:repeat(4,1fr)">
+          {% for v, l in modes %}<input type="radio" name="mode" id="m{{ v }}" value="{{ v }}" {{ 'checked' if form.get('mode') == v }} required><label for="m{{ v }}">{{ l }}</label>{% endfor %}</div></div>
+        <div class="col-md-6"><label class="form-label">Reference (UPI / cheque / bank)</label><input class="form-control" name="reference" value="{{ form.get('reference', '') }}" placeholder="Required for cheque and bank transfer"></div>
+        <div class="col-md-6"><label class="form-label">Payment date</label><input class="form-control" type="date" name="paid_on" value="{{ form.get('paid_on', today.isoformat()) }}" max="{{ today.isoformat() }}"></div>
+        <div class="col-12"><label class="form-label">Note</label><input class="form-control" name="notes" value="{{ form.get('notes', '') }}"></div>
+      </div></div>
+      <div class="hd border-0" style="border-top:1px solid var(--line)"><span class="small text-muted">A receipt number is issued on save.</span><button class="btn btn-brand px-4" type="submit"><i class="bi bi-check2-circle"></i> {{ 'Save anyway' if duplicate else 'Save & issue receipt' }}</button></div>
+    </form>
+    {% else %}
+    <div class="card-x"><div class="empty"><i class="bi bi-cash-coin"></i>Search for a student to collect a fee.</div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

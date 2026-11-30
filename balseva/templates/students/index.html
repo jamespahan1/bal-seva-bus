@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="card-x">
+  <div class="hd flex-wrap">
+    <form class="d-flex flex-wrap gap-2 align-items-center" hx-get="{{ url_for('students.index') }}" hx-target="#rows" hx-trigger="input changed delay:250ms from:input[name=q], change from:select" hx-push-url="true">
+      <input class="form-control form-control-sm" style="width:240px" name="q" value="{{ q }}" placeholder="Search name, admission no, phone…" autocomplete="off">
+      <select class="form-select form-select-sm" style="width:160px" name="bus"><option value="">All buses</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if bus_id == b.id }}>{{ b.name }}</option>{% endfor %}</select>
+      <select class="form-select form-select-sm" style="width:130px" name="status">{% for v, l in [('active','Active'),('left','Left'),('all','All')] %}<option value="{{ v }}" {{ 'selected' if status == v }}>{{ l }}</option>{% endfor %}</select>
+    </form>
+    {% if can('students.edit') %}<a class="btn btn-brand btn-sm" href="{{ url_for('students.edit') }}"><i class="bi bi-person-plus"></i> Add student</a>{% endif %}
+  </div>
+  <div class="table-wrap"><table class="table-x">
+    <thead><tr><th>Student</th><th>Class</th><th>Bus / route</th><th>Parent phone</th><th class="num">Due today</th><th class="num">Upcoming</th><th>Status</th></tr></thead>
+    <tbody id="rows">{% include "students/_rows.html" %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

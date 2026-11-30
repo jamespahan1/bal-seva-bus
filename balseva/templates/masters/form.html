@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, csrf %}
+{% block title %}{{ 'Edit' if item else 'Add' }} {{ cfg.singular|lower }}{% endblock %}
+{% block content %}
+<form method="post" class="card-x" style="max-width: 980px" data-once>
+  {{ csrf() }}
+  <div class="hd"><h2>{{ 'Edit' if item else 'New' }} {{ cfg.singular|lower }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('masters.master_list', kind=kind) }}">Cancel</a></div>
+  <div class="bd"><div class="row g-3">{% for f in cfg.fields %}{{ field(f, values) }}{% endfor %}</div></div>
+  <div class="hd border-0 border-top" style="border-top:1px solid var(--line)!important"><span class="text-muted small">Records are never deleted; deactivate instead.</span><button class="btn btn-brand" type="submit"><i class="bi bi-check2"></i> Save</button></div>
+</form>
+{% endblock %}

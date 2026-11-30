@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ 'Edit ' ~ user.username if user else 'New user' }}{% endblock %}
+{% block content %}
+<form method="post" class="card-x" style="max-width:720px" data-once>{{ csrf() }}
+  <div class="hd"><h2>{{ user.username if user else 'New login' }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('admin.users') }}">Cancel</a></div>
+  <div class="bd"><div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Username</label><input class="form-control" name="username" value="{{ user.username if user else form.get('username', '') }}" {{ 'readonly' if user }} required></div>
+    <div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="name" value="{{ user.name if user else form.get('name', '') }}" required></div>
+    <div class="col-md-6"><label class="form-label">Role</label><select class="form-select" name="role"><option value="">No role (cannot log in)</option>{% for r in roles %}<option value="{{ r }}" {{ 'selected' if (user and user.role == r) or form.get('role') == r }}>{{ ROLE_LABELS[r] }}</option>{% endfor %}</select></div>
+    <div class="col-md-6"><label class="form-label">Driver record (for driver logins)</label><select class="form-select" name="driver_id"><option value="">-</option>{% for d in drivers %}<option value="{{ d.id }}" {{ 'selected' if user and user.driver_id == d.id }}>{{ d.name }}</option>{% endfor %}</select><div class="form-text small">A driver sees only the buses assigned to this driver record.</div></div>
+    <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ user.phone if user and user.phone else '' }}"></div>
+    <div class="col-md-6"><label class="form-label">{{ 'New password (blank = unchanged)' if user else 'Temporary password' }}</label><input class="form-control" type="password" name="password" autocomplete="new-password" {{ '' if user else 'required' }}><div class="form-text small">The user must change it at first login.</div></div>
+    <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" name="active" id="ac" {{ 'checked' if not user or user.active }}><label class="form-check-label" for="ac">Active</label></div></div>
+  </div></div>
+  <div class="hd border-0"><span></span><button class="btn btn-brand">Save</button></div>
+</form>
+{% endblock %}
