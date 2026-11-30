@@ -75,9 +75,13 @@ def fill(expense: Expense, form, allow_account=True):
     _validate(expense)
 
 
-def submit_by_driver(user, bus: Bus, form, bill_file) -> Expense:
+def submit_by_driver(user, bus: Bus, form, bill_file, client_key=None) -> Expense:
+    if client_key:
+        existing = db.session.scalar(select(Expense).where(Expense.client_key == client_key))
+        if existing is not None:
+            return existing
     e = Expense(bus_id=bus.id, driver_id=user.driver_id, source="driver", status="pending", submitted_by_id=user.id,
-                bill_file_id=bill_file.id if bill_file else None)
+                bill_file_id=bill_file.id if bill_file else None, client_key=client_key)
     fill(e, form, allow_account=False)
     cat = db.session.get(ExpenseCategory, e.category_id)
     if cat is None or cat.is_fuel:
@@ -85,6 +89,8 @@ def submit_by_driver(user, bus: Bus, form, bill_file) -> Expense:
     db.session.add(e)
     db.session.flush()
     audit.record("create", e, f"Driver expense #{e.id} submitted: {cat.name} {e.amount}", actor=user)
+    from . import push
+    push.notify_admins("New bill to approve", f"{user.name}: {cat.name} Rs {e.amount}", f"/expenses/{e.id}")
     return e
 
 
@@ -121,6 +127,9 @@ def approve(e: Expense, actor, form=None):
     db.session.flush()
     ledger.post_expense(e)
     _update_bus_document(e, actor)
+    if e.source == "driver" and e.submitted_by is not None:
+        from . import push
+        push.notify_users([e.submitted_by], "Bill approved", f"{e.category.name}: Rs {e.amount}", "/driver/expenses")
     after = audit.snapshot(e, list(before))
     audit.record("approve", e, f"Expense #{e.id} approved: {e.category.name} {e.amount}"
                  + (" (corrected)" if before != after else ""), before=before, after=after, actor=actor)
@@ -147,6 +156,9 @@ def reject(e: Expense, actor, reason: str):
     e.status = "rejected"
     e.reject_reason = reason.strip()[:255]
     audit.record("reject", e, f"Expense #{e.id} rejected: {reason}"[:255], actor=actor)
+    if e.source == "driver" and e.submitted_by is not None:
+        from . import push
+        push.notify_users([e.submitted_by], "Bill rejected", reason[:120], "/driver/expenses")
 
 
 def reverse(e: Expense, actor, reason: str):

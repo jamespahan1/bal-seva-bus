@@ -233,6 +233,9 @@ def submit_collection(driver_user, student: Student, amount, mode, paid_on=None,
     db.session.flush()
     audit.record("create", sub, f"Driver submission #{sub.id}: {amount} {mode} for student #{student.id}",
                  actor=driver_user)
+    from . import push
+    push.notify_admins("New fee collection to verify", f"{driver_user.name}: Rs {amount} from {student.name}",
+                       "/approvals/")
     return sub
 
 
@@ -255,6 +258,9 @@ def approve_submission(sub: PaymentSubmission, actor, amount=None, discount=None
     sub.resolved_by_id = actor.id
     sub.resolved_at = utcnow()
     sub.payment_id = result.payment.id
+    from . import push
+    push.notify_users([sub.driver_user], "Collection approved",
+                      f"{sub.student.name}: Rs {amount}, receipt {result.payment.receipt_no}", "/driver/submissions")
     audit.record("approve", sub, f"Submission #{sub.id} approved as {result.payment.receipt_no}"
                  + (" (amount corrected)" if amount != sub.amount or discount != sub.discount else ""),
                  before=before, actor=actor)
@@ -271,6 +277,9 @@ def reject_submission(sub: PaymentSubmission, actor, reason: str):
     sub.resolved_by_id = actor.id
     sub.resolved_at = utcnow()
     audit.record("reject", sub, f"Submission #{sub.id} rejected: {reason}"[:255], actor=actor)
+    from . import push
+    push.notify_users([sub.driver_user], "Collection rejected", f"{sub.student.name}: {reason}"[:120],
+                      "/driver/submissions")
 
 
 def change_mode(payment: Payment, new_mode: str, reason: str, actor, reference: str | None = None):

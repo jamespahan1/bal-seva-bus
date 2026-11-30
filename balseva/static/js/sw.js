@@ -1,0 +1,50 @@
+/* Bal Seva service worker: cache-first static assets, network-first pages with an offline fallback,
+   and Web Push notifications. Form POSTs are never cached; offline submissions are queued by offline.js. */
+const VERSION = 'balseva-v3';
+const STATIC = VERSION + '-static';
+const PAGES = VERSION + '-pages';
+const PRECACHE = ['/offline', '/static/css/app.css', '/static/css/fonts.css', '/static/js/app.js', '/static/js/offline.js',
+  '/static/vendor/bootstrap/bootstrap.min.css', '/static/vendor/bootstrap/bootstrap.bundle.min.js',
+  '/static/vendor/bootstrap-icons/bootstrap-icons.min.css', '/static/vendor/htmx/htmx.min.js',
+  '/static/icons/icon-192.png', '/static/fonts/inter-latin-400-normal.woff2', '/static/fonts/inter-latin-600-normal.woff2'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(STATIC).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => !k.startsWith(VERSION)).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (url.pathname.startsWith('/static/')) {  // cache-first
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      const copy = res.clone(); caches.open(STATIC).then(c => c.put(req, copy)); return res;
+    })));
+    return;
+  }
+  if (req.mode === 'navigate') {  // network-first, fall back to the last copy, then the offline page
+    e.respondWith(fetch(req).then(res => {
+      if (res.ok && url.pathname.startsWith('/driver')) { const copy = res.clone(); caches.open(PAGES).then(c => c.put(req, copy)); }
+      return res;
+    }).catch(() => caches.match(req).then(hit => hit || caches.match('/offline'))));
+  }
+});
+self.addEventListener('push', e => {
+  let data = {title: 'Bal Seva', body: '', url: '/'};
+  try { data = Object.assign(data, e.data.json()); } catch (err) {}
+  e.waitUntil(self.registration.showNotification(data.title, {body: data.body, icon: '/static/icons/icon-192.png',
+    badge: '/static/icons/badge-72.png', data: {url: data.url}}));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const target = (e.notification.data && e.notification.data.url) || '/';
+  e.waitUntil(clients.matchAll({type: 'window'}).then(list => {
+    for (const c of list) { if (c.url.includes(target) && 'focus' in c) return c.focus(); }
+    return clients.openWindow(target);
+  }));
+});
+self.addEventListener('message', e => { if (e.data === 'flush-queue') self.clients.matchAll().then(cs => cs.forEach(c => c.postMessage('flush-queue'))); });

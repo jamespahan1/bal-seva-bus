@@ -1,8 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Fuel fill{% endblock %}
+{% block title %}Fuel fill<div id="offline-saved" class="alert alert-warning mt-3 d-none" style="max-width:560px"><i class="bi bi-cloud-arrow-up"></i> Saved on this phone. It will be sent automatically when you are back online (see Home).</div>
+{% endblock %}
 {% block content %}
-<form method="post" enctype="multipart/form-data" class="card-x" style="max-width:560px" data-once>
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<form method="post" enctype="multipart/form-data" class="card-x" style="max-width:560px" data-once data-offline-queue data-offline-label="Fuel fill photos">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="idempotency_key" value="{{ key }}">
   <div class="hd"><h2><i class="bi bi-fuel-pump text-success"></i> New fuel fill</h2></div>
   <div class="bd d-grid gap-3">
     {% if buses|length > 1 %}<div><label class="form-label">Bus</label><select class="form-select" name="bus_id">{% for b in buses %}<option value="{{ b.id }}">{{ b.label }}</option>{% endfor %}</select></div>

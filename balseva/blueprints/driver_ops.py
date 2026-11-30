@@ -1,5 +1,7 @@
 """Driver portal: fuel fills (bill + odometer photo, OCR, review) and maintenance bills.
 Everything is scoped to the driver's buses and to entries the driver submitted."""
+import uuid
+
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 from sqlalchemy import select
@@ -53,13 +55,14 @@ def fuel_new():
         bus = _bus_from_form()
         try:
             entry = fuel.start_submission(current_user, bus, request.files.get("bill_photo"),
-                                          request.files.get("odometer_photo"))
+                                          request.files.get("odometer_photo"),
+                                          client_key=request.form.get("idempotency_key") or None)
             db.session.commit()
             return redirect(url_for("driver_ops.fuel_review", entry_id=entry.id))
         except (fuel.FuelError, UploadError) as exc:
             db.session.rollback()
             flash(str(exc), "danger")
-    return render_template("driver/fuel_new.html", buses=buses)
+    return render_template("driver/fuel_new.html", buses=buses, key=uuid.uuid4().hex)
 
 
 @bp.route("/fuel/<int:entry_id>", methods=["GET", "POST"])
@@ -97,15 +100,20 @@ def expense_new():
         bus = _bus_from_form()
         try:
             upload = request.files.get("bill_photo")
+            key = request.form.get("idempotency_key") or None
+            if key and db.session.scalar(select(Expense).where(Expense.client_key == key)):
+                flash("This bill was already sent.", "info")
+                return redirect(url_for("driver_ops.expense_list"))
             sf = store_upload(upload, "expense_bill", allow_pdf=True, user=current_user) if upload and upload.filename else None
-            exp.submit_by_driver(current_user, bus, request.form, sf)
+            exp.submit_by_driver(current_user, bus, request.form, sf, client_key=key)
             db.session.commit()
             flash("Bill sent for office approval.", "success")
             return redirect(url_for("driver_ops.expense_list"))
         except (exp.ExpenseError, UploadError) as exc:
             db.session.rollback()
             flash(str(exc), "danger")
-    return render_template("driver/expense_new.html", buses=_my_buses(), cats=cats, form=request.form)
+    return render_template("driver/expense_new.html", buses=_my_buses(), cats=cats, form=request.form,
+                           key=uuid.uuid4().hex)
 
 
 @bp.route("/files/<int:file_id>")

@@ -59,5 +59,10 @@ class Config:
     OCR_MODEL = os.environ.get("OCR_MODEL", "claude-haiku-5-5")
     # ANTHROPIC_API_KEY is read straight from the environment by services/ocr.py, never stored.
 
+    AI_MODEL = os.environ.get("AI_MODEL", "claude-sonnet-5-5")
+    WHATSAPP_API_VERSION = os.environ.get("WHATSAPP_API_VERSION", "v21.0")
+    WHATSAPP_RATE_PER_SEC = float(os.environ.get("WHATSAPP_RATE_PER_SEC", 5))
+    FEE_DUE_DAY = int(os.environ.get("FEE_DUE_DAY", 10))
+
     # Lets tests pin "today" so as-of-today dues are deterministic.
     FIXED_TODAY = os.environ.get("FIXED_TODAY") or None

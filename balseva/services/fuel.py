@@ -40,14 +40,19 @@ def num(value, places=Q3) -> Decimal | None:
 
 # ---------------------------------------------------------------- submission
 
-def start_submission(driver_user, bus: Bus, bill_upload, odometer_upload) -> FuelEntry:
-    """Store both photos on one draft entry and run extraction. The driver reviews next."""
+def start_submission(driver_user, bus: Bus, bill_upload, odometer_upload, client_key=None) -> FuelEntry:
+    """Store both photos on one draft entry and run extraction. The driver reviews next.
+    client_key makes an offline replay idempotent: the same key returns the same entry."""
+    if client_key:
+        existing = db.session.scalar(select(FuelEntry).where(FuelEntry.client_key == client_key))
+        if existing is not None:
+            return existing
     if bill_upload is None or odometer_upload is None:
         raise FuelError("Add both the fuel bill photo and the odometer photo")
     bill = store_upload(bill_upload, "fuel_bill", allow_pdf=True, user=driver_user)
     odo = store_upload(odometer_upload, "odometer", allow_pdf=False, user=driver_user)
     entry = FuelEntry(bus_id=bus.id, driver_id=driver_user.driver_id, submitted_by_id=driver_user.id,
-                      status="draft", bill_file_id=bill.id, odometer_file_id=odo.id)
+                      status="draft", bill_file_id=bill.id, odometer_file_id=odo.id, client_key=client_key)
     db.session.add(entry)
     db.session.flush()
     run_extraction(entry)
@@ -123,6 +128,9 @@ def submit(entry: FuelEntry, driver_user, form) -> FuelEntry:
     apply_values(entry, form)
     entry.driver_notes = (form.get("notes") or "").strip() or None
     entry.status = "pending"
+    from . import push
+    push.notify_admins("New fuel entry to approve", f"{driver_user.name}: {entry.litres} L, Rs {entry.amount}",
+                       f"/fuel/{entry.id}")
     audit.record("update", entry, f"Fuel entry #{entry.id} submitted for approval", actor=driver_user,
                  after=audit.snapshot(entry, ["fill_date", "litres", "amount", "odometer_km", "full_tank", "bill_no"]))
     return entry
@@ -192,6 +200,10 @@ def approve(entry: FuelEntry, actor, form, paid_from) -> FuelEntry:
     db.session.flush()
     create_fuel_expense(entry, actor, paid_from)
     after = audit.snapshot(entry, list(before))
+    if entry.submitted_by is not None:
+        from . import push
+        push.notify_users([entry.submitted_by], "Fuel entry approved", f"{entry.fill_date:%d %b}: Rs {entry.amount}",
+                          "/driver/fuel")
     audit.record("approve", entry, f"Fuel entry #{entry.id} approved" + (" (corrected)" if before != after else ""),
                  before=before, after=after, actor=actor)
     return entry
@@ -207,6 +219,9 @@ def reject(entry: FuelEntry, actor, reason: str):
     entry.reviewed_by_id = actor.id
     entry.reviewed_at = utcnow()
     audit.record("reject", entry, f"Fuel entry #{entry.id} rejected: {reason}"[:255], actor=actor)
+    if entry.submitted_by is not None:
+        from . import push
+        push.notify_users([entry.submitted_by], "Fuel entry rejected", reason[:120], "/driver/fuel")
 
 
 # ---------------------------------------------------------------- mileage

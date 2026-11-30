@@ -8,7 +8,8 @@
       <select class="form-select form-select-sm" style="width:160px" name="bus"><option value="">All buses</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if bus_id == b.id }}>{{ b.name }}</option>{% endfor %}</select>
       <select class="form-select form-select-sm" style="width:130px" name="status">{% for v, l in [('active','Active'),('left','Left'),('all','All')] %}<option value="{{ v }}" {{ 'selected' if status == v }}>{{ l }}</option>{% endfor %}</select>
     </form>
-    {% if can('students.edit') %}<a class="btn btn-brand btn-sm" href="{{ url_for('students.edit') }}"><i class="bi bi-person-plus"></i> Add student</a>{% endif %}
+    <div class="d-flex gap-2">{% if can('whatsapp.send') %}<a class="btn btn-ghost btn-sm" href="{{ url_for('whatsapp.send', bus=bus_id or '', due=1) }}"><i class="bi bi-whatsapp"></i> Remind parents with dues</a>{% endif %}
+    {% if can('students.edit') %}<a class="btn btn-brand btn-sm" href="{{ url_for('students.edit') }}"><i class="bi bi-person-plus"></i> Add student</a>{% endif %}</div>
   </div>
   <div class="table-wrap"><table class="table-x">
     <thead><tr><th>Student</th><th>Class</th><th>Bus / route</th><th>Parent phone</th><th class="num">Due today</th><th class="num">Upcoming</th><th>Status</th></tr></thead>

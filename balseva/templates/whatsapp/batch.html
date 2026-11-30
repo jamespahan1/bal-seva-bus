@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}WhatsApp batch{% endblock %}
+{% block content %}
+{% set queued = msgs|rejectattr('status', 'equalto', 'skipped')|list %}{% set skipped = msgs|selectattr('status', 'equalto', 'skipped')|list %}
+<div class="row g-3 mb-3"><div class="col-md-4"><div class="card-x stat"><div class="label">Queued</div><div class="value">{{ queued|length }}</div><div class="sub">sent in the background</div></div></div>
+<div class="col-md-4"><div class="card-x stat accent-amber"><div class="label">Not sent</div><div class="value">{{ skipped|length }}</div><div class="sub">no phone / opted out / nothing due</div></div></div></div>
+<div class="card-x"><div class="hd"><h2>Batch {{ batch }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('whatsapp.history') }}">Message history</a></div>
+<div class="table-wrap"><table class="table-x"><thead><tr><th>Student</th><th>Number</th><th>Status</th><th>Message</th></tr></thead><tbody>
+{% for m in msgs %}<tr><td>{{ m.student.name if m.student }}</td><td>{{ m.phone or '' }}</td><td>{{ badge(m.status) }}{% if m.skip_reason %} <span class="small text-muted">not sent: {{ m.skip_reason }}</span>{% endif %}</td><td class="small">{{ m.body or '' }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

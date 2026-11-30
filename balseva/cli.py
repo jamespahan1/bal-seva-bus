@@ -86,6 +86,24 @@ def register_cli(app):
         result = restore_backup(archive, cfg["SQLALCHEMY_DATABASE_URI"], cfg["UPLOAD_DIR"])
         click.echo(f"Restored backup from {result['manifest']['created_at']} (uploads restored: {result['uploads']}).")
 
+    @app.cli.command("run-worker")
+    @click.option("--once", is_flag=True, help="Process due jobs once and exit (for cron).")
+    def run_worker(once):
+        """Send queued WhatsApp messages and push notifications (retries with backoff)."""
+        from .services import jobs
+        if once:
+            click.echo(jobs.run_once(100))
+            return
+        click.echo("Worker running. Ctrl+C to stop.")
+        jobs.work_forever()
+
+    @app.cli.command("vapid-keys")
+    def vapid_keys():
+        """Generate a VAPID key pair for Web Push; put them in .env."""
+        from .services.push import generate_keys
+        pub, priv = generate_keys()
+        click.echo(f"VAPID_PUBLIC_KEY={pub}\nVAPID_PRIVATE_KEY={priv}\nVAPID_SUBJECT=mailto:you@example.com")
+
     @app.cli.command("seed-demo")
     def seed_demo():
         """Load SYNTHETIC demo data (fake names) for trying the app. Never use with real data."""

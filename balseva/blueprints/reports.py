@@ -6,7 +6,7 @@ from ..models import AcademicSession, Bus, Driver
 from ..months import month_label, parse_month
 from ..permissions import require
 from ..services.fees import current_month, current_session
-from ..services.reports import collection_statement, statement_pdf, statement_xlsx
+from ..services.reports import collection_statement, statement_pdf, statement_text, statement_xlsx
 
 bp = Blueprint("reports", __name__, url_prefix="/reports")
 
@@ -25,6 +25,7 @@ def collection():
     sess, month, bus_id, driver_id = _params()
     st = collection_statement(sess, month, bus_id, driver_id)
     return render_template("reports/collection.html", st=st, sess=sess, month=month, bus_id=bus_id,
+                           wa_text=statement_text(st, current_app.config["SCHOOL_NAME"]),
                            driver_id=driver_id,
                            sessions=db.session.scalars(select(AcademicSession).order_by(AcademicSession.start_year.desc())).all(),
                            buses=db.session.scalars(select(Bus).order_by(Bus.name)).all(),
@@ -40,6 +41,8 @@ def collection_export(fmt):
     if fmt == "xlsx":
         return send_file(statement_xlsx(st), as_attachment=True, download_name=name + ".xlsx",
                          mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    if fmt == "txt":
+        return statement_text(st, current_app.config["SCHOOL_NAME"]), 200, {"Content-Type": "text/plain; charset=utf-8"}
     if fmt == "pdf":
         return send_file(statement_pdf(st, current_app.config["SCHOOL_NAME"]), as_attachment=True,
                          download_name=name + ".pdf", mimetype="application/pdf")

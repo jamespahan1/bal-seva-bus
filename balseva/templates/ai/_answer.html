@@ -1,0 +1,21 @@
+<div class="ai-msg ai-q"><i class="bi bi-person-circle text-info"></i> {{ q }}</div>
+<div class="ai-msg ai-a">
+  <div class="mb-1"><i class="bi bi-stars text-success"></i> {{ res.answer }}</div>
+  {% if res.status == 'ungrounded' %}<div class="small text-warning"><i class="bi bi-shield-exclamation"></i> Answer withheld: it mentioned amounts that are not in the data.</div>{% endif %}
+  {% for t in res.tables %}
+  <details class="mt-2" {{ 'open' if loop.first }}><summary class="small-caps">Data used: {{ t.title }} ({{ t.row_count }} rows{{ ', first ' ~ t.rows|length if t.truncated }})</summary>
+    <div class="table-wrap mt-1"><table class="table-x"><thead><tr>{% for c in t.columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+    {% for r in t.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ t.columns|length }}" class="text-muted">No rows</td></tr>{% endfor %}</tbody></table></div>
+    {% if t.summary %}<div class="small text-muted mt-1">{% for k, v in t.summary.items() %}{{ k|replace('_', ' ') }}: {{ v if v is not mapping else (v.items()|map('join', ' ')|join(', ')) }}{{ ' · ' if not loop.last }}{% endfor %}</div>{% endif %}
+  </details>{% endfor %}
+  {% for a in res.actions %}{% set p = a.params|fromjson %}
+  <div class="ai-action"><div class="small-caps text-warning mb-1"><i class="bi bi-hand-index"></i> Proposed action: needs your confirmation</div><div class="mb-2">{{ a.summary }}</div>
+    {% if a.kind == 'approve_submission' and can('approvals.manage') %}
+      <form method="post" action="{{ url_for('approvals.approve', sub_id=p.submission_id) }}">{{ '' }}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="amount" value="{{ p.amount }}"><input type="hidden" name="ai_action_id" value="{{ a.id }}"><button class="btn btn-brand btn-sm">Confirm: approve &amp; issue receipt</button></form>
+    {% elif a.kind == 'reject_submission' and can('approvals.manage') %}
+      <form method="post" action="{{ url_for('approvals.reject', sub_id=p.submission_id) }}" class="d-flex gap-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ai_action_id" value="{{ a.id }}"><input class="form-control form-control-sm" name="reason" value="{{ p.reason }}" required placeholder="reason"><button class="btn btn-danger-ghost btn-sm">Confirm reject</button></form>
+    {% elif a.kind == 'send_reminders' and can('whatsapp.send') %}
+      <a class="btn btn-brand btn-sm" href="{{ url_for('whatsapp.send', template=p.template, bus=p.bus_id or '', due=1, ai_action=a.id) }}">Review recipients &amp; send</a>
+    {% else %}<div class="small text-muted">Your role cannot confirm this.</div>{% endif %}
+  </div>{% endfor %}
+</div>

@@ -187,3 +187,24 @@ def statement_pdf(st: Statement, school_name: str) -> BytesIO:
     doc.build(story)
     buf.seek(0)
     return buf
+
+
+def statement_text(st: Statement, school_name: str) -> str:
+    """Plain-text summary per bus for pasting into WhatsApp (no names of children in groups)."""
+    lines = [f"*{school_name}*", f"Bus fee collection: {month_label(st.month)} ({st.session.label})", ""]
+    buses = {}
+    for r in st.rows:
+        key = r.bus.name if r.bus else "No bus"
+        b = buses.setdefault(key, {"students": 0, "fee": ZERO, "settled": ZERO, "pending": ZERO, "pending_n": 0})
+        b["students"] += 1
+        b["fee"] += r.fee
+        b["settled"] += r.paid + r.discount
+        b["pending"] += r.pending
+        b["pending_n"] += 1 if r.pending > 0 and r.status != "upcoming" else 0
+    for name, b in sorted(buses.items()):
+        lines.append(f"*{name}*: {b['students']} students")
+        lines.append(f"  Billed {inr(b['fee'])} | Paid {inr(b['settled'])} | Pending {inr(b['pending'])} ({b['pending_n']} students)")
+    t = st.totals
+    lines += ["", f"*Total*: billed {inr(t['fee'])}, paid {inr(t['paid'] + t['discount'])}, pending {inr(t['pending'])}",
+              f"Received during {month_label(st.month)}: {inr(st.collected_in_month)}"]
+    return "\n".join(lines)

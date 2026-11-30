@@ -11,8 +11,12 @@
     <div><label class="form-label">Driver</label><select class="form-select form-select-sm" name="driver"><option value="">Any driver</option>{% for d in drivers %}<option value="{{ d.id }}" {{ 'selected' if d.id == driver_id }}>{{ d.name }}</option>{% endfor %}</select></div>
     <button class="btn btn-ghost btn-sm">Show</button>
   </form>
-  {% if can('reports.export') %}<div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('reports.collection_export', fmt='xlsx') }}?{{ qs }}"><i class="bi bi-file-earmark-excel"></i> Excel</a><a class="btn btn-ghost btn-sm" href="{{ url_for('reports.collection_export', fmt='pdf') }}?{{ qs }}"><i class="bi bi-file-earmark-pdf"></i> PDF</a></div>{% endif %}
+  {% if can('reports.export') %}<div class="d-flex gap-2 flex-wrap">
+    <button class="btn btn-ghost btn-sm" type="button" onclick="navigator.clipboard.writeText(document.getElementById('waText').value).then(()=>{this.innerHTML='<i class=\'bi bi-check2\'></i> Copied'})"><i class="bi bi-whatsapp"></i> Copy WhatsApp text</button>
+    {% if can('whatsapp.send') %}<a class="btn btn-ghost btn-sm" href="{{ url_for('whatsapp.send', bus=bus_id or '', due=1) }}"><i class="bi bi-send"></i> Remind pending parents</a>{% endif %}<a class="btn btn-ghost btn-sm" href="{{ url_for('reports.collection_export', fmt='xlsx') }}?{{ qs }}"><i class="bi bi-file-earmark-excel"></i> Excel</a><a class="btn btn-ghost btn-sm" href="{{ url_for('reports.collection_export', fmt='pdf') }}?{{ qs }}"><i class="bi bi-file-earmark-pdf"></i> PDF</a></div>{% endif %}
 </div></div>
+<textarea id="waText" class="d-none">{{ wa_text }}</textarea>
+<details class="card-x mb-3"><summary class="bd py-2 small-caps">WhatsApp-friendly summary (preview)</summary><pre class="bd pt-0 small mb-0" style="white-space:pre-wrap">{{ wa_text }}</pre></details>
 {% set t = st.totals %}
 <div class="row g-3 mb-3">
   {% for label, value, accent in [('Billed for ' ~ month.strftime('%b'), t.fee|inr, ''), ('Settled', (t.paid + t.discount)|inr, 'accent-cyan'), ('Pending', t.pending|inr, 'accent-red'), ('Received during ' ~ month.strftime('%b %Y'), st.collected_in_month|inr, 'accent-violet')] %}

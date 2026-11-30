@@ -43,6 +43,7 @@ def approve(sub_id):
                                      mode=request.form.get("mode") or sub.mode,
                                      reference=request.form.get("reference", sub.reference),
                                      confirm_duplicate=request.form.get("confirm_duplicate") == "1")
+        _mark_ai(f"Approved as receipt {payment.receipt_no}")
         db.session.commit()
         flash(f"Approved. Receipt {payment.receipt_no} issued.", "success")
     except DuplicateWarning as dup:
@@ -60,9 +61,17 @@ def reject(sub_id):
     sub = db.session.get(PaymentSubmission, sub_id) or abort(404)
     try:
         reject_submission(sub, current_user, request.form.get("reason", ""))
+        _mark_ai("Rejected")
         db.session.commit()
         flash("Submission rejected.", "info")
     except PaymentError as exc:
         db.session.rollback()
         flash(str(exc), "danger")
     return redirect(url_for("approvals.index"))
+
+
+def _mark_ai(result):
+    aid = request.form.get("ai_action_id")
+    if aid and aid.isdigit():
+        from ..services.ai import mark_confirmed
+        mark_confirmed(int(aid), current_user, result)

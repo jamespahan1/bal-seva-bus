@@ -28,7 +28,7 @@ def summary() -> dict:
         upcoming += b.upcoming
         credit += b.credit
         held += b.held_credit
-        key = s.bus.name if s.bus else "No bus"
+        key = (s.bus.name, s.bus.id) if s.bus else ("No bus", 0)
         by_bus[key] = by_bus.get(key, ZERO) + b.net_due
     month_total = D(db.session.scalar(select(func.coalesce(func.sum(Payment.amount), 0)).where(
         Payment.status == "active", Payment.paid_on >= month, Payment.paid_on < _next_month(month))))
@@ -43,7 +43,7 @@ def summary() -> dict:
                 break
             total = db.session.scalar(select(func.coalesce(func.sum(Payment.amount), 0)).where(
                 Payment.status == "active", Payment.paid_on >= m, Payment.paid_on < _next_month(m)))
-            trend.append((m.strftime("%b %y"), float(D(total))))
+            trend.append((m.strftime("%b %y"), float(D(total)), m.strftime("%Y-%m")))
     from ..models import Expense, ExpenseCategory, FuelEntry, JournalEntry, JournalLine
     from . import accounts as acc, ledger
     month_end = _next_month(month) - timedelta(days=1)
@@ -86,7 +86,7 @@ def summary() -> dict:
         "recent_fuel": db.session.scalars(select(FuelEntry).where(FuelEntry.status != "draft")
                                           .order_by(FuelEntry.created_at.desc()).limit(6)).all(),
         "recent": db.session.scalars(select(Payment).order_by(Payment.created_at.desc(), Payment.id.desc()).limit(8)).all(),
-        "trend": trend, "by_bus": sorted(((k, float(v)) for k, v in by_bus.items()), key=lambda x: -x[1]),
+        "trend": trend, "by_bus": sorted(((k[0], float(v), k[1]) for k, v in by_bus.items()), key=lambda x: -x[1]),
         "expiring": sorted(expiring, key=lambda x: x[2]),
     }
     out["pending"] = out["fee_pending"] + fuel_pending + expense_pending

@@ -1,0 +1,9 @@
+<div id="ai-log" class="flex-grow-1 overflow-auto mb-2" style="min-height:120px">
+  <div class="small text-muted mb-2">{% if current_user.role == 'driver' %}Ask about your bus: students, fees due, your submissions.{% else %}Ask about fees, dues, expenses, fuel and accounts. Answers come only from your data; the data used is shown under each answer.{% endif %}</div>
+</div>
+<form hx-post="{{ url_for('ai.ask') }}" hx-target="#ai-log" hx-swap="beforeend" hx-on::after-request="this.reset(); document.getElementById('ai-log').scrollTop = 1e9" class="d-flex gap-2">
+  <textarea class="form-control" name="q" rows="2" placeholder="{{ 'Which of my students still owe fees?' if current_user.role == 'driver' else 'Which students on Bus 1 have pending fees?' }}" required></textarea>
+  <button class="btn btn-brand"><span class="htmx-indicator spinner-border spinner-border-sm"></span><i class="bi bi-send"></i></button>
+</form>
+<div class="d-flex flex-wrap gap-1 mt-2">{% for chip in (['Which students owe fees?', 'Status of my submissions'] if current_user.role == 'driver' else ['Pending fees on Bus 1', "This month's income vs expenses", 'Fuel spend by bus', 'Pending approvals']) %}
+  <button type="button" class="chip" onclick="var f=this.closest('.offcanvas-body, .ai-page').querySelector('textarea'); f.value=this.textContent; f.form.requestSubmit()">{{ chip }}</button>{% endfor %}</div>

@@ -42,6 +42,18 @@
       </tbody></table></div></div>
   </div>
   <div class="col-xl-4 d-flex flex-column gap-3">
+    <div class="card-x"><div class="hd"><h3><i class="bi bi-whatsapp text-success"></i> WhatsApp</h3><span class="small text-muted">{{ wa.phone or 'no valid number' }}{% if wa.opted_out %} · opted out{% endif %}</span></div>
+      <div class="bd">
+        {% if not wa.phone %}<div class="small text-warning mb-2">Add a 10-digit parent mobile to send messages.</div>
+        {% elif wa.opted_out %}<div class="small text-muted mb-2">The parent replied STOP; no messages are sent.</div>
+        {% elif can('whatsapp.send') %}
+        <div class="d-flex flex-wrap gap-2 mb-2">
+          {% for key, label in [('fee_reminder', 'Fee reminder'), ('outstanding', 'Outstanding notice')] %}
+          <form method="post" action="{{ url_for('whatsapp.send_student', student_id=student.id) }}">{{ csrf() }}<input type="hidden" name="template" value="{{ key }}"><button class="btn btn-ghost btn-sm" {{ 'disabled title="Nothing due today"' if balance.net_due <= 0 }}><i class="bi bi-send"></i> {{ label }}</button></form>{% endfor %}
+        </div>{% if not wa.configured %}<div class="small text-muted mb-2">WhatsApp API not set up yet: messages will be refused until it is (WhatsApp &gt; Templates).</div>{% endif %}{% endif %}
+        {% if wa.manual %}<a class="btn btn-ghost btn-sm" href="{{ wa.manual }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Share via WhatsApp (manual)</a><div class="form-text small">Opens WhatsApp on this device with the text filled in; you press send yourself.</div>{% endif %}
+        {% if wa.messages %}<div class="small-caps mt-3 mb-1">Recent messages</div>{% for m in wa.messages %}<div class="d-flex justify-content-between small border-bottom py-1" style="border-color:var(--line)!important"><span>{{ m.created_at|d }} · {{ m.template_key or 'reply' }}</span><span class="badge-x b-{{ m.status }}">{{ m.status }}</span></div>{% endfor %}<a class="small" href="{{ url_for('whatsapp.history', q=student.name) }}">All messages →</a>{% endif %}
+      </div></div>
     {% if enrolment and can('students.edit') %}
     <form method="post" action="{{ url_for('students.billing', student_id=student.id) }}" class="card-x">{{ csrf() }}
       <div class="hd"><h3>Billing · {{ session.label }}</h3></div>

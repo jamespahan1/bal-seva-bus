@@ -146,8 +146,17 @@ def detail(student_id):
                                   .order_by(Payment.paid_on.desc(), Payment.id.desc())).all()
     sess = current_session()
     enrolment = enrolment_for(student, sess) if sess else None
+    from ..models import WhatsAppMessage
+    from ..services import whatsapp as wa
+    phone = wa.e164(student.parent_phone)
+    wa_ctx = {"phone": phone, "opted_out": wa.is_opted_out(phone) if phone else False,
+              "configured": wa.config() is not None,
+              "manual": wa.manual_link(phone, wa.render("fee_reminder", wa.variables("fee_reminder", student)))
+              if phone and balance.net_due > 0 else (f"https://wa.me/{phone.lstrip('+')}" if phone else None),
+              "messages": db.session.scalars(select(WhatsAppMessage).where(WhatsAppMessage.student_id == student.id)
+                                             .order_by(WhatsAppMessage.id.desc()).limit(10)).all()}
     return render_template("students/detail.html", student=student, rows=rows, balance=balance,
-                           payments=payments, enrolment=enrolment, session=sess)
+                           payments=payments, enrolment=enrolment, session=sess, wa=wa_ctx)
 
 
 @bp.route("/<int:student_id>/billing", methods=["POST"])

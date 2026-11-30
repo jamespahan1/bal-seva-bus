@@ -73,7 +73,7 @@ def create_app(overrides: dict | None = None) -> Flask:
     @app.before_request
     def guard():
         endpoint = request.endpoint or ""
-        if endpoint.startswith("static") or endpoint.startswith("auth.") or endpoint == "health":
+        if endpoint.startswith(("static", "auth.", "pwa.", "whatsapp_hook.")) or endpoint == "health":
             return None
         if not current_user.is_authenticated:
             return None  # views are @login_required
@@ -82,7 +82,7 @@ def create_app(overrides: dict | None = None) -> Flask:
         if current_user.role is None:
             abort(403)
         # Drivers are confined to the driver portal, whatever URL they try.
-        if current_user.role == "driver" and endpoint.split(".")[0] not in ("driver", "driver_ops"):
+        if current_user.role == "driver" and endpoint.split(".")[0] not in ("driver", "driver_ops", "push", "pwa", "ai"):
             if endpoint in ("dashboard.index", "index"):
                 return redirect(url_for("driver.home"))
             abort(403)

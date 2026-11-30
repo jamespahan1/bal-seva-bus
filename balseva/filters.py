@@ -17,6 +17,8 @@ def register_filters(app):
         t = format(Decimal(str(v)).normalize(), "f")
         return t
     app.jinja_env.filters["qty"] = qty
+    import json as _json
+    app.jinja_env.filters["fromjson"] = lambda s: _json.loads(s) if s else {}
     app.jinja_env.filters["d"] = lambda d: d.strftime("%d %b %Y") if d else "-"
     app.jinja_env.filters["dt"] = lambda d: d.strftime("%d %b %Y %H:%M") if d else "-"
 

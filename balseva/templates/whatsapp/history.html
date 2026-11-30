@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}WhatsApp messages{% endblock %}
+{% block content %}
+{% include "whatsapp/_notset.html" %}
+<div class="d-flex flex-wrap gap-2 mb-3">{% for st in ['queued','sent','delivered','read','failed','skipped','received'] %}<a class="chip text-reset" href="?status={{ st }}">{{ st|capitalize }} <strong>{{ counts.get(st, 0) }}</strong></a>{% endfor %}
+  <a class="btn btn-brand btn-sm ms-auto" href="{{ url_for('whatsapp.send') }}"><i class="bi bi-whatsapp"></i> Send messages</a><a class="btn btn-ghost btn-sm" href="{{ url_for('whatsapp.templates') }}">Templates</a></div>
+<div class="card-x"><div class="hd flex-wrap"><form class="d-flex flex-wrap gap-2">
+  <input class="form-control form-control-sm" style="width:180px" name="q" value="{{ args.get('q', '') }}" placeholder="Student or number">
+  <select class="form-select form-select-sm" style="width:150px" name="status"><option value="">Any status</option>{% for st in ['queued','sending','sent','delivered','read','failed','skipped','received'] %}<option {{ 'selected' if args.get('status') == st }}>{{ st }}</option>{% endfor %}</select>
+  <select class="form-select form-select-sm" style="width:190px" name="template"><option value="">Any message</option>{% for k, t in templates.items() %}<option value="{{ k }}" {{ 'selected' if args.get('template') == k }}>{{ t.label }}</option>{% endfor %}</select>
+  <select class="form-select form-select-sm" style="width:130px" name="bus"><option value="">All buses</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if args.get('bus') == b.id|string }}>{{ b.name }}</option>{% endfor %}</select>
+  <input class="form-control form-control-sm" type="date" name="from" value="{{ args.get('from', '') }}"><button class="btn btn-ghost btn-sm">Filter</button></form></div>
+<div class="table-wrap"><table class="table-x"><thead><tr><th>When</th><th></th><th>Student</th><th>Number</th><th>Message</th><th>Status</th><th>Sent</th><th>Delivered</th><th>Read</th></tr></thead><tbody>
+{% for m in msgs %}<tr><td class="small text-nowrap">{{ m.created_at|dt }}</td><td>{% if m.direction == 'in' %}<i class="bi bi-arrow-down-left text-info" title="received"></i>{% else %}<i class="bi bi-arrow-up-right text-success" title="sent"></i>{% endif %}</td>
+  <td>{% if m.student %}<a href="{{ url_for('students.detail', student_id=m.student_id) }}">{{ m.student.name }}</a>{% endif %}</td><td class="small">{{ m.phone or '' }}</td>
+  <td class="small">{{ templates[m.template_key].label if m.template_key in templates else '' }}<div class="text-muted text-truncate" style="max-width:340px">{{ m.body or '' }}</div></td>
+  <td>{{ badge(m.status) }}{% if m.skip_reason %}<div class="small text-muted">not sent: {{ m.skip_reason }}</div>{% endif %}{% if m.error and m.status == 'failed' %}<div class="small text-danger text-truncate" style="max-width:200px" title="{{ m.error }}">{{ m.error }}</div>{% endif %}</td>
+  <td class="small">{{ m.sent_at|dt if m.sent_at else '' }}</td><td class="small">{{ m.delivered_at|dt if m.delivered_at else '' }}</td><td class="small">{{ m.read_at|dt if m.read_at else '' }}</td></tr>
+{% else %}<tr><td colspan="9"><div class="empty"><i class="bi bi-whatsapp"></i>No messages</div></td></tr>{% endfor %}</tbody></table></div></div>
+{% if opt_outs %}<div class="card-x mt-3"><div class="hd"><h3>Opted out ({{ opt_outs|length }})</h3></div><div class="bd small">{% for o in opt_outs %}{{ o.phone }} <span class="text-muted">({{ o.changed_at|d }})</span>{{ ', ' if not loop.last }}{% endfor %}<div class="text-muted mt-1">Parents who reply STOP are never messaged again until they reply START.</div></div></div>{% endif %}
+{% endblock %}

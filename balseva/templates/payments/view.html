@@ -7,6 +7,11 @@
     <div class="hd"><h2>{{ payment.receipt_no }} {{ badge(payment.status) }}</h2>
       <div class="d-flex gap-2"><a class="btn btn-brand btn-sm" href="{{ url_for('payments.receipt', payment_id=payment.id) }}" target="_blank"><i class="bi bi-printer"></i> PDF receipt</a>
       <a class="btn btn-ghost btn-sm" href="{{ url_for('payments.receipt', payment_id=payment.id, download=1) }}"><i class="bi bi-download"></i></a></div></div>
+    {% if payment.status == 'active' %}<div class="bd pb-0 d-flex flex-wrap gap-2 align-items-center">
+      {% if can('whatsapp.send') and wa.phone %}{% for key, label in [('receipt', 'WhatsApp receipt PDF'), ('payment_confirmation', 'WhatsApp confirmation')] %}
+        <form method="post" action="{{ url_for('whatsapp.send_payment', payment_id=payment.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="template" value="{{ key }}"><button class="btn btn-ghost btn-sm"><i class="bi bi-whatsapp"></i> {{ label }}</button></form>{% endfor %}{% endif %}
+      {% if wa.manual %}<a class="btn btn-ghost btn-sm" href="{{ wa.manual }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Share via WhatsApp (manual)</a>{% elif not wa.phone %}<span class="small text-muted">No parent mobile: WhatsApp not available</span>{% endif %}
+    </div>{% endif %}
     <div class="bd"><dl class="kv">
       <dt>Student</dt><dd><a href="{{ url_for('students.detail', student_id=payment.student_id) }}">{{ payment.student.name }}</a> · {{ payment.student.class_division }}</dd>
       <dt>Bus</dt><dd>{{ payment.student.bus.label if payment.student.bus else '-' }}</dd>

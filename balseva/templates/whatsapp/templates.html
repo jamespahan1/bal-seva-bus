@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}WhatsApp templates{% endblock %}
+{% block content %}
+{% include "whatsapp/_notset.html" %}
+<div class="alert alert-info py-2">Each message must use a template that Meta has approved (category: <em>Utility</em>). Submit the texts below in WhatsApp Manager, then enter the approved name and language here. Exact steps: <code>docs/WHATSAPP_SETUP.md</code>.</div>
+<form method="post">{{ csrf() }}
+<div class="row g-3">{% for key, s in spec.items() %}{% set t = mapped[key] %}
+  <div class="col-xl-6"><div class="card-x h-100"><div class="hd"><h3>{{ s.label }}</h3>{% if t.meta_name %}<span class="badge-x b-paid">mapped</span>{% else %}<span class="badge-x b-pending">not mapped</span>{% endif %}</div>
+    <div class="bd"><div class="row g-2 mb-2"><div class="col-7"><label class="form-label">Meta template name</label><input class="form-control form-control-sm" name="name_{{ key }}" value="{{ t.meta_name or '' }}" placeholder="{{ s.suggested_name }}"></div>
+      <div class="col-3"><label class="form-label">Language</label><input class="form-control form-control-sm" name="lang_{{ key }}" value="{{ t.language }}"></div>
+      <div class="col-2 d-flex align-items-end"><div class="form-check"><input class="form-check-input" type="checkbox" name="active_{{ key }}" {{ 'checked' if t.active }}><label class="form-check-label small">On</label></div></div></div>
+      <div class="small-caps mb-1">Text to submit{% if s.header %} (+ {{ s.header|lower }} header){% endif %}</div><pre class="small mb-2 p-2" style="white-space:pre-wrap;background:#0a1322;border-radius:8px">{{ s.body }}</pre>
+      <div class="small-caps mb-1">Preview</div><div class="wa-bubble">{{ previews[key] }}</div>
+      <div class="small text-muted mt-1">Variables: {% for v in s.vars %}{{ '{{' ~ loop.index ~ '}}' }} {{ v }}{{ ', ' if not loop.last }}{% endfor %}</div></div></div></div>
+{% endfor %}</div>
+{% if can('whatsapp.send') %}<button class="btn btn-brand mt-3">Save mapping</button>{% endif %}
+</form>
+{% endblock %}

@@ -7,20 +7,22 @@
   <div class="d-flex gap-2">{% if can('payments.collect') %}<a class="btn btn-brand btn-sm" href="{{ url_for('payments.collect') }}"><i class="bi bi-plus-lg"></i> Collect fee</a>{% endif %}
   <a class="btn btn-ghost btn-sm" href="{{ url_for('reports.collection') }}"><i class="bi bi-file-earmark-bar-graph"></i> Monthly statement</a></div>
 </div>
-<div class="row g-3 mb-3">
+<div class="row row-cols-2 row-cols-lg-3 row-cols-xxl-5 g-3 mb-3">
   {% set cards = [
-    ("This month's collections", s.month_total|inr, s.month|month, 'bi-wallet2', ''),
-    ('Outstanding (as of today)', s.outstanding|inr, 'upcoming ' ~ (s.upcoming|inr) ~ ' not yet due', 'bi-exclamation-diamond', 'accent-red'),
-    ('Expenses this month', s.month_expenses|inr, 'fuel ' ~ (s.fuel_spend|inr), 'bi-wallet', 'accent-amber'),
-    ('Net surplus this month', s.month_net|inr, 'session ' ~ (s.session_net|inr) ~ ' (receipts − expenses)', 'bi-graph-up-arrow', 'accent-red' if s.month_net < 0 else 'accent-cyan'),
-    ('Pending approvals', s.pending, s.fee_pending ~ ' fees · ' ~ s.fuel_pending ~ ' fuel · ' ~ s.expense_pending ~ ' bills', 'bi-patch-check', 'accent-amber'),
-    ('Active students', s.students, (s.no_phone ~ ' without parent phone'), 'bi-people', 'accent-cyan'),
-    ('Buses', s.buses, (s.drivers ~ ' active drivers'), 'bi-bus-front', 'accent-violet'),
-    ('Advance credit', s.credit|inr, ('held ' ~ (s.held_credit|inr)) if s.held_credit else 'auto-applies to next charges', 'bi-piggy-bank', ''),
+    ("This month's collections", s.month_total|inr, s.month|month, 'bi-wallet2', '', url_for('payments.index', **{'from': s.month.isoformat()})),
+    ('Outstanding (as of today)', s.outstanding|inr, 'upcoming ' ~ (s.upcoming|inr) ~ ' not yet due', 'bi-exclamation-diamond', 'accent-red', url_for('whatsapp.send', due=1)),
+    ('Expenses this month', s.month_expenses|inr, 'all categories', 'bi-wallet', 'accent-amber', url_for('accounts.report', name='expenses')),
+    ('Fuel expenditure', s.fuel_spend|inr, s.month|month, 'bi-fuel-pump', 'accent-amber', url_for('fuel.mileage')),
+    ('Net surplus / deficit', s.month_net|inr, 'session ' ~ (s.session_net|inr) ~ ' · receipts − expenses', 'bi-graph-up-arrow', 'accent-red' if s.month_net < 0 else 'accent-cyan', url_for('accounts.report', name='monthly')),
+    ('Pending approvals', s.pending, s.fee_pending ~ ' fees · ' ~ s.fuel_pending ~ ' fuel · ' ~ s.expense_pending ~ ' bills', 'bi-patch-check', 'accent-amber', url_for('approvals.index')),
+    ('Students', s.students, (s.no_phone ~ ' without parent phone'), 'bi-people', 'accent-cyan', url_for('students.index')),
+    ('Buses', s.buses, 'active buses', 'bi-bus-front', 'accent-violet', url_for('masters.master_list', kind='buses')),
+    ('Active drivers', s.drivers, 'with logins and buses', 'bi-person-badge', 'accent-violet', url_for('masters.master_list', kind='drivers')),
+    ('Advance credit', s.credit|inr, ('held ' ~ (s.held_credit|inr)) if s.held_credit else 'auto-applies to next charges', 'bi-piggy-bank', '', url_for('feeadmin.held_credit')),
   ] %}
-  {% for label, value, sub, icon, accent in cards %}
-  <div class="col-6 col-lg-4 col-xxl-3 fade-in" style="animation-delay: {{ loop.index0 * 40 }}ms">
-    <div class="card-x stat {{ accent }}"><div class="ico"><i class="bi {{ icon }}"></i></div><div class="label">{{ label }}</div><div class="value">{{ value }}</div><div class="sub">{{ sub }}</div></div>
+  {% for label, value, sub, icon, accent, href in cards %}
+  <div class="col fade-in" style="animation-delay: {{ loop.index0 * 30 }}ms">
+    <a class="card-x stat {{ accent }} d-block text-reset h-100" href="{{ href }}"><div class="ico"><i class="bi {{ icon }}"></i></div><div class="label">{{ label }}</div><div class="value">{{ value }}</div><div class="sub">{{ sub }}</div></a>
   </div>
   {% endfor %}
 </div>
@@ -55,7 +57,9 @@ const exps = {{ s.expense_trend|tojson }};
 new Chart(document.getElementById('trendChart'), {type: 'bar', data: {labels: trend.map(t => t[0]), datasets: [
     {label: 'Fees received', data: trend.map(t => t[1]), borderRadius: 8, backgroundColor: ctx => { const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, 'rgba(25,195,125,.95)'); g.addColorStop(1, 'rgba(25,195,125,.25)'); return g; }, hoverBackgroundColor: '#38d6f5'},
     {label: 'Expenses', data: exps, borderRadius: 8, backgroundColor: 'rgba(245,181,68,.75)'}]},
-  options: {maintainAspectRatio: false, plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {label: c => c.dataset.label + ': ' + inr(c.parsed.y)}}}, scales: {y: {ticks: {callback: inr}}, x: {grid: {display: false}}}}});
+  options: {maintainAspectRatio: false, onClick: (e, els) => { if (els.length) location.href = '{{ url_for('reports.collection') }}?month=' + trend[els[0].index][2]; },
+    onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
+    plugins: {legend: {position: 'bottom'}, tooltip: {callbacks: {label: c => c.dataset.label + ': ' + inr(c.parsed.y), footer: () => 'Click for the monthly statement'}}}, scales: {y: {ticks: {callback: inr}}, x: {grid: {display: false}}}}});
 {% if s.modes %}
 const modes = {{ s.modes|dictsort|map('list')|list|tojson }};
 new Chart(document.getElementById('modeChart'), {type: 'doughnut', data: {labels: modes.map(m => ({cash:'Cash',upi:'UPI',bank_transfer:'Bank transfer',cheque:'Cheque',other:'Other'})[m[0]] || m[0]), datasets: [{data: modes.map(m => Number(m[1])), backgroundColor: ['#19c37d','#38d6f5','#8b7cf6','#f5b544','#f06272'], borderWidth: 0, hoverOffset: 6}]},
@@ -63,6 +67,7 @@ new Chart(document.getElementById('modeChart'), {type: 'doughnut', data: {labels
 {% endif %}
 const bus = {{ s.by_bus|tojson }};
 new Chart(document.getElementById('busChart'), {type: 'bar', data: {labels: bus.map(b => b[0]), datasets: [{data: bus.map(b => b[1]), backgroundColor: 'rgba(240,98,114,.7)', borderRadius: 6}]},
-  options: {indexAxis: 'y', maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => inr(c.parsed.x)}}}, scales: {x: {ticks: {callback: inr}}, y: {grid: {display: false}}}}});
+  options: {indexAxis: 'y', maintainAspectRatio: false, onClick: (e, els) => { if (els.length && bus[els[0].index][2]) location.href = '{{ url_for('whatsapp.send') }}?due=1&bus=' + bus[els[0].index][2]; },
+    onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; }, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => inr(c.parsed.x)}}}, scales: {x: {ticks: {callback: inr}}, y: {grid: {display: false}}}}});
 </script>
 {% endblock %}
