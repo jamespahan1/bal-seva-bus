@@ -78,3 +78,32 @@
   - The fee for a month is: the student override, else the latest `StopFee` of the pickup stop on or before that month, else the km slab when `fee_slabs_enabled` is on.
 - **Held credit** (`services/heldcredit.py`):
   - Over-settlement is grouped per student and session. The owner can apply it to the next dues (release the hold), refund it (a `CreditSettlement` plus a journal refund from the chosen account), write it off (a `CreditSettlement`; the money stays income), or reverse a wholly-duplicate receipt.
+
+## Milestone 3
+
+- **Job queue** (`services/jobs.py`): a `jobs` table plus `flask run-worker`.
+  - Jobs are enqueued in the same transaction as the business change (outbox pattern), so a job exists only if that change committed.
+  - Failed jobs retry with exponential backoff (30 s, 60 s, ... up to 1 h, 5 attempts). `PermanentFailure` fails a job at once.
+  - On PostgreSQL, jobs are claimed with `FOR UPDATE SKIP LOCKED`, so several workers are safe.
+- **WhatsApp** (`services/whatsapp.py`): the official Cloud API through Graph API calls.
+  - The template registry (`TEMPLATES`) holds the texts to submit to Meta. `whatsapp_templates` maps each one to its approved name and language.
+  - `queue()` creates one `whatsapp_messages` row per student. Each row is either *queued* (with a job) or *skipped* with a reason: no phone, opted out, or nothing due.
+  - The send handler rate-limits, uploads the receipt PDF for the document-header template, and stores Meta's message id.
+  - The webhook checks `X-Hub-Signature-256` (HMAC-SHA256 with the app secret) and records sent, delivered, read and failed (never moving a status backwards). It stores inbound replies; STOP and START toggle `whatsapp_opt_outs`.
+- **Push** (`services/push.py`):
+  - VAPID keys come from the environment. Subscriptions are stored per user and endpoint.
+  - Notifications are queued as `push.send` jobs. A 404 or 410 from the push service deactivates the subscription.
+  - Admins are notified of new driver fee, fuel and bill submissions; drivers are notified when theirs are approved or rejected.
+- **PWA:**
+  - `/manifest.webmanifest`, and `/sw.js` served at the root scope. Static assets are cache-first; navigations are network-first with an `/offline` fallback.
+  - `static/js/offline.js` queues driver forms (`data-offline-queue`) in IndexedDB, files included, and replays them when back online.
+  - The server de-duplicates replays: fee submissions use `idempotency_key`, fuel drafts and driver bills use `client_key`, so a replay can never double an entry.
+- **AI assistant** (`services/ai.py`):
+  - A manual tool loop on the Messages API, with server-side fallbacks (`fallbacks: "default"`). The assistant turn is passed back unchanged.
+  - Tools are read-only functions over the service layer. Tool sets depend on the role (staff, admin actions, driver), and `execute()` refuses any tool outside the user's set, whatever the model asks.
+  - **Grounding:** every `Rs`/`₹` amount in the answer must appear among the numbers the tools returned. Otherwise the answer is withheld and only the data tables are shown.
+  - `propose_action` only creates an `ai_actions` row. The card posts to the normal permission-checked endpoint (approve/reject submission, WhatsApp send), which marks the action confirmed.
+  - `ai_audit` stores each question, tool call (name, arguments, row count), answer and status.
+- **Payment modes** (`payment_modes`):
+  - Each mode posts to one asset account: UPI to the *Director account*, legacy "Other" to *Unclassified receipts*. Admins can add modes.
+  - `change_mode` posts a `fee_mode_change` journal entry that moves the money between accounts. Reversals use the account currently holding the payment (`payment_asset_account`).

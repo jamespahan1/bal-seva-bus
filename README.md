@@ -2,6 +2,8 @@
 
 School bus management, fees and accounts web app. It replaces the old single-page app at wolf.gamer.gd.
 
+Milestone 3 adds: WhatsApp (official Cloud API) with a background worker, an AI assistant with read-only tools, the PWA (installable, offline queue for drivers, push notifications), payment modes mapped to accounts (Director account, Unclassified receipts), and the finished dashboard and monthly report.
+
 Milestone 2 adds: secure uploads, fuel entries with bill/odometer photo OCR and full-tank mileage, the expense register, double-entry accounts (cash/bank/UPI balances, transfers, reconciliation, income/expense/cash-flow/P&L reports), fees per stop, and held-credit review.
 
 Milestone 1 covers: logins and roles, masters (sessions, buses, drivers, conductors, routes and stops, fee slabs, students), the fee engine, payments and receipts, the driver collection and approval flow, the ledger and collection statement, bulk entry of parent details, the audit log, the legacy importer, the dashboard and backups.
@@ -97,6 +99,22 @@ Drivers photograph the fuel bill and the odometer. Claude vision reads the value
 - **Accounts:** enter each account's opening balance per session under *Accounts & reports*. Until you do, balances start at 0 and the screens say so. Balances are always derived from postings.
 - **UPI:** whether UPI receipts settle straight into Bank is a switch on the same screen.
 
+## 4d. WhatsApp, push notifications and the assistant (all optional)
+
+- **WhatsApp:** follow [docs/WHATSAPP_SETUP.md](docs/WHATSAPP_SETUP.md). Messages are queued and sent by the worker:
+  ```bash
+  .venv/bin/flask run-worker          # keep running (also sends push notifications)
+  .venv/bin/flask run-worker --once   # or from cron every minute
+  ```
+- **Push notifications:**
+  - Run `.venv/bin/flask vapid-keys` and put the three lines it prints into `.env`. Pushes go out through the same worker.
+  - On iPhone, push works only after "Add to Home Screen".
+- **Assistant:**
+  - Uses `ANTHROPIC_API_KEY`, with the model set by `AI_MODEL` (default `claude-sonnet-5-5`). Requests use server-side refusal fallbacks (`fallbacks: "default"`).
+  - It can only read data through fixed tools that check permissions. Any action it suggests must be confirmed by an admin clicking the card.
+  - Every question is logged under *Admin → AI audit*.
+- **Install as an app:** open the site on an Android phone in Chrome and tap *Install app*; on iPhone, use Share → Add to Home Screen. Entries a driver makes while offline are kept on the phone and sent when the connection returns.
+
 ## 5. Backup and restore
 
 ```bash
@@ -111,7 +129,7 @@ Drivers photograph the fuel bill and the odometer. Claude vision reads the value
 ## 6. Tests
 
 ```bash
-.venv/bin/pytest            # 89 tests, synthetic fixtures only; the OCR provider is mocked (no real API calls)
+.venv/bin/pytest            # 119 tests, synthetic fixtures only; OCR, WhatsApp, push and AI clients are mocked (no real API calls)
 ```
 
 The suite covers:
