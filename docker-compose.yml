@@ -1,0 +1,52 @@
+# Production-style stack: app (gunicorn) + PostgreSQL 16 + Caddy (automatic HTTPS).
+# Usage: cp .env.example .env, set SECRET_KEY, POSTGRES_PASSWORD and DOMAIN, then `docker compose up -d`.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: balseva
+      POSTGRES_USER: balseva
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U balseva -d balseva"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://balseva:${POSTGRES_PASSWORD}@db:5432/balseva
+      SESSION_COOKIE_SECURE: "1"
+      TRUST_PROXY: "1"
+      UPLOAD_DIR: uploads
+      BACKUP_DIR: backups
+    volumes:
+      - uploads:/app/uploads
+      - backups:/app/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+
+volumes:
+  pgdata:
+  uploads:
+  backups:
+  caddy_data:
+  caddy_config:

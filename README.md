@@ -1,3 +1,136 @@
 # Bal Seva Bus Management & Accounts
 
-School bus management, fees and accounts web app (rebuild of the wolf.gamer.gd app).
+School bus management, fees and accounts web app. It replaces the old single-page app at wolf.gamer.gd.
+
+Milestone 1 covers: logins and roles, masters (sessions, buses, drivers, conductors, routes and stops, fee slabs, students), the fee engine, payments and receipts, the driver collection and approval flow, the ledger and collection statement, bulk entry of parent details, the audit log, the legacy importer, the dashboard and backups.
+
+**Stack:** Python 3.12, Flask (app factory), SQLAlchemy 2, Alembic (Flask-Migrate), Flask-Login, Flask-WTF CSRF, argon2. Pages are server-rendered with Jinja and HTMX. Bootstrap 5, Chart.js, Bootstrap Icons and the Inter font are all vendored. PDFs use reportlab and Excel files use openpyxl. PostgreSQL 16 is the production database; development and tests run on SQLite.
+
+## 1. Set up (development)
+
+```bash
+# Python 3.12 without a system-wide install, via uv (https://docs.astral.sh/uv/)
+uv python install 3.12
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements-dev.txt
+
+cp .env.example .env
+# then edit .env: set SECRET_KEY (python -c "import secrets; print(secrets.token_hex(32))")
+export FLASK_APP=balseva:create_app
+.venv/bin/flask db upgrade            # creates instance/balseva.db (SQLite) from the Alembic migrations
+```
+
+## 2. Create the first admin
+
+There is no default password. Create the first login from the command line:
+
+```bash
+.venv/bin/flask create-admin --username owner --name "Owner Name"   # asks for the password twice
+```
+
+That account is a **superadmin**. It can create the other logins under *Admin → Users & roles*.
+
+Roles:
+
+| Role | Can do |
+|---|---|
+| superadmin | Everything, including users and roles |
+| admin | Masters, students, fees, counter collection, approving driver collections, reversals, bulk entry, sessions |
+| accountant | Read everything, export reports, record counter collections. Cannot edit masters or fees, approve or reverse. |
+| driver | Only the driver portal. Sees only the students, stops and parent phones of the bus(es) assigned to their driver record, plus those students' pending fees. Can submit collections for approval. |
+
+The role map lives in one file, `balseva/permissions.py`. A driver login must be linked to a driver record. The driver sees the buses whose *Assigned driver* is that record.
+
+## 3. Run
+
+```bash
+.venv/bin/flask run --port 5050        # http://127.0.0.1:5050
+```
+
+To try the app with **synthetic** data (invented names), use an empty throwaway database:
+
+```bash
+DATABASE_URL=sqlite:///instance/demo.db .venv/bin/flask db upgrade
+DATABASE_URL=sqlite:///instance/demo.db .venv/bin/flask seed-demo     # logins demo-admin / demo-driver, password Demo-pass-2026
+DATABASE_URL=sqlite:///instance/demo.db .venv/bin/flask run --port 5050
+```
+
+Monthly charges are created automatically on the first page load of each month. To create them on a schedule instead (cron), run `flask generate-charges`. It is safe to run repeatedly.
+
+## 4. Import the old app's data
+
+In the old app, use **Data → Export Data**. It produces `bal_seva_transfer_<session>.csv`. Then:
+
+```bash
+.venv/bin/flask import-legacy /path/to/bal_seva_transfer_2026-2027.csv --dry-run   # verify only, saves nothing
+.venv/bin/flask import-legacy /path/to/bal_seva_transfer_2026-2027.csv
+```
+
+The importer recomputes every figure with the **old app's own formulas** and compares the results with the new database:
+
+- row counts per record type and session
+- payment totals and discounts per session
+- the payment-mode split
+- deleted payments
+- opening balances
+- carry-forward
+- each student's paid amount, discount, previous balance remaining and session due
+
+If anything differs, it prints `VERIFICATION FAILED`, saves nothing and exits with code 2. It is idempotent: re-running it, or importing a newer export, adds only the new records. The data file stays outside the repository; `*.csv` is gitignored. Mapping rules and decisions are in [docs/LEGACY_IMPORT.md](docs/LEGACY_IMPORT.md).
+
+Imported users keep their old password hash but **have no role**, so they cannot log in until a superadmin assigns one. They must change their password at the first login.
+
+## 5. Backup and restore
+
+```bash
+.venv/bin/flask backup                      # -> backups/balseva-backup-YYYYMMDD-HHMMSS.tar.gz (database + uploads)
+.venv/bin/flask restore backups/<file>.tar.gz --yes
+```
+
+- **SQLite:** the backup is a consistent online copy. **PostgreSQL:** `pg_dump --format=custom` and `pg_restore --clean`; the client tools are in the Docker image.
+- Restore always writes a `pre-restore` safety backup of the current state first. It refuses to run without `--yes`, and it refuses an archive made from a different database type.
+- Archives are created with mode `0600`. Copy them off the server, for example with a nightly cron job that runs `flask backup` and then syncs `backups/` to object storage. Test a restore on a spare machine now and then.
+
+## 6. Tests
+
+```bash
+.venv/bin/pytest            # 54 tests, synthetic fixtures only
+```
+
+The suite covers:
+
+- **Fees:** slabs and versions, overrides and recurring discounts, pauses, left students, as-of-today dues versus upcoming months.
+- **Payments:** partial, advance and credit, carry-forward, receipt numbering under concurrency (12 threads), PDF contents, reversals, idempotency and duplicate warnings.
+- **Drivers:** the approval flow, and RBAC isolation checked on every staff URL.
+- **Logins:** lockout and IP throttling.
+- **Importer:** verification, idempotency and rollback on mismatch.
+- **Other:** bulk entry, backup and restore, and Alembic/model parity.
+
+## 7. Deploy (later milestone)
+
+`docker-compose.yml` runs three services: the app (gunicorn), PostgreSQL 16, and Caddy, which provides automatic HTTPS. Set `SECRET_KEY`, `POSTGRES_PASSWORD` and `DOMAIN` in `.env`, then:
+
+```bash
+docker compose up -d
+docker compose exec app flask create-admin --username owner --name "Owner"
+```
+
+The app runs `flask db upgrade` on start.
+
+## Layout
+
+```
+balseva/
+  models.py            schema (money = Numeric(12,2)); nothing financial is ever deleted
+  permissions.py       role -> permission map
+  services/fees.py     rates, chargeable months, charge sync, credit, balances, ledger
+  services/payments.py receipts (atomic counter), record/allocate, reversal, driver submissions
+  services/sessions.py carry-forward to the next session
+  services/receipts.py PDF receipt;  reports.py collection statement (PDF/Excel)
+  legacy/              old-app formulas (verification only) + importer
+  blueprints/          web routes; templates/; static/ (vendored assets)
+migrations/            Alembic
+tests/                 pytest
+```
+
+Extension points for later milestones are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): fuel and OCR, expenses, accounts, WhatsApp, the AI assistant and the PWA.
