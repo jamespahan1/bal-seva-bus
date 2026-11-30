@@ -422,7 +422,7 @@ class Importer:
                 new_enr = db.session.scalar(select(StudentEnrolment).where(
                     StudentEnrolment.student_id == enr.student_id, StudentEnrolment.session_id == nxt.id))
                 if new_enr is None:
-                    new_enr = StudentEnrolment(student_id=enr.student_id, session_id=nxt.id, bus_id=enr.bus_id,
+                    new_enr = StudentEnrolment(student=enr.student, session=nxt, bus_id=enr.bus_id,
                                                route_id=enr.route_id, join_month=nxt.start_date, status="left",
                                                legacy_key="carried-for-old-dues-only")
                     db.session.add(new_enr)

@@ -122,11 +122,14 @@ def receipt_pdf(payment: Payment) -> BytesIO:
         by = fy - 14 * mm
         bw = 80 * mm
         bx = x1 - 5 * mm - bw
-        lines = [("Previous balance", _money(payment.balance_before or 0), False),
+        unknown = "-"  # legacy payments: the old app kept no balance snapshot
+        lines = [("Previous balance", _money(max(0, payment.balance_before)) if payment.balance_before is not None
+                  else unknown, False),
                  ("Amount paid", _money(payment.amount), True)]
         if payment.discount:
             lines.append(("Discount", _money(payment.discount), False))
-        lines.append(("Remaining balance", _money(max(0, payment.balance_after or 0)), False))
+        lines.append(("Remaining balance", _money(max(0, payment.balance_after)) if payment.balance_after is not None
+                      else unknown, False))
         if payment.balance_after is not None and payment.balance_after < 0:
             lines.append(("Advance credit", _money(-payment.balance_after), False))
         for i, (k, v, hl) in enumerate(lines):

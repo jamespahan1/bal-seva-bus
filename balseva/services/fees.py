@@ -259,7 +259,7 @@ def sync_all(as_of: date | None = None) -> int:
     slabs = db.session.scalars(select(FeeSlab).where(FeeSlab.active.is_(True))).all()
     students = db.session.scalars(select(Student).options(
         selectinload(Student.enrolments).selectinload(StudentEnrolment.pauses),
-        selectinload(Student.fee_rates))).all()
+        selectinload(Student.fee_rates)).execution_options(populate_existing=True)).all()
     for student in students:
         sync_student(student, as_of, slabs)
     setting = db.session.get(AppSetting, "charges_synced_through") or AppSetting(key="charges_synced_through")
@@ -301,7 +301,7 @@ def student_balance(student: Student, as_of: date | None = None, charges=None, s
     for c in charges:
         if c.void:
             continue
-        if c.period <= as_of:
+        if c.kind == "opening" or c.period <= as_of:  # an old balance is due at once
             bal.due += c.outstanding
             if c.kind == "opening":
                 bal.previous_balance += c.outstanding
@@ -355,7 +355,7 @@ def ledger(student: Student, as_of: date | None = None) -> list[LedgerRow]:
             status = "void"
         elif c.outstanding <= 0:
             status = "carried" if carried > 0 and paid + disc < c.amount else "paid"
-        elif c.period > as_of:
+        elif c.period > as_of and c.kind != "opening":
             status = "upcoming"
         else:
             status = "partial" if paid + disc > 0 else "due"

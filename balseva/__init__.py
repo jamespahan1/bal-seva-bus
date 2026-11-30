@@ -86,7 +86,7 @@ def create_app(overrides: dict | None = None) -> Flask:
             if endpoint in ("dashboard.index", "index"):
                 return redirect(url_for("driver.home"))
             abort(403)
-        if current_user.role != "driver" and request.method == "GET":
+        if request.method == "GET":  # new month -> materialise its charges once
             from .services.fees import ensure_synced
             ensure_synced()
         return None

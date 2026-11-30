@@ -73,7 +73,7 @@ def collection_statement(session: AcademicSession, month: date, bus_id: int | No
             if pending <= 0:
                 status = "paid"
             elif is_future:
-                status = "upcoming"
+                status = "upcoming"  # never "due" for a month that has not arrived
             else:
                 status = "partial" if paid + disc > 0 else "due"
         elif billable:

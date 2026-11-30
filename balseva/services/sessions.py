@@ -78,7 +78,7 @@ def carry_forward(from_session: AcademicSession, actor=None) -> tuple[AcademicSe
         if db.session.scalar(select(StudentEnrolment).where(StudentEnrolment.student_id == student.id,
                                                             StudentEnrolment.session_id == new.id)):
             continue
-        new_enr = StudentEnrolment(student_id=student.id, session_id=new.id, bus_id=student.bus_id,
+        new_enr = StudentEnrolment(student=student, session=new, bus_id=student.bus_id,
                                    route_id=student.route_id, join_month=new.start_date,
                                    status="active" if still_active else "left")
         db.session.add(new_enr)
