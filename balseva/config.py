@@ -33,7 +33,7 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     UPLOAD_DIR = str((BASE_DIR / os.environ.get("UPLOAD_DIR", "uploads")).resolve())
     BACKUP_DIR = str((BASE_DIR / os.environ.get("BACKUP_DIR", "backups")).resolve())
-    MAX_CONTENT_LENGTH = 10 * 1024 * 1024
+    MAX_CONTENT_LENGTH = 25 * 1024 * 1024  # two photos per fuel submission
 
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
@@ -52,6 +52,12 @@ class Config:
     ACCOUNT_LOCKOUT_MINUTES = int(os.environ.get("ACCOUNT_LOCKOUT_MINUTES", 15))
     IP_RATE_LIMIT = int(os.environ.get("IP_RATE_LIMIT", 20))
     IP_RATE_LIMIT_WINDOW_MINUTES = int(os.environ.get("IP_RATE_LIMIT_WINDOW_MINUTES", 15))
+
+    STORAGE_BACKEND = os.environ.get("STORAGE_BACKEND", "local")
+    MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+    OCR_PROVIDER = os.environ.get("OCR_PROVIDER", "claude")  # claude | none
+    OCR_MODEL = os.environ.get("OCR_MODEL", "claude-haiku-5-5")
+    # ANTHROPIC_API_KEY is read straight from the environment by services/ocr.py, never stored.
 
     # Lets tests pin "today" so as-of-today dues are deterministic.
     FIXED_TODAY = os.environ.get("FIXED_TODAY") or None

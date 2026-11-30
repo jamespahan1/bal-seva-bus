@@ -75,7 +75,7 @@ def run_migrations_offline():
 def render_item(type_, obj, autogen_context):
     """Render the app's Money/Km TypeDecorators as plain NUMERIC so migrations
     do not import application code."""
-    if type_ == "type" and type(obj).__name__ in ("Money", "Km"):
+    if type_ == "type" and type(obj).__name__ in ("Money", "Km", "Odo"):
         impl = obj.impl
         return f"sa.Numeric(precision={impl.precision}, scale={impl.scale})"
     return False

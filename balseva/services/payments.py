@@ -141,6 +141,8 @@ def record_payment(student: Student, amount, mode: str, paid_on: date | None = N
     apply_credit(student, charges)
     after = student_balance(student, charges=charges)
     payment.balance_after = after.due - after.credit
+    from . import ledger
+    ledger.post_payment(payment)
     audit.record("create", payment, f"Payment {payment.receipt_no} {amount} {mode} for student #{student.id}",
                  actor=actor)
     return Recorded(payment)
@@ -186,6 +188,8 @@ def reverse_payment(payment: Payment, reason: str, actor=None, legacy=False, rev
     db.session.flush()
     if not legacy:
         apply_credit(payment.student)
+        from . import ledger
+        ledger.post_payment_reversal(payment)
     audit.record("reverse", payment, f"Payment {payment.receipt_no} reversed: {reason}"[:255], before=before,
                  after=audit.snapshot(payment, ["status", "amount"]), actor=actor)
     return rev

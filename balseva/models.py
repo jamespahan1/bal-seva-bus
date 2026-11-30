@@ -530,3 +530,234 @@ class PaymentSubmission(db.Model):
     @property
     def mode_label(self):
         return PAYMENT_MODES.get(self.mode, self.mode)
+
+
+# ================================================================ Milestone 2
+# Uploads, fuel, expenses, accounts (double-entry journal).
+
+class StoredFile(db.Model):
+    """An uploaded file. Bytes live in the storage backend (local disk now, S3-compatible later);
+    they are only ever served through permission-checked routes."""
+    __tablename__ = "stored_files"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    storage_key: Mapped[str] = mapped_column(String(255), unique=True)
+    original_name: Mapped[str | None] = mapped_column(String(255))
+    content_type: Mapped[str] = mapped_column(String(80))
+    size: Mapped[int] = mapped_column(Integer)
+    sha256: Mapped[str] = mapped_column(String(64), index=True)  # of the bytes as uploaded
+    kind: Mapped[str] = mapped_column(String(20))  # fuel_bill | odometer | expense_bill
+    width: Mapped[int | None] = mapped_column(Integer)
+    height: Mapped[int | None] = mapped_column(Integer)
+    uploaded_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    uploaded_by = relationship("User")
+
+
+class Odo(types.TypeDecorator):
+    """Odometer / litres / rate: Numeric(12,3) as Decimal."""
+    impl = Numeric(12, 3)
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        if value is None or value == "":
+            return None
+        return str(Decimal(str(value))) if dialect.name == "sqlite" else Decimal(str(value))
+
+    def process_result_value(self, value, dialect):
+        return None if value is None else Decimal(str(value)).quantize(Decimal("0.001"))
+
+
+class FuelEntry(db.Model):
+    __tablename__ = "fuel_entries"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bus_id: Mapped[int] = mapped_column(ForeignKey("buses.id"), index=True)
+    driver_id: Mapped[int | None] = mapped_column(ForeignKey("drivers.id"))
+    submitted_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True)
+    # draft (driver still reviewing OCR) | pending | approved | rejected
+    status: Mapped[str] = mapped_column(String(10), default="draft", index=True)
+    fill_date: Mapped[date | None] = mapped_column(Date, index=True)
+    pump_name: Mapped[str | None] = mapped_column(String(120))
+    bill_no: Mapped[str | None] = mapped_column(String(60))
+    fuel_type: Mapped[str | None] = mapped_column(String(20))
+    litres: Mapped[Decimal | None] = mapped_column(Odo)
+    rate: Mapped[Decimal | None] = mapped_column(Odo)
+    amount: Mapped[Decimal | None] = mapped_column(Money)
+    odometer_km: Mapped[Decimal | None] = mapped_column(Odo)
+    full_tank: Mapped[bool | None] = mapped_column(Boolean)  # NULL = unknown (legacy)
+    bill_file_id: Mapped[int | None] = mapped_column(ForeignKey("stored_files.id"))
+    odometer_file_id: Mapped[int | None] = mapped_column(ForeignKey("stored_files.id"))
+    ocr_provider: Mapped[str | None] = mapped_column(String(40))
+    ocr_json: Mapped[str | None] = mapped_column(Text)  # raw extracted fields + confidence
+    ocr_error: Mapped[str | None] = mapped_column(String(255))
+    driver_notes: Mapped[str | None] = mapped_column(Text)
+    odometer_override_reason: Mapped[str | None] = mapped_column(String(255))
+    duplicate_override_reason: Mapped[str | None] = mapped_column(String(255))
+    reviewed_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime)
+    reject_reason: Mapped[str | None] = mapped_column(String(255))
+    legacy_key: Mapped[str | None] = mapped_column(String(80), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    bus = relationship("Bus")
+    driver = relationship("Driver")
+    submitted_by = relationship("User", foreign_keys=[submitted_by_id])
+    reviewed_by = relationship("User", foreign_keys=[reviewed_by_id])
+    bill_file = relationship("StoredFile", foreign_keys=[bill_file_id])
+    odometer_file = relationship("StoredFile", foreign_keys=[odometer_file_id])
+    expense = relationship("Expense", back_populates="fuel_entry", uselist=False)
+
+    __table_args__ = (CheckConstraint("status IN ('draft','pending','approved','rejected')", name="status_valid"),)
+
+
+class ExpenseCategory(db.Model):
+    __tablename__ = "expense_categories"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(60), unique=True)
+    # insurance | permit | fitness | puc: approving an expense in this category may update that bus document
+    document_field: Mapped[str | None] = mapped_column(String(20))
+    is_fuel: Mapped[bool] = mapped_column(Boolean, default=False)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    sort_order: Mapped[int] = mapped_column(Integer, default=100)
+
+
+class Account(db.Model):
+    """Chart of accounts. kind: asset (Cash/Bank/UPI - money you hold), income, expense, equity."""
+    __tablename__ = "accounts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(String(30), unique=True)
+    name: Mapped[str] = mapped_column(String(80))
+    kind: Mapped[str] = mapped_column(String(10))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    __table_args__ = (CheckConstraint("kind IN ('asset','income','expense','equity')", name="kind_valid"),)
+
+
+class Expense(db.Model):
+    __tablename__ = "expenses"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    expense_date: Mapped[date] = mapped_column(Date, index=True)
+    bus_id: Mapped[int | None] = mapped_column(ForeignKey("buses.id"), index=True)
+    driver_id: Mapped[int | None] = mapped_column(ForeignKey("drivers.id"))
+    category_id: Mapped[int] = mapped_column(ForeignKey("expense_categories.id"))
+    amount: Mapped[Decimal] = mapped_column(Money)
+    description: Mapped[str | None] = mapped_column(Text)
+    vendor: Mapped[str | None] = mapped_column(String(120))
+    bill_file_id: Mapped[int | None] = mapped_column(ForeignKey("stored_files.id"))
+    # pending | approved | rejected | reversed
+    status: Mapped[str] = mapped_column(String(10), default="pending", index=True)
+    paid_from_account_id: Mapped[int | None] = mapped_column(ForeignKey("accounts.id"))
+    source: Mapped[str] = mapped_column(String(10), default="admin")  # admin | driver | fuel | legacy
+    fuel_entry_id: Mapped[int | None] = mapped_column(ForeignKey("fuel_entries.id"), unique=True)
+    document_no: Mapped[str | None] = mapped_column(String(60))
+    document_expiry: Mapped[date | None] = mapped_column(Date)
+    corrects_expense_id: Mapped[int | None] = mapped_column(ForeignKey("expenses.id"))
+    submitted_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True)
+    approved_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime)
+    reject_reason: Mapped[str | None] = mapped_column(String(255))
+    reversal_reason: Mapped[str | None] = mapped_column(String(255))
+    reversed_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    reversed_at: Mapped[datetime | None] = mapped_column(DateTime)
+    legacy_key: Mapped[str | None] = mapped_column(String(80), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    bus = relationship("Bus")
+    driver = relationship("Driver")
+    category = relationship("ExpenseCategory")
+    bill_file = relationship("StoredFile")
+    paid_from = relationship("Account")
+    fuel_entry = relationship("FuelEntry", back_populates="expense")
+    submitted_by = relationship("User", foreign_keys=[submitted_by_id])
+    approved_by = relationship("User", foreign_keys=[approved_by_id])
+    reversed_by = relationship("User", foreign_keys=[reversed_by_id])
+    corrects = relationship("Expense", remote_side=[id])
+
+    __table_args__ = (CheckConstraint("amount > 0", name="amount_pos"),
+                      CheckConstraint("status IN ('pending','approved','rejected','reversed')", name="status_valid"))
+
+
+class Transfer(db.Model):
+    """Money moved between accounts (cash deposited to bank, cash handed to owner, ...)."""
+    __tablename__ = "transfers"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    transfer_date: Mapped[date] = mapped_column(Date)
+    from_account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id"))
+    to_account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id"))
+    amount: Mapped[Decimal] = mapped_column(Money)
+    reference: Mapped[str | None] = mapped_column(String(120))
+    notes: Mapped[str | None] = mapped_column(Text)
+    bus_id: Mapped[int | None] = mapped_column(ForeignKey("buses.id"))
+    status: Mapped[str] = mapped_column(String(10), default="active")  # active | reversed
+    reversal_reason: Mapped[str | None] = mapped_column(String(255))
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    from_account = relationship("Account", foreign_keys=[from_account_id])
+    to_account = relationship("Account", foreign_keys=[to_account_id])
+    bus = relationship("Bus")
+    created_by = relationship("User")
+    __table_args__ = (CheckConstraint("amount > 0", name="amount_pos"),)
+
+
+class JournalEntry(db.Model):
+    """One balanced posting. `source` is unique (e.g. 'payment:12', 'expense-reversal:5'),
+    which makes posting idempotent."""
+    __tablename__ = "journal_entries"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    entry_date: Mapped[date] = mapped_column(Date, index=True)
+    source: Mapped[str] = mapped_column(String(60), unique=True)
+    kind: Mapped[str] = mapped_column(String(20), index=True)  # fee | fee_reversal | expense | expense_reversal | transfer | transfer_reversal
+    description: Mapped[str | None] = mapped_column(String(255))
+    payment_id: Mapped[int | None] = mapped_column(ForeignKey("payments.id"), index=True)
+    expense_id: Mapped[int | None] = mapped_column(ForeignKey("expenses.id"), index=True)
+    transfer_id: Mapped[int | None] = mapped_column(ForeignKey("transfers.id"), index=True)
+    bus_id: Mapped[int | None] = mapped_column(ForeignKey("buses.id"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    lines = relationship("JournalLine", back_populates="entry", cascade="all, delete-orphan")
+    payment = relationship("Payment")
+    expense = relationship("Expense")
+    transfer = relationship("Transfer")
+    bus = relationship("Bus")
+
+
+class JournalLine(db.Model):
+    __tablename__ = "journal_lines"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    entry_id: Mapped[int] = mapped_column(ForeignKey("journal_entries.id"), index=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id"), index=True)
+    debit: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"))
+    credit: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"))
+    category_id: Mapped[int | None] = mapped_column(ForeignKey("expense_categories.id"))
+
+    entry = relationship("JournalEntry", back_populates="lines")
+    account = relationship("Account")
+    category = relationship("ExpenseCategory")
+    __table_args__ = (CheckConstraint("debit >= 0 AND credit >= 0", name="nonneg"),)
+
+
+class OpeningBalance(db.Model):
+    __tablename__ = "opening_balances"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id"))
+    session_id: Mapped[int] = mapped_column(ForeignKey("academic_sessions.id"))
+    amount: Mapped[Decimal] = mapped_column(Money)
+    entered_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    entered_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    account = relationship("Account")
+    __table_args__ = (UniqueConstraint("account_id", "session_id", name="uq_opening_account_session"),)
+
+
+class Reconciliation(db.Model):
+    __tablename__ = "reconciliations"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    account_id: Mapped[int] = mapped_column(ForeignKey("accounts.id"), index=True)
+    as_of: Mapped[date] = mapped_column(Date)
+    counted_amount: Mapped[Decimal] = mapped_column(Money)
+    system_balance: Mapped[Decimal] = mapped_column(Money)
+    difference: Mapped[Decimal] = mapped_column(Money)  # counted - system
+    note: Mapped[str | None] = mapped_column(Text)
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    account = relationship("Account")
+    created_by = relationship("User")
