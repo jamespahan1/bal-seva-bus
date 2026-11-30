@@ -9,7 +9,8 @@ from flask_login import current_user
 from sqlalchemy import or_, select
 
 from ..extensions import db
-from ..models import NEW_PAYMENT_MODES, PAYMENT_MODES, Bus, Payment, Student
+from ..models import PAYMENT_MODES, Bus, Payment, Student
+from ..services import ledger as books
 from ..money import D
 from ..permissions import require
 from ..services.fees import ledger, student_balance, sync_student, today
@@ -56,7 +57,7 @@ def collect():
 
 
 def _collect_context(student, key=None):
-    ctx = {"modes": [(m, PAYMENT_MODES[m]) for m in NEW_PAYMENT_MODES], "idempotency_key": key or uuid.uuid4().hex}
+    ctx = {"modes": books.selectable_modes(), "idempotency_key": key or uuid.uuid4().hex}
     if student is not None:
         sync_student(student)
         db.session.commit()
@@ -117,7 +118,8 @@ def _load(payment_id) -> Payment:
 @require("payments.view")
 def view(payment_id):
     payment = _load(payment_id)
-    return render_template("payments/view.html", payment=payment, breakdown=payment_breakdown(payment))
+    return render_template("payments/view.html", payment=payment, breakdown=payment_breakdown(payment),
+                           modes=books.selectable_modes(), wa=_wa_context(payment))
 
 
 @bp.route("/<int:payment_id>/receipt.pdf")
@@ -151,3 +153,38 @@ def release_credit(payment_id):
     db.session.commit()
     flash("Held credit released and applied to open charges.", "success")
     return redirect(url_for("payments.view", payment_id=payment.id))
+
+
+@bp.route("/<int:payment_id>/change-mode", methods=["POST"])
+@require("payments.correct")
+def change_mode(payment_id):
+    from ..services.payments import change_mode as do_change
+    payment = _load(payment_id)
+    try:
+        do_change(payment, request.form.get("mode", ""), request.form.get("reason", ""), current_user,
+                  request.form.get("reference"))
+        db.session.commit()
+        flash(f"Payment mode corrected. Receipt {payment.receipt_no} keeps its number.", "success")
+    except PaymentError as exc:
+        db.session.rollback()
+        flash(str(exc), "danger")
+    return redirect(request.form.get("next") or url_for("payments.view", payment_id=payment.id))
+
+
+@bp.route("/needs-mode")
+@require("payments.view")
+def needs_mode():
+    """Receipts parked in the 'Unclassified receipts' account until someone assigns the real mode."""
+    unclassified = {m.code for m in books.modes() if m.account_code == "unclassified"}
+    rows = db.session.scalars(select(Payment).where(Payment.status == "active", Payment.mode.in_(unclassified or ["-"]))
+                              .order_by(Payment.paid_on)).all()
+    return render_template("payments/needs_mode.html", rows=rows, modes=books.selectable_modes(),
+                           total=sum((p.amount for p in rows), D(0)))
+
+
+def _wa_context(payment):
+    from ..services import whatsapp
+    phone = whatsapp.e164(payment.student.parent_phone)
+    text = whatsapp.render("payment_confirmation", whatsapp.variables("payment_confirmation", payment.student, payment))
+    return {"phone": phone, "configured": whatsapp.config() is not None,
+            "manual": whatsapp.manual_link(phone, text) if phone else None}

@@ -4,7 +4,8 @@ from flask_login import current_user
 from sqlalchemy import select
 
 from ..extensions import db
-from ..models import NEW_PAYMENT_MODES, PAYMENT_MODES, Payment, PaymentSubmission
+from ..models import Payment, PaymentSubmission
+from ..services.ledger import selectable_modes
 from ..money import D
 from ..permissions import require
 from ..services.fees import student_balance
@@ -29,7 +30,7 @@ def index():
             sig = payment_signature(s.student_id, s.amount, s.discount, s.mode, s.reference, s.paid_on)
             dups[s.id] = db.session.scalar(select(Payment).where(Payment.signature == sig, Payment.status == "active"))
     return render_template("approvals/index.html", subs=subs, status=status, balances=balances, dups=dups,
-                           modes=[(m, PAYMENT_MODES[m]) for m in NEW_PAYMENT_MODES])
+                           modes=selectable_modes())
 
 
 @bp.route("/<int:sub_id>/approve", methods=["POST"])

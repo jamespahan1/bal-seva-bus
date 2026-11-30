@@ -15,11 +15,12 @@ PERMISSIONS = {
     "superadmin": {"*"},
     "admin": _STAFF_READ | {"masters.edit", "students.edit", "fees.edit", "payments.collect",
                             "payments.reverse", "approvals.manage", "bulk.edit", "sessions.manage",
-                            "fuel.approve", "expenses.manage", "accounts.edit"},
+                            "fuel.approve", "expenses.manage", "accounts.edit",
+                            "payments.correct", "whatsapp.send", "ai.use", "ai.act"},
     # Read-mostly: sees everything, exports reports, may record counter collections.
     # Cannot edit masters/fees, approve driver submissions or reverse payments.
-    "accountant": _STAFF_READ | {"payments.collect"},
-    "driver": {"driver.portal"},
+    "accountant": _STAFF_READ | {"payments.collect", "ai.use"},
+    "driver": {"driver.portal", "ai.driver"},
 }
 
 ROLE_LABELS = {"superadmin": "Super Admin", "admin": "Admin", "accountant": "Accountant", "driver": "Driver"}

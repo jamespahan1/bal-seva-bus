@@ -33,6 +33,14 @@
       <div class="bd"><p class="small text-muted">The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again.</p>
       <label class="form-label">Reason</label><input class="form-control" name="reason" required minlength="4">
       <button class="btn btn-danger-ghost mt-3" data-confirm="Cancel receipt {{ payment.receipt_no }}?">Reverse payment</button></div></form>
+      {% if can('payments.correct') %}
+      <form method="post" action="{{ url_for('payments.change_mode', payment_id=payment.id) }}" class="card-x">{{ csrf() }}
+        <div class="hd"><h3>Change payment mode</h3></div>
+        <div class="bd"><div class="row g-2"><div class="col-6"><select class="form-select form-select-sm" name="mode">{% for v, l in modes %}<option value="{{ v }}" {{ 'selected' if v == payment.mode }}>{{ l }}</option>{% endfor %}</select></div>
+          <div class="col-6"><input class="form-control form-control-sm" name="reference" placeholder="reference (if needed)"></div>
+          <div class="col-12"><input class="form-control form-control-sm" name="reason" placeholder="Reason" required></div></div>
+          <button class="btn btn-ghost btn-sm mt-2">Correct mode</button><div class="form-text small">Receipt number stays; the money moves to the new mode's account in the books.</div></div></form>
+      {% endif %}
       {% if payment.credit_hold and payment.unallocated > 0 %}
       <form method="post" action="{{ url_for('payments.release_credit', payment_id=payment.id) }}" class="card-x">{{ csrf() }}<div class="bd"><p class="small mb-2">{{ payment.unallocated|inr }} of this payment is <strong>held credit</strong> (settled above the fee in the old app). Release it to auto-apply to open months.</p><button class="btn btn-ghost btn-sm" data-confirm="Release held credit?">Release held credit</button></div></form>
       {% endif %}

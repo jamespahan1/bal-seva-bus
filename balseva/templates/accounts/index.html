@@ -6,7 +6,7 @@
 {% include "accounts/_nav.html" %}
 <div class="row g-3 mb-3">
   {% for a, ob, entered, bal in rows %}
-  <div class="col-6 col-lg-3"><div class="card-x stat {{ ['', 'accent-cyan', 'accent-violet'][loop.index0 % 3] }}"><div class="ico"><i class="bi {{ {'cash': 'bi-cash-stack', 'bank': 'bi-bank', 'upi': 'bi-phone'}.get(a.code, 'bi-wallet2') }}"></i></div>
+  <div class="col-6 col-lg-3"><div class="card-x stat {{ ['', 'accent-cyan', 'accent-violet'][loop.index0 % 3] }}"><div class="ico"><i class="bi {{ {'cash': 'bi-cash-stack', 'bank': 'bi-bank', 'upi': 'bi-phone', 'director': 'bi-person-vcard', 'unclassified': 'bi-question-circle'}.get(a.code, 'bi-wallet2') }}"></i></div>
     <div class="label">{{ a.name }} balance</div><div class="value">{{ bal|inr }}</div><div class="sub">opening {{ ob|inr }}{% if not entered %} <span class="text-warning">(not entered)</span>{% endif %}</div></div></div>
   {% endfor %}
   <div class="col-6 col-lg-3"><div class="card-x stat {{ 'accent-red' if summary.net < 0 }}"><div class="ico"><i class="bi bi-graph-up-arrow"></i></div><div class="label">Net operating surplus {{ sess.label }}</div><div class="value">{{ summary.net|inr }}</div><div class="sub">income {{ summary.income|inr }} − expenses {{ summary.expenses|inr }}</div></div></div>
@@ -41,7 +41,8 @@
     <form method="post" action="{{ url_for('accounts.opening') }}" class="card-x">{{ csrf() }}<input type="hidden" name="session" value="{{ sess.id }}"><div class="hd"><h3>Opening balances · {{ sess.label }}</h3></div><div class="bd"><div class="row g-2">
       {% for a, ob, entered, bal in rows %}<div class="col-4"><label class="form-label">{{ a.name }}</label><input class="form-control" name="opening_{{ a.code }}" type="number" step="0.01" value="{{ ob if entered else '' }}" placeholder="0 (not entered)"></div>{% endfor %}
       <div class="col-12"><button class="btn btn-ghost w-100 mt-1">Save opening balances</button></div></div></div></form>
-    <form method="post" action="{{ url_for('accounts.settings') }}" class="card-x">{{ csrf() }}<div class="bd"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" name="upi_to_bank" id="u2b" {{ 'checked' if upi_to_bank }} onchange="this.form.submit()"><label class="form-check-label" for="u2b">UPI collections settle straight into the Bank account</label></div><div class="form-text small">Off: UPI has its own account; move it to Bank with a transfer when it settles.</div></div></form>
+    <div class="card-x"><div class="bd"><a class="btn btn-ghost w-100" href="{{ url_for('accounts.modes') }}"><i class="bi bi-sliders"></i> Payment modes &amp; which account each posts to</a>
+      <div class="form-text small mt-2">{% for m in modes if m.selectable %}{{ m.label }} → {{ m.account_code }}{{ ', ' if not loop.last }}{% endfor %}</div></div></div>
   {% endif %}
   </div>
 </div>

@@ -44,7 +44,7 @@ def index():
     return render_template("accounts/index.html", sess=sess, rows=rows, as_of=as_of,
                            missing_opening=any(not r[2] for r in rows), transfers=transfers, recs=recs,
                            sessions=db.session.scalars(select(AcademicSession).order_by(AcademicSession.start_year.desc())).all(),
-                           targets=acc.transfer_targets(), upi_to_bank=ledger.upi_settles_to_bank(),
+                           targets=acc.transfer_targets(), modes=ledger.modes(),
                            summary=acc.summary(s0, as_of), buses=db.session.scalars(select(Bus).order_by(Bus.name)).all())
 
 
@@ -123,19 +123,49 @@ def reconcile():
     return redirect(url_for("accounts.index", session=sess.id))
 
 
-@bp.route("/settings", methods=["POST"])
+@bp.route("/modes", methods=["GET", "POST"])
 @require("accounts.view")
-def settings():
-    _guard()
-    s = db.session.get(AppSetting, "upi_settles_to") or AppSetting(key="upi_settles_to")
-    before = s.value
-    s.value = "bank" if request.form.get("upi_to_bank") else "upi"
-    db.session.add(s)
-    audit.record("update", None, f"UPI receipts now post to {s.value}", entity_type="app_settings",
-                 entity_id="upi_settles_to", before={"value": before}, after={"value": s.value})
-    db.session.commit()
-    flash("Setting saved. It applies to receipts recorded from now on.", "success")
-    return redirect(url_for("accounts.index"))
+def modes():
+    """Payment modes and the account each one posts to; admins may add custom modes."""
+    from ..models import PaymentMode
+    if request.method == "POST":
+        _guard()
+        f = request.form
+        try:
+            if f.get("action") == "add":
+                code = "".join(ch for ch in (f.get("code") or "").lower().replace(" ", "_") if ch.isalnum() or ch == "_")[:16]
+                label = (f.get("label") or "").strip()[:40]
+                if not code or not label or ledger.mode(code) is not None:
+                    raise ValueError("Give the new mode a unique short code and a label")
+                if f.get("account") not in ledger.ASSET_CODES:
+                    raise ValueError("Choose the account it posts to")
+                m = PaymentMode(code=code, label=label, account_code=f["account"], needs_reference=bool(f.get("needs_reference")),
+                                selectable=True, builtin=False)
+                db.session.add(m)
+                db.session.flush()
+                audit.record("create", m, f"Payment mode {label} added -> {f['account']}")
+            elif f.get("action") == "update":
+                m = db.session.get(PaymentMode, f.get("mode_id", type=int)) or abort(404)
+                before = audit.snapshot(m)
+                if f.get("account") not in ledger.ASSET_CODES:
+                    raise ValueError("Choose the account it posts to")
+                m.account_code = f["account"]
+                m.label = (f.get("label") or m.label).strip()[:40]
+                m.needs_reference = bool(f.get("needs_reference"))
+                m.selectable = bool(f.get("selectable")) if m.code != "other" else False
+                audit.record("update", m, f"Payment mode {m.label} -> {m.account_code} (new receipts only)", before=before)
+            elif f.get("action") == "rename":
+                a = ledger.account(f.get("account"))
+                before = {"name": a.name}
+                a.name = (f.get("name") or a.name).strip()[:80]
+                audit.record("update", a, f"Account renamed to {a.name}", before=before, after={"name": a.name})
+            db.session.commit()
+            flash("Saved.", "success")
+        except ValueError as exc:
+            db.session.rollback()
+            flash(str(exc), "danger")
+        return redirect(url_for("accounts.modes"))
+    return render_template("accounts/modes.html", modes=ledger.modes(), accounts=ledger.asset_accounts())
 
 
 REPORTS = {
@@ -163,9 +193,8 @@ def build(name):
     if name == "modes":
         modes = acc.collections_by_mode(start, end)
         t = acc.Table(f"Collections by mode {start:%d %b %Y} - {end:%d %b %Y}", ["Mode", "Amount"], numeric={1})
-        from ..models import PAYMENT_MODES
-        for m in ("cash", "upi", "bank_transfer", "cheque", "other"):
-            t.rows.append([PAYMENT_MODES[m], modes.get(m, 0)])
+        for m in ledger.modes():
+            t.rows.append([m.label, modes.get(m.code, 0)])
         t.totals = ["Total", sum(modes.values(), 0)]
         return t
     abort(404)

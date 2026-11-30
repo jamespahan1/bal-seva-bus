@@ -11,7 +11,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.exc import IntegrityError
 
 from ..extensions import db
-from ..models import (NEW_PAYMENT_MODES, PAYMENT_MODES, AcademicSession, Payment, PaymentReversal,
+from ..models import (AcademicSession, JournalEntry, Payment, PaymentReversal,
                       PaymentSubmission, ReceiptCounter, Student, utcnow)
 from ..money import D, ZERO
 from . import audit
@@ -92,13 +92,15 @@ def record_payment(student: Student, amount, mode: str, paid_on: date | None = N
             return Recorded(existing, replayed=True)
     amount, discount = D(amount), D(discount)
     paid_on = paid_on or today()
-    if mode not in NEW_PAYMENT_MODES:
-        raise PaymentError("Choose a payment mode: " + ", ".join(PAYMENT_MODES[m] for m in NEW_PAYMENT_MODES))
+    from . import ledger
+    m = ledger.mode(mode)
+    if m is None or not m.selectable:
+        raise PaymentError("Choose a payment mode: " + ", ".join(l for _, l in ledger.selectable_modes()))
     if amount < 0 or discount < 0:
         raise PaymentError("Amount and discount cannot be negative")
     if amount + discount <= 0:
         raise PaymentError("Enter an amount")
-    if mode in ("cheque", "bank_transfer") and not (reference or "").strip():
+    if m.needs_reference and not (reference or "").strip():
         raise PaymentError("A cheque number / bank reference is required for this mode")
     if paid_on > today():
         raise PaymentError("Payment date cannot be in the future")
@@ -217,7 +219,9 @@ def submit_collection(driver_user, student: Student, amount, mode, paid_on=None,
     amount, discount = D(amount), D(discount)
     if amount <= 0:
         raise PaymentError("Enter the amount collected")
-    if mode not in NEW_PAYMENT_MODES:
+    from . import ledger
+    m = ledger.mode(mode)
+    if m is None or not m.selectable:
         raise PaymentError("Choose a payment mode")
     paid_on = paid_on or today()
     if paid_on > today():
@@ -267,6 +271,38 @@ def reject_submission(sub: PaymentSubmission, actor, reason: str):
     sub.resolved_by_id = actor.id
     sub.resolved_at = utcnow()
     audit.record("reject", sub, f"Submission #{sub.id} rejected: {reason}"[:255], actor=actor)
+
+
+def change_mode(payment: Payment, new_mode: str, reason: str, actor, reference: str | None = None):
+    """Correct a payment's mode (admin). The receipt number stays; the journal moves the money from
+    the old mode's account to the new one; the change is audited."""
+    from . import ledger
+    if payment.status != "active":
+        raise PaymentError("Only an active payment can be corrected")
+    m = ledger.mode(new_mode)
+    if m is None or (not m.selectable and new_mode != "other"):
+        raise PaymentError("Choose a valid payment mode")
+    if new_mode == payment.mode:
+        raise PaymentError("That is already the payment mode")
+    if not (reason or "").strip():
+        raise PaymentError("A reason is required")
+    if m.needs_reference and not ((reference or "").strip() or payment.reference):
+        raise PaymentError(f"A reference is required for {m.label}")
+    before = audit.snapshot(payment, ["mode", "reference"])
+    ledger.post_payment(payment)  # make sure the original posting exists
+    old_acc = ledger.payment_asset_account(payment)
+    new_acc = ledger.account(m.account_code)
+    n = db.session.scalar(select(db.func.count(JournalEntry.id)).where(
+        JournalEntry.source.like(f"mode-change:{payment.id}:%"))) + 1
+    if old_acc.id != new_acc.id:
+        ledger.post_mode_change(payment, old_acc, new_acc, today(), n)
+    payment.mode = new_mode
+    if (reference or "").strip():
+        payment.reference = reference.strip()
+    payment.signature = payment_signature(payment.student_id, payment.amount, payment.discount, payment.mode,
+                                          payment.reference, payment.paid_on)
+    audit.record("update", payment, f"Payment mode of {payment.receipt_no} changed to {m.label}: {reason}"[:255],
+                 before=before, after=audit.snapshot(payment, ["mode", "reference"]), actor=actor)
 
 
 def payment_months(payment: Payment) -> list[str]:

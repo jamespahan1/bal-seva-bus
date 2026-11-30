@@ -119,6 +119,8 @@ def income_register(start, end) -> Table:
               ["Date", "Receipt", "Student", "Bus", "Mode", "Account", "Amount"], numeric={6})
     total = ZERO
     for e in _lines("fee", start, end):
+        if e.kind == "fee_mode_change":
+            continue
         p = e.payment
         amt = _amount(e, "fee_income")
         asset = next((l.account.name for l in e.lines if l.account.kind == "asset"), "")
@@ -218,15 +220,16 @@ def bus_pnl(start, end) -> Table:
 
 
 def yearly_summary() -> Table:
-    t = Table("Yearly summary", ["Session", "Fee income", "Expenses", "Net surplus / (deficit)", "Cash", "UPI",
-                                 "Bank transfer", "Cheque", "Other"], numeric={1, 2, 3, 4, 5, 6, 7, 8})
+    all_modes = ledger.modes()
+    t = Table("Yearly summary", ["Session", "Fee income", "Expenses", "Net surplus / (deficit)"] + [m.label for m in all_modes],
+              numeric=set(range(1, 4 + len(all_modes))))
     for sess in db.session.scalars(select(AcademicSession).order_by(AcademicSession.start_year)):
         s0, s1 = ledger.session_range(sess)
         income, expense = _income_expense_by(s0, s1, lambda e: 0)
-        modes = collections_by_mode(s0, s1)
+        by_mode = collections_by_mode(s0, s1)
         t.rows.append([sess.label, income[0], expense[0], income[0] - expense[0]]
-                      + [modes.get(m, ZERO) for m in ("cash", "upi", "bank_transfer", "cheque", "other")])
-    t.totals = ["Total"] + [sum((r[i] for r in t.rows), ZERO) for i in range(1, 9)]
+                      + [by_mode.get(m.code, ZERO) for m in all_modes])
+    t.totals = ["Total"] + [sum((r[i] for r in t.rows), ZERO) for i in range(1, 4 + len(all_modes))]
     receivable = sum((student_balance(s).net_due for s in db.session.scalars(select(Student))), ZERO)
     t.notes.append(f"Receivables (fees outstanding as of {today():%d %b %Y}, not income): Rs {receivable}")
     return t
@@ -236,6 +239,8 @@ def collections_by_mode(start, end) -> dict:
     """Net fees received by payment mode (reversals deducted on their reversal date)."""
     out = defaultdict(lambda: ZERO)
     for e in _lines("fee", start, end):
+        if e.kind == "fee_mode_change":
+            continue
         out[e.payment.mode] += _amount(e, "fee_income")
     return dict(out)
 

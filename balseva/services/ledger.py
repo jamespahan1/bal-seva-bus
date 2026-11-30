@@ -12,7 +12,7 @@ from decimal import Decimal
 from sqlalchemy import func, select
 
 from ..extensions import db
-from ..models import (AcademicSession, Account, AppSetting, Expense, JournalEntry, JournalLine, OpeningBalance,
+from ..models import (AcademicSession, Account, Expense, JournalEntry, JournalLine, OpeningBalance,
                       Payment, StudentEnrolment, Transfer)
 from ..money import D, ZERO
 
@@ -20,11 +20,17 @@ DEFAULT_ACCOUNTS = [
     ("cash", "Cash", "asset"),
     ("bank", "Bank", "asset"),
     ("upi", "UPI", "asset"),
+    ("director", "Director account", "asset"),
+    ("unclassified", "Unclassified receipts", "asset"),
     ("fee_income", "Transport fee income", "income"),
     ("expenses", "Operating expenses", "expense"),
     ("owner", "Owner drawings", "equity"),
 ]
-ASSET_CODES = ("cash", "bank", "upi")
+ASSET_CODES = ("cash", "bank", "upi", "director", "unclassified")
+# Built-in payment modes: (code, label, account, needs reference, selectable, order)
+DEFAULT_MODES = [("cash", "Cash", "cash", False, True, 1), ("upi", "UPI", "director", False, True, 2),
+                 ("bank_transfer", "Bank Transfer", "bank", True, True, 3), ("cheque", "Cheque", "bank", True, True, 4),
+                 ("other", "Other (unclassified)", "unclassified", False, False, 9)]
 
 
 class LedgerError(ValueError):
@@ -55,17 +61,51 @@ def asset_accounts() -> list[Account]:
     return sorted(accs, key=lambda a: order.get(a.code, 99))
 
 
-def upi_settles_to_bank() -> bool:
-    s = db.session.get(AppSetting, "upi_settles_to")
-    return s is not None and s.value == "bank"
+def ensure_modes():
+    from ..models import PaymentMode
+    have = {m.code for m in db.session.scalars(select(PaymentMode))}
+    for code, label, acc, ref, sel, order in DEFAULT_MODES:
+        if code not in have:
+            db.session.add(PaymentMode(code=code, label=label, account_code=acc, needs_reference=ref, selectable=sel,
+                                       builtin=True, sort_order=order))
+    db.session.flush()
 
 
-def account_for_mode(mode: str) -> Account:
-    if mode == "cash":
-        return account("cash")
-    if mode == "upi":
-        return account("bank" if upi_settles_to_bank() else "upi")
-    return account("bank")  # bank_transfer, cheque, legacy 'other'
+def modes(selectable_only=False):
+    from ..models import PaymentMode
+    ensure_modes()
+    q = select(PaymentMode).order_by(PaymentMode.sort_order, PaymentMode.label)
+    if selectable_only:
+        q = q.where(PaymentMode.selectable.is_(True))
+    return db.session.scalars(q).all()
+
+
+def selectable_modes() -> list[tuple[str, str]]:
+    return [(m.code, m.label) for m in modes(selectable_only=True)]
+
+
+def mode(code):
+    from ..models import PaymentMode
+    ensure_modes()
+    return db.session.scalar(select(PaymentMode).where(PaymentMode.code == code))
+
+
+def account_for_mode(code: str) -> Account:
+    m = mode(code)
+    return account(m.account_code if m else "unclassified")
+
+
+def payment_asset_account(payment: Payment) -> Account:
+    """The account currently holding this payment's money (after any mode corrections)."""
+    entries = db.session.scalars(select(JournalEntry).where(JournalEntry.payment_id == payment.id,
+                                                            JournalEntry.kind.in_(("fee", "fee_mode_change")))
+                                 .order_by(JournalEntry.id)).all()
+    holder = None
+    for e in entries:
+        for l in e.lines:
+            if l.debit > 0 and l.account.kind == "asset":
+                holder = l.account
+    return holder or account_for_mode(payment.mode)
 
 
 def _post(source, entry_date, kind, description, lines, **refs) -> JournalEntry:
@@ -104,7 +144,7 @@ def post_payment_reversal(payment: Payment):
     if payment.amount <= 0 or payment.reversal is None:
         return None
     post_payment(payment)  # make sure the original exists first
-    asset = account_for_mode(payment.mode)
+    asset = payment_asset_account(payment)
     when = payment.reversal.reversed_at.date() if payment.reversal.reversed_at else payment.paid_on
     return _post(f"payment-reversal:{payment.id}", when, "fee_reversal", f"Receipt {payment.receipt_no} cancelled",
                  [(account("fee_income"), payment.amount, 0), (asset, 0, payment.amount)],
@@ -139,6 +179,14 @@ def post_transfer_reversal(t: Transfer):
     return _post(f"transfer-reversal:{t.id}", date.today(), "transfer_reversal",
                  f"Transfer #{t.id} reversed: {t.reversal_reason or ''}",
                  [(t.from_account, t.amount, 0), (t.to_account, 0, t.amount)], transfer_id=t.id, bus_id=t.bus_id)
+
+
+def post_mode_change(payment: Payment, old: Account, new: Account, when: date, n: int):
+    """Move a payment's money from the account of its old mode to the new one."""
+    return _post(f"mode-change:{payment.id}:{n}", when, "fee_mode_change",
+                 f"Receipt {payment.receipt_no}: mode corrected, {old.name} -> {new.name}",
+                 [(new, payment.amount, 0), (old, 0, payment.amount)], payment_id=payment.id,
+                 bus_id=payment_bus_id(payment))
 
 
 def post_refund(settlement):

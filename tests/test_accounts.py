@@ -38,29 +38,32 @@ def test_balances_are_derived_from_postings(world, db):
     record_payment(a, 1200, "cash", paid_on=NOV)
     record_payment(a, 2400, "upi", reference="U1", paid_on=NOV)
     record_payment(a, 1000, "cheque", reference="000123", paid_on=NOV)
-    assert (bal("cash", world), bal("upi", world), bal("bank", world)) == (D(1200), D(2400), D(1000))
+    # Owner decision: UPI lands in the director's personal account.
+    assert (bal("cash", world), bal("director", world), bal("bank", world)) == (D(1200), D(2400), D(1000))
     admin_expense(world, 500)
     assert bal("cash", world) == D(700)
     acc.make_transfer(world["users"]["admin"], "cash", "bank", 600, NOV, "deposit slip 9")
     assert (bal("cash", world), bal("bank", world)) == (D(100), D(1600))
-    acc.make_transfer(world["users"]["admin"], "upi", "owner", 400, NOV, "handed to owner")
-    assert bal("upi", world) == D(2000)
+    acc.make_transfer(world["users"]["admin"], "director", "owner", 400, NOV, "drawings")
+    assert bal("director", world) == D(2000)
+    acc.make_transfer(world["users"]["admin"], "cash", "director", 50, NOV, "cash handed to director")
+    assert (bal("cash", world), bal("director", world)) == (D(50), D(2050))
     assert ledger.journal_is_balanced()
     # Opening balance changes the starting point, never the postings.
     acc.set_opening(ledger.account("cash"), world["session"], 5000, world["users"]["admin"])
-    assert bal("cash", world) == D(5100)
+    assert bal("cash", world) == D(5050)
     # A reversed payment takes the money back out.
     p = db.session.scalar(db.select(JournalEntry).where(JournalEntry.kind == "fee")).payment
     reverse_payment(p, "bounced", world["users"]["admin"])
-    assert bal("cash", world) == D(3900)
+    assert bal("cash", world) == D(3850)
     kinds = sorted(k for (k,) in db.session.execute(db.select(JournalEntry.kind)))
-    assert kinds.count("fee") == 3 and kinds.count("fee_reversal") == 1 and kinds.count("transfer") == 2
+    assert kinds.count("fee") == 3 and kinds.count("fee_reversal") == 1 and kinds.count("transfer") == 3
 
 
-def test_upi_can_settle_into_bank(world, db):
-    db.session.add(AppSetting(key="upi_settles_to", value="bank"))
+def test_mode_account_mapping_is_configurable(world, db):
+    ledger.mode("upi").account_code = "bank"
     record_payment(world["a"], 1200, "upi", reference="U9", paid_on=NOV)
-    assert bal("bank", world) == D(1200) and bal("upi", world) == 0
+    assert bal("bank", world) == D(1200) and bal("director", world) == 0
 
 
 def test_posting_is_idempotent(world, db):
@@ -153,7 +156,7 @@ def test_cash_flow_and_collections_by_mode(world, db):
     rows = {r[0].rstrip(" *"): r for r in t.rows}
     assert rows["Cash"][1:] == [D(1200), D(0), D(700), D(500)]  # opening from October, spent = expense + deposit
     assert rows["Bank"][1:] == [D(0), D(500), D(0), D(500)]
-    assert rows["UPI"][1:] == [D(0), D(1200), D(0), D(1200)]
+    assert rows["Director account"][1:] == [D(0), D(1200), D(0), D(1200)]
     assert any("not entered" in n for n in t.notes)
     modes = acc.collections_by_mode(date(2026, 6, 1), date(2026, 11, 30))
     assert modes == {"cash": D(1200), "upi": D(1200)}

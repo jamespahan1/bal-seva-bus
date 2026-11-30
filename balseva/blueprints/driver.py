@@ -8,7 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from ..extensions import db
-from ..models import NEW_PAYMENT_MODES, PAYMENT_MODES, Bus, PaymentSubmission, Student
+from ..models import Bus, PaymentSubmission, Student
+from ..services.ledger import selectable_modes
 from ..money import ZERO, D
 from ..permissions import require
 from ..services.fees import student_balance, today
@@ -75,7 +76,7 @@ def collect():
             flash(str(exc), "danger")
     balance = student_balance(student) if student else None
     return render_template("driver/collect.html", student=student, students=_my_students(), balance=balance,
-                           modes=[(m, PAYMENT_MODES[m]) for m in NEW_PAYMENT_MODES], key=uuid.uuid4().hex)
+                           modes=selectable_modes(), key=uuid.uuid4().hex)
 
 
 @bp.route("/submissions")

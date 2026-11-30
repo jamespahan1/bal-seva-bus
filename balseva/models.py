@@ -56,7 +56,18 @@ ROLES = ("superadmin", "admin", "accountant", "driver")
 TRIP_TYPES = ("Pickup - Drop", "Pickup Only", "Drop Only")
 PAYMENT_MODES = {"cash": "Cash", "upi": "UPI", "bank_transfer": "Bank Transfer", "cheque": "Cheque",
                  "other": "Other"}
-NEW_PAYMENT_MODES = ("cash", "upi", "bank_transfer", "cheque")
+NEW_PAYMENT_MODES = ("cash", "upi", "bank_transfer", "cheque")  # built-in; see PaymentMode for custom ones
+
+
+def mode_label(code):
+    """Label of a payment mode, including admin-added custom modes."""
+    if code in PAYMENT_MODES:
+        return PAYMENT_MODES[code]
+    try:
+        m = db.session.scalar(db.select(PaymentMode).where(PaymentMode.code == code))
+    except Exception:  # pragma: no cover - outside an app context
+        m = None
+    return m.label if m else code
 
 
 # ---------------------------------------------------------------- auth
@@ -452,12 +463,11 @@ class Payment(db.Model):
                               uselist=False, viewonly=True)
 
     __table_args__ = (CheckConstraint("amount >= 0", name="amount_nonneg"),
-                      CheckConstraint("status IN ('active','reversed')", name="status_valid"),
-                      CheckConstraint("mode IN ('cash','upi','bank_transfer','cheque','other')", name="mode_valid"))
+                      CheckConstraint("status IN ('active','reversed')", name="status_valid"))
 
     @property
     def mode_label(self):
-        return PAYMENT_MODES.get(self.mode, self.mode)
+        return mode_label(self.mode)
 
     @property
     def allocated(self) -> Decimal:
@@ -602,6 +612,7 @@ class FuelEntry(db.Model):
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime)
     reject_reason: Mapped[str | None] = mapped_column(String(255))
     legacy_key: Mapped[str | None] = mapped_column(String(80), unique=True)
+    client_key: Mapped[str | None] = mapped_column(String(64), unique=True)  # offline replay idempotency
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     bus = relationship("Bus")
@@ -664,6 +675,7 @@ class Expense(db.Model):
     reversed_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     reversed_at: Mapped[datetime | None] = mapped_column(DateTime)
     legacy_key: Mapped[str | None] = mapped_column(String(80), unique=True)
+    client_key: Mapped[str | None] = mapped_column(String(64), unique=True)  # offline replay idempotency
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     bus = relationship("Bus")
@@ -807,3 +819,131 @@ class CreditSettlement(db.Model):
 
 
 Payment.settlements = relationship("CreditSettlement", back_populates="payment")
+
+
+# ================================================================ Milestone 3
+# Background jobs, WhatsApp, Web Push, AI assistant audit.
+
+class Job(db.Model):
+    """DB-backed job queue (run by `flask run-worker`). Rows are kept as a record."""
+    __tablename__ = "jobs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str] = mapped_column(String(40), index=True)
+    payload: Mapped[str] = mapped_column(Text, default="{}")  # JSON
+    status: Mapped[str] = mapped_column(String(10), default="queued", index=True)  # queued|running|done|failed
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    max_attempts: Mapped[int] = mapped_column(Integer, default=5)
+    run_after: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    last_error: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class WhatsAppTemplate(db.Model):
+    """Maps an app message type to the Meta-approved template name + language."""
+    __tablename__ = "whatsapp_templates"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(String(30), unique=True)
+    meta_name: Mapped[str | None] = mapped_column(String(120))
+    language: Mapped[str] = mapped_column(String(10), default="en")
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    updated_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class WhatsAppMessage(db.Model):
+    __tablename__ = "whatsapp_messages"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    direction: Mapped[str] = mapped_column(String(3), default="out")  # out | in
+    student_id: Mapped[int | None] = mapped_column(ForeignKey("students.id"), index=True)
+    payment_id: Mapped[int | None] = mapped_column(ForeignKey("payments.id"))
+    phone: Mapped[str | None] = mapped_column(String(20), index=True)  # E.164
+    template_key: Mapped[str | None] = mapped_column(String(30), index=True)
+    params: Mapped[str | None] = mapped_column(Text)  # JSON list of body variables
+    body: Mapped[str | None] = mapped_column(Text)  # rendered preview (out) or text received (in)
+    # queued | sending | sent | delivered | read | failed | skipped | received
+    status: Mapped[str] = mapped_column(String(10), default="queued", index=True)
+    skip_reason: Mapped[str | None] = mapped_column(String(60))
+    error: Mapped[str | None] = mapped_column(Text)
+    wa_message_id: Mapped[str | None] = mapped_column(String(120), unique=True)
+    batch: Mapped[str | None] = mapped_column(String(40), index=True)
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime)
+    delivered_at: Mapped[datetime | None] = mapped_column(DateTime)
+    read_at: Mapped[datetime | None] = mapped_column(DateTime)
+    failed_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+    student = relationship("Student")
+    payment = relationship("Payment")
+    created_by = relationship("User")
+
+
+class WhatsAppOptOut(db.Model):
+    __tablename__ = "whatsapp_opt_outs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    phone: Mapped[str] = mapped_column(String(20), unique=True)
+    opted_out: Mapped[bool] = mapped_column(Boolean, default=True)
+    changed_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    note: Mapped[str | None] = mapped_column(String(255))
+
+
+class PushSubscription(db.Model):
+    __tablename__ = "push_subscriptions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    endpoint: Mapped[str] = mapped_column(String(600), unique=True)
+    p256dh: Mapped[str] = mapped_column(String(200))
+    auth: Mapped[str] = mapped_column(String(100))
+    user_agent: Mapped[str | None] = mapped_column(String(255))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    user = relationship("User")
+
+
+class AiAudit(db.Model):
+    """Every assistant question, tool call (name, args, rows) and answer."""
+    __tablename__ = "ai_audit"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True)
+    role: Mapped[str | None] = mapped_column(String(20))
+    question: Mapped[str] = mapped_column(Text)
+    tool_calls: Mapped[str | None] = mapped_column(Text)  # JSON [{name, args, rows}]
+    answer: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(15), default="ok")  # ok | ungrounded | error | not_configured
+    ungrounded: Mapped[str | None] = mapped_column(Text)  # figures not found in tool output
+    model: Mapped[str | None] = mapped_column(String(60))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    user = relationship("User")
+    actions = relationship("AiAction", back_populates="audit")
+
+
+class AiAction(db.Model):
+    """A write action the assistant PROPOSED. It runs only when an authorised user confirms it
+    through the normal permission-checked endpoint."""
+    __tablename__ = "ai_actions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    audit_id: Mapped[int] = mapped_column(ForeignKey("ai_audit.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(30))  # approve_submission | reject_submission | send_reminders
+    params: Mapped[str] = mapped_column(Text)  # JSON
+    summary: Mapped[str] = mapped_column(String(255))
+    status: Mapped[str] = mapped_column(String(10), default="proposed")  # proposed | confirmed | failed
+    confirmed_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    confirmed_at: Mapped[datetime | None] = mapped_column(DateTime)
+    result: Mapped[str | None] = mapped_column(String(255))
+    audit = relationship("AiAudit", back_populates="actions")
+    confirmed_by = relationship("User")
+
+
+class PaymentMode(db.Model):
+    """Payment methods. Built-in: cash, upi, bank_transfer, cheque, other (legacy, unclassified).
+    Admins may add more. Each mode posts to one asset account (configurable)."""
+    __tablename__ = "payment_modes"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(String(16), unique=True)
+    label: Mapped[str] = mapped_column(String(40))
+    account_code: Mapped[str] = mapped_column(String(30))
+    needs_reference: Mapped[bool] = mapped_column(Boolean, default=False)
+    selectable: Mapped[bool] = mapped_column(Boolean, default=True)  # offered for new payments
+    builtin: Mapped[bool] = mapped_column(Boolean, default=False)
+    sort_order: Mapped[int] = mapped_column(Integer, default=100)
