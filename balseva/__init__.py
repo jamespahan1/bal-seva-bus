@@ -1,0 +1,121 @@
+"""Bal Seva School Bus Management & Accounts."""
+import os
+import secrets
+
+from flask import Flask, abort, redirect, render_template, request, url_for
+from flask_login import current_user
+from sqlalchemy import event
+
+from .config import BASE_DIR, Config
+from .extensions import csrf, db, login_manager, migrate
+
+
+def _sqlite_pragmas(engine):
+    """SQLite (dev/test only): FK enforcement, WAL, busy timeout, and BEGIN IMMEDIATE so
+    concurrent writers queue for the write lock instead of failing on lock upgrade.
+    This gives the receipt counter the same serialisation PostgreSQL's row lock gives."""
+    @event.listens_for(engine, "connect")
+    def _on_connect(dbapi_conn, _record):
+        dbapi_conn.isolation_level = None
+        cur = dbapi_conn.cursor()
+        cur.execute("PRAGMA foreign_keys=ON")
+        cur.execute("PRAGMA busy_timeout=30000")
+        cur.execute("PRAGMA journal_mode=WAL")
+        cur.close()
+
+    @event.listens_for(engine, "begin")
+    def _on_begin(conn):
+        conn.exec_driver_sql("BEGIN IMMEDIATE")
+
+
+def create_app(overrides: dict | None = None) -> Flask:
+    app = Flask(__name__, instance_path=str(BASE_DIR / "instance"))
+    app.config.from_object(Config)
+    if overrides:
+        app.config.update(overrides)
+    if not app.config.get("SECRET_KEY"):
+        if app.config.get("TESTING") or app.debug or os.environ.get("FLASK_DEBUG") == "1":
+            app.config["SECRET_KEY"] = secrets.token_hex(32)
+        else:
+            raise RuntimeError("SECRET_KEY is not set. Copy .env.example to .env and set SECRET_KEY.")
+
+    if app.config.get("TRUST_PROXY"):
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
+
+    os.makedirs(app.config["UPLOAD_DIR"], exist_ok=True)
+    db.init_app(app)
+    migrate.init_app(app, db, directory=str(BASE_DIR / "migrations"), render_as_batch=True)
+    csrf.init_app(app)
+    login_manager.init_app(app)
+    login_manager.login_view = "auth.login"
+    login_manager.login_message_category = "warning"
+
+    with app.app_context():
+        if db.engine.dialect.name == "sqlite":
+            _sqlite_pragmas(db.engine)
+
+    from . import models  # noqa: F401
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return db.session.get(models.User, int(user_id))
+
+    from .blueprints import register_blueprints
+    register_blueprints(app)
+
+    from .cli import register_cli
+    register_cli(app)
+
+    from .filters import register_filters
+    register_filters(app)
+
+    @app.before_request
+    def guard():
+        endpoint = request.endpoint or ""
+        if endpoint.startswith("static") or endpoint.startswith("auth.") or endpoint == "health":
+            return None
+        if not current_user.is_authenticated:
+            return None  # views are @login_required
+        if current_user.must_change_password:
+            return redirect(url_for("auth.change_password"))
+        if current_user.role is None:
+            abort(403)
+        # Drivers are confined to the driver portal, whatever URL they try.
+        if current_user.role == "driver" and not endpoint.startswith("driver."):
+            if endpoint in ("dashboard.index", "index"):
+                return redirect(url_for("driver.home"))
+            abort(403)
+        if current_user.role != "driver" and request.method == "GET":
+            from .services.fees import ensure_synced
+            ensure_synced()
+        return None
+
+    @app.after_request
+    def security_headers(resp):
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+        resp.headers.setdefault("Referrer-Policy", "same-origin")
+        return resp
+
+    @app.route("/healthz")
+    def health():
+        return {"ok": True}
+
+    @app.route("/")
+    def index():
+        if not current_user.is_authenticated:
+            return redirect(url_for("auth.login"))
+        if current_user.role == "driver":
+            return redirect(url_for("driver.home"))
+        return redirect(url_for("dashboard.index"))
+
+    @app.errorhandler(403)
+    def forbidden(_e):
+        return render_template("errors/403.html"), 403
+
+    @app.errorhandler(404)
+    def not_found(_e):
+        return render_template("errors/404.html"), 404
+
+    return app

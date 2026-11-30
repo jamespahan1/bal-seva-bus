@@ -1,0 +1,532 @@
+"""Database models.
+
+Design rules (see docs/ARCHITECTURE.md):
+- Money is Numeric(12,2) / Decimal everywhere (the Money type).
+- Nothing with financial history is ever hard-deleted. Masters are deactivated,
+  payments are reversed (PaymentReversal), allocations are released, not deleted.
+- Charges (FeeCharge) are materialised per student x month as months arrive;
+  payments settle them through PaymentAllocation rows; one-off discounts and
+  carry-forward closures are FeeAdjustment rows.
+"""
+from __future__ import annotations
+
+from datetime import date, datetime, timezone
+from decimal import Decimal
+
+from flask_login import UserMixin
+from sqlalchemy import (Boolean, CheckConstraint, Date, DateTime, ForeignKey, Integer, Numeric, String, Text,
+                        UniqueConstraint, types)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from .extensions import db
+from .money import D
+from .months import session_label, session_months, session_short
+
+
+def utcnow():
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+class Money(types.TypeDecorator):
+    """Numeric(12,2) that always hands back a 2-place Decimal (SQLite returns floats)."""
+    impl = Numeric(12, 2)
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        return None if value is None else str(D(value)) if dialect.name == "sqlite" else D(value)
+
+    def process_result_value(self, value, dialect):
+        return None if value is None else D(value)
+
+
+class Km(types.TypeDecorator):
+    impl = Numeric(7, 2)
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        if value is None or value == "":
+            return None
+        return str(D(value)) if dialect.name == "sqlite" else D(value)
+
+    def process_result_value(self, value, dialect):
+        return None if value is None else D(value)
+
+
+ROLES = ("superadmin", "admin", "accountant", "driver")
+TRIP_TYPES = ("Pickup - Drop", "Pickup Only", "Drop Only")
+PAYMENT_MODES = {"cash": "Cash", "upi": "UPI", "bank_transfer": "Bank Transfer", "cheque": "Cheque",
+                 "other": "Other"}
+NEW_PAYMENT_MODES = ("cash", "upi", "bank_transfer", "cheque")
+
+
+# ---------------------------------------------------------------- auth
+
+class User(UserMixin, db.Model):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    username: Mapped[str] = mapped_column(String(64), unique=True)
+    name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str | None] = mapped_column(String(160))
+    phone: Mapped[str | None] = mapped_column(String(20))
+    password_hash: Mapped[str] = mapped_column(String(255))
+    # NULL role = imported/pending account that cannot log in until a superadmin assigns one.
+    role: Mapped[str | None] = mapped_column(String(20))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    must_change_password: Mapped[bool] = mapped_column(Boolean, default=False)
+    failed_login_count: Mapped[int] = mapped_column(Integer, default=0)
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime)
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime)
+    driver_id: Mapped[int | None] = mapped_column(ForeignKey("drivers.id"))
+    legacy_user_id: Mapped[str | None] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    driver = relationship("Driver", foreign_keys=[driver_id])
+
+    __table_args__ = (CheckConstraint("role IS NULL OR role IN ('superadmin','admin','accountant','driver')",
+                                      name="role_valid"),)
+
+    @property
+    def is_active(self):  # Flask-Login
+        return bool(self.active)
+
+    def has_role(self, *roles):
+        return self.role in roles
+
+
+class LoginAttempt(db.Model):
+    __tablename__ = "login_attempts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    username: Mapped[str] = mapped_column(String(64))
+    ip_address: Mapped[str] = mapped_column(String(64), index=True)
+    success: Mapped[bool] = mapped_column(Boolean)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class AppSetting(db.Model):
+    __tablename__ = "app_settings"
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    value: Mapped[str | None] = mapped_column(Text)
+
+
+class AuditLog(db.Model):
+    __tablename__ = "audit_log"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    actor_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True)
+    action: Mapped[str] = mapped_column(String(32), index=True)  # create/update/approve/reject/reverse/...
+    entity_type: Mapped[str] = mapped_column(String(40), index=True)
+    entity_id: Mapped[str | None] = mapped_column(String(40))
+    summary: Mapped[str | None] = mapped_column(String(255))
+    before: Mapped[str | None] = mapped_column(Text)  # JSON
+    after: Mapped[str | None] = mapped_column(Text)  # JSON
+    ip_address: Mapped[str | None] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+    actor = relationship("User")
+
+
+# ---------------------------------------------------------------- masters
+
+class AcademicSession(db.Model):
+    """Academic session June..April; also the receipt-numbering year."""
+    __tablename__ = "academic_sessions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    start_year: Mapped[int] = mapped_column(Integer, unique=True)
+    label: Mapped[str] = mapped_column(String(16), unique=True)
+    is_current: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_closed: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    @classmethod
+    def build(cls, start_year: int, **kw):
+        return cls(start_year=start_year, label=session_label(start_year), **kw)
+
+    @property
+    def months(self) -> list[date]:
+        return session_months(self.start_year)
+
+    @property
+    def short(self) -> str:
+        return session_short(self.start_year)
+
+    @property
+    def start_date(self) -> date:
+        return self.months[0]
+
+    @property
+    def end_month(self) -> date:
+        return self.months[-1]
+
+
+class Driver(db.Model):
+    __tablename__ = "drivers"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(120))
+    phone: Mapped[str | None] = mapped_column(String(20))
+    license_no: Mapped[str | None] = mapped_column(String(40))
+    license_expiry: Mapped[date | None] = mapped_column(Date)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    notes: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    buses = relationship("Bus", back_populates="driver", foreign_keys="Bus.driver_id")
+
+
+class Conductor(db.Model):
+    __tablename__ = "conductors"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(120))
+    phone: Mapped[str | None] = mapped_column(String(20))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    notes: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class Bus(db.Model):
+    __tablename__ = "buses"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(80), unique=True)  # short name used in the old app
+    registration_no: Mapped[str | None] = mapped_column(String(20), unique=True)
+    capacity: Mapped[int | None] = mapped_column(Integer)
+    insurance_no: Mapped[str | None] = mapped_column(String(60))
+    insurance_expiry: Mapped[date | None] = mapped_column(Date)
+    permit_no: Mapped[str | None] = mapped_column(String(60))
+    permit_expiry: Mapped[date | None] = mapped_column(Date)
+    fitness_no: Mapped[str | None] = mapped_column(String(60))
+    fitness_expiry: Mapped[date | None] = mapped_column(Date)
+    puc_no: Mapped[str | None] = mapped_column(String(60))
+    puc_expiry: Mapped[date | None] = mapped_column(Date)
+    driver_id: Mapped[int | None] = mapped_column(ForeignKey("drivers.id"), index=True)
+    conductor_id: Mapped[int | None] = mapped_column(ForeignKey("conductors.id"))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    notes: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    driver = relationship("Driver", back_populates="buses", foreign_keys=[driver_id])
+    conductor = relationship("Conductor")
+
+    @property
+    def label(self):
+        return f"{self.name} ({self.registration_no})" if self.registration_no else self.name
+
+
+class Route(db.Model):
+    __tablename__ = "routes"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(120), unique=True)
+    bus_id: Mapped[int | None] = mapped_column(ForeignKey("buses.id"))
+    reference_fee: Mapped[Decimal | None] = mapped_column(Money)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    notes: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    bus = relationship("Bus")
+    stops = relationship("Stop", back_populates="route", order_by="Stop.sequence")
+
+
+class Stop(db.Model):
+    __tablename__ = "stops"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    route_id: Mapped[int] = mapped_column(ForeignKey("routes.id"), index=True)
+    name: Mapped[str] = mapped_column(String(120))
+    sequence: Mapped[int] = mapped_column(Integer, default=1)
+    distance_km: Mapped[Decimal | None] = mapped_column(Km)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+    route = relationship("Route", back_populates="stops")
+    __table_args__ = (UniqueConstraint("route_id", "name", name="uq_stops_route_name"),)
+
+
+class Student(db.Model):
+    __tablename__ = "students"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    legacy_id: Mapped[str | None] = mapped_column(String(64), unique=True)
+    name: Mapped[str] = mapped_column(String(120), index=True)
+    admission_no: Mapped[str | None] = mapped_column(String(40), unique=True)
+    class_name: Mapped[str | None] = mapped_column(String(20))
+    division: Mapped[str | None] = mapped_column(String(10))
+    parent_name: Mapped[str | None] = mapped_column(String(120))
+    parent_phone: Mapped[str | None] = mapped_column(String(20))
+    bus_id: Mapped[int | None] = mapped_column(ForeignKey("buses.id"), index=True)
+    route_id: Mapped[int | None] = mapped_column(ForeignKey("routes.id"))
+    pickup_stop_id: Mapped[int | None] = mapped_column(ForeignKey("stops.id"))
+    drop_stop_id: Mapped[int | None] = mapped_column(ForeignKey("stops.id"))
+    trip_type: Mapped[str] = mapped_column(String(20), default="Pickup - Drop")
+    distance_km: Mapped[Decimal | None] = mapped_column(Km)
+    status: Mapped[str] = mapped_column(String(10), default="active")  # active | left
+    notes: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    bus = relationship("Bus")
+    route = relationship("Route")
+    pickup_stop = relationship("Stop", foreign_keys=[pickup_stop_id])
+    drop_stop = relationship("Stop", foreign_keys=[drop_stop_id])
+    enrolments = relationship("StudentEnrolment", back_populates="student", order_by="StudentEnrolment.session_id")
+    fee_rates = relationship("StudentFeeRate", back_populates="student", order_by="StudentFeeRate.effective_from")
+
+    __table_args__ = (CheckConstraint("status IN ('active','left')", name="status_valid"),)
+
+    @property
+    def class_division(self):
+        return "-".join(x for x in (self.class_name, self.division) if x) or "-"
+
+
+class StudentEnrolment(db.Model):
+    """A student's billing parameters for one session (old app: per-session student row)."""
+    __tablename__ = "student_enrolments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), index=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("academic_sessions.id"), index=True)
+    bus_id: Mapped[int | None] = mapped_column(ForeignKey("buses.id"), index=True)
+    route_id: Mapped[int | None] = mapped_column(ForeignKey("routes.id"))
+    join_month: Mapped[date] = mapped_column(Date)
+    end_month: Mapped[date | None] = mapped_column(Date)  # "fee till" month, NULL = April
+    status: Mapped[str] = mapped_column(String(10), default="active")  # active | left
+    # Last billable month for a student who left. NULL with status=left means no monthly billing
+    # (e.g. carried forward only for an old balance).
+    left_month: Mapped[date | None] = mapped_column(Date)
+    left_month_inferred: Mapped[bool] = mapped_column(Boolean, default=False)
+    legacy_key: Mapped[str | None] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    student = relationship("Student", back_populates="enrolments")
+    session = relationship("AcademicSession")
+    bus = relationship("Bus")
+    route = relationship("Route")
+    pauses = relationship("StudentPause", back_populates="enrolment", cascade="all, delete-orphan")
+
+    __table_args__ = (UniqueConstraint("student_id", "session_id", name="uq_enrolment_student_session"),
+                      CheckConstraint("status IN ('active','left')", name="status_valid"))
+
+    @property
+    def paused_months(self) -> list[date]:
+        return sorted(p.month for p in self.pauses)
+
+
+class StudentPause(db.Model):
+    __tablename__ = "student_pauses"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    enrolment_id: Mapped[int] = mapped_column(ForeignKey("student_enrolments.id"), index=True)
+    month: Mapped[date] = mapped_column(Date)
+    enrolment = relationship("StudentEnrolment", back_populates="pauses")
+    __table_args__ = (UniqueConstraint("enrolment_id", "month", name="uq_pause_enrolment_month"),)
+
+
+# ---------------------------------------------------------------- fees
+
+class FeeSlab(db.Model):
+    """Distance slab: min_km <= distance < max_km (max NULL = no upper bound) -> monthly fee,
+    from effective_from onwards (latest effective version wins)."""
+    __tablename__ = "fee_slabs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    min_km: Mapped[Decimal] = mapped_column(Km)
+    max_km: Mapped[Decimal | None] = mapped_column(Km)
+    monthly_fee: Mapped[Decimal] = mapped_column(Money)
+    effective_from: Mapped[date] = mapped_column(Date, index=True)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    notes: Mapped[str | None] = mapped_column(String(255))
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    __table_args__ = (CheckConstraint("monthly_fee >= 0", name="fee_nonneg"),)
+
+
+class StudentFeeRate(db.Model):
+    """Versioned per-student fee terms: an override of the slab fee (NULL = use slab)
+    and a recurring monthly discount, effective from a month onwards."""
+    __tablename__ = "student_fee_rates"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), index=True)
+    effective_from: Mapped[date] = mapped_column(Date)
+    monthly_fee: Mapped[Decimal | None] = mapped_column(Money)
+    monthly_discount: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"))
+    reason: Mapped[str | None] = mapped_column(String(255))
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    student = relationship("Student", back_populates="fee_rates")
+    created_by = relationship("User")
+    __table_args__ = (CheckConstraint("monthly_discount >= 0", name="discount_nonneg"),)
+
+
+class FeeCharge(db.Model):
+    __tablename__ = "fee_charges"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), index=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("academic_sessions.id"), index=True)
+    enrolment_id: Mapped[int] = mapped_column(ForeignKey("student_enrolments.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(10))  # monthly | opening
+    period: Mapped[date] = mapped_column(Date, index=True)  # month; opening = session start
+    base_amount: Mapped[Decimal] = mapped_column(Money)
+    discount_amount: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"))
+    amount: Mapped[Decimal] = mapped_column(Money)  # net billed = base - recurring discount
+    rate_source: Mapped[str | None] = mapped_column(String(40))
+    void: Mapped[bool] = mapped_column(Boolean, default=False)
+    void_reason: Mapped[str | None] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    student = relationship("Student")
+    session = relationship("AcademicSession")
+    enrolment = relationship("StudentEnrolment")
+    allocations = relationship("PaymentAllocation", back_populates="charge")
+    adjustments = relationship("FeeAdjustment", back_populates="charge")
+
+    __table_args__ = (UniqueConstraint("enrolment_id", "kind", "period", name="uq_charge_enrolment_kind_period"),
+                      CheckConstraint("kind IN ('monthly','opening')", name="kind_valid"),
+                      CheckConstraint("amount >= 0", name="amount_nonneg"))
+
+    @property
+    def settled(self) -> Decimal:
+        return (sum((a.amount for a in self.allocations if a.released_at is None), D(0))
+                + sum((a.amount for a in self.adjustments if a.reversed_at is None), D(0)))
+
+    @property
+    def outstanding(self) -> Decimal:
+        return D(0) if self.void else max(D(0), self.amount - self.settled)
+
+
+class FeeAdjustment(db.Model):
+    """Non-cash settlement of a charge: one-off discount, waiver, or carry-forward closure."""
+    __tablename__ = "fee_adjustments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    charge_id: Mapped[int] = mapped_column(ForeignKey("fee_charges.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(16))  # discount | waiver | carry_forward
+    amount: Mapped[Decimal] = mapped_column(Money)
+    payment_id: Mapped[int | None] = mapped_column(ForeignKey("payments.id"), index=True)
+    reason: Mapped[str | None] = mapped_column(String(255))
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    reversed_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+    charge = relationship("FeeCharge", back_populates="adjustments")
+    payment = relationship("Payment", back_populates="adjustments")
+    __table_args__ = (CheckConstraint("amount > 0", name="amount_pos"),
+                      CheckConstraint("kind IN ('discount','waiver','carry_forward')", name="kind_valid"))
+
+
+# ---------------------------------------------------------------- payments
+
+class ReceiptCounter(db.Model):
+    """One row per receipt series (e.g. 'BS/2026-27'). Incremented atomically with
+    UPDATE ... RETURNING, which row-locks on PostgreSQL and takes the write lock on SQLite."""
+    __tablename__ = "receipt_counters"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    series: Mapped[str] = mapped_column(String(32), unique=True)
+    last_no: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class Payment(db.Model):
+    __tablename__ = "payments"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    receipt_no: Mapped[str] = mapped_column(String(32), unique=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("academic_sessions.id"), index=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), index=True)
+    amount: Mapped[Decimal] = mapped_column(Money)
+    discount: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"))  # one-off discount given with it
+    mode: Mapped[str] = mapped_column(String(16))
+    reference: Mapped[str | None] = mapped_column(String(120))
+    paid_on: Mapped[date] = mapped_column(Date, index=True)
+    status: Mapped[str] = mapped_column(String(10), default="active")  # active | reversed
+    source: Mapped[str] = mapped_column(String(10), default="counter")  # counter | driver | legacy
+    legacy_key: Mapped[str | None] = mapped_column(String(80), unique=True)
+    idempotency_key: Mapped[str | None] = mapped_column(String(64), unique=True)
+    signature: Mapped[str | None] = mapped_column(String(255), index=True)
+    # Unallocated remainder of a held payment is not auto-applied (e.g. legacy over-settlement).
+    credit_hold: Mapped[bool] = mapped_column(Boolean, default=False)
+    balance_before: Mapped[Decimal | None] = mapped_column(Money)
+    balance_after: Mapped[Decimal | None] = mapped_column(Money)
+    notes: Mapped[str | None] = mapped_column(Text)
+    received_by_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    collected_by_name: Mapped[str | None] = mapped_column(String(120))
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    session = relationship("AcademicSession")
+    student = relationship("Student")
+    allocations = relationship("PaymentAllocation", back_populates="payment")
+    adjustments = relationship("FeeAdjustment", back_populates="payment")
+    reversal = relationship("PaymentReversal", back_populates="payment", uselist=False)
+    received_by = relationship("User", foreign_keys=[received_by_user_id])
+    created_by = relationship("User", foreign_keys=[created_by_id])
+    submission = relationship("PaymentSubmission", primaryjoin="Payment.id == foreign(PaymentSubmission.payment_id)",
+                              uselist=False, viewonly=True)
+
+    __table_args__ = (CheckConstraint("amount >= 0", name="amount_nonneg"),
+                      CheckConstraint("status IN ('active','reversed')", name="status_valid"),
+                      CheckConstraint("mode IN ('cash','upi','bank_transfer','cheque','other')", name="mode_valid"))
+
+    @property
+    def mode_label(self):
+        return PAYMENT_MODES.get(self.mode, self.mode)
+
+    @property
+    def allocated(self) -> Decimal:
+        return sum((a.amount for a in self.allocations if a.released_at is None), D(0))
+
+    @property
+    def unallocated(self) -> Decimal:
+        return D(0) if self.status != "active" else self.amount - self.allocated
+
+
+class PaymentAllocation(db.Model):
+    __tablename__ = "payment_allocations"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    payment_id: Mapped[int] = mapped_column(ForeignKey("payments.id"), index=True)
+    charge_id: Mapped[int] = mapped_column(ForeignKey("fee_charges.id"), index=True)
+    amount: Mapped[Decimal] = mapped_column(Money)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    released_at: Mapped[datetime | None] = mapped_column(DateTime)
+    release_reason: Mapped[str | None] = mapped_column(String(120))
+
+    payment = relationship("Payment", back_populates="allocations")
+    charge = relationship("FeeCharge", back_populates="allocations")
+    __table_args__ = (CheckConstraint("amount > 0", name="amount_pos"),)
+
+
+class PaymentReversal(db.Model):
+    __tablename__ = "payment_reversals"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    payment_id: Mapped[int] = mapped_column(ForeignKey("payments.id"), unique=True)
+    reason: Mapped[str] = mapped_column(String(255))
+    reversed_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    reversed_by_name: Mapped[str | None] = mapped_column(String(120))  # legacy deletedByName
+    reversed_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    legacy: Mapped[bool] = mapped_column(Boolean, default=False)
+
+    payment = relationship("Payment", back_populates="reversal")
+    reversed_by = relationship("User")
+
+
+class PaymentSubmission(db.Model):
+    """Driver-reported collection awaiting admin verification. Never an official record."""
+    __tablename__ = "payment_submissions"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    driver_user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("students.id"), index=True)
+    amount: Mapped[Decimal] = mapped_column(Money)
+    discount: Mapped[Decimal] = mapped_column(Money, default=Decimal("0"))
+    mode: Mapped[str] = mapped_column(String(16))
+    reference: Mapped[str | None] = mapped_column(String(120))
+    paid_on: Mapped[date] = mapped_column(Date)
+    notes: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(10), default="pending", index=True)
+    idempotency_key: Mapped[str | None] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    resolved_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime)
+    reject_reason: Mapped[str | None] = mapped_column(String(255))
+    approved_amount: Mapped[Decimal | None] = mapped_column(Money)
+    approved_discount: Mapped[Decimal | None] = mapped_column(Money)
+    payment_id: Mapped[int | None] = mapped_column(ForeignKey("payments.id"))
+
+    driver_user = relationship("User", foreign_keys=[driver_user_id])
+    resolved_by = relationship("User", foreign_keys=[resolved_by_id])
+    student = relationship("Student")
+    payment = relationship("Payment", foreign_keys=[payment_id])
+
+    __table_args__ = (CheckConstraint("status IN ('pending','approved','rejected')", name="status_valid"),
+                      CheckConstraint("amount > 0", name="amount_pos"))
+
+    @property
+    def mode_label(self):
+        return PAYMENT_MODES.get(self.mode, self.mode)

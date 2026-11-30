@@ -8,3 +8,6 @@ __pycache__/
 venv/
 legacy_data/
 *.csv
+.pytest_cache/
+*.sqlite3
+*.tar.gz
