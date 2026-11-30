@@ -7,7 +7,7 @@
   <div class="d-flex gap-2">{% if can('payments.collect') %}<a class="btn btn-brand btn-sm" href="{{ url_for('payments.collect') }}"><i class="bi bi-plus-lg"></i> Collect fee</a>{% endif %}
   <a class="btn btn-ghost btn-sm" href="{{ url_for('reports.collection') }}"><i class="bi bi-file-earmark-bar-graph"></i> Monthly statement</a></div>
 </div>
-<div class="row row-cols-2 row-cols-lg-3 row-cols-xxl-5 g-3 mb-3">
+<div class="row row-cols-2 row-cols-lg-3 row-cols-xxl-5 g-3 mb-3 dash-cards">
   {% set cards = [
     ("This month's collections", s.month_total|inr, s.month|month, 'bi-wallet2', '', url_for('payments.index', **{'from': s.month.isoformat()})),
     ('Outstanding (as of today)', s.outstanding|inr, 'upcoming ' ~ (s.upcoming|inr) ~ ' not yet due', 'bi-exclamation-diamond', 'accent-red', url_for('whatsapp.send', due=1)),
@@ -21,7 +21,7 @@
     ('Advance credit', s.credit|inr, ('held ' ~ (s.held_credit|inr)) if s.held_credit else 'auto-applies to next charges', 'bi-piggy-bank', '', url_for('feeadmin.held_credit')),
   ] %}
   {% for label, value, sub, icon, accent, href in cards %}
-  <div class="col fade-in" style="animation-delay: {{ loop.index0 * 30 }}ms">
+  <div class="col">
     <a class="card-x stat {{ accent }} d-block text-reset h-100" href="{{ href }}"><div class="ico"><i class="bi {{ icon }}"></i></div><div class="label">{{ label }}</div><div class="value">{{ value }}</div><div class="sub">{{ sub }}</div></a>
   </div>
   {% endfor %}

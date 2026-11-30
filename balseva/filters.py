@@ -17,6 +17,22 @@ def register_filters(app):
         t = format(Decimal(str(v)).normalize(), "f")
         return t
     app.jinja_env.filters["qty"] = qty
+
+    # Versioned static URLs: the service worker caches static files cache-first, so every deploy
+    # must change the URL. The version is the newest modification time of the app's own assets.
+    import os
+    static_root = app.static_folder
+    newest = 0
+    for sub in ("css", "js", "icons"):
+        for root, _, files in os.walk(os.path.join(static_root, sub)):
+            for f in files:
+                newest = max(newest, int(os.path.getmtime(os.path.join(root, f))))
+    app.config["ASSET_VERSION"] = str(newest)
+
+    @app.template_global()
+    def asset(filename):
+        from flask import url_for
+        return url_for("static", filename=filename, v=app.config["ASSET_VERSION"])
     import json as _json
     app.jinja_env.filters["fromjson"] = lambda s: _json.loads(s) if s else {}
     app.jinja_env.filters["d"] = lambda d: d.strftime("%d %b %Y") if d else "-"

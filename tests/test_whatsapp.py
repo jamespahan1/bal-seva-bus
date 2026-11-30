@@ -87,6 +87,7 @@ def test_bulk_send_skips_no_phone_and_uses_due_as_of_today(configured, world, db
     msg = res.queued[0]
     params = json.loads(msg.params)
     assert params[:3] == ["Parent A", "Asha Synthetic", "7,200"]  # June..November only, never future months
+    assert params[3] == "15 Nov 2026"  # due day (10th) has passed, so "due by" today
     assert msg.phone == "+919876500001" and "Rs 7,200" in msg.body
     skipped = db.session.scalar(db.select(WhatsAppMessage).where(WhatsAppMessage.student_id == b.id))
     assert skipped.status == "skipped" and skipped.skip_reason == "no phone"

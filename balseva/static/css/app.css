@@ -203,6 +203,8 @@ tr.row-error td { background: rgba(240,98,114,.07); }
 .ai-a { background: var(--panel-2); border: 1px solid var(--line-2); margin-right: 6%; }
 .ai-a .table-x { font-size: .82rem; }
 .ai-action { border: 1px solid rgba(245,181,68,.45); background: rgba(245,181,68,.07); border-radius: 12px; padding: .75rem .9rem; margin-top: .6rem; }
-.offline-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: 72px; z-index: 1050; background: #3a2a07; color: #ffd07a; border: 1px solid rgba(245,181,68,.5); padding: .45rem .9rem; border-radius: 999px; font-size: .82rem; display: none; }
+.offline-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: 72px; z-index: 1050; width: calc(100% - 24px); max-width: 440px; text-align: center; background: #3a2a07; color: #ffd07a; border: 1px solid rgba(245,181,68,.5); padding: .45rem .9rem; border-radius: 12px; font-size: .82rem; display: none; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
 body.is-offline .offline-banner { display: block; }
 .queue-item { display: flex; justify-content: space-between; gap: .5rem; padding: .55rem .9rem; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.dash-cards .stat .label { padding-right: 46px; }
+.dash-cards .stat .value { font-size: clamp(1.15rem, 1.6vw, 1.45rem); white-space: nowrap; }

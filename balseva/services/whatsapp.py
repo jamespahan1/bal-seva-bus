@@ -117,9 +117,10 @@ def ensure_templates():
 # ---------------------------------------------------------------- variables
 
 def due_date() -> date:
+    """This month's due day (FEE_DUE_DAY); once it has passed, today (dues are already overdue)."""
     day = int(current_app.config.get("FEE_DUE_DAY", 10))
     m = current_month()
-    return date(m.year, m.month, min(day, 28))
+    return max(date(m.year, m.month, min(day, 28)), today())
 
 
 def _pending_months(student) -> str:

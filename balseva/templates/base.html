@@ -8,8 +8,8 @@
   <title>{% block title %}{% endblock %} · Bal Seva</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/fonts.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='icons/favicon-32.png') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
@@ -136,9 +136,9 @@
 {% endif %}
 <script defer src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
 <script defer src="{{ url_for('static', filename='vendor/htmx/htmx.min.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/offline.js') }}"></script>
-<script defer src="{{ url_for('static', filename='js/pwa.js') }}"></script>
+<script defer src="{{ asset('js/app.js') }}"></script>
+<script defer src="{{ asset('js/offline.js') }}"></script>
+<script defer src="{{ asset('js/pwa.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
