@@ -55,7 +55,8 @@ def run_once(limit: int = 20) -> dict:
     stats = {"done": 0, "retry": 0, "failed": 0}
     for job in _claim(limit):
         fn = HANDLERS.get(job.kind)
-        job.attempts += 1
+        attempts = job.attempts + 1
+        job.attempts = attempts
         try:
             if fn is None:
                 raise PermanentFailure(f"No handler for {job.kind}")
@@ -65,12 +66,14 @@ def run_once(limit: int = 20) -> dict:
         except PermanentFailure as exc:
             db.session.rollback()
             job = db.session.get(Job, job.id)
+            job.attempts = attempts
             job.status, job.finished_at, job.last_error = "failed", utcnow(), str(exc)[:2000]
             _on_failed(job)
             stats["failed"] += 1
         except Exception as exc:  # noqa: BLE001 - any error is retried with backoff
             db.session.rollback()
             job = db.session.get(Job, job.id)
+            job.attempts = attempts
             job.last_error = (str(exc) or exc.__class__.__name__)[:2000]
             if current_app.debug:
                 job.last_error += "\n" + traceback.format_exc()[-1500:]

@@ -40,11 +40,13 @@ def subscribe(user, sub: dict, user_agent=None) -> PushSubscription:
     if not endpoint.startswith("https://") or not k.get("p256dh") or not k.get("auth"):
         raise ValueError("Invalid push subscription")
     row = db.session.scalar(select(PushSubscription).where(PushSubscription.endpoint == endpoint))
+    fields = dict(user_id=user.id, p256dh=k["p256dh"], auth=k["auth"], active=True, user_agent=(user_agent or "")[:255])
     if row is None:
-        row = PushSubscription(endpoint=endpoint)
+        row = PushSubscription(endpoint=endpoint, **fields)
         db.session.add(row)
-    row.user_id, row.p256dh, row.auth, row.active = user.id, k["p256dh"], k["auth"], True
-    row.user_agent = (user_agent or "")[:255]
+    else:
+        for key, v in fields.items():
+            setattr(row, key, v)
     db.session.flush()
     return row
 
