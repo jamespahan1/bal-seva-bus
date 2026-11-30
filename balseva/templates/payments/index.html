@@ -13,7 +13,7 @@
     <button class="btn btn-ghost btn-sm">Filter</button></form>
     <div class="chip">Active total {{ total|inr }}</div></div>
   <div class="table-wrap"><table class="table-x"><thead><tr><th>Receipt</th><th>Date</th><th>Student</th><th>Bus</th><th>Mode</th><th class="num">Amount</th><th class="num">Discount</th><th>Source</th><th>Status</th><th></th></tr></thead><tbody>
-  {% for p in payments %}<tr><td><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.paid_on|d }}</td><td>{{ p.student.name }}</td><td>{{ p.student.bus.name if p.student.bus else '-' }}</td><td>{{ p.mode_label }}</td><td class="num">{{ p.amount|inr }}</td><td class="num">{{ p.discount|inr if p.discount else '' }}</td><td>{{ p.source }}</td><td>{{ badge(p.status) }}</td><td><a class="btn btn-ghost btn-sm" href="{{ url_for('payments.receipt', payment_id=p.id) }}" target="_blank" title="PDF receipt"><i class="bi bi-file-earmark-pdf"></i></a></td></tr>
+  {% for p in payments %}<tr><td class="text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.paid_on|d }}</td><td>{{ p.student.name }}</td><td>{{ p.student.bus.name if p.student.bus else '-' }}</td><td>{{ p.mode_label }}</td><td class="num">{{ p.amount|inr }}</td><td class="num">{{ p.discount|inr if p.discount else '' }}</td><td>{{ p.source }}</td><td>{{ badge(p.status) }}</td><td><a class="btn btn-ghost btn-sm" href="{{ url_for('payments.receipt', payment_id=p.id) }}" target="_blank" title="PDF receipt"><i class="bi bi-file-earmark-pdf"></i></a></td></tr>
   {% else %}<tr><td colspan="10"><div class="empty"><i class="bi bi-receipt"></i>No payments</div></td></tr>{% endfor %}
   </tbody></table></div>
 </div>

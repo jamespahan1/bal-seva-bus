@@ -30,7 +30,7 @@
   <div class="col-lg-7"><div class="card-x h-100">
     <div class="hd"><h2>Recent payments</h2><a class="small" href="{{ url_for('payments.index') }}">All payments →</a></div>
     <div class="table-wrap"><table class="table-x"><thead><tr><th>Receipt</th><th>Student</th><th>Date</th><th>Mode</th><th class="num">Amount</th><th></th></tr></thead><tbody>
-    {% for p in s.recent %}<tr><td><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.student.name }}</td><td>{{ p.paid_on|d }}</td><td>{{ p.mode_label }}</td><td class="num">{{ p.amount|inr }}</td><td>{{ badge(p.status) if p.status != 'active' }}</td></tr>
+    {% for p in s.recent %}<tr><td class="text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.student.name }}</td><td>{{ p.paid_on|d }}</td><td>{{ p.mode_label }}</td><td class="num">{{ p.amount|inr }}</td><td>{{ badge(p.status) if p.status != 'active' }}</td></tr>
     {% else %}<tr><td colspan="6" class="empty">No payments yet</td></tr>{% endfor %}
     </tbody></table></div></div></div>
   <div class="col-lg-5 d-flex flex-column gap-3">

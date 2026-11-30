@@ -37,7 +37,7 @@
       </tbody></table></div></div>
     <div class="card-x"><div class="hd"><h2>Payments</h2></div>
       <div class="table-wrap"><table class="table-x"><thead><tr><th>Receipt</th><th>Date</th><th>Mode</th><th class="num">Amount</th><th class="num">Discount</th><th>Source</th><th>Status</th></tr></thead><tbody>
-      {% for p in payments %}<tr><td><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.paid_on|d }}</td><td>{{ p.mode_label }}{% if p.reference %} <span class="small text-muted">{{ p.reference }}</span>{% endif %}</td><td class="num">{{ p.amount|inr }}</td><td class="num">{{ p.discount|inr if p.discount else '' }}</td><td>{{ p.source }}</td><td>{{ badge(p.status) }}{% if p.credit_hold and p.unallocated > 0 %} <span class="badge-x b-pending">held {{ p.unallocated|inr }}</span>{% endif %}</td></tr>
+      {% for p in payments %}<tr><td class="text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.paid_on|d }}</td><td>{{ p.mode_label }}{% if p.reference %} <span class="small text-muted">{{ p.reference }}</span>{% endif %}</td><td class="num">{{ p.amount|inr }}</td><td class="num">{{ p.discount|inr if p.discount else '' }}</td><td>{{ p.source }}</td><td>{{ badge(p.status) }}{% if p.credit_hold and p.unallocated > 0 %} <span class="badge-x b-pending">held {{ p.unallocated|inr }}</span>{% endif %}</td></tr>
       {% else %}<tr><td colspan="7"><div class="empty">No payments yet</div></td></tr>{% endfor %}
       </tbody></table></div></div>
   </div>
