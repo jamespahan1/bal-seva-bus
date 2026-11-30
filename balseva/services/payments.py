@@ -1,0 +1,280 @@
+"""Payments: receipt numbers, recording, allocation, reversal, driver submissions."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+
+from sqlalchemy import select, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+from sqlalchemy.exc import IntegrityError
+
+from ..extensions import db
+from ..models import (NEW_PAYMENT_MODES, PAYMENT_MODES, AcademicSession, Payment, PaymentReversal,
+                      PaymentSubmission, ReceiptCounter, Student, utcnow)
+from ..money import D, ZERO
+from . import audit
+from .fees import (_charge_order, _charges_for, add_adjustment, apply_credit, current_month, current_session,
+                   session_for_date, student_balance, sync_student, today)
+
+
+class PaymentError(ValueError):
+    pass
+
+
+class DuplicateWarning(PaymentError):
+    """A payment with the same signature exists; the caller must confirm explicitly."""
+
+    def __init__(self, existing: Payment):
+        super().__init__(f"Possible duplicate of receipt {existing.receipt_no} "
+                         f"({existing.paid_on:%d %b %Y}, {existing.amount})")
+        self.existing = existing
+
+
+# ---------------------------------------------------------------- receipt numbers
+
+def receipt_series(session: AcademicSession, legacy=False) -> str:
+    return f"{'BSL' if legacy else 'BS'}/{session.short}"
+
+
+def next_receipt_number(series: str) -> int:
+    """Atomically take the next number in a series.
+
+    The counter row is created if missing (INSERT .. ON CONFLICT DO NOTHING), then
+    incremented with a single UPDATE .. RETURNING. On PostgreSQL the UPDATE takes a
+    row lock held until commit (equivalent to SELECT .. FOR UPDATE + UPDATE), so two
+    concurrent transactions can never get the same number; on SQLite the UPDATE takes
+    the database write lock (transactions begin IMMEDIATE, see app factory)."""
+    dialect = db.session.get_bind().dialect.name
+    ins = (pg_insert if dialect == "postgresql" else sqlite_insert)(ReceiptCounter)
+    db.session.execute(ins.values(series=series, last_no=0).on_conflict_do_nothing(index_elements=["series"]))
+    return db.session.execute(
+        update(ReceiptCounter).where(ReceiptCounter.series == series)
+        .values(last_no=ReceiptCounter.last_no + 1).returning(ReceiptCounter.last_no)
+    ).scalar_one()
+
+
+def format_receipt(series: str, number: int, width=5) -> str:
+    return f"{series}/{number:0{width}d}"
+
+
+def new_receipt_no(session: AcademicSession, legacy=False) -> str:
+    series = receipt_series(session, legacy)
+    return format_receipt(series, next_receipt_number(series), 4 if legacy else 5)
+
+
+# ---------------------------------------------------------------- recording
+
+def payment_signature(student_id, amount, discount, mode, reference, paid_on) -> str:
+    return "|".join([str(student_id), str(D(amount)), str(D(discount)), mode or "",
+                     (reference or "").strip().lower(), paid_on.isoformat()])
+
+
+def _lock_student(student: Student):
+    """Serialise allocation work per student (row lock on PostgreSQL)."""
+    if db.session.get_bind().dialect.name == "postgresql":
+        db.session.execute(select(Student.id).where(Student.id == student.id).with_for_update())
+
+
+@dataclass
+class Recorded:
+    payment: Payment
+    replayed: bool = False  # True when the idempotency key matched an existing payment
+
+
+def record_payment(student: Student, amount, mode: str, paid_on: date | None = None, discount=0,
+                   reference: str | None = None, actor=None, source="counter", idempotency_key=None,
+                   confirm_duplicate=False, notes=None, collected_by_name=None, received_by=None) -> Recorded:
+    if idempotency_key:
+        existing = db.session.scalar(select(Payment).where(Payment.idempotency_key == idempotency_key))
+        if existing is not None:
+            return Recorded(existing, replayed=True)
+    amount, discount = D(amount), D(discount)
+    paid_on = paid_on or today()
+    if mode not in NEW_PAYMENT_MODES:
+        raise PaymentError("Choose a payment mode: " + ", ".join(PAYMENT_MODES[m] for m in NEW_PAYMENT_MODES))
+    if amount < 0 or discount < 0:
+        raise PaymentError("Amount and discount cannot be negative")
+    if amount + discount <= 0:
+        raise PaymentError("Enter an amount")
+    if mode in ("cheque", "bank_transfer") and not (reference or "").strip():
+        raise PaymentError("A cheque number / bank reference is required for this mode")
+    if paid_on > today():
+        raise PaymentError("Payment date cannot be in the future")
+    session = session_for_date(paid_on) or current_session()
+    if session is None:
+        raise PaymentError("Create an academic session first")
+
+    _lock_student(student)
+    sync_student(student)
+    signature = payment_signature(student.id, amount, discount, mode, reference, paid_on)
+    if not confirm_duplicate:
+        dup = db.session.scalar(select(Payment).where(Payment.signature == signature, Payment.status == "active"))
+        if dup is not None:
+            raise DuplicateWarning(dup)
+    before = student_balance(student)
+    if discount > before.due:
+        raise PaymentError(f"Discount cannot exceed the amount due ({before.due})")
+
+    payment = Payment(receipt_no=new_receipt_no(session), session_id=session.id, student_id=student.id,
+                      amount=amount, discount=discount, mode=mode, reference=(reference or "").strip() or None,
+                      paid_on=paid_on, source=source, idempotency_key=idempotency_key, signature=signature,
+                      notes=notes, received_by_user_id=(received_by or actor).id if (received_by or actor) else None,
+                      collected_by_name=collected_by_name or (actor.name if actor else None),
+                      created_by_id=actor.id if actor else None,
+                      balance_before=before.due - before.credit)
+    db.session.add(payment)
+    db.session.flush()
+
+    charges = _charges_for(student.id)
+    if discount > 0:  # one-off discount settles the oldest due charges first
+        remaining = discount
+        for charge in sorted([c for c in charges if not c.void and c.outstanding > 0
+                              and c.period <= current_month()], key=_charge_order):
+            take = min(remaining, charge.outstanding)
+            add_adjustment(charge, "discount", take, reason="Discount with receipt " + payment.receipt_no,
+                           payment=payment, actor=actor)
+            remaining -= take
+            if remaining <= 0:
+                break
+    apply_credit(student, charges)
+    after = student_balance(student, charges=charges)
+    payment.balance_after = after.due - after.credit
+    audit.record("create", payment, f"Payment {payment.receipt_no} {amount} {mode} for student #{student.id}",
+                 actor=actor)
+    return Recorded(payment)
+
+
+def record_payment_safely(*args, **kwargs) -> Recorded:
+    """record_payment + commit, turning an idempotency-key race into a replay."""
+    try:
+        result = record_payment(*args, **kwargs)
+        db.session.commit()
+        return result
+    except IntegrityError:
+        db.session.rollback()
+        key = kwargs.get("idempotency_key")
+        existing = key and db.session.scalar(select(Payment).where(Payment.idempotency_key == key))
+        if existing:
+            return Recorded(existing, replayed=True)
+        raise
+
+
+def reverse_payment(payment: Payment, reason: str, actor=None, legacy=False, reversed_by_name=None,
+                    reversed_at=None) -> PaymentReversal:
+    """Cancel an approved payment. Nothing is deleted: allocations are released, one-off
+    discounts reversed, and a reversal record keeps who/when/why."""
+    if payment.status != "active":
+        raise PaymentError("This payment is already reversed")
+    if not (reason or "").strip():
+        raise PaymentError("A reason is required to reverse a payment")
+    before = audit.snapshot(payment, ["status", "amount"])
+    now = utcnow()
+    for alloc in payment.allocations:
+        if alloc.released_at is None:
+            alloc.released_at = now
+            alloc.release_reason = "payment reversed"
+    for adj in payment.adjustments:
+        if adj.reversed_at is None:
+            adj.reversed_at = now
+    payment.status = "reversed"
+    rev = PaymentReversal(payment=payment, reason=reason.strip(), reversed_by_id=actor.id if actor else None,
+                          reversed_by_name=reversed_by_name or (actor.name if actor else None),
+                          reversed_at=reversed_at or now, legacy=legacy)
+    db.session.add(rev)
+    db.session.flush()
+    if not legacy:
+        apply_credit(payment.student)
+    audit.record("reverse", payment, f"Payment {payment.receipt_no} reversed: {reason}"[:255], before=before,
+                 after=audit.snapshot(payment, ["status", "amount"]), actor=actor)
+    return rev
+
+
+def release_held_credit(payment: Payment, actor=None):
+    payment.credit_hold = False
+    audit.record("update", payment, f"Held credit on {payment.receipt_no} released for auto-apply",
+                 after={"credit_hold": False}, actor=actor)
+    apply_credit(payment.student)
+
+
+# ---------------------------------------------------------------- driver submissions
+
+def submit_collection(driver_user, student: Student, amount, mode, paid_on=None, reference=None, notes=None,
+                      discount=0, idempotency_key=None) -> PaymentSubmission:
+    from .scope import driver_can_see_student
+    if not driver_can_see_student(driver_user, student):
+        raise PaymentError("This student is not on your bus")
+    if idempotency_key:
+        existing = db.session.scalar(select(PaymentSubmission).where(
+            PaymentSubmission.idempotency_key == idempotency_key))
+        if existing is not None:
+            return existing
+    amount, discount = D(amount), D(discount)
+    if amount <= 0:
+        raise PaymentError("Enter the amount collected")
+    if mode not in NEW_PAYMENT_MODES:
+        raise PaymentError("Choose a payment mode")
+    paid_on = paid_on or today()
+    if paid_on > today():
+        raise PaymentError("Date cannot be in the future")
+    sub = PaymentSubmission(driver_user_id=driver_user.id, student_id=student.id, amount=amount, discount=discount,
+                            mode=mode, reference=(reference or "").strip() or None, paid_on=paid_on, notes=notes,
+                            idempotency_key=idempotency_key)
+    db.session.add(sub)
+    db.session.flush()
+    audit.record("create", sub, f"Driver submission #{sub.id}: {amount} {mode} for student #{student.id}",
+                 actor=driver_user)
+    return sub
+
+
+def approve_submission(sub: PaymentSubmission, actor, amount=None, discount=None, mode=None, reference=None,
+                       confirm_duplicate=False) -> Payment:
+    if sub.status != "pending":
+        raise PaymentError("This submission has already been resolved")
+    amount = D(sub.amount if amount in (None, "") else amount)
+    discount = D(sub.discount if discount in (None, "") else discount)
+    result = record_payment(sub.student, amount, mode or sub.mode, paid_on=sub.paid_on, discount=discount,
+                            reference=reference if reference is not None else sub.reference, actor=actor,
+                            source="driver", idempotency_key=f"submission-{sub.id}",
+                            confirm_duplicate=confirm_duplicate,
+                            notes=f"Collected by driver (submission #{sub.id})" + (f": {sub.notes}" if sub.notes else ""),
+                            collected_by_name=sub.driver_user.name, received_by=sub.driver_user)
+    before = audit.snapshot(sub, ["status", "amount", "discount"])
+    sub.status = "approved"
+    sub.approved_amount = amount
+    sub.approved_discount = discount
+    sub.resolved_by_id = actor.id
+    sub.resolved_at = utcnow()
+    sub.payment_id = result.payment.id
+    audit.record("approve", sub, f"Submission #{sub.id} approved as {result.payment.receipt_no}"
+                 + (" (amount corrected)" if amount != sub.amount or discount != sub.discount else ""),
+                 before=before, actor=actor)
+    return result.payment
+
+
+def reject_submission(sub: PaymentSubmission, actor, reason: str):
+    if sub.status != "pending":
+        raise PaymentError("This submission has already been resolved")
+    if not (reason or "").strip():
+        raise PaymentError("A reason is required to reject")
+    sub.status = "rejected"
+    sub.reject_reason = reason.strip()
+    sub.resolved_by_id = actor.id
+    sub.resolved_at = utcnow()
+    audit.record("reject", sub, f"Submission #{sub.id} rejected: {reason}"[:255], actor=actor)
+
+
+def payment_months(payment: Payment) -> list[str]:
+    labels = []
+    for alloc in sorted([a for a in payment.allocations if a.released_at is None],
+                        key=lambda a: _charge_order(a.charge)):
+        c = alloc.charge
+        labels.append("Previous balance" if c.kind == "opening" else c.period.strftime("%b %Y"))
+    return labels
+
+
+def payment_breakdown(payment: Payment) -> dict:
+    allocated = sum((a.amount for a in payment.allocations if a.released_at is None), ZERO)
+    return {"months": payment_months(payment), "allocated": allocated,
+            "advance": payment.amount - allocated if payment.status == "active" else Decimal("0")}

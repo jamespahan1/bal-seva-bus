@@ -1,0 +1,189 @@
+"""Bus-wise monthly collection statement + PDF/Excel export."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal
+from io import BytesIO
+
+from sqlalchemy import func, select
+from sqlalchemy.orm import selectinload
+
+from ..extensions import db
+from ..models import AcademicSession, Bus, FeeCharge, Payment, Student, StudentEnrolment
+from ..money import ZERO, inr
+from ..months import month_label
+from .fees import _charges_for, chargeable_months, current_month, rate_for
+
+
+@dataclass
+class StatementRow:
+    student: Student
+    bus: Bus | None
+    fee: Decimal
+    paid: Decimal
+    discount: Decimal
+    pending: Decimal
+    status: str
+    previous_balance: Decimal = ZERO
+
+
+@dataclass
+class Statement:
+    session: AcademicSession
+    month: date
+    bus: Bus | None
+    rows: list[StatementRow] = field(default_factory=list)
+    collected_in_month: Decimal = ZERO  # money actually received during the calendar month
+    collected_by_mode: dict = field(default_factory=dict)
+
+    @property
+    def totals(self):
+        return {k: sum((getattr(r, k) for r in self.rows), ZERO) for k in ("fee", "paid", "discount", "pending",
+                                                                            "previous_balance")}
+
+
+def collection_statement(session: AcademicSession, month: date, bus_id: int | None = None,
+                         driver_id: int | None = None) -> Statement:
+    bus = db.session.get(Bus, bus_id) if bus_id else None
+    stmt = select(StudentEnrolment).where(StudentEnrolment.session_id == session.id).options(
+        selectinload(StudentEnrolment.student).selectinload(Student.fee_rates),
+        selectinload(StudentEnrolment.pauses), selectinload(StudentEnrolment.bus))
+    bus_ids = None
+    if bus_id:
+        bus_ids = [bus_id]
+    elif driver_id:
+        bus_ids = list(db.session.scalars(select(Bus.id).where(Bus.driver_id == driver_id))) or [-1]
+    if bus_ids is not None:
+        stmt = stmt.where(StudentEnrolment.bus_id.in_(bus_ids))
+    out = Statement(session=session, month=month, bus=bus)
+    is_future = month > current_month()
+    for enr in db.session.scalars(stmt).all():
+        student = enr.student
+        charges = _charges_for(student.id)
+        charge = next((c for c in charges if c.enrolment_id == enr.id and c.kind == "monthly"
+                       and c.period == month and not c.void), None)
+        opening = sum((c.outstanding for c in charges if c.enrolment_id == enr.id and c.kind == "opening"), ZERO)
+        billable = month in chargeable_months(enr)
+        if charge is not None:
+            paid = sum((a.amount for a in charge.allocations if a.released_at is None), ZERO)
+            disc = sum((a.amount for a in charge.adjustments if a.reversed_at is None and a.kind != "carry_forward"), ZERO)
+            pending = charge.outstanding
+            fee = charge.amount
+            if pending <= 0:
+                status = "paid"
+            elif is_future:
+                status = "upcoming"
+            else:
+                status = "partial" if paid + disc > 0 else "due"
+        elif billable:
+            rate = rate_for(student, month)
+            fee = rate.net if rate else ZERO
+            paid = disc = ZERO
+            pending = fee
+            status = "upcoming" if is_future else ("no fee set" if rate is None else "due")
+        else:
+            if enr.status == "left" and opening <= 0:
+                continue
+            fee = paid = disc = pending = ZERO
+            status = "paused" if month in enr.paused_months else ("left" if enr.status == "left" else "not billed")
+        out.rows.append(StatementRow(student, enr.bus, fee, paid, disc, pending, status, opening))
+    out.rows.sort(key=lambda r: ((r.bus.name if r.bus else "~"), r.student.name))
+
+    nxt = date(month.year + (month.month == 12), month.month % 12 + 1, 1)
+    pq = (select(Payment.mode, func.count(Payment.id), func.sum(Payment.amount)).join(Student)
+          .where(Payment.status == "active", Payment.paid_on >= month, Payment.paid_on < nxt))
+    if bus_ids is not None:
+        pq = pq.where(Student.bus_id.in_(bus_ids))
+    for mode, count, total in db.session.execute(pq.group_by(Payment.mode)):
+        out.collected_by_mode[mode] = (count, Decimal(str(total or 0)).quantize(Decimal("0.01")))
+        out.collected_in_month += out.collected_by_mode[mode][1]
+    return out
+
+
+HEAD = ["#", "Student", "Class", "Parent phone", "Bus", "Monthly fee", "Paid", "Discount", "Pending", "Status",
+        "Prev. balance"]
+
+
+def _row_values(i, r: StatementRow):
+    return [i, r.student.name, r.student.class_division, r.student.parent_phone or "",
+            r.bus.name if r.bus else "", r.fee, r.paid, r.discount, r.pending, r.status, r.previous_balance]
+
+
+def statement_xlsx(st: Statement) -> BytesIO:
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = month_label(st.month, short=True)
+    ws.append([f"Collection statement - {month_label(st.month)} ({st.session.label})"
+               + (f" - {st.bus.label}" if st.bus else " - all buses")])
+    ws["A1"].font = Font(bold=True, size=13)
+    ws.append([])
+    ws.append(HEAD)
+    for cell in ws[3]:
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="0B1424")
+    for i, r in enumerate(st.rows, 1):
+        ws.append(_row_values(i, r))
+    t = st.totals
+    ws.append(["", "Total", "", "", "", t["fee"], t["paid"], t["discount"], t["pending"], "", t["previous_balance"]])
+    for cell in ws[ws.max_row]:
+        cell.font = Font(bold=True)
+    for row in ws.iter_rows(min_row=4, min_col=6, max_col=11):
+        for cell in row:
+            if isinstance(cell.value, Decimal):
+                cell.value = float(cell.value)
+                cell.number_format = "#,##,##0"
+                cell.alignment = Alignment(horizontal="right")
+    ws.append([])
+    ws.append(["", f"Received during {month_label(st.month)}", "", "", "", float(st.collected_in_month)])
+    for col, width in zip("ABCDEFGHIJK", (5, 28, 9, 14, 12, 12, 12, 10, 12, 11, 13)):
+        ws.column_dimensions[col].width = width
+    buf = BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    return buf
+
+
+def statement_pdf(st: Statement, school_name: str) -> BytesIO:
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4, landscape
+    from reportlab.lib.units import mm
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.lib.styles import getSampleStyleSheet
+
+    buf = BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=landscape(A4), leftMargin=10 * mm, rightMargin=10 * mm,
+                            topMargin=10 * mm, bottomMargin=10 * mm, title="Collection statement")
+    styles = getSampleStyleSheet()
+    story = [Paragraph(f"<b>{school_name}</b>", styles["Title"]),
+             Paragraph(f"Collection statement: {month_label(st.month)} ({st.session.label}) - "
+                       f"{st.bus.label if st.bus else 'all buses'}", styles["Heading3"]), Spacer(1, 4)]
+    data = [HEAD]
+    for i, r in enumerate(st.rows, 1):
+        vals = _row_values(i, r)
+        data.append([str(v) if not isinstance(v, Decimal) else inr(v, symbol=False) for v in vals])
+    t = st.totals
+    data.append(["", "Total", "", "", "", inr(t["fee"], False), inr(t["paid"], False), inr(t["discount"], False),
+                 inr(t["pending"], False), "", inr(t["previous_balance"], False)])
+    table = Table(data, repeatRows=1, colWidths=[8 * mm, 62 * mm, 16 * mm, 26 * mm, 22 * mm, 22 * mm, 22 * mm,
+                                                  20 * mm, 22 * mm, 20 * mm, 22 * mm])
+    table.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0b1424")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONT", (0, 0), (-1, -1), "Helvetica", 8),
+        ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8),
+        ("FONT", (0, -1), (-1, -1), "Helvetica-Bold", 8),
+        ("ALIGN", (5, 1), (8, -1), "RIGHT"), ("ALIGN", (10, 1), (10, -1), "RIGHT"),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -2), [colors.white, colors.HexColor("#f2f5f4")]),
+        ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#d5dbe3")),
+    ]))
+    story += [table, Spacer(1, 6),
+              Paragraph(f"Received during {month_label(st.month)}: <b>{inr(st.collected_in_month)}</b> "
+                        + ", ".join(f"{m}: {inr(v[1])} ({v[0]})" for m, v in sorted(st.collected_by_mode.items())),
+                        styles["Normal"])]
+    doc.build(story)
+    buf.seek(0)
+    return buf
