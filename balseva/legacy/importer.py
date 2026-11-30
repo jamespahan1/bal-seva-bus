@@ -32,7 +32,8 @@ from decimal import Decimal
 from sqlalchemy import func, select
 
 from ..extensions import db
-from ..models import (AcademicSession, Bus, Driver, FeeAdjustment, FeeCharge, Payment, PaymentAllocation,
+from ..models import (AcademicSession, Bus, Driver, Expense, FeeAdjustment, FeeCharge, FuelEntry, JournalEntry,
+                      JournalLine, Payment, PaymentAllocation,
                       PaymentReversal, Route, Stop, Student, StudentEnrolment, StudentFeeRate, StudentPause, User)
 from ..money import D, ZERO, inr
 from ..months import month_for_name, month_start
@@ -191,9 +192,46 @@ class Importer:
         for label, sess in self.sessions.items():
             sess.is_closed = _start_year(label) < _start_year(current)
         db.session.flush()
+        self._import_diesel()
+        from ..services import ledger
+        self.report.created["journal_entries"] += ledger.post_all_missing()
+        if not self.report.created["journal_entries"]:
+            del self.report.created["journal_entries"]
+        db.session.flush()
         audit.record("create", None, f"Legacy import: {dict(self.report.created)}", entity_type="legacy_import",
                      after=dict(self.report.created), actor=self.actor)
         return self.report
+
+    def _import_diesel(self):
+        """DIESEL rows -> approved FuelEntry (full tank unknown) + approved fuel Expense. The bill images
+        themselves are not in the export. A reading or litres of 0 means 'not recorded'."""
+        from ..services import ledger
+        from ..services.expenses import fuel_category
+        for r in self.by_type["DIESEL"]:
+            key = "diesel-" + hashlib.sha1("|".join(r.get(k, "") for k in (
+                "Vehicle", "ExpenseDate", "OdometerReading", "Liters", "Amount", "StoredFile")).encode()).hexdigest()[:20]
+            if db.session.scalar(select(FuelEntry).where(FuelEntry.legacy_key == key)):
+                continue
+            bus = db.session.scalar(select(Bus).where(Bus.name == r.get("Vehicle")))
+            if bus is None:
+                self.report.failures.append("DIESEL row for a vehicle that is not a known bus")
+                continue
+            odo, litres = old.num(r.get("OdometerReading")), old.num(r.get("Liters"))
+            when = _parse_date(r.get("ExpenseDate"))
+            entry = FuelEntry(bus_id=bus.id, driver_id=bus.driver_id, status="approved", fill_date=when,
+                              litres=litres or None, odometer_km=odo or None, amount=old.num(r.get("Amount")),
+                              full_tank=None, legacy_key=key, ocr_provider="legacy",
+                              driver_notes=("Legacy import; bill file not in export: " + (r.get("StoredFile") or ""))[:500])
+            db.session.add(entry)
+            db.session.flush()
+            exp = Expense(expense_date=when, bus_id=bus.id, driver_id=bus.driver_id, category_id=fuel_category().id,
+                          amount=entry.amount, status="approved", source="legacy", fuel_entry_id=entry.id,
+                          paid_from_account_id=ledger.account("cash").id, legacy_key=key,
+                          description="Diesel (legacy import)" + (f", {r.get('Note')}" if r.get("Note") else ""),
+                          approved_at=datetime.now())
+            db.session.add(exp)
+            db.session.flush()
+            self.report.created["fuel_entries"] += 1
 
     def _import_users(self):
         for r in self.by_type["USER"]:
@@ -483,6 +521,8 @@ def verify(path, importer: Importer | None = None) -> Report:
             got = sum(1 for k in keys if k in legacy_payments and legacy_payments[k].status == want)
         elif rtype == "USER":
             got = db.session.scalar(select(func.count(User.id)).where(User.legacy_user_id.is_not(None)))
+        elif rtype == "DIESEL":
+            got = db.session.scalar(select(func.count(FuelEntry.id)).where(FuelEntry.legacy_key.like("diesel-%")))
         elif rtype == "CURRENT_SESSION":
             cur = next((s for s in sessions.values() if s.is_current), None)
             got = 1 if cur and cur.label == by_type["CURRENT_SESSION"][0].get("CurrentSession") else 0
@@ -636,6 +676,36 @@ def verify(path, importer: Importer | None = None) -> Report:
             got_n = db.session.scalar(select(func.count(FeeCharge.id)).where(
                 FeeCharge.session_id == nsess.id, FeeCharge.rate_source == "legacy-uncarried"))
             rep.check("uncarried students carried (count)", len(owed), got_n)
+
+    if by_type["DIESEL"]:
+        rep.line("")
+        rep.line("== Diesel (fuel entries + fuel expenses)")
+        legacy_fuel = db.session.scalars(select(FuelEntry).where(FuelEntry.legacy_key.like("diesel-%"))).all()
+        rep.check("diesel amount", sum((old.num(r.get("Amount")) for r in by_type["DIESEL"]), ZERO),
+                  sum((f.amount or ZERO for f in legacy_fuel), ZERO), fmt_m)
+        rep.check("diesel litres", sum((old.num(r.get("Liters")) for r in by_type["DIESEL"]), ZERO),
+                  sum((f.litres or ZERO for f in legacy_fuel), ZERO))
+        rep.check("diesel posted as approved fuel expenses", sum((old.num(r.get("Amount")) for r in by_type["DIESEL"]), ZERO),
+                  sum((f.expense.amount for f in legacy_fuel if f.expense and f.expense.status == "approved"), ZERO), fmt_m)
+        rep.line("  [INFO] legacy fuel rows have full tank = unknown; a reading or litres of 0 is stored as not recorded")
+
+    rep.line("")
+    rep.line("== Accounts journal (every payment, reversal and expense posted, balanced)")
+    from ..services import ledger
+    fee_income = ledger.account("fee_income")
+    dr, cr = ledger.movement(fee_income, None, None)
+    active_total = sum((p.amount for p in legacy_payments.values() if p.status == "active"), ZERO)
+    rep.check("legacy fee income posted (net of reversals)", active_total,
+              cr - dr - sum((p.amount for p in db.session.scalars(select(Payment).where(Payment.source != "legacy",
+                                                                                       Payment.status == "active"))), ZERO),
+              fmt_m)
+    n_fee = db.session.scalar(select(func.count(JournalEntry.id)).where(JournalEntry.kind == "fee",
+                                                                       JournalEntry.payment_id.in_([p.id for p in legacy_payments.values()])))
+    rep.check("legacy payments with a fee posting", sum(1 for p in legacy_payments.values() if p.amount > 0), n_fee)
+    n_rev = db.session.scalar(select(func.count(JournalEntry.id)).where(JournalEntry.kind == "fee_reversal",
+                                                                       JournalEntry.payment_id.in_([p.id for p in legacy_payments.values()])))
+    rep.check("legacy deleted payments with a reversal posting", sum(1 for p in legacy_payments.values() if p.status == "reversed"), n_rev)
+    rep.check("journal balanced (total debits = total credits)", True, ledger.journal_is_balanced())
 
     rep.line("")
     rep.line("== New-system position as of today (dues exclude future months)")
