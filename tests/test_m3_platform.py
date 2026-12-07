@@ -118,7 +118,7 @@ def test_offline_replays_never_double(world, db, client):
 # ---------------------------------------------------------------- payment modes / accounts (owner decisions)
 
 def bal(code, world):
-    return ledger.balance(ledger.account(code), world["session"], date(2026, 11, 30))
+    return ledger.balance(ledger.account(code), world["session"], date(2027, 5, 31))  # session end: mode changes are dated with the real clock
 
 
 def test_upi_goes_to_director_and_other_to_unclassified(world, db):
@@ -161,7 +161,7 @@ def test_change_mode_moves_money_keeps_receipt_and_audits(world, db, client):
     assert "Every receipt has a mode" in client.get("/payments/needs-mode").get_data(as_text=True)
     # income is unaffected by a mode change
     from balseva.services.accounts import collections_by_mode
-    assert sum(collections_by_mode(date(2026, 6, 1), date(2026, 11, 30)).values(), D(0)) == 0
+    assert sum(collections_by_mode(date(2026, 6, 1), date(2027, 5, 31)).values(), D(0)) == 0
 
 
 def test_change_mode_rules(world, db, client):

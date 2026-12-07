@@ -15,7 +15,8 @@ def test_backup_and_restore_round_trip(app, world, db):
     path = create_backup(cfg["SQLALCHEMY_DATABASE_URI"], cfg["UPLOAD_DIR"], cfg["BACKUP_DIR"])
     with tarfile.open(path) as tar:
         names = tar.getnames()
-    assert "database.sqlite3" in names and "manifest.json" in names and "uploads/branding/logo.png" in names
+    db_file = "database.pgdump" if db.engine.dialect.name == "postgresql" else "database.sqlite3"
+    assert db_file in names and "manifest.json" in names and "uploads/branding/logo.png" in names
     # Damage the live data, then restore.
     db.session.get(Student, sid).name = "Changed"
     db.session.commit()

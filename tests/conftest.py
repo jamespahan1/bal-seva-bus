@@ -1,4 +1,5 @@
 """Test fixtures. Synthetic data only; nothing here comes from the real export."""
+import os
 from datetime import date
 
 import pytest
@@ -14,21 +15,33 @@ PASSWORD = "Test-pass-2026"
 TODAY = "2026-11-15"  # November of session 2026-2027
 
 
+# Set TEST_DATABASE_URL (e.g. postgresql+psycopg://user:pw@host/db) to run the suite against PostgreSQL.
+# The schema is dropped and recreated around every test, so point it at a throwaway database.
+TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
+
+
 @pytest.fixture
 def app(tmp_path):
     app = create_app({
         "TESTING": True,
         "SECRET_KEY": "test",
-        "SQLALCHEMY_DATABASE_URI": f"sqlite:///{tmp_path / 'test.db'}",
+        "SQLALCHEMY_DATABASE_URI": TEST_DATABASE_URL or f"sqlite:///{tmp_path / 'test.db'}",
         "WTF_CSRF_ENABLED": False,
         "FIXED_TODAY": TODAY,
         "UPLOAD_DIR": str(tmp_path / "uploads"),
         "BACKUP_DIR": str(tmp_path / "backups"),
     })
     with app.app_context():
+        if TEST_DATABASE_URL:
+            _db.drop_all()
         _db.create_all()
+        from balseva.services.reference import seed_defaults
+        seed_defaults()  # as `flask seed-defaults` does at container start
         yield app
         _db.session.remove()
+        if TEST_DATABASE_URL:
+            _db.drop_all()
+            _db.engine.dispose()
 
 
 @pytest.fixture

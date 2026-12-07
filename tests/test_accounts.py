@@ -29,7 +29,7 @@ def admin_expense(world, amount, category="Maintenance", bus=None, paid_from="ca
     return exp.create_by_admin(world["users"]["admin"], form)
 
 
-def bal(code, world, as_of=date(2026, 11, 30)):
+def bal(code, world, as_of=date(2027, 5, 31)):  # session end: reversals are dated with the real clock
     return ledger.balance(ledger.account(code), world["session"], as_of)
 
 

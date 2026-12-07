@@ -129,3 +129,12 @@ def test_unassigned_role_cannot_log_in_and_forced_change(world, db, client):
 def test_open_redirect_is_blocked(world, client):
     r = client.post("/login?next=https://evil.example/x", data={"username": "office", "password": PASSWORD})
     assert r.headers["Location"].endswith("/dashboard")
+
+
+def test_create_admin_cli_can_force_password_change(app, db):
+    from balseva.models import User
+    res = app.test_cli_runner().invoke(args=["create-admin", "--username", "boss", "--name", "Boss",
+                                             "--must-change-password"], env={"BALSEVA_ADMIN_PASSWORD": "Strong-pass-2026"})
+    assert res.exit_code == 0, res.output
+    user = db.session.scalar(db.select(User).where(User.username == "boss"))
+    assert user.role == "superadmin" and user.must_change_password

@@ -1,0 +1,8 @@
+[Unit]
+Description=Bal Seva nightly backup (flask backup, keep 14 days)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/balseva/deploy/backup.sh

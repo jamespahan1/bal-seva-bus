@@ -129,7 +129,7 @@ Drivers photograph the fuel bill and the odometer. Claude vision reads the value
 ## 6. Tests
 
 ```bash
-.venv/bin/pytest            # 119 tests, synthetic fixtures only; OCR, WhatsApp, push and AI clients are mocked (no real API calls)
+.venv/bin/pytest            # 120 tests, synthetic fixtures only; OCR, WhatsApp, push and AI clients are mocked (no real API calls)
 ```
 
 The suite covers:
@@ -141,16 +141,17 @@ The suite covers:
 - **Importer:** verification, idempotency and rollback on mismatch.
 - **Other:** bulk entry, backup and restore, and Alembic/model parity.
 
-## 7. Deploy (later milestone)
+## 7. Deploy
 
-`docker-compose.yml` runs three services: the app (gunicorn), PostgreSQL 16, and Caddy, which provides automatic HTTPS. Set `SECRET_KEY`, `POSTGRES_PASSWORD` and `DOMAIN` in `.env`, then:
+Production runs on the VPS with Docker Compose: the app (gunicorn), the job worker (`flask run-worker`), PostgreSQL 16 and Caddy (automatic HTTPS for the domain and `www.`). Server setup, the `.env`, backups and recovery are in [docs/DEPLOY.md](docs/DEPLOY.md).
+
+To ship a new version, commit (and push) it, then from your Mac:
 
 ```bash
-docker compose up -d
-docker compose exec app flask create-admin --username owner --name "Owner"
+scripts/deploy.sh          # git archive of HEAD -> /opt/balseva, rebuild, restart; migrations run on start
 ```
 
-The app runs `flask db upgrade` on start.
+To run the tests against PostgreSQL 16 (needs Docker): `scripts/test-postgres.sh`.
 
 ## Layout
 

@@ -1,5 +1,20 @@
-# Production-style stack: app (gunicorn) + PostgreSQL 16 + Caddy (automatic HTTPS).
-# Usage: cp .env.example .env, set SECRET_KEY, POSTGRES_PASSWORD and DOMAIN, then `docker compose up -d`.
+# Production stack: app (gunicorn) + job worker + PostgreSQL 16 + Caddy (automatic HTTPS).
+# Sized for a 1 vCPU / 2 GB VPS with a 2 GB swapfile. See docs/DEPLOY.md.
+# Usage: cp .env.example .env, set SECRET_KEY, POSTGRES_PASSWORD and DOMAIN, then `docker compose up -d --build`.
+x-app: &app-common
+  image: balseva-app:latest
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://balseva:${POSTGRES_PASSWORD}@db:5432/balseva
+    SESSION_COOKIE_SECURE: "1"
+    TRUST_PROXY: "1"
+    UPLOAD_DIR: uploads
+    BACKUP_DIR: backups
+  volumes:
+    - uploads:/app/uploads
+    - backups:/app/backups
+
 services:
   db:
     image: postgres:16
@@ -8,40 +23,54 @@ services:
       POSTGRES_DB: balseva
       POSTGRES_USER: balseva
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    # Small-server tuning; the defaults assume far more memory.
+    command: >
+      postgres -c shared_buffers=128MB -c effective_cache_size=512MB -c work_mem=4MB
+      -c maintenance_work_mem=64MB -c max_connections=40
     volumes:
       - pgdata:/var/lib/postgresql/data
+    shm_size: 128mb
+    mem_limit: 512m
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U balseva -d balseva"]
-      interval: 5s
+      interval: 10s
       retries: 10
 
   app:
+    <<: *app-common
     build: .
-    restart: unless-stopped
-    env_file: .env
-    environment:
-      DATABASE_URL: postgresql+psycopg://balseva:${POSTGRES_PASSWORD}@db:5432/balseva
-      SESSION_COOKIE_SECURE: "1"
-      TRUST_PROXY: "1"
-      UPLOAD_DIR: uploads
-      BACKUP_DIR: backups
-    volumes:
-      - uploads:/app/uploads
-      - backups:/app/backups
+    mem_limit: 640m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
     depends_on:
       db:
         condition: service_healthy
 
+  # Sends queued WhatsApp messages and push notifications (retries with backoff).
+  worker:
+    <<: *app-common
+    command: ["flask", "run-worker"]
+    pull_policy: never  # built by the app service
+    mem_limit: 256m
+    depends_on:
+      app:
+        condition: service_healthy  # the app runs the migrations first
+
   caddy:
     image: caddy:2
     restart: unless-stopped
-    ports: ["80:80", "443:443"]
+    ports: ["80:80", "443:443", "443:443/udp"]
     environment:
       DOMAIN: ${DOMAIN:-localhost}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+    mem_limit: 128m
     depends_on: [app]
 
 volumes:

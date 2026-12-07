@@ -1,4 +1,4 @@
-"""Flask CLI commands: create-admin, import-legacy, generate-charges, backup, restore, seed-demo."""
+"""Flask CLI commands: create-admin, seed-defaults, import-legacy, generate-charges, backup, restore, seed-demo."""
 import sys
 from datetime import date
 
@@ -16,14 +16,16 @@ def register_cli(app):
     @click.option("--username", prompt=True)
     @click.option("--name", prompt="Full name")
     @click.option("--role", type=click.Choice(["superadmin", "admin"]), default="superadmin", show_default=True)
-    @click.password_option(prompt="Password (min 10 chars, letters and digits)")
-    def create_admin(username, name, role, password):
+    @click.option("--must-change-password", is_flag=True, help="Force a new password at the first login.")
+    @click.password_option(prompt="Password (min 10 chars, letters and digits)", envvar="BALSEVA_ADMIN_PASSWORD")
+    def create_admin(username, name, role, must_change_password, password):
         """Create an administrator login (there is no default admin password)."""
         if problem := password_problem(password):
             raise click.ClickException(problem)
         if db.session.scalar(select(User).where(func.lower(User.username) == username.lower())):
             raise click.ClickException(f"User {username} already exists")
-        user = User(username=username.strip(), name=name.strip(), role=role, password_hash=hash_password(password))
+        user = User(username=username.strip(), name=name.strip(), role=role, password_hash=hash_password(password),
+                    must_change_password=must_change_password)
         db.session.add(user)
         from .services import audit
         db.session.flush()
@@ -96,6 +98,14 @@ def register_cli(app):
             return
         click.echo("Worker running. Ctrl+C to stop.")
         jobs.work_forever()
+
+    @app.cli.command("seed-defaults")
+    def seed_defaults_cmd():
+        """Create the built-in accounts, payment modes, expense categories and message templates.
+        Run at container start (after `flask db upgrade`) so concurrent first requests never race to insert them."""
+        from .services.reference import seed_defaults
+        seed_defaults()
+        click.echo("Reference data present.")
 
     @app.cli.command("vapid-keys")
     def vapid_keys():

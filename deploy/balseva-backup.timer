@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Bal Seva backup every night
+
+[Timer]
+# 02:30 India time (the server clock is UTC)
+OnCalendar=*-*-* 21:00:00 UTC
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target
