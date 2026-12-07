@@ -1,39 +1,39 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge, csrf %}
-{% block title %}Expense #{{ e.id }}{% endblock %}
+{% block title %}{{ _('Expense #%(id)s', id=e.id) }}{% endblock %}
 {% block content %}
 <div class="row g-3">
-  <div class="col-lg-7"><div class="card-x"><div class="hd"><h2>{{ e.category.name }} · {{ e.amount|inr }} {{ badge(e.status) }}</h2><span class="small text-muted">{{ e.source }}</span></div>
+  <div class="col-lg-7"><div class="card-x"><div class="hd"><h2>{{ e.category.name|tr }} · {{ e.amount|inr }} {{ badge(e.status) }}</h2><span class="small text-muted">{{ status_label(e.source) }}</span></div>
     <div class="bd"><dl class="kv">
-      <dt>Date</dt><dd>{{ e.expense_date|d }}</dd><dt>Bus</dt><dd>{{ e.bus.label if e.bus else 'General' }}</dd><dt>Driver</dt><dd>{{ e.driver.name if e.driver else '-' }}</dd>
-      <dt>Vendor</dt><dd>{{ e.vendor or '-' }}</dd><dt>Details</dt><dd>{{ e.description or '-' }}</dd><dt>Paid from</dt><dd>{{ e.paid_from.name if e.paid_from else 'not set' }}</dd>
-      {% if e.document_expiry %}<dt>Document</dt><dd>{{ e.document_no or '' }} valid till {{ e.document_expiry|d }}</dd>{% endif %}
-      <dt>Submitted</dt><dd>{{ e.submitted_by.name if e.submitted_by else '-' }} · {{ e.created_at|dt }}</dd>
-      {% if e.approved_by %}<dt>Approved</dt><dd>{{ e.approved_by.name }} · {{ e.approved_at|dt }}</dd>{% endif %}
-      {% if e.reject_reason %}<dt>Rejected</dt><dd>{{ e.reject_reason }}</dd>{% endif %}
-      {% if e.reversal_reason %}<dt>Reversed</dt><dd>{{ e.reversal_reason }} · {{ e.reversed_by.name if e.reversed_by }} · {{ e.reversed_at|dt }}</dd>{% endif %}
-      {% if e.corrects %}<dt>Corrects</dt><dd><a href="{{ url_for('expenses.detail', expense_id=e.corrects.id) }}">#{{ e.corrects.id }}</a></dd>{% endif %}
-      {% if corrected_by %}<dt>Corrected by</dt><dd><a href="{{ url_for('expenses.detail', expense_id=corrected_by.id) }}">#{{ corrected_by.id }}</a></dd>{% endif %}
-      {% if e.fuel_entry %}<dt>Fuel entry</dt><dd><a href="{{ url_for('fuel.detail', entry_id=e.fuel_entry.id) }}">#{{ e.fuel_entry.id }}</a></dd>{% endif %}
+      <dt>{{ _('Date') }}</dt><dd>{{ e.expense_date|d }}</dd><dt>{{ _('Bus') }}</dt><dd>{{ e.bus.label if e.bus else _('General') }}</dd><dt>{{ _('Driver') }}</dt><dd>{{ e.driver.name if e.driver else '-' }}</dd>
+      <dt>{{ _('Vendor') }}</dt><dd>{{ e.vendor or '-' }}</dd><dt>{{ _('Details') }}</dt><dd>{{ e.description or '-' }}</dd><dt>{{ _('Paid from') }}</dt><dd>{{ e.paid_from.name|tr if e.paid_from else _('not set') }}</dd>
+      {% if e.document_expiry %}<dt>{{ _('Document') }}</dt><dd>{{ _('%(number)s valid till %(date)s', number=e.document_no or '', date=e.document_expiry|d) }}</dd>{% endif %}
+      <dt>{{ _('Submitted') }}</dt><dd>{{ e.submitted_by.name if e.submitted_by else '-' }} · {{ e.created_at|dt }}</dd>
+      {% if e.approved_by %}<dt>{{ _('Approved') }}</dt><dd>{{ e.approved_by.name }} · {{ e.approved_at|dt }}</dd>{% endif %}
+      {% if e.reject_reason %}<dt>{{ _('Rejected') }}</dt><dd>{{ e.reject_reason }}</dd>{% endif %}
+      {% if e.reversal_reason %}<dt>{{ _('Reversed') }}</dt><dd>{{ e.reversal_reason }} · {{ e.reversed_by.name if e.reversed_by }} · {{ e.reversed_at|dt }}</dd>{% endif %}
+      {% if e.corrects %}<dt>{{ _('Corrects') }}</dt><dd><a href="{{ url_for('expenses.detail', expense_id=e.corrects.id) }}">#{{ e.corrects.id }}</a></dd>{% endif %}
+      {% if corrected_by %}<dt>{{ _('Corrected by') }}</dt><dd><a href="{{ url_for('expenses.detail', expense_id=corrected_by.id) }}">#{{ corrected_by.id }}</a></dd>{% endif %}
+      {% if e.fuel_entry %}<dt>{{ _('Fuel entry') }}</dt><dd><a href="{{ url_for('fuel.detail', entry_id=e.fuel_entry.id) }}">#{{ e.fuel_entry.id }}</a></dd>{% endif %}
     </dl>
-    {% if e.bill_file %}<div class="mt-3">{% if e.bill_file.content_type == 'application/pdf' %}<a class="btn btn-ghost btn-sm" target="_blank" href="{{ url_for('files.view', file_id=e.bill_file_id) }}"><i class="bi bi-file-earmark-pdf"></i> Bill PDF</a>{% else %}<img class="thumb-lg" src="{{ url_for('files.view', file_id=e.bill_file_id) }}" alt="Bill">{% endif %}</div>{% endif %}
+    {% if e.bill_file %}<div class="mt-3">{% if e.bill_file.content_type == 'application/pdf' %}<a class="btn btn-ghost btn-sm" target="_blank" href="{{ url_for('files.view', file_id=e.bill_file_id) }}"><i class="bi bi-file-earmark-pdf"></i> {{ _('Bill PDF') }}</a>{% else %}<img class="thumb-lg" src="{{ url_for('files.view', file_id=e.bill_file_id) }}" alt="{{ _('Bill') }}">{% endif %}</div>{% endif %}
     </div></div></div>
   <div class="col-lg-5 d-flex flex-column gap-3">
   {% if can('expenses.manage') %}
     {% if e.status == 'pending' %}
     <form method="post" class="card-x" data-once>{{ csrf() }}<input type="hidden" name="action" value="approve">
-      <div class="hd"><h3>Approve (correct if needed)</h3></div>
+      <div class="hd"><h3>{{ _('Approve (correct if needed)') }}</h3></div>
       <div class="bd"><div class="row g-2">{% set v = {'expense_date': e.expense_date.isoformat(), 'category_id': e.category_id, 'amount': e.amount, 'bus_id': e.bus_id, 'driver_id': e.driver_id, 'vendor': e.vendor or '', 'description': e.description or '', 'paid_from': 'cash'} %}{% include "expenses/_fields.html" %}</div>
-      <button class="btn btn-success-x mt-3"><i class="bi bi-check2-circle"></i> Approve &amp; post</button></div></form>
-    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="reject"><div class="bd"><label class="form-label">Reject with reason</label><div class="input-group"><input class="form-control" name="reason" required><button class="btn btn-danger-ghost">Reject</button></div></div></form>
+      <button class="btn btn-success-x mt-3"><i class="bi bi-check2-circle"></i> {{ _('Approve & post') }}</button></div></form>
+    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="reject"><div class="bd"><label class="form-label">{{ _('Reject with reason') }}</label><div class="input-group"><input class="form-control" name="reason" required><button class="btn btn-danger-ghost">{{ _('Reject') }}</button></div></div></form>
     {% elif e.status == 'approved' %}
-    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="correct"><div class="hd"><h3>Correct</h3></div>
-      <div class="bd"><p class="small text-muted">Creates a reversal of #{{ e.id }} and a new approved expense with the corrected values.</p>
-        <div class="row g-2"><div class="col-6"><label class="form-label">Correct amount</label><input class="form-control" name="amount" type="number" step="0.01" value="{{ e.amount }}"></div>
-        <div class="col-6"><label class="form-label">Category</label><select class="form-select" name="category_id">{% for c in cats %}<option value="{{ c.id }}" {{ 'selected' if c.id == e.category_id }}>{{ c.name }}</option>{% endfor %}</select></div>
-        <div class="col-12"><label class="form-label">Reason</label><input class="form-control" name="reason" required></div></div>
-        <button class="btn btn-ghost mt-2">Correct</button></div></form>
-    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="reverse"><div class="bd"><label class="form-label">Cancel (reverse) with reason</label><div class="input-group"><input class="form-control" name="reason" required minlength="4"><button class="btn btn-danger-ghost" data-confirm="Reverse expense #{{ e.id }}?">Reverse</button></div><div class="form-text small">The expense stays in the register; a reversal posting undoes it.</div></div></form>
+    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="correct"><div class="hd"><h3>{{ _('Correct') }}</h3></div>
+      <div class="bd"><p class="small text-muted">{{ _('Creates a reversal of #%(id)s and a new approved expense with the corrected values.', id=e.id) }}</p>
+        <div class="row g-2"><div class="col-6"><label class="form-label">{{ _('Correct amount') }}</label><input class="form-control" name="amount" type="number" step="0.01" value="{{ e.amount }}"></div>
+        <div class="col-6"><label class="form-label">{{ _('Category') }}</label><select class="form-select" name="category_id">{% for c in cats %}<option value="{{ c.id }}" {{ 'selected' if c.id == e.category_id }}>{{ c.name|tr }}</option>{% endfor %}</select></div>
+        <div class="col-12"><label class="form-label">{{ _('Reason') }}</label><input class="form-control" name="reason" required></div></div>
+        <button class="btn btn-ghost mt-2">{{ _('Correct') }}</button></div></form>
+    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="reverse"><div class="bd"><label class="form-label">{{ _('Cancel (reverse) with reason') }}</label><div class="input-group"><input class="form-control" name="reason" required minlength="4"><button class="btn btn-danger-ghost" data-confirm="{{ _('Reverse expense #%(id)s?', id=e.id) }}">{{ _('Reverse') }}</button></div><div class="form-text small">{{ _('The expense stays in the register; a reversal posting undoes it.') }}</div></div></form>
     {% endif %}
   {% endif %}
   </div>

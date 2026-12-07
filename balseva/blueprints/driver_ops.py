@@ -1,5 +1,6 @@
 """Driver portal: fuel fills (bill + odometer photo, OCR, review) and maintenance bills.
 Everything is scoped to the driver's buses and to entries the driver submitted."""
+from ..i18n import _
 import uuid
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
@@ -73,7 +74,7 @@ def fuel_review(entry_id):
         try:
             fuel.submit(entry, current_user, request.form)
             db.session.commit()
-            flash("Fuel entry sent for office approval.", "success")
+            flash(_('Fuel entry sent for office approval.'), "success")
             return redirect(url_for("driver_ops.fuel_list"))
         except fuel.FuelError as exc:
             db.session.rollback()
@@ -102,12 +103,12 @@ def expense_new():
             upload = request.files.get("bill_photo")
             key = request.form.get("idempotency_key") or None
             if key and db.session.scalar(select(Expense).where(Expense.client_key == key)):
-                flash("This bill was already sent.", "info")
+                flash(_('This bill was already sent.'), "info")
                 return redirect(url_for("driver_ops.expense_list"))
             sf = store_upload(upload, "expense_bill", allow_pdf=True, user=current_user) if upload and upload.filename else None
             exp.submit_by_driver(current_user, bus, request.form, sf, client_key=key)
             db.session.commit()
-            flash("Bill sent for office approval.", "success")
+            flash(_('Bill sent for office approval.'), "success")
             return redirect(url_for("driver_ops.expense_list"))
         except (exp.ExpenseError, UploadError) as exc:
             db.session.rollback()

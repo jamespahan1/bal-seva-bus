@@ -2,10 +2,12 @@
 
 Enforced on the server by @require() on every view, plus a blanket before_request
 guard that confines drivers to the driver portal (see app factory)."""
+from .i18n import _l
 from functools import wraps
 
 from flask import abort
 from flask_login import current_user, login_required
+
 
 _STAFF_READ = {"masters.view", "students.view", "fees.view", "payments.view", "reports.view",
                "reports.export", "dashboard.view", "audit.view", "accounts.view", "expenses.view", "fuel.view",
@@ -23,7 +25,7 @@ PERMISSIONS = {
     "driver": {"driver.portal", "ai.driver"},
 }
 
-ROLE_LABELS = {"superadmin": "Super Admin", "admin": "Admin", "accountant": "Accountant", "driver": "Driver"}
+ROLE_LABELS = {"superadmin": _l("Super Admin"), "admin": _l("Admin"), "accountant": _l("Accountant"), "driver": _l("Driver")}
 
 
 def can(user, perm: str) -> bool:

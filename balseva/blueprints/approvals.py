@@ -1,4 +1,5 @@
 """Admin verification of driver-reported collections."""
+from ..i18n import _
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 from sqlalchemy import select
@@ -46,10 +47,10 @@ def approve(sub_id):
                                      confirm_duplicate=request.form.get("confirm_duplicate") == "1")
         _mark_ai(f"Approved as receipt {payment.receipt_no}")
         db.session.commit()
-        flash(f"Approved. Receipt {payment.receipt_no} issued.", "success")
+        flash(_('Approved. Receipt %(receipt_no)s issued.', receipt_no=payment.receipt_no), "success")
     except DuplicateWarning as dup:
         db.session.rollback()
-        flash(f"{dup} Tick 'not a duplicate' to approve anyway.", "warning")
+        flash(_("%(dup)s Tick 'not a duplicate' to approve anyway.", dup=dup), "warning")
     except PaymentError as exc:
         db.session.rollback()
         flash(str(exc), "danger")
@@ -64,7 +65,7 @@ def reject(sub_id):
         reject_submission(sub, current_user, request.form.get("reason", ""))
         _mark_ai("Rejected")
         db.session.commit()
-        flash("Submission rejected.", "info")
+        flash(_('Submission rejected.'), "info")
     except PaymentError as exc:
         db.session.rollback()
         flash(str(exc), "danger")

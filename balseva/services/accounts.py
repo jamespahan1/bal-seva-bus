@@ -3,6 +3,7 @@ Net operating surplus = recorded income - recorded expenses. Outstanding fees ar
 receivables, shown separately and never counted as income."""
 from __future__ import annotations
 
+from ..i18n import _, ldate, lmonth, status_label
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date
@@ -12,10 +13,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
 from ..extensions import db
+from ..models import mode_label
 from ..models import (AcademicSession, Account, Bus, Expense, ExpenseCategory, JournalEntry, JournalLine, OpeningBalance, Payment,
                       Reconciliation, Student, Transfer, utcnow)
 from ..money import D, ZERO
-from ..months import month_label
+
 from . import audit, ledger
 from .fees import balances_for, today
 
@@ -46,13 +48,13 @@ def transfer_targets():
 def make_transfer(actor, from_code, to_code, amount, when: date, reference=None, notes=None, bus_id=None) -> Transfer:
     amount = D(amount)
     if amount <= 0:
-        raise AccountsError("Enter an amount greater than zero")
+        raise AccountsError(_('Enter an amount greater than zero'))
     if from_code == to_code:
-        raise AccountsError("Choose two different accounts")
+        raise AccountsError(_('Choose two different accounts'))
     if from_code not in ledger.ASSET_CODES:
-        raise AccountsError("Money can only move out of Cash, Bank or UPI")
+        raise AccountsError(_('Money can only move out of Cash, Bank or UPI'))
     if when > today():
-        raise AccountsError("Date cannot be in the future")
+        raise AccountsError(_('Date cannot be in the future'))
     t = Transfer(transfer_date=when, from_account_id=ledger.account(from_code).id,
                  to_account_id=ledger.account(to_code).id, amount=amount, reference=(reference or "").strip() or None,
                  notes=notes, bus_id=bus_id, created_by_id=actor.id)
@@ -65,9 +67,9 @@ def make_transfer(actor, from_code, to_code, amount, when: date, reference=None,
 
 def reverse_transfer(t: Transfer, actor, reason):
     if t.status != "active":
-        raise AccountsError("Already reversed")
+        raise AccountsError(_('Already reversed'))
     if not (reason or "").strip():
-        raise AccountsError("A reason is required")
+        raise AccountsError(_('A reason is required'))
     t.status, t.reversal_reason = "reversed", reason.strip()[:255]
     db.session.flush()
     ledger.post_transfer_reversal(t)
@@ -117,8 +119,8 @@ def _amount(entry: JournalEntry, code: str, acc_id: int | None = None) -> Decima
 
 
 def income_register(start, end) -> Table:
-    t = Table(f"Income register {start:%d %b %Y} - {end:%d %b %Y}",
-              ["Date", "Receipt", "Student", "Bus", "Mode", "Account", "Amount"], numeric={6})
+    t = Table(_("Income register %(start)s - %(end)s", start=ldate(start), end=ldate(end)),
+              [_("Date"), _("Receipt"), _("Student"), _("Bus"), _("Mode"), _("Account"), _("Amount")], numeric={6})
     total = ZERO
     for e in _lines("fee", start, end):
         if e.kind == "fee_mode_change":
@@ -126,17 +128,18 @@ def income_register(start, end) -> Table:
         p = e.payment
         amt = _amount(e, "fee_income")
         asset = next((l.account.name for l in e.lines if l.account.kind == "asset"), "")
-        suffix = {"fee_reversal": " (cancelled)", "fee_refund": " (credit refund)"}.get(e.kind, "")
+        suffix = {"fee_reversal": " (" + _("cancelled") + ")", "fee_refund": " (" + _("credit refund") + ")"}.get(e.kind, "")
         t.rows.append([e.entry_date, p.receipt_no + suffix,
                        p.student.name, e.bus.name if e.bus else "-", p.mode_label, asset, amt])
         total += amt
-    t.totals = ["", "", "", "", "", "Total", total]
+    t.totals = ["", "", "", "", "", _("Total"), total]
     return t
 
 
 def expense_register(start, end, bus_id=None, category_id=None, include_pending=False) -> Table:
-    t = Table(f"Expense register {start:%d %b %Y} - {end:%d %b %Y}",
-              ["Date", "#", "Category", "Bus", "Vendor", "Description", "Paid from", "Status", "Amount"], numeric={8})
+    t = Table(_("Expense register %(start)s - %(end)s", start=ldate(start), end=ldate(end)),
+              [_("Date"), "#", _("Category"), _("Bus"), _("Vendor"), _("Description"), _("Paid from"), _("Status"),
+               _("Amount")], numeric={8})
     q = select(Expense).where(Expense.expense_date >= start, Expense.expense_date <= end)
     statuses = ("approved", "reversed") + (("pending", "rejected") if include_pending else ())
     q = q.where(Expense.status.in_(statuses))
@@ -147,24 +150,25 @@ def expense_register(start, end, bus_id=None, category_id=None, include_pending=
     total = ZERO
     for e in db.session.scalars(q.order_by(Expense.expense_date, Expense.id)):
         counted = e.amount if e.status == "approved" else ZERO
-        t.rows.append([e.expense_date, e.id, e.category.name, e.bus.name if e.bus else "General", e.vendor or "",
-                       e.description or "", e.paid_from.name if e.paid_from else "-", e.status, e.amount])
+        t.rows.append([e.expense_date, e.id, e.category.name, e.bus.name if e.bus else _("General"), e.vendor or "",
+                       e.description or "", e.paid_from.name if e.paid_from else "-", status_label(e.status), e.amount])
         total += counted
-    t.totals = ["", "", "", "", "", "", "", "Approved total", total]
-    t.notes.append("Reversed expenses are listed for the record but not counted.")
+    t.totals = ["", "", "", "", "", "", "", _("Approved total"), total]
+    t.notes.append(_("Reversed expenses are listed for the record but not counted."))
     return t
 
 
 def cash_flow_table(sess, start, end) -> Table:
     rows = ledger.cash_flow(sess, start, end)
-    t = Table(f"Cash flow statement {start:%d %b %Y} - {end:%d %b %Y}",
-              ["Account", "Opening", "Received", "Spent", "Closing"], numeric={1, 2, 3, 4})
+    t = Table(_("Cash flow statement %(start)s - %(end)s", start=ldate(start), end=ldate(end)),
+              [_("Account"), _("Opening"), _("Received"), _("Spent"), _("Closing")], numeric={1, 2, 3, 4})
     for r in rows:
         t.rows.append([r.account.name + ("" if r.opening_entered else " *"), r.opening, r.received, r.spent, r.closing])
-    t.totals = ["Total"] + [sum((getattr(r, k) for r in rows), ZERO) for k in ("opening", "received", "spent", "closing")]
+    t.totals = [_("Total")] + [sum((getattr(r, k) for r in rows), ZERO) for k in ("opening", "received", "spent", "closing")]
     if any(not r.opening_entered for r in rows):
-        t.notes.append(f"* Opening balance for {sess.label} not entered yet - treated as Rs 0 until the owner enters it.")
-    t.notes.append("Received/spent include transfers between accounts (e.g. cash deposited to bank).")
+        t.notes.append(_("* Opening balance for %(session)s not entered yet - treated as Rs 0 until the owner enters it.",
+                         session=sess.label))
+    t.notes.append(_("Received/spent include transfers between accounts (e.g. cash deposited to bank)."))
     return t
 
 
@@ -186,48 +190,50 @@ def _income_expense_by(start, end, key):
 def monthly_income_vs_expense(sess) -> Table:
     s0, s1 = ledger.session_range(sess)
     income, expense = _income_expense_by(s0, s1, lambda e: e.entry_date.replace(day=1))
-    t = Table(f"Monthly income vs expenses {sess.label}", ["Month", "Income", "Expenses", "Net surplus / (deficit)"],
-              numeric={1, 2, 3})
+    t = Table(_("Monthly income vs expenses %(session)s", session=sess.label),
+              [_("Month"), _("Income"), _("Expenses"), _("Net surplus / (deficit)")], numeric={1, 2, 3})
     months = sess.months + [date(sess.start_year + 1, 5, 1)]
     for m in months:
         if m > today().replace(day=1) and not income.get(m) and not expense.get(m):
             continue
-        t.rows.append([month_label(m), income[m], expense[m], income[m] - expense[m]])
+        t.rows.append([lmonth(m), income[m], expense[m], income[m] - expense[m]])
     ti, te = sum(income.values(), ZERO), sum(expense.values(), ZERO)
-    t.totals = ["Total", ti, te, ti - te]
-    t.notes.append("Income = fees actually received. Outstanding fees are receivables, not income.")
+    t.totals = [_("Total"), ti, te, ti - te]
+    t.notes.append(_("Income = fees actually received. Outstanding fees are receivables, not income."))
     return t
 
 
 def bus_pnl(start, end) -> Table:
-    income, expense = _income_expense_by(start, end, lambda e: e.bus.name if e.bus else "General / unassigned")
+    general = _("General / unassigned")
+    income, expense = _income_expense_by(start, end, lambda e: e.bus.name if e.bus else general)
     fuel = defaultdict(lambda: ZERO)
     fuel_cat = {c.id for c in db.session.scalars(select(ExpenseCategory)) if c.is_fuel}
     q = select(JournalLine).join(JournalEntry).where(JournalEntry.entry_date >= start, JournalEntry.entry_date <= end,
                                                      JournalLine.category_id.in_(fuel_cat or [-1]))
     for l in db.session.scalars(q):
-        fuel[l.entry.bus.name if l.entry.bus else "General / unassigned"] += l.debit - l.credit
+        fuel[l.entry.bus.name if l.entry.bus else general] += l.debit - l.credit
     receivable = defaultdict(lambda: ZERO)
     students = db.session.scalars(select(Student).options(selectinload(Student.bus))).all()
     bal = balances_for(students)
     for s in students:
-        receivable[s.bus.name if s.bus else "General / unassigned"] += bal[s.id].net_due
-    t = Table(f"Bus-wise profit and loss {start:%d %b %Y} - {end:%d %b %Y}",
-              ["Bus", "Fee income", "Fuel", "Other expenses", "Total expenses", "Net surplus / (deficit)",
-               "Receivable (not income)"], numeric={1, 2, 3, 4, 5, 6})
+        receivable[s.bus.name if s.bus else general] += bal[s.id].net_due
+    t = Table(_("Bus-wise profit and loss %(start)s - %(end)s", start=ldate(start), end=ldate(end)),
+              [_("Bus"), _("Fee income"), _("Fuel"), _("Other expenses"), _("Total expenses"), _("Net surplus / (deficit)"),
+               _("Receivable (not income)")], numeric={1, 2, 3, 4, 5, 6})
     names = sorted(set(income) | set(expense) | {b.name for b in db.session.scalars(select(Bus).where(Bus.active.is_(True)))},
-                   key=lambda n: (n.startswith("General"), n))
+                   key=lambda n: (n == general, n))
     for n in names:
         t.rows.append([n, income[n], fuel[n], expense[n] - fuel[n], expense[n], income[n] - expense[n], receivable[n]])
-    t.totals = ["Total"] + [sum((r[i] for r in t.rows), ZERO) for i in range(1, 7)]
-    t.notes.append("Income counts fees received from each bus's students; expenses are those recorded against the bus. "
-                   "Receivables (fees due as of today) are shown separately and are not income.")
+    t.totals = [_("Total")] + [sum((r[i] for r in t.rows), ZERO) for i in range(1, 7)]
+    t.notes.append(_("Income counts fees received from each bus's students; expenses are those recorded against the bus. "
+                     "Receivables (fees due as of today) are shown separately and are not income."))
     return t
 
 
 def yearly_summary() -> Table:
     all_modes = ledger.modes()
-    t = Table("Yearly summary", ["Session", "Fee income", "Expenses", "Net surplus / (deficit)"] + [m.label for m in all_modes],
+    t = Table(_("Yearly summary"), [_("Session"), _("Fee income"), _("Expenses"), _("Net surplus / (deficit)")]
+              + [mode_label(m.code) for m in all_modes],
               numeric=set(range(1, 4 + len(all_modes))))
     for sess in db.session.scalars(select(AcademicSession).order_by(AcademicSession.start_year)):
         s0, s1 = ledger.session_range(sess)
@@ -235,9 +241,10 @@ def yearly_summary() -> Table:
         by_mode = collections_by_mode(s0, s1)
         t.rows.append([sess.label, income[0], expense[0], income[0] - expense[0]]
                       + [by_mode.get(m.code, ZERO) for m in all_modes])
-    t.totals = ["Total"] + [sum((r[i] for r in t.rows), ZERO) for i in range(1, 4 + len(all_modes))]
+    t.totals = [_("Total")] + [sum((r[i] for r in t.rows), ZERO) for i in range(1, 4 + len(all_modes))]
     receivable = sum((b.net_due for b in balances_for(db.session.scalars(select(Student)).all()).values()), ZERO)
-    t.notes.append(f"Receivables (fees outstanding as of {today():%d %b %Y}, not income): Rs {receivable}")
+    t.notes.append(_("Receivables (fees outstanding as of %(date)s, not income): Rs %(amount)s", date=ldate(today()),
+                     amount=receivable))
     return t
 
 
@@ -262,7 +269,7 @@ def _cell(v):
     if isinstance(v, Decimal):
         return v
     if isinstance(v, date):
-        return v.strftime("%d %b %Y")
+        return ldate(v)
     return "" if v is None else str(v)
 
 
@@ -272,7 +279,7 @@ def table_xlsx(t: Table):
     from openpyxl.styles import Font, PatternFill
     wb = Workbook()
     ws = wb.active
-    ws.title = "Report"
+    ws.title = _("Report")[:31]
     ws.append([t.title])
     ws["A1"].font = Font(bold=True, size=13)
     ws.append([])
@@ -307,6 +314,9 @@ def table_pdf(t: Table, school_name: str):
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table as RLTable, TableStyle
     from ..money import inr
+    from xml.sax.saxutils import escape
+    from .pdftext import PdfText
+    T = PdfText()
     buf = BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=landscape(A4), leftMargin=10 * mm, rightMargin=10 * mm,
                             topMargin=10 * mm, bottomMargin=10 * mm, title=t.title)
@@ -315,18 +325,21 @@ def table_pdf(t: Table, school_name: str):
     data = [t.columns] + [[fmt(i, v) for i, v in enumerate(r)] for r in t.rows]
     if t.totals:
         data.append([fmt(i, v) for i, v in enumerate(t.totals)])
-    tbl = RLTable(data, repeatRows=1)
+    tbl = RLTable(T.cells(data, st["Normal"], 8, numeric=t.numeric, header_color=colors.white,
+                          bold_rows={0, len(data) - 1} if t.totals else {0}), repeatRows=1)
     style = [("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a64e6")), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-             ("FONT", (0, 0), (-1, -1), "Helvetica", 8), ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8),
+             ("FONT", (0, 0), (-1, -1), T.regular, 8), ("FONT", (0, 0), (-1, 0), T.bold, 8),
+             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
              ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f4f7fb")]),
              ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#d5dbe3"))]
     if t.totals:
-        style.append(("FONT", (0, -1), (-1, -1), "Helvetica-Bold", 8))
+        style.append(("FONT", (0, -1), (-1, -1), T.bold, 8))
     for i in t.numeric:
         style.append(("ALIGN", (i, 1), (i, -1), "RIGHT"))
     tbl.setStyle(TableStyle(style))
-    story = [Paragraph(f"<b>{school_name}</b>", st["Title"]), Paragraph(t.title, st["Heading3"]), Spacer(1, 4), tbl,
-             Spacer(1, 6)] + [Paragraph(n, st["Normal"]) for n in t.notes]
+    story = [Paragraph(f"<b>{escape(school_name)}</b>", T.style(st["Title"])),
+             Paragraph(escape(t.title), T.style(st["Heading3"])), Spacer(1, 4), tbl,
+             Spacer(1, 6)] + [Paragraph(escape(n), T.style(st["Normal"])) for n in t.notes]
     doc.build(story)
     buf.seek(0)
     return buf

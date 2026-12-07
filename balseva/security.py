@@ -1,4 +1,5 @@
 """Password hashing (argon2id). Legacy argon2 hashes from the old PHP app verify as-is."""
+from .i18n import _
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 
@@ -28,7 +29,7 @@ def needs_rehash(stored_hash: str) -> bool:
 
 def password_problem(password: str) -> str | None:
     if len(password or "") < MIN_PASSWORD_LENGTH:
-        return f"Password must be at least {MIN_PASSWORD_LENGTH} characters."
+        return _("Password must be at least %(num)s characters.", num=MIN_PASSWORD_LENGTH)
     if password.isdigit() or password.isalpha():
-        return "Use a mix of letters and numbers."
+        return _("Use a mix of letters and numbers.")
     return None

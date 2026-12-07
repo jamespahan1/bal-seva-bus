@@ -1,6 +1,7 @@
 """Payments: receipt numbers, recording, allocation, reversal, driver submissions."""
 from __future__ import annotations
 
+from ..i18n import N_, _, lmonth
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
@@ -95,18 +96,18 @@ def record_payment(student: Student, amount, mode: str, paid_on: date | None = N
     from . import ledger
     m = ledger.mode(mode)
     if m is None or not m.selectable:
-        raise PaymentError("Choose a payment mode: " + ", ".join(l for _, l in ledger.selectable_modes()))
+        raise PaymentError(_("Choose a payment mode: %(modes)s", modes=", ".join(lab for _c, lab in ledger.selectable_modes())))
     if amount < 0 or discount < 0:
-        raise PaymentError("Amount and discount cannot be negative")
+        raise PaymentError(_('Amount and discount cannot be negative'))
     if amount + discount <= 0:
-        raise PaymentError("Enter an amount")
+        raise PaymentError(_('Enter an amount'))
     if m.needs_reference and not (reference or "").strip():
-        raise PaymentError("A cheque number / bank reference is required for this mode")
+        raise PaymentError(_('A cheque number / bank reference is required for this mode'))
     if paid_on > today():
-        raise PaymentError("Payment date cannot be in the future")
+        raise PaymentError(_('Payment date cannot be in the future'))
     session = session_for_date(paid_on) or current_session()
     if session is None:
-        raise PaymentError("Create an academic session first")
+        raise PaymentError(_('Create an academic session first'))
 
     _lock_student(student)
     sync_student(student)
@@ -117,7 +118,7 @@ def record_payment(student: Student, amount, mode: str, paid_on: date | None = N
             raise DuplicateWarning(dup)
     before = student_balance(student)
     if discount > before.due:
-        raise PaymentError(f"Discount cannot exceed the amount due ({before.due})")
+        raise PaymentError(_('Discount cannot exceed the amount due (%(due)s)', due=before.due))
 
     payment = Payment(receipt_no=new_receipt_no(session), session_id=session.id, student_id=student.id,
                       amount=amount, discount=discount, mode=mode, reference=(reference or "").strip() or None,
@@ -170,9 +171,9 @@ def reverse_payment(payment: Payment, reason: str, actor=None, legacy=False, rev
     """Cancel an approved payment. Nothing is deleted: allocations are released, one-off
     discounts reversed, and a reversal record keeps who/when/why."""
     if payment.status != "active":
-        raise PaymentError("This payment is already reversed")
+        raise PaymentError(_('This payment is already reversed'))
     if not (reason or "").strip():
-        raise PaymentError("A reason is required to reverse a payment")
+        raise PaymentError(_('A reason is required to reverse a payment'))
     before = audit.snapshot(payment, ["status", "amount"])
     now = utcnow()
     for alloc in payment.allocations:
@@ -210,7 +211,7 @@ def submit_collection(driver_user, student: Student, amount, mode, paid_on=None,
                       discount=0, idempotency_key=None) -> PaymentSubmission:
     from .scope import driver_can_see_student
     if not driver_can_see_student(driver_user, student):
-        raise PaymentError("This student is not on your bus")
+        raise PaymentError(_('This student is not on your bus'))
     if idempotency_key:
         existing = db.session.scalar(select(PaymentSubmission).where(
             PaymentSubmission.idempotency_key == idempotency_key))
@@ -218,14 +219,14 @@ def submit_collection(driver_user, student: Student, amount, mode, paid_on=None,
             return existing
     amount, discount = D(amount), D(discount)
     if amount <= 0:
-        raise PaymentError("Enter the amount collected")
+        raise PaymentError(_('Enter the amount collected'))
     from . import ledger
     m = ledger.mode(mode)
     if m is None or not m.selectable:
-        raise PaymentError("Choose a payment mode")
+        raise PaymentError(_('Choose a payment mode'))
     paid_on = paid_on or today()
     if paid_on > today():
-        raise PaymentError("Date cannot be in the future")
+        raise PaymentError(_('Date cannot be in the future'))
     sub = PaymentSubmission(driver_user_id=driver_user.id, student_id=student.id, amount=amount, discount=discount,
                             mode=mode, reference=(reference or "").strip() or None, paid_on=paid_on, notes=notes,
                             idempotency_key=idempotency_key)
@@ -234,7 +235,7 @@ def submit_collection(driver_user, student: Student, amount, mode, paid_on=None,
     audit.record("create", sub, f"Driver submission #{sub.id}: {amount} {mode} for student #{student.id}",
                  actor=driver_user)
     from . import push
-    push.notify_admins("New fee collection to verify", f"{driver_user.name}: Rs {amount} from {student.name}",
+    push.notify_admins(N_("New fee collection to verify"), f"{driver_user.name}: Rs {amount} from {student.name}",
                        "/approvals/")
     return sub
 
@@ -242,7 +243,7 @@ def submit_collection(driver_user, student: Student, amount, mode, paid_on=None,
 def approve_submission(sub: PaymentSubmission, actor, amount=None, discount=None, mode=None, reference=None,
                        confirm_duplicate=False) -> Payment:
     if sub.status != "pending":
-        raise PaymentError("This submission has already been resolved")
+        raise PaymentError(_('This submission has already been resolved'))
     amount = D(sub.amount if amount in (None, "") else amount)
     discount = D(sub.discount if discount in (None, "") else discount)
     result = record_payment(sub.student, amount, mode or sub.mode, paid_on=sub.paid_on, discount=discount,
@@ -259,7 +260,7 @@ def approve_submission(sub: PaymentSubmission, actor, amount=None, discount=None
     sub.resolved_at = utcnow()
     sub.payment_id = result.payment.id
     from . import push
-    push.notify_users([sub.driver_user], "Collection approved",
+    push.notify_users([sub.driver_user], N_("Collection approved"),
                       f"{sub.student.name}: Rs {amount}, receipt {result.payment.receipt_no}", "/driver/submissions")
     audit.record("approve", sub, f"Submission #{sub.id} approved as {result.payment.receipt_no}"
                  + (" (amount corrected)" if amount != sub.amount or discount != sub.discount else ""),
@@ -269,16 +270,16 @@ def approve_submission(sub: PaymentSubmission, actor, amount=None, discount=None
 
 def reject_submission(sub: PaymentSubmission, actor, reason: str):
     if sub.status != "pending":
-        raise PaymentError("This submission has already been resolved")
+        raise PaymentError(_('This submission has already been resolved'))
     if not (reason or "").strip():
-        raise PaymentError("A reason is required to reject")
+        raise PaymentError(_('A reason is required to reject'))
     sub.status = "rejected"
     sub.reject_reason = reason.strip()
     sub.resolved_by_id = actor.id
     sub.resolved_at = utcnow()
     audit.record("reject", sub, f"Submission #{sub.id} rejected: {reason}"[:255], actor=actor)
     from . import push
-    push.notify_users([sub.driver_user], "Collection rejected", f"{sub.student.name}: {reason}"[:120],
+    push.notify_users([sub.driver_user], N_("Collection rejected"), f"{sub.student.name}: {reason}"[:120],
                       "/driver/submissions")
 
 
@@ -287,16 +288,16 @@ def change_mode(payment: Payment, new_mode: str, reason: str, actor, reference: 
     the old mode's account to the new one; the change is audited."""
     from . import ledger
     if payment.status != "active":
-        raise PaymentError("Only an active payment can be corrected")
+        raise PaymentError(_('Only an active payment can be corrected'))
     m = ledger.mode(new_mode)
     if m is None or (not m.selectable and new_mode != "other"):
-        raise PaymentError("Choose a valid payment mode")
+        raise PaymentError(_('Choose a valid payment mode'))
     if new_mode == payment.mode:
-        raise PaymentError("That is already the payment mode")
+        raise PaymentError(_('That is already the payment mode'))
     if not (reason or "").strip():
-        raise PaymentError("A reason is required")
+        raise PaymentError(_('A reason is required'))
     if m.needs_reference and not ((reference or "").strip() or payment.reference):
-        raise PaymentError(f"A reference is required for {m.label}")
+        raise PaymentError(_('A reference is required for %(m)s', m=m.label))
     before = audit.snapshot(payment, ["mode", "reference"])
     ledger.post_payment(payment)  # make sure the original posting exists
     old_acc = ledger.payment_asset_account(payment)
@@ -319,7 +320,7 @@ def payment_months(payment: Payment) -> list[str]:
     for alloc in sorted([a for a in payment.allocations if a.released_at is None],
                         key=lambda a: _charge_order(a.charge)):
         c = alloc.charge
-        labels.append("Previous balance" if c.kind == "opening" else c.period.strftime("%b %Y"))
+        labels.append(_("Previous balance") if c.kind == "opening" else lmonth(c.period, short=True))
     return labels
 
 

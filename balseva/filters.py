@@ -1,8 +1,7 @@
 from flask_login import current_user
 
-from .models import PAYMENT_MODES
+from .models import mode_label
 from .money import inr
-from .months import month_label
 from .permissions import ROLE_LABELS, can
 
 
@@ -30,8 +29,7 @@ def register_filters(app):
         words = [w for w in str(name or "").split() if w[:1].isalpha()]
         return "".join(w[0] for w in words[:2]).upper() or "?"
     app.jinja_env.filters["initials"] = initials
-    app.jinja_env.filters["month"] = month_label
-    app.jinja_env.filters["mode"] = lambda m: PAYMENT_MODES.get(m, m)
+    app.jinja_env.filters["mode"] = mode_label
     def qty(v):
         if v is None or v == "":
             return ""
@@ -57,8 +55,6 @@ def register_filters(app):
         return url_for("static", filename=filename, v=app.config["ASSET_VERSION"])
     import json as _json
     app.jinja_env.filters["fromjson"] = lambda s: _json.loads(s) if s else {}
-    app.jinja_env.filters["d"] = lambda d: d.strftime("%d %b %Y") if d else "-"
-    app.jinja_env.filters["dt"] = lambda d: d.strftime("%d %b %Y %H:%M") if d else "-"
 
     @app.context_processor
     def inject():

@@ -1,4 +1,5 @@
 """Login with per-account lockout and per-IP throttling (pattern from the TGG ERP)."""
+from ..i18n import _, ngettext
 from datetime import timedelta
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
@@ -6,6 +7,7 @@ from flask_login import current_user, login_required, login_user, logout_user
 from sqlalchemy import func, select
 from urllib.parse import urlsplit
 
+from .. import i18n
 from ..extensions import db
 from ..models import LoginAttempt, User, utcnow
 from ..security import hash_password, needs_rehash, password_problem, verify_password
@@ -49,24 +51,27 @@ def login():
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         if _ip_limited():
-            flash("Too many failed attempts from this connection. Wait a few minutes and try again.", "danger")
+            flash(_('Too many failed attempts from this connection. Wait a few minutes and try again.'), "danger")
             return render_template("auth/login.html"), 429
         user = db.session.scalar(select(User).where(func.lower(User.username) == username.lower()))
         if user and user.locked_until and user.locked_until > utcnow():
             mins = int((user.locked_until - utcnow()).total_seconds() // 60) + 1
-            flash(f"This account is locked after repeated failed attempts. Try again in about {mins} minute(s).",
+            flash(ngettext('This account is locked after repeated failed attempts. Try again in about %(num)s minute.', 'This account is locked after repeated failed attempts. Try again in about %(num)s minutes.', mins),
                   "danger")
             _record_attempt(username, False)
             return render_template("auth/login.html"), 423
         if user and user.active and verify_password(user.password_hash, password):
             if user.role is None:
                 _record_attempt(username, False)
-                flash("Your account has not been given a role yet. Ask the administrator to activate it.",
+                flash(_('Your account has not been given a role yet. Ask the administrator to activate it.'),
                       "warning")
                 return render_template("auth/login.html"), 403
             user.failed_login_count = 0
             user.locked_until = None
             user.last_login_at = utcnow()
+            cookie_lang = i18n.valid(request.cookies.get(i18n.COOKIE))
+            if user.language is None and cookie_lang and cookie_lang != i18n.DEFAULT:
+                user.language = cookie_lang  # chosen on the login page before signing in
             if needs_rehash(user.password_hash):
                 user.password_hash = hash_password(password)
             db.session.commit()
@@ -74,11 +79,11 @@ def login():
             session.permanent = True
             login_user(user)
             if user.must_change_password:
-                return redirect(url_for("auth.change_password"))
-            nxt = _safe_next(request.args.get("next"))
-            if user.role != "driver" and nxt:
-                return redirect(nxt)
-            return redirect(_landing(user))
+                target = url_for("auth.change_password")
+            else:
+                nxt = _safe_next(request.args.get("next"))
+                target = nxt if user.role != "driver" and nxt else _landing(user)
+            return i18n.set_language_response(redirect(target), user.language or i18n.DEFAULT)
         if user:
             user.failed_login_count = (user.failed_login_count or 0) + 1
             if user.failed_login_count >= current_app.config["MAX_LOGIN_ATTEMPTS"]:
@@ -87,7 +92,7 @@ def login():
                 audit.record("update", user, f"Account {user.username} locked after failed logins",
                              after={"locked_until": user.locked_until}, actor=user)
             db.session.commit()
-        flash("Invalid username or password.", "danger")
+        flash(_('Invalid username or password.'), "danger")
         _record_attempt(username, False)
         return render_template("auth/login.html"), 401
     return render_template("auth/login.html")
@@ -97,8 +102,22 @@ def login():
 @login_required
 def logout():
     logout_user()
-    flash("You have been signed out.", "info")
+    flash(_('You have been signed out.'), "info")
     return redirect(url_for("auth.login"))
+
+
+@bp.route("/language", methods=["POST"])
+def set_language():
+    """Language switcher (user menu and login page). Saved on the user when signed in, and always in a
+    cookie so the login page and the offline page keep it too. POST only: a GET link would be followed
+    by the browser's prefetch."""
+    code = i18n.valid(request.form.get("lang")) or i18n.DEFAULT
+    if current_user.is_authenticated and current_user.language != code:
+        current_user.language = code
+        db.session.commit()
+    nxt = _safe_next(request.form.get("next")) or (_landing(current_user) if current_user.is_authenticated
+                                                    else url_for("auth.login"))
+    return i18n.set_language_response(redirect(nxt), code)
 
 
 @bp.route("/change-password", methods=["GET", "POST"])
@@ -109,19 +128,19 @@ def change_password():
         new = request.form.get("new_password", "")
         confirm = request.form.get("confirm_password", "")
         if not verify_password(current_user.password_hash, current):
-            flash("Current password is incorrect.", "danger")
+            flash(_('Current password is incorrect.'), "danger")
         elif new != confirm:
-            flash("The new passwords do not match.", "danger")
+            flash(_('The new passwords do not match.'), "danger")
         elif problem := password_problem(new):
             flash(problem, "danger")
         elif verify_password(current_user.password_hash, new):
-            flash("Choose a password different from the current one.", "danger")
+            flash(_('Choose a password different from the current one.'), "danger")
         else:
             current_user.password_hash = hash_password(new)
             current_user.must_change_password = False
             audit.record("update", current_user, "Password changed", after={"password": "changed"},
                          actor=current_user)
             db.session.commit()
-            flash("Password changed.", "success")
+            flash(_('Password changed.'), "success")
             return redirect(_landing(current_user))
     return render_template("auth/change_password.html")

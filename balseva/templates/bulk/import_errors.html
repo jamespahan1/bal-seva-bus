@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Upload not applied{% endblock %}
+{% block title %}{{ _('Upload not applied') }}{% endblock %}
 {% block content %}
-<div class="card-x" style="max-width:820px"><div class="hd"><h2 class="text-danger"><i class="bi bi-exclamation-octagon"></i> Nothing was saved</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('bulk.index') }}">Back</a></div>
-<div class="bd"><p>Fix these rows in the sheet and upload it again:</p><ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div></div>
+<div class="card-x" style="max-width:820px"><div class="hd"><h2 class="text-danger"><i class="bi bi-exclamation-octagon"></i> {{ _('Nothing was saved') }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('bulk.index') }}">{{ _('Back') }}</a></div>
+<div class="bd"><p>{{ _('Fix these rows in the sheet and upload it again:') }}</p><ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div></div>
 {% endblock %}

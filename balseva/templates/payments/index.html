@@ -1,20 +1,20 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge %}
-{% block title %}Payments{% endblock %}
+{% block title %}{{ _('Payments') }}{% endblock %}
 {% block content %}
 <div class="card-x">
   <div class="hd flex-wrap"><form class="d-flex flex-wrap gap-2 align-items-end">
-    <input class="form-control form-control-sm" style="width:200px" name="q" value="{{ args.get('q', '') }}" placeholder="Student or receipt no">
-    <input class="form-control form-control-sm" type="date" name="from" value="{{ args.get('from', '') }}" title="From">
-    <input class="form-control form-control-sm" type="date" name="to" value="{{ args.get('to', '') }}" title="To">
-    <select class="form-select form-select-sm" style="width:140px" name="mode"><option value="">All modes</option>{% for k, v in modes.items() %}<option value="{{ k }}" {{ 'selected' if args.get('mode') == k }}>{{ v }}</option>{% endfor %}</select>
-    <select class="form-select form-select-sm" style="width:130px" name="bus"><option value="">All buses</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if args.get('bus')|string == b.id|string }}>{{ b.name }}</option>{% endfor %}</select>
-    <select class="form-select form-select-sm" style="width:130px" name="status"><option value="">Any status</option><option value="active" {{ 'selected' if args.get('status') == 'active' }}>Active</option><option value="reversed" {{ 'selected' if args.get('status') == 'reversed' }}>Reversed</option></select>
-    <button class="btn btn-ghost btn-sm">Filter</button></form>
-    <div class="chip">Active total {{ total|inr }}</div></div>
-  <div class="table-wrap"><table class="table-x"><thead><tr><th>Receipt</th><th>Date</th><th>Student</th><th>Bus</th><th>Mode</th><th class="num">Amount</th><th class="num">Discount</th><th>Source</th><th>Status</th><th></th></tr></thead><tbody>
-  {% for p in payments %}<tr><td class="text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.paid_on|d }}</td><td>{{ p.student.name }}</td><td>{{ p.student.bus.name if p.student.bus else '-' }}</td><td>{{ p.mode_label }}</td><td class="num">{{ p.amount|inr }}</td><td class="num">{{ p.discount|inr if p.discount else '' }}</td><td>{{ p.source }}</td><td>{{ badge(p.status) }}</td><td><a class="btn btn-ghost btn-sm" href="{{ url_for('payments.receipt', payment_id=p.id) }}" target="_blank" title="PDF receipt"><i class="bi bi-file-earmark-pdf"></i></a></td></tr>
-  {% else %}<tr><td colspan="10"><div class="empty"><i class="bi bi-receipt"></i>No payments</div></td></tr>{% endfor %}
+    <input class="form-control form-control-sm" style="width:200px" name="q" value="{{ args.get('q', '') }}" placeholder="{{ _('Student or receipt no') }}">
+    <input class="form-control form-control-sm" type="date" name="from" value="{{ args.get('from', '') }}" title="{{ _('From') }}">
+    <input class="form-control form-control-sm" type="date" name="to" value="{{ args.get('to', '') }}" title="{{ _('To') }}">
+    <select class="form-select form-select-sm" style="width:140px" name="mode"><option value="">{{ _('All modes') }}</option>{% for k, v in modes.items() %}<option value="{{ k }}" {{ 'selected' if args.get('mode') == k }}>{{ k|mode }}</option>{% endfor %}</select>
+    <select class="form-select form-select-sm" style="width:130px" name="bus"><option value="">{{ _('All buses') }}</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if args.get('bus')|string == b.id|string }}>{{ b.name }}</option>{% endfor %}</select>
+    <select class="form-select form-select-sm" style="width:130px" name="status"><option value="">{{ _('Any status') }}</option><option value="active" {{ 'selected' if args.get('status') == 'active' }}>{{ _('Active') }}</option><option value="reversed" {{ 'selected' if args.get('status') == 'reversed' }}>{{ _('Reversed') }}</option></select>
+    <button class="btn btn-ghost btn-sm">{{ _('Filter') }}</button></form>
+    <div class="chip">{{ _('Active total %(total)s', total=total|inr) }}</div></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Receipt') }}</th><th>{{ _('Date') }}</th><th>{{ _('Student') }}</th><th>{{ _('Bus') }}</th><th>{{ _('Mode') }}</th><th class="num">{{ _('Amount') }}</th><th class="num">{{ _('Discount') }}</th><th>{{ _('Source') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+  {% for p in payments %}<tr><td class="text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.paid_on|d }}</td><td>{{ p.student.name }}</td><td>{{ p.student.bus.name if p.student.bus else '-' }}</td><td>{{ p.mode_label }}</td><td class="num">{{ p.amount|inr }}</td><td class="num">{{ p.discount|inr if p.discount else '' }}</td><td>{{ status_label(p.source) }}</td><td>{{ badge(p.status) }}</td><td><a class="btn btn-ghost btn-sm" href="{{ url_for('payments.receipt', payment_id=p.id) }}" target="_blank" title="{{ _('PDF receipt') }}"><i class="bi bi-file-earmark-pdf"></i></a></td></tr>
+  {% else %}<tr><td colspan="10"><div class="empty"><i class="bi bi-receipt"></i>{{ _('No payments') }}</div></td></tr>{% endfor %}
   </tbody></table></div>
 </div>
 {% endblock %}

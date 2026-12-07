@@ -5,6 +5,7 @@ posts one balanced JournalEntry whose `source` is unique, so posting is idempote
 (`post_all_missing` can be re-run safely, e.g. after a legacy import)."""
 from __future__ import annotations
 
+from ..i18n import N_, _
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
@@ -17,20 +18,20 @@ from ..models import (AcademicSession, Account, Expense, JournalEntry, JournalLi
 from ..money import D, ZERO
 
 DEFAULT_ACCOUNTS = [
-    ("cash", "Cash", "asset"),
-    ("bank", "Bank", "asset"),
-    ("upi", "UPI", "asset"),
-    ("director", "Director account", "asset"),
-    ("unclassified", "Unclassified receipts", "asset"),
-    ("fee_income", "Transport fee income", "income"),
-    ("expenses", "Operating expenses", "expense"),
-    ("owner", "Owner drawings", "equity"),
+    ("cash", N_("Cash"), "asset"),
+    ("bank", N_("Bank"), "asset"),
+    ("upi", N_("UPI"), "asset"),
+    ("director", N_("Director account"), "asset"),
+    ("unclassified", N_("Unclassified receipts"), "asset"),
+    ("fee_income", N_("Transport fee income"), "income"),
+    ("expenses", N_("Operating expenses"), "expense"),
+    ("owner", N_("Owner drawings"), "equity"),
 ]
 ASSET_CODES = ("cash", "bank", "upi", "director", "unclassified")
 # Built-in payment modes: (code, label, account, needs reference, selectable, order)
 DEFAULT_MODES = [("cash", "Cash", "cash", False, True, 1), ("upi", "UPI", "director", False, True, 2),
-                 ("bank_transfer", "Bank Transfer", "bank", True, True, 3), ("cheque", "Cheque", "bank", True, True, 4),
-                 ("other", "Other (unclassified)", "unclassified", False, False, 9)]
+                 ("bank_transfer", N_("Bank Transfer"), "bank", True, True, 3), ("cheque", N_("Cheque"), "bank", True, True, 4),
+                 ("other", N_("Other (unclassified)"), "unclassified", False, False, 9)]
 
 
 class LedgerError(ValueError):
@@ -42,7 +43,7 @@ def account(code: str) -> Account:
     if acc is None:
         spec = next((a for a in DEFAULT_ACCOUNTS if a[0] == code), None)
         if spec is None:
-            raise LedgerError(f"Unknown account {code}")
+            raise LedgerError(_('Unknown account %(code)s', code=code))
         acc = Account(code=spec[0], name=spec[1], kind=spec[2])
         db.session.add(acc)
         db.session.flush()
@@ -50,7 +51,7 @@ def account(code: str) -> Account:
 
 
 def ensure_accounts():
-    for code, _, _ in DEFAULT_ACCOUNTS:
+    for code, _n, _k in DEFAULT_ACCOUNTS:
         account(code)
 
 
@@ -115,7 +116,7 @@ def _post(source, entry_date, kind, description, lines, **refs) -> JournalEntry:
     debit = sum((D(l[1]) for l in lines), ZERO)
     credit = sum((D(l[2]) for l in lines), ZERO)
     if debit != credit or debit <= 0:
-        raise LedgerError(f"Unbalanced journal entry {source}: {debit} != {credit}")
+        raise LedgerError(_('Unbalanced journal entry %(source)s: %(debit)s != %(credit)s', source=source, debit=debit, credit=credit))
     entry = JournalEntry(source=source, entry_date=entry_date, kind=kind, description=(description or "")[:255], **refs)
     for acc, dr, cr, *rest in lines:
         entry.lines.append(JournalLine(account_id=acc.id, debit=D(dr), credit=D(cr),
@@ -153,7 +154,7 @@ def post_payment_reversal(payment: Payment):
 
 def post_expense(expense: Expense):
     if expense.paid_from_account_id is None:
-        raise LedgerError("Choose the account the expense was paid from")
+        raise LedgerError(_('Choose the account the expense was paid from'))
     return _post(f"expense:{expense.id}", expense.expense_date, "expense",
                  f"{expense.category.name}: {expense.description or expense.vendor or ''}",
                  [(account("expenses"), expense.amount, 0, expense.category_id),
@@ -246,7 +247,7 @@ def movement(acc: Account, start: date | None, end: date | None) -> tuple[Decima
 
 
 def balance(acc: Account, sess: AcademicSession, as_of: date) -> Decimal:
-    start, _ = session_range(sess)
+    start, _end = session_range(sess)
     dr, cr = movement(acc, start, as_of)
     return opening_balance(acc, sess)[0] + dr - cr
 
@@ -262,7 +263,7 @@ class FlowRow:
 
 
 def cash_flow(sess: AcademicSession, start: date, end: date) -> list[FlowRow]:
-    s0, _ = session_range(sess)
+    s0, _end = session_range(sess)
     rows = []
     for acc in asset_accounts():
         ob, entered = opening_balance(acc, sess)

@@ -5,6 +5,7 @@ the feature reports "not set up" and nothing is sent. Messages outside a 24h cus
 use Meta-approved templates, so every outgoing message here is a template message."""
 from __future__ import annotations
 
+from ..i18n import N_, _
 import hashlib
 import hmac
 import json
@@ -34,7 +35,7 @@ ENV_KEYS = ["WHATSAPP_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_BUSINESS_ACC
 # The texts to submit to Meta (utility category). {{n}} are the body variables we fill.
 TEMPLATES = {
     "fee_reminder": {
-        "label": "Monthly fee reminder",
+        "label": N_("Monthly fee reminder"),
         "suggested_name": "bus_fee_reminder",
         "body": "Dear {{1}}, this is a reminder that the school bus fee for {{2}} of Rs {{3}} is due by {{4}}. "
                 "Please ignore if already paid. - Bal Seva Transport",
@@ -42,7 +43,7 @@ TEMPLATES = {
         "needs_due": True,
     },
     "outstanding": {
-        "label": "Outstanding fee notification",
+        "label": N_("Outstanding fee notification"),
         "suggested_name": "bus_fee_outstanding",
         "body": "Dear {{1}}, our records show an outstanding school bus fee of Rs {{2}} for {{3}} "
                 "(months: {{4}}). Please clear it at the earliest. - Bal Seva Transport",
@@ -50,21 +51,21 @@ TEMPLATES = {
         "needs_due": True,
     },
     "payment_confirmation": {
-        "label": "Payment confirmation",
+        "label": N_("Payment confirmation"),
         "suggested_name": "bus_fee_payment_received",
         "body": "Dear {{1}}, we have received Rs {{2}} for {{3}}'s school bus fee. Receipt no {{4}}, paid on {{5}}. "
                 "Thank you. - Bal Seva Transport",
         "vars": ["parent name", "amount paid", "student name", "receipt no", "payment date and mode"],
     },
     "receipt": {
-        "label": "Receipt sharing (PDF)",
+        "label": N_("Receipt sharing (PDF)"),
         "suggested_name": "bus_fee_receipt",
         "body": "Dear {{1}}, please find attached the bus fee receipt {{2}} for {{3}} (Rs {{4}}). - Bal Seva Transport",
         "vars": ["parent name", "receipt no", "student name", "amount paid"],
         "header": "DOCUMENT",
     },
     "announcement": {
-        "label": "Transport announcement",
+        "label": N_("Transport announcement"),
         "suggested_name": "bus_transport_update",
         "body": "Dear {{1}}, transport update from Bal Seva: {{2}}",
         "vars": ["parent name", "announcement text"],
@@ -143,7 +144,7 @@ def variables(key: str, student: Student, payment: Payment | None = None, text: 
         return [parent, payment.receipt_no, student.name, inr(payment.amount, symbol=False)]
     if key == "announcement":
         return [parent, (text or "").strip()]
-    raise ValueError(f"Unknown template {key}")
+    raise ValueError(_('Unknown template %(key)s', key=key))
 
 
 def render(key: str, params: list[str]) -> str:
@@ -182,7 +183,7 @@ def queue(key: str, students, actor, payment: Payment | None = None, text: str |
     if not t.meta_name or not t.active:
         raise NotConfigured(f"Map '{TEMPLATES[key]['label']}' to its Meta-approved template name first (WhatsApp > Templates).")
     if key == "announcement" and not (text or "").strip():
-        raise ValueError("Write the announcement text")
+        raise ValueError(_('Write the announcement text'))
     batch = uuid.uuid4().hex[:12]
     result = QueueResult(batch, [], [])
     for s in students:
@@ -283,7 +284,7 @@ def build_payload(msg: WhatsAppMessage, cli) -> dict:
     components = [{"type": "body", "parameters": [{"type": "text", "text": str(p)} for p in params]}]
     if TEMPLATES[msg.template_key].get("header") == "DOCUMENT":
         from .receipts import receipt_pdf
-        pdf = receipt_pdf(msg.payment).getvalue()
+        pdf = receipt_pdf(msg.payment, lang="en").getvalue()  # WhatsApp templates are English-only for now
         fname = f"receipt-{msg.payment.receipt_no.replace('/', '-')}.pdf"
         media_id = cli.upload_media(pdf, "application/pdf", fname)
         components.insert(0, {"type": "header", "parameters": [{"type": "document",

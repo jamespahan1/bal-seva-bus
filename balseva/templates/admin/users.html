@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Users &amp; roles{% endblock %}
+{% block title %}{{ _('Users & roles') }}{% endblock %}
 {% block content %}
-<div class="card-x"><div class="hd"><h2>Logins</h2><a class="btn btn-brand btn-sm" href="{{ url_for('admin.user_edit') }}"><i class="bi bi-person-plus"></i> Add user</a></div>
-<div class="table-wrap"><table class="table-x"><thead><tr><th>Username</th><th>Name</th><th>Role</th><th>Driver record</th><th>Status</th><th>Last login</th><th></th></tr></thead><tbody>
-{% for u in users %}<tr><td><strong>{{ u.username }}</strong>{% if u.legacy_user_id %} <span class="badge-x b-muted">imported</span>{% endif %}</td><td>{{ u.name }}</td>
-  <td>{% if u.role %}{{ ROLE_LABELS[u.role] }}{% else %}<span class="badge-x b-pending">no role (cannot log in)</span>{% endif %}</td><td>{{ u.driver.name if u.driver else '' }}</td>
-  <td>{{ 'Active' if u.active else 'Disabled' }}{% if u.must_change_password %} <span class="badge-x b-muted">must change password</span>{% endif %}{% if u.locked_until and u.locked_until > now_utc %} <span class="badge-x b-due">locked</span>{% endif %}</td>
+<div class="card-x"><div class="hd"><h2>{{ _('Logins') }}</h2><a class="btn btn-brand btn-sm" href="{{ url_for('admin.user_edit') }}"><i class="bi bi-person-plus"></i> {{ _('Add user') }}</a></div>
+<div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Username') }}</th><th>{{ _('Name') }}</th><th>{{ _('Role') }}</th><th>{{ _('Driver record') }}</th><th>{{ _('Status') }}</th><th>{{ _('Last login') }}</th><th></th></tr></thead><tbody>
+{% for u in users %}<tr><td><strong>{{ u.username }}</strong>{% if u.legacy_user_id %} <span class="badge-x b-muted">{{ _('imported') }}</span>{% endif %}</td><td>{{ u.name }}</td>
+  <td>{% if u.role %}{{ ROLE_LABELS[u.role] }}{% else %}<span class="badge-x b-pending">{{ _('no role (cannot log in)') }}</span>{% endif %}</td><td>{{ u.driver.name if u.driver else '' }}</td>
+  <td>{{ _('Active') if u.active else _('Disabled') }}{% if u.must_change_password %} <span class="badge-x b-muted">{{ _('must change password') }}</span>{% endif %}{% if u.locked_until and u.locked_until > now_utc %} <span class="badge-x b-due">{{ _('locked') }}</span>{% endif %}</td>
   <td>{{ u.last_login_at|dt }}</td><td class="text-end"><a class="btn btn-ghost btn-sm" href="{{ url_for('admin.user_edit', user_id=u.id) }}"><i class="bi bi-pencil"></i></a></td></tr>{% endfor %}
 </tbody></table></div></div>
 {% endblock %}

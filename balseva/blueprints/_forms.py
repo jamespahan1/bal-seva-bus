@@ -1,6 +1,7 @@
 """Tiny declarative form layer for master-data screens (keeps CRUD views and templates generic)."""
 from __future__ import annotations
 
+from ..i18n import _
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Callable
@@ -33,32 +34,32 @@ def parse_value(f: Field, raw):
         return raw in ("on", "1", "true", "yes")
     if raw == "":
         if f.required:
-            raise FormError(f"{f.label} is required")
+            raise FormError(_('%(label)s is required', label=f.label))
         return None
     try:
         if f.kind == "int":
             value = int(raw)
             if value < 0:
-                raise FormError(f"{f.label} cannot be negative")
+                raise FormError(_('%(label)s cannot be negative', label=f.label))
             return value
         if f.kind == "decimal":
             value = D(raw)
             if value < 0:
-                raise FormError(f"{f.label} cannot be negative")
+                raise FormError(_('%(label)s cannot be negative', label=f.label))
             return value
         if f.kind == "date":
             return date.fromisoformat(raw)
         if f.kind == "select":
             valid = {str(v) for v, _ in f.options()}
             if raw not in valid:
-                raise FormError(f"Choose a valid {f.label.lower()}")
+                raise FormError(_('Choose a valid %(field)s', field=f.label.lower()))
             return int(raw) if raw.isdigit() else raw
         if f.kind == "tel":
             return normalise_phone(raw, f.label)
     except (ValueError, TypeError) as exc:
         if isinstance(exc, FormError):
             raise
-        raise FormError(f"{f.label}: invalid value")
+        raise FormError(_('%(label)s: invalid value', label=f.label))
     return raw
 
 
@@ -72,7 +73,7 @@ def normalise_phone(raw: str, label="Phone") -> str | None:
     elif len(digits) == 11 and digits.startswith("0"):
         digits = digits[1:]
     if len(digits) != 10 or digits[0] not in "6789":
-        raise FormError(f"{label}: enter a 10-digit mobile number")
+        raise FormError(_('%(label)s: enter a 10-digit mobile number', label=label))
     return digits
 
 

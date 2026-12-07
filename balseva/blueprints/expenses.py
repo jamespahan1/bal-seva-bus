@@ -1,4 +1,5 @@
 """Admin: expense register, direct entry, approvals, reversals, corrections, categories."""
+from ..i18n import _
 from datetime import date
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
@@ -50,7 +51,7 @@ def new():
             sf = store_upload(upload, "expense_bill", allow_pdf=True, user=current_user) if upload and upload.filename else None
             e = exp.create_by_admin(current_user, request.form, sf)
             db.session.commit()
-            flash(f"Expense #{e.id} recorded and posted.", "success")
+            flash(_('Expense #%(id)s recorded and posted.', id=e.id), "success")
             return redirect(url_for("expenses.index"))
         except (exp.ExpenseError, UploadError) as err:
             db.session.rollback()
@@ -69,17 +70,17 @@ def detail(expense_id):
         try:
             if action == "approve":
                 exp.approve(e, current_user, request.form)
-                flash("Expense approved and posted.", "success")
+                flash(_('Expense approved and posted.'), "success")
             elif action == "reject":
                 exp.reject(e, current_user, request.form.get("reason", ""))
-                flash("Expense rejected.", "info")
+                flash(_('Expense rejected.'), "info")
             elif action == "reverse":
                 exp.reverse(e, current_user, request.form.get("reason", ""))
-                flash("Expense reversed. It stays in the register.", "warning")
+                flash(_('Expense reversed. It stays in the register.'), "warning")
             elif action == "correct":
                 new = exp.correct(e, current_user, request.form, request.form.get("reason", ""))
                 db.session.commit()
-                flash(f"Corrected: #{e.id} reversed and replaced by #{new.id}.", "success")
+                flash(_('Corrected: #%(id)s reversed and replaced by #%(id2)s.', id=e.id, id2=new.id), "success")
                 return redirect(url_for("expenses.detail", expense_id=new.id))
             db.session.commit()
         except exp.ExpenseError as err:
@@ -104,9 +105,9 @@ def categories():
                 db.session.flush()
                 audit.record("create", c, f"Expense category {name} added")
                 db.session.commit()
-                flash("Category added.", "success")
+                flash(_('Category added.'), "success")
             except IntegrityError:
                 db.session.rollback()
-                flash("That category exists already.", "danger")
+                flash(_('That category exists already.'), "danger")
         return redirect(url_for("expenses.categories"))
     return render_template("expenses/categories.html", cats=exp.categories(active_only=False))

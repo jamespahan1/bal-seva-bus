@@ -1,4 +1,5 @@
 """Money helpers. All amounts are Decimal with 2 places; floats never touch money."""
+from .i18n import _
 from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
 
 ZERO = Decimal("0.00")
@@ -16,7 +17,7 @@ def D(value) -> Decimal:
     try:
         return Decimal(str(value).replace(",", "").strip()).quantize(CENT, rounding=ROUND_HALF_UP)
     except (InvalidOperation, ValueError):
-        raise ValueError(f"Not a valid amount: {value!r}")
+        raise ValueError(_('Not a valid amount: %(value)s', value=repr(value)))
 
 
 def inr(value, symbol=True, paise=False) -> str:

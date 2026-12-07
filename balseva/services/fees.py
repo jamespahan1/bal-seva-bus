@@ -11,6 +11,7 @@ Rules (old app L:1378-1452, with its bugs fixed):
 """
 from __future__ import annotations
 
+from ..i18n import _, lmonth
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
@@ -241,7 +242,7 @@ def apply_credit(student: Student, charges: list[FeeCharge] | None = None) -> De
     """Allocate unallocated (non-held) payment money to open charges, oldest charge first,
     oldest payment first. Returns the amount newly allocated."""
     db.session.flush()
-    sources, total, _ = available_credit(student.id)
+    sources, total, _held = available_credit(student.id)
     if total <= 0:
         return ZERO
     if charges is None:
@@ -347,7 +348,7 @@ def student_balance(student: Student, as_of: date | None = None, charges=None, s
                     bal.missing_fee_months += 1
                 else:
                     bal.upcoming += rate.net
-    _, bal.credit, bal.held_credit = available_credit(student.id, payments)
+    _src, bal.credit, bal.held_credit = available_credit(student.id, payments)
     return bal
 
 
@@ -414,7 +415,7 @@ def ledger(student: Student, as_of: date | None = None) -> list[LedgerRow]:
         else:
             status = "partial" if paid + disc > 0 else "due"
         receipts = sorted({a.payment.receipt_no for a in c.allocations if a.released_at is None})
-        label = "Previous balance" if c.kind == "opening" else c.period.strftime("%B %Y")
+        label = _("Previous balance") if c.kind == "opening" else lmonth(c.period)
         rows.append(LedgerRow(label, c.period, c.kind, c.session.label, c.amount, paid, disc, carried,
                               c.outstanding, status, receipts))
     for enrolment in student.enrolments:
@@ -424,7 +425,7 @@ def ledger(student: Student, as_of: date | None = None) -> list[LedgerRow]:
             if month > as_of and (enrolment.id, month, "monthly") not in seen:
                 rate = rate_for(student, month)
                 if rate is not None:
-                    rows.append(LedgerRow(month.strftime("%B %Y"), month, "monthly", enrolment.session.label,
+                    rows.append(LedgerRow(lmonth(month), month, "monthly", enrolment.session.label,
                                           rate.net, ZERO, ZERO, ZERO, rate.net, "upcoming"))
     rows.sort(key=lambda r: (r.period, 0 if r.kind == "opening" else 1))
     return rows
@@ -441,7 +442,7 @@ def set_fee_terms(student: Student, effective_from: date, monthly_fee, monthly_d
                           monthly_discount=D(monthly_discount or 0), reason=reason,
                           created_by_id=actor.id if actor else None)
     if rate.monthly_fee is not None and rate.monthly_fee < 0:
-        raise ValueError("Fee cannot be negative")
+        raise ValueError(_('Fee cannot be negative'))
     db.session.add(rate)
     student.fee_rates.append(rate)
     db.session.flush()

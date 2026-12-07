@@ -1,4 +1,5 @@
 """WhatsApp: bulk/individual sends (queued), template mapping, message history, Meta webhook."""
+from ..i18n import _, status_label
 import json
 from datetime import date
 
@@ -86,9 +87,9 @@ def send_student(student_id):
         res = wa.queue(key, [s], current_user, text=request.form.get("text"))
         db.session.commit()
         if res.skipped:
-            flash(f"Not sent: {res.skipped[0][1]}.", "warning")
+            flash(_('Not sent: %(reason)s.', reason=status_label(res.skipped[0][1])), "warning")
         else:
-            flash("WhatsApp message queued.", "success")
+            flash(_('WhatsApp message queued.'), "success")
     except (wa.NotConfigured, ValueError) as exc:
         db.session.rollback()
         flash(str(exc), "warning")
@@ -105,7 +106,7 @@ def send_payment(payment_id):
     try:
         res = wa.queue(key, [p.student], current_user, payment=p)
         db.session.commit()
-        flash(f"Not sent: {res.skipped[0][1]}." if res.skipped else "Receipt queued for WhatsApp.",
+        flash(_('Not sent: %(reason)s.', reason=status_label(res.skipped[0][1])) if res.skipped else _("Receipt queued for WhatsApp."),
               "warning" if res.skipped else "success")
     except (wa.NotConfigured, ValueError) as exc:
         db.session.rollback()
@@ -159,7 +160,7 @@ def templates():
             audit.record("update", t, f"WhatsApp template mapping {key}", before=before,
                          after=audit.snapshot(t, ["meta_name", "language", "active"]))
         db.session.commit()
-        flash("Template mapping saved.", "success")
+        flash(_('Template mapping saved.'), "success")
         return redirect(url_for("whatsapp.templates"))
     sample = db.session.scalar(select(Student).where(Student.parent_phone.is_not(None)).limit(1))
     previews = {}

@@ -2,6 +2,7 @@
 (EXIF orientation applied, metadata stripped), PDF only where allowed."""
 from __future__ import annotations
 
+from ..i18n import _
 import hashlib
 import io
 import uuid
@@ -27,14 +28,14 @@ class UploadError(ValueError):
 def store_upload(fileobj, kind: str, allow_pdf: bool = False, user=None, filename: str | None = None) -> StoredFile:
     data = fileobj.read(MAX_BYTES + 1) if hasattr(fileobj, "read") else fileobj
     if not data:
-        raise UploadError("The file is empty")
+        raise UploadError(_('The file is empty'))
     if len(data) > current_app.config.get("MAX_UPLOAD_BYTES", MAX_BYTES):
-        raise UploadError("The file is larger than 10 MB")
+        raise UploadError(_('The file is larger than 10 MB'))
     digest = hashlib.sha256(data).hexdigest()
     width = height = None
     if data[:5] == b"%PDF-":
         if not allow_pdf:
-            raise UploadError("Please upload a photo (JPEG/PNG), not a PDF")
+            raise UploadError(_('Please upload a photo (JPEG/PNG), not a PDF'))
         content_type, ext, stored = "application/pdf", "pdf", data
     else:
         try:
@@ -42,9 +43,10 @@ def store_upload(fileobj, kind: str, allow_pdf: bool = False, user=None, filenam
             fmt = img.format
             img.load()
         except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
-            raise UploadError("That file is not a supported image (JPEG, PNG or WebP)" + (" or PDF" if allow_pdf else ""))
+            raise UploadError(_("That file is not a supported image (JPEG, PNG or WebP) or PDF") if allow_pdf
+                              else _("That file is not a supported image (JPEG, PNG or WebP)"))
         if fmt not in IMAGE_FORMATS:
-            raise UploadError(f"Unsupported image type {fmt}")
+            raise UploadError(_('Unsupported image type %(fmt)s', fmt=fmt))
         img = ImageOps.exif_transpose(img)
         if img.mode not in ("RGB", "L"):
             img = img.convert("RGB")

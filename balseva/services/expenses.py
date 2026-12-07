@@ -2,6 +2,7 @@
 and correction (never deletes), optional bus document expiry update."""
 from __future__ import annotations
 
+from ..i18n import N_, _
 from datetime import date
 
 from sqlalchemy import select
@@ -13,10 +14,10 @@ from . import audit, ledger
 from .fees import today
 
 DEFAULT_CATEGORIES = [
-    ("Diesel/Petrol", None, True), ("Maintenance", None, False), ("Servicing", None, False),
-    ("Engine repairs", None, False), ("Tyres", None, False), ("Batteries", None, False),
-    ("Insurance", "insurance", False), ("Permits", "permit", False), ("Fitness certificates", "fitness", False),
-    ("PUC", "puc", False), ("Miscellaneous", None, False),
+    (N_("Diesel/Petrol"), None, True), (N_("Maintenance"), None, False), (N_("Servicing"), None, False),
+    (N_("Engine repairs"), None, False), (N_("Tyres"), None, False), (N_("Batteries"), None, False),
+    (N_("Insurance"), "insurance", False), (N_("Permits"), "permit", False), (N_("Fitness certificates"), "fitness", False),
+    (N_("PUC"), "puc", False), (N_("Miscellaneous"), None, False),
 ]
 DOC_FIELDS = {"insurance": ("insurance_no", "insurance_expiry"), "permit": ("permit_no", "permit_expiry"),
               "fitness": ("fitness_no", "fitness_expiry"), "puc": ("puc_no", "puc_expiry")}
@@ -50,13 +51,13 @@ def fuel_category() -> ExpenseCategory:
 
 def _validate(expense: Expense):
     if expense.amount is None or expense.amount <= 0:
-        raise ExpenseError("Enter an amount greater than zero")
+        raise ExpenseError(_('Enter an amount greater than zero'))
     if expense.expense_date is None:
-        raise ExpenseError("Enter the expense date")
+        raise ExpenseError(_('Enter the expense date'))
     if expense.expense_date > today():
-        raise ExpenseError("The expense date cannot be in the future")
+        raise ExpenseError(_('The expense date cannot be in the future'))
     if expense.category_id is None:
-        raise ExpenseError("Choose a category")
+        raise ExpenseError(_('Choose a category'))
 
 
 def fill(expense: Expense, form, allow_account=True):
@@ -65,7 +66,7 @@ def fill(expense: Expense, form, allow_account=True):
         expense.amount = D(form.get("amount")) if form.get("amount") else None
         expense.document_expiry = date.fromisoformat(form["document_expiry"]) if form.get("document_expiry") else None
     except ValueError:
-        raise ExpenseError("Check the date and amount")
+        raise ExpenseError(_('Check the date and amount'))
     expense.category_id = int(form["category_id"]) if (form.get("category_id") or "").isdigit() else None
     expense.description = (form.get("description") or "").strip() or None
     expense.vendor = (form.get("vendor") or "").strip()[:120] or None
@@ -85,12 +86,12 @@ def submit_by_driver(user, bus: Bus, form, bill_file, client_key=None) -> Expens
     fill(e, form, allow_account=False)
     cat = db.session.get(ExpenseCategory, e.category_id)
     if cat is None or cat.is_fuel:
-        raise ExpenseError("Use 'Fuel fill' for fuel bills")
+        raise ExpenseError(_("Use 'Fuel fill' for fuel bills"))
     db.session.add(e)
     db.session.flush()
     audit.record("create", e, f"Driver expense #{e.id} submitted: {cat.name} {e.amount}", actor=user)
     from . import push
-    push.notify_admins("New bill to approve", f"{user.name}: {cat.name} Rs {e.amount}", f"/expenses/{e.id}")
+    push.notify_admins(N_("New bill to approve"), f"{user.name}: {cat.name} Rs {e.amount}", f"/expenses/{e.id}")
     return e
 
 
@@ -109,7 +110,7 @@ def create_by_admin(actor, form, bill_file=None) -> Expense:
 
 def approve(e: Expense, actor, form=None):
     if e.status != "pending":
-        raise ExpenseError("Only pending expenses can be approved")
+        raise ExpenseError(_('Only pending expenses can be approved'))
     before = audit.snapshot(e, ["amount", "category_id", "expense_date", "paid_from_account_id", "bus_id"])
     if form is not None and form.get("amount"):
         fill(e, form)  # admin correction while approving
@@ -120,7 +121,7 @@ def approve(e: Expense, actor, form=None):
         db.session.flush()
         db.session.refresh(e, ["bus", "category", "paid_from"])
     if e.paid_from_account_id is None:
-        raise ExpenseError("Choose the account it was paid from (cash / bank / UPI)")
+        raise ExpenseError(_('Choose the account it was paid from (cash / bank / UPI)'))
     e.status = "approved"
     e.approved_by_id = actor.id
     e.approved_at = utcnow()
@@ -129,7 +130,7 @@ def approve(e: Expense, actor, form=None):
     _update_bus_document(e, actor)
     if e.source == "driver" and e.submitted_by is not None:
         from . import push
-        push.notify_users([e.submitted_by], "Bill approved", f"{e.category.name}: Rs {e.amount}", "/driver/expenses")
+        push.notify_users([e.submitted_by], N_("Bill approved"), f"{e.category.name}: Rs {e.amount}", "/driver/expenses")
     after = audit.snapshot(e, list(before))
     audit.record("approve", e, f"Expense #{e.id} approved: {e.category.name} {e.amount}"
                  + (" (corrected)" if before != after else ""), before=before, after=after, actor=actor)
@@ -150,23 +151,23 @@ def _update_bus_document(e: Expense, actor):
 
 def reject(e: Expense, actor, reason: str):
     if e.status != "pending":
-        raise ExpenseError("Only pending expenses can be rejected")
+        raise ExpenseError(_('Only pending expenses can be rejected'))
     if not (reason or "").strip():
-        raise ExpenseError("A reason is required to reject")
+        raise ExpenseError(_('A reason is required to reject'))
     e.status = "rejected"
     e.reject_reason = reason.strip()[:255]
     audit.record("reject", e, f"Expense #{e.id} rejected: {reason}"[:255], actor=actor)
     if e.source == "driver" and e.submitted_by is not None:
         from . import push
-        push.notify_users([e.submitted_by], "Bill rejected", reason[:120], "/driver/expenses")
+        push.notify_users([e.submitted_by], N_("Bill rejected"), reason[:120], "/driver/expenses")
 
 
 def reverse(e: Expense, actor, reason: str):
     """Cancel an approved expense. It stays in the register; a reversal posting undoes it."""
     if e.status != "approved":
-        raise ExpenseError("Only approved expenses can be reversed")
+        raise ExpenseError(_('Only approved expenses can be reversed'))
     if not (reason or "").strip():
-        raise ExpenseError("A reason is required")
+        raise ExpenseError(_('A reason is required'))
     if e.fuel_entry_id and e.source == "fuel":
         pass  # the fuel entry keeps its history; its expense is cancelled
     e.status = "reversed"

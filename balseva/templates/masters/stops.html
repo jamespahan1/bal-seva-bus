@@ -1,32 +1,32 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Stops · {{ route.name }}{% endblock %}
+{% block title %}{{ _('Stops · %(name)s', name=route.name) }}{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-lg-8"><div class="card-x">
-    <div class="hd"><h2><i class="bi bi-signpost-split text-success"></i> {{ route.name }} <span class="text-muted small">· {{ route.bus.label if route.bus else 'no default bus' }}</span></h2><a class="btn btn-ghost btn-sm" href="{{ url_for('masters.master_list', kind='routes') }}">All routes</a></div>
-    <div class="table-wrap"><table class="table-x"><thead><tr><th>#</th><th>Stop</th><th class="num">Distance km</th><th>Status</th><th></th></tr></thead><tbody>
+    <div class="hd"><h2><i class="bi bi-signpost-split text-success"></i> {{ route.name }} <span class="text-muted small">· {{ route.bus.label if route.bus else _('no default bus') }}</span></h2><a class="btn btn-ghost btn-sm" href="{{ url_for('masters.master_list', kind='routes') }}">{{ _('All routes') }}</a></div>
+    <div class="table-wrap"><table class="table-x"><thead><tr><th>#</th><th>{{ _('Stop') }}</th><th class="num">{{ _('Distance km') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
     {% for s in route.stops %}<tr class="{{ '' if s.active else 'text-muted' }}">
       {% if can('masters.edit') %}
       <td style="width:80px"><input form="sf{{ s.id }}" class="form-control form-control-sm" name="sequence" type="number" min="1" value="{{ s.sequence }}"></td>
       <td><input form="sf{{ s.id }}" class="form-control form-control-sm" name="name" value="{{ s.name }}" required></td>
       <td style="width:140px"><input form="sf{{ s.id }}" class="form-control form-control-sm text-end" name="distance_km" type="number" step="0.01" min="0" value="{{ s.distance_km if s.distance_km is not none else '' }}"></td>
-      <td>{{ 'Active' if s.active else 'Inactive' }}</td>
-      <td class="text-end text-nowrap"><form class="d-inline" id="sf{{ s.id }}" method="post">{{ csrf() }}<input type="hidden" name="stop_id" value="{{ s.id }}"><button class="btn btn-ghost btn-sm" title="Save"><i class="bi bi-check2"></i></button></form>
-        <form class="d-inline" method="post" action="{{ url_for('masters.stop_toggle', stop_id=s.id) }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" title="Toggle"><i class="bi {{ 'bi-archive' if s.active else 'bi-arrow-counterclockwise' }}"></i></button></form></td>
+      <td>{{ _('Active') if s.active else _('Inactive') }}</td>
+      <td class="text-end text-nowrap"><form class="d-inline" id="sf{{ s.id }}" method="post">{{ csrf() }}<input type="hidden" name="stop_id" value="{{ s.id }}"><button class="btn btn-ghost btn-sm" title="{{ _('Save') }}"><i class="bi bi-check2"></i></button></form>
+        <form class="d-inline" method="post" action="{{ url_for('masters.stop_toggle', stop_id=s.id) }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" title="{{ _('Toggle') }}"><i class="bi {{ 'bi-archive' if s.active else 'bi-arrow-counterclockwise' }}"></i></button></form></td>
       {% else %}
-      <td>{{ s.sequence }}</td><td>{{ s.name }}</td><td class="num">{{ s.distance_km or '-' }}</td><td>{{ 'Active' if s.active else 'Inactive' }}</td><td></td>
+      <td>{{ s.sequence }}</td><td>{{ s.name }}</td><td class="num">{{ s.distance_km or '-' }}</td><td>{{ _('Active') if s.active else _('Inactive') }}</td><td></td>
       {% endif %}
-    </tr>{% else %}<tr><td colspan="5"><div class="empty">No stops yet</div></td></tr>{% endfor %}
+    </tr>{% else %}<tr><td colspan="5"><div class="empty">{{ _('No stops yet') }}</div></td></tr>{% endfor %}
     </tbody></table></div></div></div>
   {% if can('masters.edit') %}
   <div class="col-lg-4"><form method="post" class="card-x" data-once>{{ csrf() }}
-    <div class="hd"><h3>Add stop</h3></div>
+    <div class="hd"><h3>{{ _('Add stop') }}</h3></div>
     <div class="bd d-grid gap-3">
-      <div><label class="form-label">Stop name</label><input class="form-control" name="name" required></div>
-      <div class="row g-2"><div class="col-5"><label class="form-label">Order</label><input class="form-control" name="sequence" type="number" min="1" value="{{ route.stops|length + 1 }}"></div>
-      <div class="col-7"><label class="form-label">Distance from school (km)</label><input class="form-control" name="distance_km" type="number" step="0.01" min="0"></div></div>
-      <button class="btn btn-brand">Add stop</button>
+      <div><label class="form-label">{{ _('Stop name') }}</label><input class="form-control" name="name" required></div>
+      <div class="row g-2"><div class="col-5"><label class="form-label">{{ _('Order') }}</label><input class="form-control" name="sequence" type="number" min="1" value="{{ route.stops|length + 1 }}"></div>
+      <div class="col-7"><label class="form-label">{{ _('Distance from school (km)') }}</label><input class="form-control" name="distance_km" type="number" step="0.01" min="0"></div></div>
+      <button class="btn btn-brand">{{ _('Add stop') }}</button>
     </div></form></div>
   {% endif %}
 </div>

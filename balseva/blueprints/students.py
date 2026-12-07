@@ -1,6 +1,7 @@
 """Students: list, add/edit, ledger, billing settings (join/fee-till/pauses/left), fee terms."""
 from __future__ import annotations
 
+from ..i18n import _, _l
 from datetime import date
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
@@ -10,6 +11,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload
 
 from ..extensions import db
+from ..i18n import trip_label
 from ..models import TRIP_TYPES, Bus, Payment, Route, Stop, Student, StudentEnrolment, StudentPause
 from ..months import parse_month
 from ..permissions import require
@@ -22,36 +24,36 @@ bp = Blueprint("students", __name__, url_prefix="/students")
 
 
 def _bus_choices():
-    return [("", "- none -")] + [(b.id, b.label) for b in db.session.scalars(
+    return [("", _("- none -"))] + [(b.id, b.label) for b in db.session.scalars(
         select(Bus).where(Bus.active.is_(True)).order_by(Bus.name))]
 
 
 def _route_choices():
-    return [("", "- none -")] + [(r.id, r.name) for r in db.session.scalars(
+    return [("", _("- none -"))] + [(r.id, r.name) for r in db.session.scalars(
         select(Route).where(Route.active.is_(True)).order_by(Route.name))]
 
 
 def _stop_choices():
-    return [("", "- none -")] + [(s.id, f"{s.route.name} / {s.name}" + (f" ({s.distance_km} km)" if s.distance_km else ""))
+    return [("", _("- none -"))] + [(s.id, f"{s.route.name} / {s.name}" + (f" ({s.distance_km} km)" if s.distance_km else ""))
                                  for s in db.session.scalars(select(Stop).where(Stop.active.is_(True))
                                                              .join(Route).order_by(Route.name, Stop.sequence))]
 
 
 STUDENT_FIELDS = [
-    Field("name", "Student name", required=True, col=6),
-    Field("admission_no", "Admission no", col=3),
-    Field("class_name", "Class", col=3, attrs={"placeholder": "e.g. 5"}),
-    Field("division", "Division", col=3, attrs={"placeholder": "e.g. A"}),
-    Field("parent_name", "Parent name", col=5),
-    Field("parent_phone", "Parent phone", "tel", col=4),
-    Field("bus_id", "Bus", "select", choices=_bus_choices, col=4),
-    Field("route_id", "Route", "select", choices=_route_choices, col=4),
-    Field("trip_type", "Trip type", "select", required=True, choices=lambda: [(t, t) for t in TRIP_TYPES], col=4),
-    Field("pickup_stop_id", "Pickup stop", "select", choices=_stop_choices, col=4),
-    Field("drop_stop_id", "Drop stop", "select", choices=_stop_choices, col=4),
-    Field("distance_km", "Distance (km)", "decimal", col=4,
-          help="Used for the slab fee. Blank = pickup stop distance."),
-    Field("notes", "Notes", "textarea", col=12),
+    Field("name", _l('Student name'), required=True, col=6),
+    Field("admission_no", _l('Admission no'), col=3),
+    Field("class_name", _l('Class'), col=3, attrs={"placeholder": _l("e.g. 5")}),
+    Field("division", _l('Division'), col=3, attrs={"placeholder": _l("e.g. A")}),
+    Field("parent_name", _l('Parent name'), col=5),
+    Field("parent_phone", _l('Parent phone'), "tel", col=4),
+    Field("bus_id", _l('Bus'), "select", choices=_bus_choices, col=4),
+    Field("route_id", _l('Route'), "select", choices=_route_choices, col=4),
+    Field("trip_type", _l('Trip type'), "select", required=True, choices=lambda: [(t, trip_label(t)) for t in TRIP_TYPES], col=4),
+    Field("pickup_stop_id", _l('Pickup stop'), "select", choices=_stop_choices, col=4),
+    Field("drop_stop_id", _l('Drop stop'), "select", choices=_stop_choices, col=4),
+    Field("distance_km", _l('Distance (km)'), "decimal", col=4,
+          help=_l('Used for the slab fee. Blank = pickup stop distance.')),
+    Field("notes", _l('Notes'), "textarea", col=12),
 ]
 
 
@@ -122,7 +124,7 @@ def edit(student_id=None):
             audit.record("update" if before else "create", student, f"Student #{student.id} saved", before=before)
             sync_student(student)
             db.session.commit()
-            flash("Student saved.", "success")
+            flash(_('Student saved.'), "success")
             return redirect(url_for("students.detail", student_id=student.id))
         except FormError as exc:
             db.session.rollback()
@@ -130,7 +132,7 @@ def edit(student_id=None):
             values = {k: request.form.get(k) for k in request.form}
         except IntegrityError:
             db.session.rollback()
-            flash("That admission number is already used by another student.", "danger")
+            flash(_('That admission number is already used by another student.'), "danger")
             values = {k: request.form.get(k) for k in request.form}
     return render_template("students/form.html", student=student, fields=STUDENT_FIELDS, values=values,
                            session=sess)
@@ -173,7 +175,7 @@ def billing(student_id):
     join = parse_month(request.form.get("join_month"))
     end = parse_month(request.form.get("end_month")) if request.form.get("end_month") else None
     if join not in months or (end is not None and (end not in months or end < join)):
-        flash("Choose valid joining / fee-till months for this session.", "danger")
+        flash(_('Choose valid joining / fee-till months for this session.'), "danger")
         return redirect(url_for("students.detail", student_id=student.id))
     enr.join_month, enr.end_month = join, end
     paused = {parse_month(v) for v in request.form.getlist("paused")} & months
@@ -187,7 +189,7 @@ def billing(student_id):
     if status == "left":
         left = parse_month(request.form.get("left_month"))
         if left not in months:
-            flash("Choose the last month the student used the bus (left month).", "danger")
+            flash(_('Choose the last month the student used the bus (left month).'), "danger")
             return redirect(url_for("students.detail", student_id=student.id))
         enr.status, enr.left_month, enr.left_month_inferred = "left", left, False
         student.status = "left"
@@ -200,7 +202,7 @@ def billing(student_id):
                  after={"join": enr.join_month, "end": enr.end_month, "status": enr.status, "left": enr.left_month,
                         "paused": [m.isoformat() for m in enr.paused_months]})
     db.session.commit()
-    flash("Billing settings saved; charges updated.", "success")
+    flash(_('Billing settings saved; charges updated.'), "success")
     return redirect(url_for("students.detail", student_id=student.id))
 
 
@@ -210,13 +212,13 @@ def fee_terms(student_id):
     student = db.session.get(Student, student_id) or abort(404)
     eff = parse_month(request.form.get("effective_from"))
     if eff is None:
-        flash("Choose the month the new terms start.", "danger")
+        flash(_('Choose the month the new terms start.'), "danger")
         return redirect(url_for("students.detail", student_id=student.id))
     try:
         set_fee_terms(student, eff, request.form.get("monthly_fee") or None, request.form.get("monthly_discount") or 0,
                       request.form.get("reason", "").strip() or None, current_user)
         db.session.commit()
-        flash("Fee terms saved; charges from that month were re-priced.", "success")
+        flash(_('Fee terms saved; charges from that month were re-priced.'), "success")
     except ValueError as exc:
         db.session.rollback()
         flash(str(exc), "danger")

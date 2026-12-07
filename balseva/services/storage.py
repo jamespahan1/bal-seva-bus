@@ -3,6 +3,7 @@ same three methods later (select it with STORAGE_BACKEND). Keys are opaque; noth
 storage area is ever served directly - see blueprints/files.py."""
 from __future__ import annotations
 
+from ..i18n import _
 import os
 from pathlib import Path
 
@@ -27,7 +28,7 @@ class LocalStorage(Storage):
     def _path(self, key: str) -> Path:
         path = (self.root / key).resolve()
         if self.root not in path.parents:
-            raise ValueError("Invalid storage key")
+            raise ValueError(_('Invalid storage key'))
         return path
 
     def save(self, key, data):

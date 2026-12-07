@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge, csrf %}
-{% block title %}Approvals{% endblock %}
-{% block lede %}<p>Driver collections waiting for the office. Receipts are issued on approval.</p>{% endblock %}
-{% block head_actions %}<div class="actions"><div class="seg lg">{% for s in ['pending', 'approved', 'rejected'] %}<a class="{{ 'on' if status == s }}" href="?status={{ s }}">{{ s|capitalize }}{% if s == 'pending' and pending_count %} · {{ pending_count }}{% endif %}</a>{% endfor %}</div></div>{% endblock %}
+{% block title %}{{ _('Approvals') }}{% endblock %}
+{% block lede %}<p>{{ _('Driver collections waiting for the office. Receipts are issued on approval.') }}</p>{% endblock %}
+{% block head_actions %}<div class="actions"><div class="seg lg">{% for s in ['pending', 'approved', 'rejected'] %}<a class="{{ 'on' if status == s }}" href="?status={{ s }}">{{ status_label(s) }}{% if s == 'pending' and pending_count %} · {{ pending_count }}{% endif %}</a>{% endfor %}</div></div>{% endblock %}
 {% block content %}
 
 {% if status == 'pending' %}
@@ -10,44 +10,44 @@
   {% for sub in subs %}{% set bal = balances.get(sub.student_id) %}
     <div class="col-xl-6"><div class="card-x h-100" style="border-radius:var(--radius-xl)">
       <div class="sheet-head"><span class="avatar c2">{{ sub.student.name|initials }}</span>
-        <div><h3>Approve fee collection</h3><p>Submitted by {{ sub.driver_user.name }}{% if sub.student.bus %} ({{ sub.student.bus.name }}){% endif %} · {{ sub.created_at|dt }}</p></div></div>
+        <div><h3>{{ _('Approve fee collection') }}</h3><p>{{ _('Submitted by %(name)s', name=sub.driver_user.name) }}{% if sub.student.bus %} ({{ sub.student.bus.name }}){% endif %} · {{ sub.created_at|dt }}</p></div></div>
       <div class="sheet-body">
-        <div class="amount-hero"><div><div class="small-caps">{{ sub.mode_label }} received</div><div class="v">{{ sub.amount|money }}</div></div>
-          <div class="end"><span class="badge-x b-pending">Awaiting approval</span>{% if bal %}<div class="small text-muted mt-1">Due today {{ bal.due|inr }}</div>{% endif %}</div></div>
+        <div class="amount-hero"><div><div class="small-caps">{{ _('%(mode)s received', mode=sub.mode_label) }}</div><div class="v">{{ sub.amount|money }}</div></div>
+          <div class="end"><span class="badge-x b-pending">{{ _('Awaiting approval') }}</span>{% if bal %}<div class="small text-muted mt-1">{{ _('Due today %(due)s', due=bal.due|inr) }}</div>{% endif %}</div></div>
         <dl class="facts">
-          <div><dt>Student</dt><dd>{{ sub.student.name }} · {{ sub.student.class_division }}</dd></div>
-          <div><dt>Stop</dt><dd>{{ sub.student.pickup_stop.name if sub.student.pickup_stop else '-' }}</dd></div>
-          <div><dt>Collected on</dt><dd>{{ sub.paid_on|d }}</dd></div>
-          <div><dt>Reference</dt><dd>{{ sub.reference or '-' }}</dd></div>
-          {% if bal %}<div><dt>Balance after</dt><dd class="{{ 'text-success' if bal.net_due <= sub.amount }}">{% if bal.net_due > sub.amount %}{{ (bal.net_due - sub.amount)|inr }} still due{% else %}₹0 · paid up{% endif %}</dd></div>
-          <div><dt>Advance credit now</dt><dd>{{ bal.credit|inr }}</dd></div>{% endif %}
+          <div><dt>{{ _('Student') }}</dt><dd>{{ sub.student.name }} · {{ sub.student.class_division }}</dd></div>
+          <div><dt>{{ _('Stop') }}</dt><dd>{{ sub.student.pickup_stop.name if sub.student.pickup_stop else '-' }}</dd></div>
+          <div><dt>{{ _('Collected on') }}</dt><dd>{{ sub.paid_on|d }}</dd></div>
+          <div><dt>{{ _('Reference') }}</dt><dd>{{ sub.reference or '-' }}</dd></div>
+          {% if bal %}<div><dt>{{ _('Balance after') }}</dt><dd class="{{ 'text-success' if bal.net_due <= sub.amount }}">{% if bal.net_due > sub.amount %}{{ _('%(amount)s still due', amount=(bal.net_due - sub.amount)|inr) }}{% else %}{{ _('₹0 · paid up') }}{% endif %}</dd></div>
+          <div><dt>{{ _('Advance credit now') }}</dt><dd>{{ bal.credit|inr }}</dd></div>{% endif %}
         </dl>
-        {% if sub.notes %}<div class="alert alert-info"><i class="bi bi-chat-left-text"></i><div>Driver's note: “{{ sub.notes }}”</div></div>{% endif %}
-        {% if dups.get(sub.id) %}<div class="alert alert-warning"><i class="bi bi-files"></i><div>Looks like receipt {{ dups[sub.id].receipt_no }} already records this.</div></div>{% endif %}
+        {% if sub.notes %}<div class="alert alert-info"><i class="bi bi-chat-left-text"></i><div>{{ _("Driver's note: “%(notes)s”", notes=sub.notes) }}</div></div>{% endif %}
+        {% if dups.get(sub.id) %}<div class="alert alert-warning"><i class="bi bi-files"></i><div>{{ _('Looks like receipt %(receipt)s already records this.', receipt=dups[sub.id].receipt_no) }}</div></div>{% endif %}
         {% if can('approvals.manage') %}
         <form method="post" action="{{ url_for('approvals.approve', sub_id=sub.id) }}" id="ap{{ sub.id }}" data-once>{{ csrf() }}
-          <details><summary class="small-caps">Correct amount, discount or mode</summary>
+          <details><summary class="small-caps">{{ _('Correct amount, discount or mode') }}</summary>
           <div class="row g-2 mt-1">
-            <div class="col-4"><label class="form-label">Amount</label><input class="form-control" type="number" name="amount" step="0.01" min="0" value="{{ sub.amount }}"></div>
-            <div class="col-4"><label class="form-label">Discount</label><input class="form-control" type="number" name="discount" step="0.01" min="0" value="0"></div>
-            <div class="col-4"><label class="form-label">Mode</label><select class="form-select" name="mode">{% for v, l in modes %}<option value="{{ v }}" {{ 'selected' if v == sub.mode }}>{{ l }}</option>{% endfor %}</select></div>
-            <div class="col-12"><label class="form-label">Reference</label><input class="form-control" name="reference" value="{{ sub.reference or '' }}"></div>
+            <div class="col-4"><label class="form-label">{{ _('Amount') }}</label><input class="form-control" type="number" name="amount" step="0.01" min="0" value="{{ sub.amount }}"></div>
+            <div class="col-4"><label class="form-label">{{ _('Discount') }}</label><input class="form-control" type="number" name="discount" step="0.01" min="0" value="0"></div>
+            <div class="col-4"><label class="form-label">{{ _('Mode') }}</label><select class="form-select" name="mode">{% for v, l in modes %}<option value="{{ v }}" {{ 'selected' if v == sub.mode }}>{{ l|tr }}</option>{% endfor %}</select></div>
+            <div class="col-12"><label class="form-label">{{ _('Reference') }}</label><input class="form-control" name="reference" value="{{ sub.reference or '' }}"></div>
           </div></details>
-          {% if dups.get(sub.id) %}<div class="form-check small mt-2"><input class="form-check-input" type="checkbox" name="confirm_duplicate" value="1" id="cd{{ sub.id }}"><label class="form-check-label" for="cd{{ sub.id }}">This is not a duplicate</label></div>{% endif %}
+          {% if dups.get(sub.id) %}<div class="form-check small mt-2"><input class="form-check-input" type="checkbox" name="confirm_duplicate" value="1" id="cd{{ sub.id }}"><label class="form-check-label" for="cd{{ sub.id }}">{{ _('This is not a duplicate') }}</label></div>{% endif %}
         </form>
-        <form method="post" action="{{ url_for('approvals.reject', sub_id=sub.id) }}" class="collapse" id="rej{{ sub.id }}">{{ csrf() }}<label class="form-label">Reason (shown to the driver)</label><div class="input-group"><input class="form-control" name="reason" required><button class="btn btn-danger-ghost">Reject</button></div></form>
+        <form method="post" action="{{ url_for('approvals.reject', sub_id=sub.id) }}" class="collapse" id="rej{{ sub.id }}">{{ csrf() }}<label class="form-label">{{ _('Reason (shown to the driver)') }}</label><div class="input-group"><input class="form-control" name="reason" required><button class="btn btn-danger-ghost">{{ _('Reject') }}</button></div></form>
         {% endif %}
       </div>
       {% if can('approvals.manage') %}<div class="sheet-foot">
-        <button class="btn btn-danger-ghost" type="button" data-bs-toggle="collapse" data-bs-target="#rej{{ sub.id }}"><i class="bi bi-x-circle"></i> Reject…</button>
-        <button class="btn btn-success-x" type="submit" form="ap{{ sub.id }}"><i class="bi bi-check2-circle"></i> Approve &amp; issue receipt</button></div>{% endif %}
+        <button class="btn btn-danger-ghost" type="button" data-bs-toggle="collapse" data-bs-target="#rej{{ sub.id }}"><i class="bi bi-x-circle"></i> {{ _('Reject…') }}</button>
+        <button class="btn btn-success-x" type="submit" form="ap{{ sub.id }}"><i class="bi bi-check2-circle"></i> {{ _('Approve & issue receipt') }}</button></div>{% endif %}
     </div></div>
-  {% else %}<div class="col-12"><div class="card-x"><div class="empty"><i class="bi bi-patch-check"></i><b>All caught up</b><p>No driver collections are waiting for approval.</p></div></div></div>{% endfor %}
+  {% else %}<div class="col-12"><div class="card-x"><div class="empty"><i class="bi bi-patch-check"></i><b>{{ _('All caught up') }}</b><p>{{ _('No driver collections are waiting for approval.') }}</p></div></div></div>{% endfor %}
   </div>
 {% else %}
-  <div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>#</th><th>Student</th><th>Driver</th><th>Paid on</th><th class="num">Reported</th><th class="num">Approved</th><th>Resolved</th><th>Receipt / reason</th></tr></thead><tbody>
+  <div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>#</th><th>{{ _('Student') }}</th><th>{{ _('Driver') }}</th><th>{{ _('Paid on') }}</th><th class="num">{{ _('Reported') }}</th><th class="num">{{ _('Approved') }}</th><th>{{ _('Resolved') }}</th><th>{{ _('Receipt / reason') }}</th></tr></thead><tbody>
   {% for sub in subs %}<tr><td>{{ sub.id }}</td><td>{{ sub.student.name }}</td><td>{{ sub.driver_user.name }}</td><td>{{ sub.paid_on|d }}</td><td class="num">{{ sub.amount|inr }}</td><td class="num">{{ sub.approved_amount|inr if sub.approved_amount is not none else '' }}</td><td>{{ sub.resolved_at|dt }}<div class="small text-muted">{{ sub.resolved_by.name if sub.resolved_by }}</div></td>
     <td>{% if sub.payment %}<a href="{{ url_for('payments.view', payment_id=sub.payment.id) }}">{{ sub.payment.receipt_no }}</a>{% else %}{{ sub.reject_reason }}{% endif %}</td></tr>
-  {% else %}<tr><td colspan="8"><div class="empty">Nothing here</div></td></tr>{% endfor %}</tbody></table></div></div>
+  {% else %}<tr><td colspan="8"><div class="empty">{{ _('Nothing here') }}</div></td></tr>{% endfor %}</tbody></table></div></div>
 {% endif %}
 {% endblock %}

@@ -200,7 +200,7 @@ def test_collection_whatsapp_text(world, db, client):
     db.session.commit()
     login(client, "accounts")
     txt = client.get("/reports/collection.txt?month=2026-11").get_data(as_text=True)
-    assert "*Bus A*: 1 students" in txt and "Pending" in txt and "Asha" not in txt
+    assert "*Bus A*: 1 student" in txt and "Pending" in txt and "Asha" not in txt
     page = client.get("/reports/collection?month=2026-11").get_data(as_text=True)
     assert "Copy WhatsApp text" in page
     assert client.get("/reports/collection.xlsx?driver=%d" % world["d1"].id).status_code == 200

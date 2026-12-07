@@ -11,3 +11,5 @@ legacy_data/
 .pytest_cache/
 *.sqlite3
 *.tar.gz
+instance/fontbuild/
+!docs/translations-review.csv

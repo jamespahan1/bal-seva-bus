@@ -1,6 +1,7 @@
 """Counter fee collection, payments register, receipts, reversals."""
 from __future__ import annotations
 
+from ..i18n import _
 import uuid
 from datetime import date
 
@@ -30,7 +31,7 @@ def collect():
     form = request.form
     if request.method == "POST":
         if student is None:
-            flash("Choose a student.", "danger")
+            flash(_('Choose a student.'), "danger")
             return redirect(url_for("payments.collect"))
         try:
             paid_on = date.fromisoformat(form.get("paid_on")) if form.get("paid_on") else today()
@@ -40,9 +41,9 @@ def collect():
                 idempotency_key=form.get("idempotency_key") or None,
                 confirm_duplicate=form.get("confirm_duplicate") == "1", notes=form.get("notes") or None)
             if result.replayed:
-                flash("This payment was already saved (duplicate submit ignored).", "info")
+                flash(_('This payment was already saved (duplicate submit ignored).'), "info")
             else:
-                flash(f"Payment saved. Receipt {result.payment.receipt_no}.", "success")
+                flash(_('Payment saved. Receipt %(receipt_no)s.', receipt_no=result.payment.receipt_no), "success")
             return redirect(url_for("payments.view", payment_id=result.payment.id))
         except DuplicateWarning as dup:
             db.session.rollback()
@@ -139,7 +140,7 @@ def reverse(payment_id):
     try:
         reverse_payment(payment, request.form.get("reason", ""), current_user)
         db.session.commit()
-        flash(f"Receipt {payment.receipt_no} cancelled. A reversal record was kept.", "warning")
+        flash(_('Receipt %(receipt_no)s cancelled. A reversal record was kept.', receipt_no=payment.receipt_no), "warning")
     except PaymentError as exc:
         db.session.rollback()
         flash(str(exc), "danger")
@@ -152,7 +153,7 @@ def release_credit(payment_id):
     payment = _load(payment_id)
     release_held_credit(payment, current_user)
     db.session.commit()
-    flash("Held credit released and applied to open charges.", "success")
+    flash(_('Held credit released and applied to open charges.'), "success")
     return redirect(url_for("payments.view", payment_id=payment.id))
 
 
@@ -165,7 +166,7 @@ def change_mode(payment_id):
         do_change(payment, request.form.get("mode", ""), request.form.get("reason", ""), current_user,
                   request.form.get("reference"))
         db.session.commit()
-        flash(f"Payment mode corrected. Receipt {payment.receipt_no} keeps its number.", "success")
+        flash(_('Payment mode corrected. Receipt %(receipt_no)s keeps its number.', receipt_no=payment.receipt_no), "success")
     except PaymentError as exc:
         db.session.rollback()
         flash(str(exc), "danger")

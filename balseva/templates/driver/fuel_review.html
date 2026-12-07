@@ -1,42 +1,42 @@
 {% extends "base.html" %}
 {% from "driver/_conf.html" import conf %}
-{% block title %}Check fuel fill{% endblock %}
+{% block title %}{{ _('Check fuel fill') }}{% endblock %}
 {% block page_head %}{% endblock %}
 {% block content %}
 {% if e.bill_file_id or e.odometer_file_id %}
 <div class="row g-2 mb-3" style="max-width:560px">
   {% if e.bill_file_id %}
-  <div class="col-6"><a class="thumb-cap" href="{{ url_for('driver_ops.file', file_id=e.bill_file_id) }}" target="_blank"><img class="thumb" width="180" height="150" src="{{ url_for('driver_ops.file', file_id=e.bill_file_id) }}" alt="Fuel bill photo" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'thumb d-grid',style:'place-items:center',textContent:'PDF bill'}))"><span class="cap"><i class="bi bi-receipt"></i> Bill</span></a></div>
+  <div class="col-6"><a class="thumb-cap" href="{{ url_for('driver_ops.file', file_id=e.bill_file_id) }}" target="_blank"><img class="thumb" width="180" height="150" src="{{ url_for('driver_ops.file', file_id=e.bill_file_id) }}" alt="{{ _('Fuel bill photo') }}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'thumb d-grid',style:'place-items:center',textContent:window.I18N.pdf_bill}))"><span class="cap"><i class="bi bi-receipt"></i> {{ _('Bill') }}</span></a></div>
   {% endif %}
   {% if e.odometer_file_id %}
-  <div class="col-6"><a class="thumb-cap" href="{{ url_for('driver_ops.file', file_id=e.odometer_file_id) }}" target="_blank"><img class="thumb" width="180" height="150" src="{{ url_for('driver_ops.file', file_id=e.odometer_file_id) }}" alt="Odometer photo"><span class="cap"><i class="bi bi-speedometer2"></i> Odometer</span></a></div>
+  <div class="col-6"><a class="thumb-cap" href="{{ url_for('driver_ops.file', file_id=e.odometer_file_id) }}" target="_blank"><img class="thumb" width="180" height="150" src="{{ url_for('driver_ops.file', file_id=e.odometer_file_id) }}" alt="{{ _('Odometer photo') }}"><span class="cap"><i class="bi bi-speedometer2"></i> {{ _('Odometer') }}</span></a></div>
   {% endif %}
 </div>
 {% endif %}
 {% if e.ocr_error %}<div class="alert alert-warning" style="max-width:560px"><i class="bi bi-info-circle"></i><div>{{ e.ocr_error }}</div></div>
-{% elif ocr %}<div class="alert alert-info" style="max-width:560px"><i class="bi bi-magic"></i><div>Values were read from your photos. <strong>Check every number</strong> before sending.</div></div>{% endif %}
+{% elif ocr %}<div class="alert alert-info" style="max-width:560px"><i class="bi bi-magic"></i><div>{{ _('Values were read from your photos. <strong>Check every number</strong> before sending.') }}</div></div>{% endif %}
 {% for k, w in warn.items() %}<div class="alert alert-warning" style="max-width:560px"><i class="bi bi-exclamation-triangle"></i><div>{{ w }}.</div></div>{% endfor %}
 {% if e.status == 'draft' %}
 <form method="post" class="card-x" style="max-width:560px" data-once>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <div class="hd"><h2>Check the details</h2><span class="right"><span class="badge-x b-muted no-dot">{{ e.bus.name }}</span></span></div>
+  <div class="hd"><h2>{{ _('Check the details') }}</h2><span class="right"><span class="badge-x b-muted no-dot">{{ e.bus.name }}</span></span></div>
   <div class="bd"><div class="row g-3">
-    <div class="col-6"><label class="form-label">Litres {{ conf(ocr, 'litres') }}</label><input class="form-control big-input" name="litres" type="number" step="0.001" min="0" inputmode="decimal" value="{{ e.litres|qty }}" required></div>
-    <div class="col-6"><label class="form-label">Amount Rs {{ conf(ocr, 'amount') }}</label><input class="form-control big-input" name="amount" type="number" step="0.01" min="0" inputmode="decimal" value="{{ e.amount if e.amount is not none else '' }}" required></div>
-    <div class="col-12"><label class="form-label">Odometer km {{ conf(ocr, 'odometer_km') }}</label><input class="form-control big-input" name="odometer_km" type="number" step="0.1" min="0" inputmode="decimal" value="{{ e.odometer_km|qty }}" required></div>
-    <div class="col-12"><label class="form-label">Tank filled full?</label><div class="mode-pills cols-2">
-      <input type="radio" name="full_tank" id="ftY" value="yes" required {{ 'checked' if e.full_tank == true }}><label for="ftY"><i class="bi bi-fuel-pump-fill"></i>Yes, full tank</label>
-      <input type="radio" name="full_tank" id="ftN" value="no" {{ 'checked' if e.full_tank == false }}><label for="ftN"><i class="bi bi-fuel-pump"></i>No, partial</label></div></div>
-    <div class="col-6"><label class="form-label">Bill date {{ conf(ocr, 'date') }}</label><input class="form-control" type="date" name="fill_date" value="{{ e.fill_date.isoformat() if e.fill_date else today.isoformat() }}" max="{{ today.isoformat() }}" required></div>
-    <div class="col-6"><label class="form-label">Bill no {{ conf(ocr, 'bill_no') }}</label><input class="form-control" name="bill_no" value="{{ e.bill_no or '' }}"></div>
-    <div class="col-6"><label class="form-label">Rate / litre {{ conf(ocr, 'rate') }}</label><input class="form-control" name="rate" type="number" step="0.001" min="0" inputmode="decimal" value="{{ e.rate|qty }}"></div>
-    <div class="col-6"><label class="form-label">Fuel {{ conf(ocr, 'fuel_type') }}</label><select class="form-select" name="fuel_type"><option value="">-</option>{% for f in fuel_types %}<option {{ 'selected' if e.fuel_type == f or (not e.fuel_type and f == 'Diesel') }}>{{ f }}</option>{% endfor %}</select></div>
-    <div class="col-12"><label class="form-label">Pump {{ conf(ocr, 'pump_name') }}</label><input class="form-control" name="pump_name" value="{{ e.pump_name or '' }}"></div>
-    <div class="col-12"><label class="form-label">Note (optional)</label><input class="form-control" name="notes"></div>
+    <div class="col-6"><label class="form-label">{{ _('Litres') }} {{ conf(ocr, 'litres') }}</label><input class="form-control big-input" name="litres" type="number" step="0.001" min="0" inputmode="decimal" value="{{ e.litres|qty }}" required></div>
+    <div class="col-6"><label class="form-label">{{ _('Amount Rs') }} {{ conf(ocr, 'amount') }}</label><input class="form-control big-input" name="amount" type="number" step="0.01" min="0" inputmode="decimal" value="{{ e.amount if e.amount is not none else '' }}" required></div>
+    <div class="col-12"><label class="form-label">{{ _('Odometer km') }} {{ conf(ocr, 'odometer_km') }}</label><input class="form-control big-input" name="odometer_km" type="number" step="0.1" min="0" inputmode="decimal" value="{{ e.odometer_km|qty }}" required></div>
+    <div class="col-12"><label class="form-label">{{ _('Tank filled full?') }}</label><div class="mode-pills cols-2">
+      <input type="radio" name="full_tank" id="ftY" value="yes" required {{ 'checked' if e.full_tank == true }}><label for="ftY"><i class="bi bi-fuel-pump-fill"></i>{{ _('Yes, full tank') }}</label>
+      <input type="radio" name="full_tank" id="ftN" value="no" {{ 'checked' if e.full_tank == false }}><label for="ftN"><i class="bi bi-fuel-pump"></i>{{ _('No, partial') }}</label></div></div>
+    <div class="col-6"><label class="form-label">{{ _('Bill date') }} {{ conf(ocr, 'date') }}</label><input class="form-control" type="date" name="fill_date" value="{{ e.fill_date.isoformat() if e.fill_date else today.isoformat() }}" max="{{ today.isoformat() }}" required></div>
+    <div class="col-6"><label class="form-label">{{ _('Bill no') }} {{ conf(ocr, 'bill_no') }}</label><input class="form-control" name="bill_no" value="{{ e.bill_no or '' }}"></div>
+    <div class="col-6"><label class="form-label">{{ _('Rate / litre') }} {{ conf(ocr, 'rate') }}</label><input class="form-control" name="rate" type="number" step="0.001" min="0" inputmode="decimal" value="{{ e.rate|qty }}"></div>
+    <div class="col-6"><label class="form-label">{{ _('Fuel') }} {{ conf(ocr, 'fuel_type') }}</label><select class="form-select" name="fuel_type"><option value="">-</option>{% for f in fuel_types %}<option {{ 'selected' if e.fuel_type == f or (not e.fuel_type and f == 'Diesel') }}>{{ f }}</option>{% endfor %}</select></div>
+    <div class="col-12"><label class="form-label">{{ _('Pump') }} {{ conf(ocr, 'pump_name') }}</label><input class="form-control" name="pump_name" value="{{ e.pump_name or '' }}"></div>
+    <div class="col-12"><label class="form-label">{{ _('Note (optional)') }}</label><input class="form-control" name="notes"></div>
   </div></div>
-  <div class="bd pt-0"><button class="btn btn-brand btn-lg w-100"><i class="bi bi-send"></i> Send for approval</button></div>
+  <div class="bd pt-0"><button class="btn btn-brand btn-lg w-100"><i class="bi bi-send"></i> {{ _('Send for approval') }}</button></div>
 </form>
 {% else %}
-<div class="card-x" style="max-width:560px"><div class="bd">This entry is <strong>{{ e.status }}</strong>.{% if e.reject_reason %} Reason: {{ e.reject_reason }}{% endif %}</div></div>
+<div class="card-x" style="max-width:560px"><div class="bd">{{ _('This entry is <strong>%(status)s</strong>.', status=status_label(e.status)) }}{% if e.reject_reason %} {{ _('Reason: %(reject_reason)s', reject_reason=e.reject_reason) }}{% endif %}</div></div>
 {% endif %}
 {% endblock %}

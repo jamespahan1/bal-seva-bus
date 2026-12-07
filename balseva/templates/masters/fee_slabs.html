@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 {% from "_macros.html" import field, csrf %}
-{% block title %}Fee slabs{% endblock %}
+{% block title %}{{ _('Fee slabs') }}{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-xl-8"><div class="card-x">
-    <div class="hd"><h2><i class="bi bi-rulers text-success"></i> Distance-based fee slabs</h2></div>
-    <div class="bd pt-2 pb-0 small text-muted">A student's monthly fee comes from the slab covering their distance (student distance, else pickup-stop distance), using the newest version effective for that month. A per-student override on the student page replaces the slab.</div>
-    <div class="table-wrap"><table class="table-x"><thead><tr><th>Distance</th><th class="num">Monthly fee</th><th>Effective from</th><th>Notes</th><th>Status</th><th></th></tr></thead><tbody>
-    {% for s in slabs %}<tr class="{{ '' if s.active else 'text-muted' }}"><td>{{ s.min_km }} – {{ s.max_km if s.max_km is not none else '∞' }} km</td><td class="num">{{ s.monthly_fee|inr }}</td><td>{{ s.effective_from|month }}</td><td>{{ s.notes or '' }}</td><td>{{ 'Active' if s.active else 'Retired' }}</td>
-      <td class="text-end">{% if can('fees.edit') %}<form method="post" action="{{ url_for('masters.fee_slab_toggle', slab_id=s.id) }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" data-confirm="{{ 'Retire' if s.active else 'Re-activate' }} this slab? Open charges will be re-priced.">{{ 'Retire' if s.active else 'Activate' }}</button></form>{% endif %}</td></tr>
-    {% else %}<tr><td colspan="6"><div class="empty"><i class="bi bi-rulers"></i>No slabs yet. Students without an override have no fee until a slab covers them.</div></td></tr>{% endfor %}
+    <div class="hd"><h2><i class="bi bi-rulers text-success"></i> {{ _('Distance-based fee slabs') }}</h2></div>
+    <div class="bd pt-2 pb-0 small text-muted">{{ _("A student's monthly fee comes from the slab covering their distance (student distance, else pickup-stop distance), using the newest version effective for that month. A per-student override on the student page replaces the slab.") }}</div>
+    <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Distance') }}</th><th class="num">{{ _('Monthly fee') }}</th><th>{{ _('Effective from') }}</th><th>{{ _('Notes') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+    {% for s in slabs %}<tr class="{{ '' if s.active else 'text-muted' }}"><td>{{ s.min_km }} – {{ s.max_km if s.max_km is not none else '∞' }} km</td><td class="num">{{ s.monthly_fee|inr }}</td><td>{{ s.effective_from|month }}</td><td>{{ s.notes or '' }}</td><td>{{ _('Active') if s.active else _('Retired') }}</td>
+      <td class="text-end">{% if can('fees.edit') %}<form method="post" action="{{ url_for('masters.fee_slab_toggle', slab_id=s.id) }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" data-confirm="{{ _('Retire this slab? Open charges will be re-priced.') if s.active else _('Re-activate this slab? Open charges will be re-priced.') }}">{{ _('Retire') if s.active else _('Activate') }}</button></form>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="6"><div class="empty"><i class="bi bi-rulers"></i>{{ _('No slabs yet. Students without an override have no fee until a slab covers them.') }}</div></td></tr>{% endfor %}
     </tbody></table></div></div></div>
   {% if can('fees.edit') %}
   <div class="col-xl-4"><form method="post" class="card-x" data-once>{{ csrf() }}
-    <div class="hd"><h3>Add slab / new version</h3></div>
+    <div class="hd"><h3>{{ _('Add slab / new version') }}</h3></div>
     <div class="bd"><div class="row g-3">{% for f in fields %}{{ field(f, {}) }}{% endfor %}</div></div>
-    <div class="hd border-0"><span></span><button class="btn btn-brand">Add slab</button></div>
+    <div class="hd border-0"><span></span><button class="btn btn-brand">{{ _('Add slab') }}</button></div>
   </form></div>
   {% endif %}
 </div>

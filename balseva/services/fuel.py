@@ -2,6 +2,7 @@
 duplicate detection, odometer checks and mileage maths."""
 from __future__ import annotations
 
+from ..i18n import N_, _, ldate, ngettext, status_label
 import json
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -32,9 +33,9 @@ def num(value, places=Q3) -> Decimal | None:
     try:
         v = Decimal(str(value).replace(",", "").strip())
     except (InvalidOperation, ValueError):
-        raise FuelError(f"Not a number: {value}")
+        raise FuelError(_('Not a number: %(value)s', value=value))
     if v < 0:
-        raise FuelError("Values cannot be negative")
+        raise FuelError(_('Values cannot be negative'))
     return v.quantize(places)
 
 
@@ -48,7 +49,7 @@ def start_submission(driver_user, bus: Bus, bill_upload, odometer_upload, client
         if existing is not None:
             return existing
     if bill_upload is None or odometer_upload is None:
-        raise FuelError("Add both the fuel bill photo and the odometer photo")
+        raise FuelError(_('Add both the fuel bill photo and the odometer photo'))
     bill = store_upload(bill_upload, "fuel_bill", allow_pdf=True, user=driver_user)
     odo = store_upload(odometer_upload, "odometer", allow_pdf=False, user=driver_user)
     entry = FuelEntry(bus_id=bus.id, driver_id=driver_user.driver_id, submitted_by_id=driver_user.id,
@@ -96,11 +97,11 @@ def apply_values(entry: FuelEntry, form) -> None:
     try:
         entry.fill_date = date.fromisoformat(form.get("fill_date")) if form.get("fill_date") else None
     except ValueError:
-        raise FuelError("Enter a valid date")
+        raise FuelError(_('Enter a valid date'))
     if entry.fill_date is None:
-        raise FuelError("Enter the bill date")
+        raise FuelError(_('Enter the bill date'))
     if entry.fill_date > today():
-        raise FuelError("The bill date cannot be in the future")
+        raise FuelError(_('The bill date cannot be in the future'))
     entry.pump_name = (form.get("pump_name") or "").strip()[:120] or None
     entry.bill_no = (form.get("bill_no") or "").strip()[:60] or None
     ft = (form.get("fuel_type") or "").strip()
@@ -113,23 +114,23 @@ def apply_values(entry: FuelEntry, form) -> None:
     ft_raw = form.get("full_tank")
     entry.full_tank = True if ft_raw in ("yes", "1", "on", "true") else False if ft_raw in ("no", "0", "false") else None
     if not entry.litres or entry.litres <= 0:
-        raise FuelError("Enter the litres filled")
+        raise FuelError(_('Enter the litres filled'))
     if not entry.amount or entry.amount <= 0:
-        raise FuelError("Enter the bill amount")
+        raise FuelError(_('Enter the bill amount'))
     if entry.odometer_km is None:
-        raise FuelError("Enter the odometer reading")
+        raise FuelError(_('Enter the odometer reading'))
     if entry.full_tank is None:
-        raise FuelError("Say whether the tank was filled full")
+        raise FuelError(_('Say whether the tank was filled full'))
 
 
 def submit(entry: FuelEntry, driver_user, form) -> FuelEntry:
     if entry.status != "draft" or entry.submitted_by_id != driver_user.id:
-        raise FuelError("This entry cannot be changed any more")
+        raise FuelError(_('This entry cannot be changed any more'))
     apply_values(entry, form)
     entry.driver_notes = (form.get("notes") or "").strip() or None
     entry.status = "pending"
     from . import push
-    push.notify_admins("New fuel entry to approve", f"{driver_user.name}: {entry.litres} L, Rs {entry.amount}",
+    push.notify_admins(N_("New fuel entry to approve"), f"{driver_user.name}: {entry.litres} L, Rs {entry.amount}",
                        f"/fuel/{entry.id}")
     audit.record("update", entry, f"Fuel entry #{entry.id} submitted for approval", actor=driver_user,
                  after=audit.snapshot(entry, ["fill_date", "litres", "amount", "odometer_km", "full_tank", "bill_no"]))
@@ -152,12 +153,12 @@ def warnings(entry: FuelEntry) -> dict:
     out = {}
     prev = previous_reading(entry) if entry.fill_date and entry.odometer_km is not None else None
     if prev is not None and entry.odometer_km < prev.odometer_km:
-        out["odometer"] = (f"Odometer {entry.odometer_km} km is lower than the previous approved reading "
-                           f"{prev.odometer_km} km on {prev.fill_date:%d %b %Y}")
+        out["odometer"] = _("Odometer %(km)s km is lower than the previous approved reading %(prev)s km on %(date)s",
+                            km=entry.odometer_km, prev=prev.odometer_km, date=ldate(prev.fill_date))
     dups = duplicates(entry)
     if dups:
-        out["duplicate"] = "Possible duplicate of fuel entr" + ("y " if len(dups) == 1 else "ies ") + \
-            ", ".join(f"#{d.id} ({d.status})" for d in dups)
+        out["duplicate"] = ngettext("Possible duplicate of fuel entry %(entries)s", "Possible duplicate of fuel entries %(entries)s",
+                                    len(dups), entries=", ".join(f"#{d.id} ({status_label(d.status)})" for d in dups))
     return out
 
 
@@ -180,19 +181,19 @@ def duplicates(entry: FuelEntry) -> list[FuelEntry]:
 def approve(entry: FuelEntry, actor, form, paid_from) -> FuelEntry:
     from .expenses import create_fuel_expense
     if entry.status != "pending":
-        raise FuelError("Only pending entries can be approved")
+        raise FuelError(_('Only pending entries can be approved'))
     before = audit.snapshot(entry, ["fill_date", "litres", "rate", "amount", "odometer_km", "full_tank", "bill_no"])
     apply_values(entry, form)
     w = warnings(entry)
     if "odometer" in w:
         reason = (form.get("odometer_override_reason") or "").strip()
         if not reason:
-            raise FuelError(w["odometer"] + ". Give a reason (e.g. meter replaced) to approve anyway.")
+            raise FuelError(_("%(problem)s. Give a reason (e.g. meter replaced) to approve anyway.", problem=w["odometer"]))
         entry.odometer_override_reason = reason[:255]
     if "duplicate" in w:
         reason = (form.get("duplicate_override_reason") or "").strip()
         if not reason:
-            raise FuelError(w["duplicate"] + ". Give a reason to approve anyway.")
+            raise FuelError(_("%(problem)s. Give a reason to approve anyway.", problem=w["duplicate"]))
         entry.duplicate_override_reason = reason[:255]
     entry.status = "approved"
     entry.reviewed_by_id = actor.id
@@ -202,7 +203,7 @@ def approve(entry: FuelEntry, actor, form, paid_from) -> FuelEntry:
     after = audit.snapshot(entry, list(before))
     if entry.submitted_by is not None:
         from . import push
-        push.notify_users([entry.submitted_by], "Fuel entry approved", f"{entry.fill_date:%d %b}: Rs {entry.amount}",
+        push.notify_users([entry.submitted_by], N_("Fuel entry approved"), f"{entry.fill_date:%d %b}: Rs {entry.amount}",
                           "/driver/fuel")
     audit.record("approve", entry, f"Fuel entry #{entry.id} approved" + (" (corrected)" if before != after else ""),
                  before=before, after=after, actor=actor)
@@ -211,9 +212,9 @@ def approve(entry: FuelEntry, actor, form, paid_from) -> FuelEntry:
 
 def reject(entry: FuelEntry, actor, reason: str):
     if entry.status != "pending":
-        raise FuelError("Only pending entries can be rejected")
+        raise FuelError(_('Only pending entries can be rejected'))
     if not (reason or "").strip():
-        raise FuelError("A reason is required to reject")
+        raise FuelError(_('A reason is required to reject'))
     entry.status = "rejected"
     entry.reject_reason = reason.strip()[:255]
     entry.reviewed_by_id = actor.id
@@ -221,7 +222,7 @@ def reject(entry: FuelEntry, actor, reason: str):
     audit.record("reject", entry, f"Fuel entry #{entry.id} rejected: {reason}"[:255], actor=actor)
     if entry.submitted_by is not None:
         from . import push
-        push.notify_users([entry.submitted_by], "Fuel entry rejected", reason[:120], "/driver/fuel")
+        push.notify_users([entry.submitted_by], N_("Fuel entry rejected"), reason[:120], "/driver/fuel")
 
 
 # ---------------------------------------------------------------- mileage

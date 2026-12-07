@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Expense categories{% endblock %}
+{% block title %}{{ _('Expense categories') }}{% endblock %}
 {% block content %}
-<div class="row g-3"><div class="col-lg-7"><div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>Category</th><th>Updates bus document</th><th>Fuel</th></tr></thead><tbody>
-{% for c in cats %}<tr><td>{{ c.name }}</td><td>{{ c.document_field or '' }}</td><td>{{ 'Yes' if c.is_fuel else '' }}</td></tr>{% endfor %}</tbody></table></div></div></div>
-{% if can('expenses.manage') %}<div class="col-lg-5"><form method="post" class="card-x">{{ csrf() }}<div class="hd"><h3>Add category</h3></div><div class="bd d-grid gap-2">
-  <input class="form-control" name="name" placeholder="Name" required>
-  <select class="form-select" name="document_field"><option value="">Does not update a bus document</option><option value="insurance">Updates insurance</option><option value="permit">Updates permit</option><option value="fitness">Updates fitness</option><option value="puc">Updates PUC</option></select>
-  <button class="btn btn-brand">Add</button></div></form></div>{% endif %}</div>
+<div class="row g-3"><div class="col-lg-7"><div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Category') }}</th><th>{{ _('Updates bus document') }}</th><th>{{ _('Fuel') }}</th></tr></thead><tbody>
+{% for c in cats %}<tr><td>{{ c.name|tr }}</td><td>{{ c.document_field or '' }}</td><td>{{ _('Yes') if c.is_fuel else '' }}</td></tr>{% endfor %}</tbody></table></div></div></div>
+{% if can('expenses.manage') %}<div class="col-lg-5"><form method="post" class="card-x">{{ csrf() }}<div class="hd"><h3>{{ _('Add category') }}</h3></div><div class="bd d-grid gap-2">
+  <input class="form-control" name="name" placeholder="{{ _('Name') }}" required>
+  <select class="form-select" name="document_field"><option value="">{{ _('Does not update a bus document') }}</option><option value="insurance">{{ _('Updates insurance') }}</option><option value="permit">{{ _('Updates permit') }}</option><option value="fitness">{{ _('Updates fitness') }}</option><option value="puc">{{ _('Updates PUC') }}</option></select>
+  <button class="btn btn-brand">{{ _('Add') }}</button></div></form></div>{% endif %}</div>
 {% endblock %}

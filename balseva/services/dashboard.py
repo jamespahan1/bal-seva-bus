@@ -5,6 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
 from ..extensions import db
+from ..i18n import N_, _, ldate
 from ..models import Bus, Driver, Payment, PaymentSubmission, Student, mode_label
 from ..money import ZERO, D
 from .fees import balances_for, current_month, current_session, today
@@ -29,7 +30,7 @@ def summary() -> dict:
         upcoming += b.upcoming
         credit += b.credit
         held += b.held_credit
-        key = (s.bus.name, s.bus.id) if s.bus else ("No bus", 0)
+        key = (s.bus.name, s.bus.id) if s.bus else (_("No bus"), 0)
         by_bus[key] = by_bus.get(key, ZERO) + b.net_due
     month_total = D(db.session.scalar(select(func.coalesce(func.sum(Payment.amount), 0)).where(
         Payment.status == "active", Payment.paid_on >= month, Payment.paid_on < _next_month(month))))
@@ -55,11 +56,11 @@ def summary() -> dict:
     if sess:
         for m in sess.months:
             if m > month:
-                trend.append((m.strftime("%b"), 0.0, m.strftime("%Y-%m"), float(expected.get(m, ZERO))))
+                trend.append((ldate(m, "%b"), 0.0, m.strftime("%Y-%m"), float(expected.get(m, ZERO))))
                 continue
             total = db.session.scalar(select(func.coalesce(func.sum(Payment.amount), 0)).where(
                 Payment.status == "active", Payment.paid_on >= m, Payment.paid_on < _next_month(m)))
-            trend.append((m.strftime("%b"), float(D(total)), m.strftime("%Y-%m"), 0.0))
+            trend.append((ldate(m, "%b"), float(D(total)), m.strftime("%Y-%m"), 0.0))
     from ..models import Expense, ExpenseCategory, FuelEntry, JournalEntry, JournalLine
     from . import accounts as acc, ledger
     month_end = _next_month(month) - timedelta(days=1)
@@ -86,14 +87,14 @@ def summary() -> dict:
     def _state(d):
         return "expired" if d < today() else ("soon" if (d - today()).days <= 14 else "later")
     for bus in db.session.scalars(select(Bus).where(Bus.active.is_(True))):
-        for label, attr in (("Insurance", "insurance_expiry"), ("Permit", "permit_expiry"),
-                            ("Fitness", "fitness_expiry"), ("PUC", "puc_expiry")):
+        for label, attr in ((N_("Insurance"), "insurance_expiry"), (N_("Permit"), "permit_expiry"),
+                            (N_("Fitness"), "fitness_expiry"), (N_("PUC"), "puc_expiry")):
             d = getattr(bus, attr)
             if d and d <= soon:
-                expiring.append((f"{label} · {bus.name}", bus.registration_no or "", d, _state(d), icons[label]))
+                expiring.append((f"{_(label)} · {bus.name}", bus.registration_no or "", d, _state(d), icons[label]))
     for drv in db.session.scalars(select(Driver).where(Driver.active.is_(True), Driver.license_expiry.is_not(None))):
         if drv.license_expiry <= soon:
-            expiring.append((f"Licence · {drv.name}", "Driver", drv.license_expiry, _state(drv.license_expiry),
+            expiring.append((f"{_('Licence')} · {drv.name}", _("Driver"), drv.license_expiry, _state(drv.license_expiry),
                              icons["Licence"]))
 
     # Month-on-month deltas for the KPI cards

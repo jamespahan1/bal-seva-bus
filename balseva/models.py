@@ -10,6 +10,7 @@ Design rules (see docs/ARCHITECTURE.md):
 """
 from __future__ import annotations
 
+from .i18n import N_, _
 from datetime import date, datetime, timezone
 from decimal import Decimal
 
@@ -54,15 +55,16 @@ class Km(types.TypeDecorator):
 
 ROLES = ("superadmin", "admin", "accountant", "driver")
 TRIP_TYPES = ("Pickup - Drop", "Pickup Only", "Drop Only")
-PAYMENT_MODES = {"cash": "Cash", "upi": "UPI", "bank_transfer": "Bank Transfer", "cheque": "Cheque",
-                 "other": "Other"}
+PAYMENT_MODES = {"cash": N_("Cash"), "upi": "UPI", "bank_transfer": N_("Bank Transfer"), "cheque": N_("Cheque"),
+                 "other": N_("Other")}
 NEW_PAYMENT_MODES = ("cash", "upi", "bank_transfer", "cheque")  # built-in; see PaymentMode for custom ones
 
 
-def mode_label(code):
-    """Label of a payment mode, including admin-added custom modes."""
+def mode_label(code, english=False):
+    """Label of a payment mode, including admin-added custom modes (built-in ones in the user's language;
+    english=True for WhatsApp texts and exports that must stay English)."""
     if code in PAYMENT_MODES:
-        return PAYMENT_MODES[code]
+        return PAYMENT_MODES[code] if english else _(PAYMENT_MODES[code])
     try:
         m = db.session.scalar(db.select(PaymentMode).where(PaymentMode.code == code))
     except Exception:  # pragma: no cover - outside an app context
@@ -87,6 +89,7 @@ class User(UserMixin, db.Model):
     failed_login_count: Mapped[int] = mapped_column(Integer, default=0)
     locked_until: Mapped[datetime | None] = mapped_column(DateTime)
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime)
+    language: Mapped[str | None] = mapped_column(String(5))  # 'en' | 'hi' | 'bn'; NULL = English / cookie
     driver_id: Mapped[int | None] = mapped_column(ForeignKey("drivers.id"))
     legacy_user_id: Mapped[str | None] = mapped_column(String(64), unique=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
@@ -544,7 +547,7 @@ class PaymentSubmission(db.Model):
 
     @property
     def mode_label(self):
-        return PAYMENT_MODES.get(self.mode, self.mode)
+        return mode_label(self.mode)
 
 
 # ================================================================ Milestone 2

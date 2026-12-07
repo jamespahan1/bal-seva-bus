@@ -23,11 +23,11 @@
   </div>
 {%- endmacro %}
 
-{% macro badge(status) -%}<span class="badge-x b-{{ status|replace(' ', '-') }}">{{ status|capitalize }}</span>{%- endmacro %}
+{% macro badge(status) -%}<span class="badge-x b-{{ status|replace(' ', '-') }}">{{ status_label(status) }}</span>{%- endmacro %}
 
 {% macro expiry(d) -%}
   {% if d %}{% set days = (d - today).days %}
-    <span class="badge-x {{ 'b-expired' if days < 0 else ('b-pending' if days <= 30 else 'b-muted') }}" title="{{ days }} days">{{ d|d }}</span>
+    <span class="badge-x {{ 'b-expired' if days < 0 else ('b-pending' if days <= 30 else 'b-muted') }}" title="{{ ngettext('%(num)s day', '%(num)s days', days) }}">{{ d|d }}</span>
   {% else %}<span class="text-muted">-</span>{% endif %}
 {%- endmacro %}
 

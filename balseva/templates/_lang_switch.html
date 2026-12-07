@@ -1,0 +1,5 @@
+{# Language switcher: user menu (base.html) and the login page. POST, so link prefetching never switches it. #}
+<form method="post" action="{{ url_for('auth.set_language') }}" class="lang-switch" role="group" aria-label="{{ _('Language') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ request.full_path.rstrip('?') if request.method == 'GET' else '' }}">
+  {% for code, label in LANGUAGES.items() %}<button type="submit" name="lang" value="{{ code }}" lang="{{ code }}" class="{{ 'on' if code == current_lang() }}" aria-pressed="{{ 'true' if code == current_lang() else 'false' }}">{{ label }}</button>{% endfor %}
+</form>

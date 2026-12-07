@@ -1,27 +1,27 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge %}
-{% block title %}My bus{% endblock %}
+{% block title %}{{ _('My bus') }}{% endblock %}
 {% block page_head %}{% set hour = now_local.hour %}
-<div class="page-head"><div><div class="eyebrow">{% for b in buses %}{{ b.label }}{{ ' · ' if not loop.last }}{% else %}No bus assigned yet{% endfor %}</div>
-  <h2 class="large-title">Good {{ 'morning' if hour < 12 else ('afternoon' if hour < 17 else 'evening') }}, {{ (current_user.name or current_user.username).split()[0] }}</h2></div></div>{% endblock %}
+<div class="page-head"><div><div class="eyebrow">{% for b in buses %}{{ b.label }}{{ ' · ' if not loop.last }}{% else %}{{ _('No bus assigned yet') }}{% endfor %}</div>
+  <h2 class="large-title">{% set _first = (current_user.name or current_user.username).split()[0] %}{{ _('Good morning, %(name)s', name=_first) if hour < 12 else (_('Good afternoon, %(name)s', name=_first) if hour < 17 else _('Good evening, %(name)s', name=_first)) }}</h2></div></div>{% endblock %}
 {% block content %}
 <div class="row g-2">
-  <div class="col-6"><div class="card-x stat accent-cyan"><div class="label"><span class="ico"><i class="bi bi-people"></i></span>Students</div><div class="value">{{ students|length }}</div><div class="sub">on your bus</div></div></div>
-  <div class="col-6"><div class="card-x stat accent-red"><div class="label"><span class="ico"><i class="bi bi-exclamation-diamond"></i></span>Pending fees</div><div class="value">{{ pending_total|money }}</div><div class="sub">{{ dues_count }} students</div></div></div>
+  <div class="col-6"><div class="card-x stat accent-cyan"><div class="label"><span class="ico"><i class="bi bi-people"></i></span>{{ _('Students') }}</div><div class="value">{{ students|length }}</div><div class="sub">{{ _('on your bus') }}</div></div></div>
+  <div class="col-6"><div class="card-x stat accent-red"><div class="label"><span class="ico"><i class="bi bi-exclamation-diamond"></i></span>{{ _('Pending fees') }}</div><div class="value">{{ pending_total|money }}</div><div class="sub">{{ _('%(dues_count)s students', dues_count=dues_count) }}</div></div></div>
 </div>
-<a class="btn btn-brand btn-lg w-100" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i> Record a fee collection</a>
-<div class="row g-2"><div class="col-6"><a class="btn btn-ghost btn-lg w-100" href="{{ url_for('driver_ops.fuel_new') }}"><i class="bi bi-fuel-pump"></i> Fuel fill</a></div>
-  <div class="col-6"><a class="btn btn-ghost btn-lg w-100" href="{{ url_for('driver_ops.expense_new') }}"><i class="bi bi-wrench-adjustable"></i> Repair bill</a></div></div>
+<a class="btn btn-brand btn-lg w-100" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i> {{ _('Record a fee collection') }}</a>
+<div class="row g-2"><div class="col-6"><a class="btn btn-ghost btn-lg w-100" href="{{ url_for('driver_ops.fuel_new') }}"><i class="bi bi-fuel-pump"></i> {{ _('Fuel fill') }}</a></div>
+  <div class="col-6"><a class="btn btn-ghost btn-lg w-100" href="{{ url_for('driver_ops.expense_new') }}"><i class="bi bi-wrench-adjustable"></i> {{ _('Repair bill') }}</a></div></div>
 <div class="card-x d-none"><div id="offline-queue"></div></div>
-<div class="card-x push-card"><div class="bd d-flex align-items-center gap-3"><i class="bi bi-bell fs-4 text-primary"></i><div class="flex-grow-1"><div class="fw-semibold">Get approval alerts</div><div class="small text-muted" id="pushStatus">We'll tell you when the office approves or rejects your entries.</div></div><button class="btn btn-brand btn-sm push-enable text-nowrap" type="button">Turn on</button></div></div>
-<div class="card-x"><div class="hd"><h3>Fees pending</h3><a class="small" href="{{ url_for('driver.students', due=1) }}">All →</a></div>
+<div class="card-x push-card"><div class="bd d-flex align-items-center gap-3"><i class="bi bi-bell fs-4 text-primary"></i><div class="flex-grow-1"><div class="fw-semibold">{{ _('Get approval alerts') }}</div><div class="small text-muted" id="pushStatus">{{ _("We'll tell you when the office approves or rejects your entries.") }}</div></div><button class="btn btn-brand btn-sm push-enable text-nowrap" type="button">{{ _('Turn on') }}</button></div></div>
+<div class="card-x"><div class="hd"><h3>{{ _('Fees pending') }}</h3><a class="small" href="{{ url_for('driver.students', due=1) }}">{{ _('All →') }}</a></div>
   {% for s in students if balances[s.id].net_due > 0 %}{% if loop.index <= 6 %}
   <div class="student-card"><div class="avatar">{{ s.name|initials }}</div><div class="flex-grow-1 min-w-0"><div class="fw-semibold text-truncate">{{ s.name }}</div><div class="small text-muted">{{ s.pickup_stop.name if s.pickup_stop else '' }}</div></div>
-    <div class="text-end"><div class="fw-bold text-danger">{{ balances[s.id].net_due|inr }}</div><a class="small" href="{{ url_for('driver.collect', student_id=s.id) }}">Collect</a></div></div>
-  {% endif %}{% else %}<div class="empty py-3"><i class="bi bi-emoji-smile"></i>No pending fees</div>{% endfor %}
+    <div class="text-end"><div class="fw-bold text-danger">{{ balances[s.id].net_due|inr }}</div><a class="small" href="{{ url_for('driver.collect', student_id=s.id) }}">{{ _('Collect') }}</a></div></div>
+  {% endif %}{% else %}<div class="empty py-3"><i class="bi bi-emoji-smile"></i>{{ _('No pending fees') }}</div>{% endfor %}
 </div>
-<div class="card-x"><div class="hd"><h3>Recent submissions</h3><a class="small" href="{{ url_for('driver.submissions') }}">All →</a></div>
+<div class="card-x"><div class="hd"><h3>{{ _('Recent submissions') }}</h3><a class="small" href="{{ url_for('driver.submissions') }}">{{ _('All →') }}</a></div>
   {% for sub in subs %}<div class="student-card"><div class="flex-grow-1"><div class="fw-semibold">{{ sub.student.name }}</div><div class="small text-muted">{{ sub.paid_on|d }} · {{ sub.mode_label }}</div></div><div class="text-end"><div class="fw-bold">{{ sub.amount|inr }}</div>{{ badge(sub.status) }}</div></div>
-  {% else %}<div class="empty py-3">Nothing submitted yet</div>{% endfor %}
+  {% else %}<div class="empty py-3">{{ _('Nothing submitted yet') }}</div>{% endfor %}
 </div>
 {% endblock %}

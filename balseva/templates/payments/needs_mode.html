@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Payments needing a mode{% endblock %}
+{% block title %}{{ _('Payments needing a mode') }}{% endblock %}
 {% block content %}
-<div class="alert alert-info py-2">These receipts are held in the <strong>Unclassified receipts</strong> account because their payment mode is not known (from the old app's “Other”). Choose the real mode for each; the books move the money to the right account. Receipt numbers do not change.</div>
-<div class="card-x"><div class="hd"><h2>{{ rows|length }} receipts</h2><span class="chip">Total {{ total|inr }}</span></div>
-<div class="table-wrap"><table class="table-x"><thead><tr><th>Receipt</th><th>Date</th><th>Student</th><th class="num">Amount</th><th>Note</th><th>Correct to</th></tr></thead><tbody>
+<div class="alert alert-info py-2">{{ _("These receipts are held in the <strong>Unclassified receipts</strong> account because their payment mode is not known (from the old app's “Other”). Choose the real mode for each; the books move the money to the right account. Receipt numbers do not change.") }}</div>
+<div class="card-x"><div class="hd"><h2>{{ ngettext('%(num)s receipt', '%(num)s receipts', rows|length) }}</h2><span class="chip">{{ _('Total %(total)s', total=total|inr) }}</span></div>
+<div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Receipt') }}</th><th>{{ _('Date') }}</th><th>{{ _('Student') }}</th><th class="num">{{ _('Amount') }}</th><th>{{ _('Note') }}</th><th>{{ _('Correct to') }}</th></tr></thead><tbody>
 {% for p in rows %}<tr><td><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.paid_on|d }}</td><td>{{ p.student.name }}</td><td class="num">{{ p.amount|inr }}</td><td class="small">{{ p.reference or '' }}</td>
   <td>{% if can('payments.correct') %}<form class="d-flex gap-1" method="post" action="{{ url_for('payments.change_mode', payment_id=p.id) }}">{{ csrf() }}<input type="hidden" name="next" value="{{ url_for('payments.needs_mode') }}">
-    <select class="form-select form-select-sm" name="mode" style="width:130px">{% for v, l in modes %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
-    <input class="form-control form-control-sm" name="reason" placeholder="reason" required style="width:140px"><button class="btn btn-brand btn-sm">Save</button></form>{% endif %}</td></tr>
-{% else %}<tr><td colspan="6"><div class="empty"><i class="bi bi-check2-circle"></i>Every receipt has a mode</div></td></tr>{% endfor %}</tbody></table></div></div>
+    <select class="form-select form-select-sm" name="mode" style="width:130px">{% for v, l in modes %}<option value="{{ v }}">{{ l|tr }}</option>{% endfor %}</select>
+    <input class="form-control form-control-sm" name="reason" placeholder="{{ _('reason') }}" required style="width:140px"><button class="btn btn-brand btn-sm">{{ _('Save') }}</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6"><div class="empty"><i class="bi bi-check2-circle"></i>{{ _('Every receipt has a mode') }}</div></td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

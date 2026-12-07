@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge %}
-{% block title %}AI audit{% endblock %}
+{% block title %}{{ _('AI audit') }}{% endblock %}
 {% block content %}
-<div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>When</th><th>User</th><th>Question</th><th>Tools called</th><th>Answer</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('When') }}</th><th>{{ _('User') }}</th><th>{{ _('Question') }}</th><th>{{ _('Tools called') }}</th><th>{{ _('Answer') }}</th><th>{{ _('Status') }}</th><th>{{ _('Actions') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td class="small text-nowrap">{{ r.created_at|dt }}</td><td>{{ r.user.username if r.user }} <span class="small text-muted">{{ r.role }}</span></td><td class="small">{{ r.question }}</td>
-  <td class="small">{% for c in loads(r.tool_calls) %}<div><code>{{ c.name }}</code> {{ c.args|tojson }} → {{ c.rows }} rows{% if c.error %} <span class="text-danger">{{ c.error }}</span>{% endif %}</div>{% endfor %}</td>
-  <td class="small" style="max-width:320px">{{ r.answer }}{% if r.ungrounded %}<div class="text-warning">ungrounded: {{ r.ungrounded }}</div>{% endif %}</td>
+  <td class="small">{% for c in loads(r.tool_calls) %}<div><code>{{ c.name }}</code> {{ _('%(args)s → %(rows)s rows', args=c.args|tojson, rows=c.rows) }}{% if c.error %} <span class="text-danger">{{ c.error }}</span>{% endif %}</div>{% endfor %}</td>
+  <td class="small" style="max-width:320px">{{ r.answer }}{% if r.ungrounded %}<div class="text-warning">{{ _('ungrounded: %(ungrounded)s', ungrounded=r.ungrounded) }}</div>{% endif %}</td>
   <td><span class="badge-x {{ 'b-paid' if r.status == 'ok' else 'b-due' }}">{{ r.status }}</span></td>
-  <td class="small">{% for a in r.actions %}<div>{{ a.summary }} {{ badge(a.status) }}{% if a.confirmed_by %} by {{ a.confirmed_by.username }}{% endif %}</div>{% endfor %}</td></tr>
-{% else %}<tr><td colspan="7"><div class="empty">No questions yet</div></td></tr>{% endfor %}</tbody></table></div></div>
+  <td class="small">{% for a in r.actions %}<div>{{ a.summary }} {{ badge(a.status) }}{% if a.confirmed_by %} {{ _('by %(username)s', username=a.confirmed_by.username) }}{% endif %}</div>{% endfor %}</td></tr>
+{% else %}<tr><td colspan="7"><div class="empty">{{ _('No questions yet') }}</div></td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

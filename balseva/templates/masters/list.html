@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% from "_macros.html" import expiry, badge, csrf with context %}
-{% block title %}{{ cfg.title }}{% endblock %}
+{% block title %}{{ _(cfg.title) }}{% endblock %}
 {% block content %}
 <div class="card-x">
   <div class="hd">
-    <div class="d-flex gap-2 align-items-center"><i class="bi {{ cfg.icon }} text-success"></i><h2>{{ cfg.title }}</h2><span class="chip">{{ rows|length }}</span></div>
+    <div class="d-flex gap-2 align-items-center"><i class="bi {{ cfg.icon }} text-success"></i><h2>{{ _(cfg.title) }}</h2><span class="chip">{{ rows|length }}</span></div>
     <div class="d-flex gap-2">
-      <a class="btn btn-ghost btn-sm" href="?show={{ 'active' if show == 'all' else 'all' }}">{{ 'Hide inactive' if show == 'all' else 'Show inactive' }}</a>
-      {% if can('masters.edit') %}<a class="btn btn-brand btn-sm" href="{{ url_for('masters.master_edit', kind=kind) }}"><i class="bi bi-plus-lg"></i> Add {{ cfg.singular|lower }}</a>{% endif %}
+      <a class="btn btn-ghost btn-sm" href="?show={{ 'active' if show == 'all' else 'all' }}">{{ _('Hide inactive') if show == 'all' else _('Show inactive') }}</a>
+      {% if can('masters.edit') %}<a class="btn btn-brand btn-sm" href="{{ url_for('masters.master_edit', kind=kind) }}"><i class="bi bi-plus-lg"></i> {{ _('Add %(thing)s', thing=_(cfg.singular)|lower) }}</a>{% endif %}
     </div>
   </div>
   <div class="table-wrap"><table class="table-x">
-    <thead><tr>{% for key, label in cfg.columns %}<th>{{ label }}</th>{% endfor %}<th>Status</th><th></th></tr></thead>
+    <thead><tr>{% for key, label in cfg.columns %}<th>{{ label }}</th>{% endfor %}<th>{{ _('Status') }}</th><th></th></tr></thead>
     <tbody>
     {% for row in rows %}
       <tr>
@@ -20,16 +20,16 @@
             {% if key in cfg.expiry_columns %}{{ expiry(v) }}{% elif key == 'reference_fee' and v is not none %}{{ v|inr }}{% elif loop.first %}<strong>{{ v }}</strong>{% else %}{{ v if v is not none else '-' }}{% endif %}
           </td>
         {% endfor %}
-        <td>{{ badge('active' if row.active else 'void') if row.active else '<span class="badge-x b-muted">Inactive</span>'|safe }}</td>
+        <td>{% if row.active %}{{ badge('active') }}{% else %}<span class="badge-x b-muted">{{ _('Inactive') }}</span>{% endif %}</td>
         <td class="text-end text-nowrap">
-          {% if kind == 'routes' %}<a class="btn btn-ghost btn-sm" href="{{ url_for('masters.route_stops', route_id=row.id) }}"><i class="bi bi-geo-alt"></i> Stops</a>{% endif %}
+          {% if kind == 'routes' %}<a class="btn btn-ghost btn-sm" href="{{ url_for('masters.route_stops', route_id=row.id) }}"><i class="bi bi-geo-alt"></i> {{ _('Stops') }}</a>{% endif %}
           {% if can('masters.edit') %}
           <a class="btn btn-ghost btn-sm" href="{{ url_for('masters.master_edit', kind=kind, item_id=row.id) }}"><i class="bi bi-pencil"></i></a>
-          <form class="d-inline" method="post" action="{{ url_for('masters.master_toggle', kind=kind, item_id=row.id) }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" data-confirm="{{ 'Deactivate' if row.active else 'Re-activate' }} this {{ cfg.singular|lower }}?" title="{{ 'Deactivate' if row.active else 'Activate' }}"><i class="bi {{ 'bi-archive' if row.active else 'bi-arrow-counterclockwise' }}"></i></button></form>
+          <form class="d-inline" method="post" action="{{ url_for('masters.master_toggle', kind=kind, item_id=row.id) }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" data-confirm="{{ _('Deactivate this %(thing)s?', thing=_(cfg.singular)|lower) if row.active else _('Re-activate this %(thing)s?', thing=_(cfg.singular)|lower) }}" title="{{ _('Deactivate') if row.active else _('Activate') }}"><i class="bi {{ 'bi-archive' if row.active else 'bi-arrow-counterclockwise' }}"></i></button></form>
           {% endif %}
         </td>
       </tr>
-    {% else %}<tr><td colspan="{{ cfg.columns|length + 2 }}"><div class="empty"><i class="bi {{ cfg.icon }}"></i>No {{ cfg.title|lower }} yet</div></td></tr>{% endfor %}
+    {% else %}<tr><td colspan="{{ cfg.columns|length + 2 }}"><div class="empty"><i class="bi {{ cfg.icon }}"></i>{{ _('Nothing here yet') }}</div></td></tr>{% endfor %}
     </tbody>
   </table></div>
 </div>

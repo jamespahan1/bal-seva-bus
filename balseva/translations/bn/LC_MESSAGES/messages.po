@@ -1,0 +1,5130 @@
+# Bangla translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-07 19:02+0530\n"
+"PO-Revision-Date: 2026-12-07 19:02+0530\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: bn\n"
+"Language-Team: bn <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "%(amount)s of this payment is <strong>held credit</strong> (settled above the fee in the old app). Release it to auto-apply to open months."
+msgstr "এই পেমেন্টের %(amount)s <strong>আটকে রাখা জমা</strong> (পুরনো অ্যাপে ফি-র চেয়ে বেশি জমা হয়েছিল)। ছেড়ে দিলে এটা খোলা মাসগুলোয় নিজে থেকে বসে যাবে।"
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "%(amount)s still due"
+msgstr "%(amount)s এখনও বাকি"
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "%(args)s → %(rows)s rows"
+msgstr "%(args)s → %(rows)s সারি"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(change)s vs %(month)s"
+msgstr "%(change)s %(month)s-এর তুলনায়"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(drivers)s active drivers"
+msgstr "%(drivers)s জন সক্রিয় ড্রাইভার"
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "%(dues_count)s students"
+msgstr "%(dues_count)s জন ছাত্রছাত্রী"
+
+#: balseva/blueprints/approvals.py
+#, python-format
+msgid "%(dup)s Tick 'not a duplicate' to approve anyway."
+msgstr "%(dup)s তবুও অনুমোদন করতে চাইলে 'ডুপ্লিকেট নয়' টিক দিন।"
+
+#: balseva/templates/bulk/index.html
+#, python-format
+msgid "%(entered)s / %(total)s entered"
+msgstr "%(total)s-এর মধ্যে %(entered)s টি ভরা হয়েছে"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(fee_pending)s fee · %(fuel_pending)s fuel · %(expense_pending)s bills"
+msgstr "%(fee_pending)s ফি · %(fuel_pending)s ফুয়েল · %(expense_pending)s বিল"
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "%(field)s is too long"
+msgstr "%(field)s খুব লম্বা"
+
+#: balseva/services/sessions.py
+#, python-format
+msgid "%(from_session)s is already closed"
+msgstr "%(from_session)s আগেই বন্ধ হয়ে গেছে"
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "%(label)s cannot be negative"
+msgstr "%(label)s মাইনাস হতে পারে না"
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "%(label)s is required"
+msgstr "%(label)s দিতে হবে"
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "%(label)s: enter a 10-digit mobile number"
+msgstr "%(label)s: 10 সংখ্যার মোবাইল নম্বর দিন"
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "%(label)s: invalid value"
+msgstr "%(label)s: ভুল মান"
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "%(mode)s received"
+msgstr "%(mode)s-এ পাওয়া গেছে"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(month)s by mode"
+msgstr "%(month)s — মোড অনুযায়ী"
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "%(name)s balance"
+msgstr "%(name)s ব্যালান্স"
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+#, python-format
+msgid "%(net_due)s due"
+msgstr "%(net_due)s বাকি"
+
+#: balseva/templates/driver/students.html
+#, python-format
+msgid "%(net_due)s pending"
+msgstr "%(net_due)s বকেয়া"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(no_phone)s without parent phone"
+msgstr "%(no_phone)s জনের অভিভাবকের ফোন নেই"
+
+#: balseva/templates/students/index.html
+#, python-format
+msgid "%(num)s active"
+msgstr "%(num)s জন সক্রিয়"
+
+#: balseva/templates/_macros.html
+#, python-format
+msgid "%(num)s day"
+msgid_plural "%(num)s days"
+msgstr[0] "%(num)s দিন"
+msgstr[1] "%(num)s দিন"
+
+#: balseva/templates/students/index.html
+#, python-format
+msgid "%(num)s in total"
+msgstr "মোট %(num)s জন"
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "%(num)s likely duplicate"
+msgid_plural "%(num)s likely duplicates"
+msgstr[0] "%(num)s টি সম্ভাব্য ডুপ্লিকেট"
+msgstr[1] "%(num)s টি সম্ভাব্য ডুপ্লিকেট"
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "%(num)s payment with held credit"
+msgid_plural "%(num)s payments with held credit"
+msgstr[0] "%(num)s টি পেমেন্টে জমা আটকে আছে"
+msgstr[1] "%(num)s টি পেমেন্টে জমা আটকে আছে"
+
+#: balseva/templates/payments/needs_mode.html
+#, python-format
+msgid "%(num)s receipt"
+msgid_plural "%(num)s receipts"
+msgstr[0] "%(num)s টি রসিদ"
+msgstr[1] "%(num)s টি রসিদ"
+
+#: balseva/blueprints/feeadmin.py
+#, python-format
+msgid "%(num)s stop fee saved from %(month)s. Students with their own override were not changed."
+msgid_plural "%(num)s stop fees saved from %(month)s. Students with their own override were not changed."
+msgstr[0] "%(month)s থেকে %(num)s টি স্টপ ফি সেভ হয়েছে। যাদের আলাদা নিজস্ব ফি আছে, তাদের বদলানো হয়নি।"
+msgstr[1] "%(month)s থেকে %(num)s টি স্টপ ফি সেভ হয়েছে। যাদের আলাদা নিজস্ব ফি আছে, তাদের বদলানো হয়নি।"
+
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+#: balseva/templates/whatsapp/send.html
+#, python-format
+msgid "%(num)s student"
+msgid_plural "%(num)s students"
+msgstr[0] "%(num)s জন ছাত্রছাত্রী"
+msgstr[1] "%(num)s জন ছাত্রছাত্রী"
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "%(num)s student with an override is on a stop that has no fee yet."
+msgid_plural "%(num)s students with an override are on stops that have no fee yet."
+msgstr[0] "আলাদা ফি-র %(num)s জন ছাত্রছাত্রী এমন স্টপে আছে যার ফি এখনও ঠিক হয়নি।"
+msgstr[1] "আলাদা ফি-র %(num)s জন ছাত্রছাত্রী এমন স্টপে আছে যেগুলোর ফি এখনও ঠিক হয়নি।"
+
+#: balseva/templates/students/index.html
+#, python-format
+msgid "%(num)s who left"
+msgstr "%(num)s জন ছেড়ে দিয়েছে"
+
+#: balseva/templates/students/index.html
+#, python-format
+msgid "%(num)s without a parent phone"
+msgstr "%(num)s জনের অভিভাবকের ফোন নেই"
+
+#: balseva/templates/expenses/detail.html
+#, python-format
+msgid "%(number)s valid till %(date)s"
+msgstr "%(number)s, %(date)s পর্যন্ত বৈধ"
+
+#: balseva/templates/whatsapp/send.html
+#, python-format
+msgid "%(ok)s can receive WhatsApp · %(skipped)s will be skipped (no valid phone / opted out)"
+msgstr "%(ok)s জনকে WhatsApp যাবে · %(skipped)s জন বাদ যাবে (সঠিক ফোন নেই / বন্ধ করেছে)"
+
+#: balseva/templates/expenses/index.html
+#, python-format
+msgid "%(pending)s pending"
+msgstr "%(pending)s বাকি"
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "%(problem)s. Give a reason (e.g. meter replaced) to approve anyway."
+msgstr "%(problem)s। তবুও অনুমোদন করতে কারণ লিখুন (যেমন মিটার বদলানো হয়েছে)।"
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "%(problem)s. Give a reason to approve anyway."
+msgstr "%(problem)s। তবুও অনুমোদন করতে কারণ লিখুন।"
+
+#: balseva/templates/accounts/report.html
+#, python-format
+msgid "%(rows)s rows"
+msgstr "%(rows)s সারি"
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(sess)s closed. %(students)s balances carried to %(new)s (total Rs %(total)s)."
+msgstr "%(sess)s বন্ধ হয়েছে। %(students)s টি ব্যালান্স %(new)s-এ নিয়ে যাওয়া হয়েছে (মোট Rs %(total)s)।"
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(sess)s is now the current session."
+msgstr "%(sess)s এখন চালু সেশন।"
+
+#: balseva/templates/accounts/report.html
+#, python-format
+msgid "%(start)s – %(end)s · Session %(label)s"
+msgstr "%(start)s – %(end)s · সেশন %(label)s"
+
+#: balseva/templates/bulk/index.html
+#, python-format
+msgid "%(students)s students"
+msgstr "%(students)s জন ছাত্রছাত্রী"
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(thing)s activated."
+msgstr "%(thing)s চালু করা হয়েছে।"
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(thing)s deactivated."
+msgstr "%(thing)s বন্ধ করা হয়েছে।"
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(thing)s saved."
+msgstr "%(thing)s সেভ হয়েছে।"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(upcoming)s upcoming, not yet due"
+msgstr "%(upcoming)s আসছে, এখনও দেয় নয়"
+
+#: balseva/blueprints/masters.py
+msgid "'To km' must be greater than 'From km'"
+msgstr "'পর্যন্ত km' অবশ্যই 'থেকে km'-এর চেয়ে বেশি হবে"
+
+#: balseva/templates/whatsapp/templates.html
+#, python-format
+msgid "(+ %(kind)s header)"
+msgstr "(+ %(kind)s হেডার)"
+
+#: balseva/templates/accounts/index.html
+msgid "(not entered)"
+msgstr "(দেওয়া হয়নি)"
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "* Opening balance for %(session)s not entered yet - treated as Rs 0 until the owner enters it."
+msgstr "* %(session)s-এর শুরুর ব্যালান্স এখনও দেওয়া হয়নি - মালিক না দেওয়া পর্যন্ত Rs 0 ধরা হয়েছে।"
+
+#: balseva/services/reports.py
+#, python-format
+msgid "*Total*: billed %(billed)s, paid %(paid)s, pending %(pending)s"
+msgstr "*মোট*: বিল %(billed)s, জমা %(paid)s, বাকি %(pending)s"
+
+#: balseva/blueprints/masters.py balseva/blueprints/students.py
+msgid "- none -"
+msgstr "- কোনোটি নয় -"
+
+#: balseva/templates/accounts/index.html
+msgid "0 (not entered)"
+msgstr "0 (দেওয়া হয়নি)"
+
+#: balseva/templates/driver/collect.html
+#, python-format
+msgid "1 month %(month_fee)s"
+msgstr "1 মাস %(month_fee)s"
+
+#: balseva/templates/driver/fuel_new.html
+msgid "1. Photo of the fuel bill"
+msgstr "1. ফুয়েল বিলের ছবি"
+
+#: balseva/templates/driver/fuel_new.html
+msgid "2. Photo of the odometer"
+msgstr "2. ওডোমিটারের ছবি"
+
+#: balseva/services/payments.py
+msgid "A cheque number / bank reference is required for this mode"
+msgstr "এই মোডে চেক নম্বর / ব্যাংক রেফারেন্স দিতে হবে"
+
+#: balseva/templates/admin/user_form.html
+msgid "A driver sees only the buses assigned to this driver record."
+msgstr "ড্রাইভার শুধু এই ড্রাইভার রেকর্ডে দেওয়া বাসগুলোই দেখতে পাবেন।"
+
+#: balseva/services/stopfees.py
+msgid "A fee cannot be negative"
+msgstr "ফি মাইনাস হতে পারে না"
+
+#: balseva/templates/accounts/modes.html
+msgid "A mapping change applies to receipts recorded from now on; use “Change payment mode” on a receipt to move an old one."
+msgstr "ম্যাপিং বদলালে এখন থেকে কাটা রসিদে লাগবে; পুরনো রসিদ সরাতে সেই রসিদে “পেমেন্ট মোড বদলান” ব্যবহার করুন।"
+
+#: balseva/services/accounts.py balseva/services/expenses.py
+#: balseva/services/heldcredit.py balseva/services/payments.py
+msgid "A reason is required"
+msgstr "কারণ লিখতে হবে"
+
+#: balseva/services/expenses.py balseva/services/fuel.py
+#: balseva/services/payments.py
+msgid "A reason is required to reject"
+msgstr "বাতিল করতে কারণ লিখতে হবে"
+
+#: balseva/services/payments.py
+msgid "A reason is required to reverse a payment"
+msgstr "পেমেন্ট রিভার্স করতে কারণ লিখতে হবে"
+
+#: balseva/templates/payments/collect.html
+msgid "A receipt number is issued when you save. Payments settle the oldest open month first."
+msgstr "সেভ করলেই রসিদ নম্বর তৈরি হবে। পেমেন্ট সবচেয়ে পুরনো খোলা মাস থেকে মেটানো হয়।"
+
+#: balseva/services/payments.py
+#, python-format
+msgid "A reference is required for %(m)s"
+msgstr "%(m)s-এর জন্য রেফারেন্স দিতে হবে"
+
+#: balseva/blueprints/masters.py
+msgid "A stop with that name already exists on this route."
+msgstr "এই রুটে এই নামের স্টপ আগে থেকেই আছে।"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "A student pays their pickup stop's fee unless they have their own override. Changing a fee here never changes a student's override."
+msgstr "ছাত্রছাত্রী তার পিকআপ স্টপের ফি দেয়, যদি না তার নিজের আলাদা ফি ঠিক করা থাকে। এখানে ফি বদলালে কারও আলাদা ফি বদলায় না।"
+
+#: balseva/templates/students/detail.html
+msgid "A student who left keeps all unpaid months up to the left month."
+msgstr "যে ছাত্রছাত্রী ছেড়ে দিয়েছে, ছাড়ার মাস পর্যন্ত তার সব বাকি মাস থেকে যায়।"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "A student's monthly fee comes from the slab covering their distance (student distance, else pickup-stop distance), using the newest version effective for that month. A per-student override on the student page replaces the slab."
+msgstr "ছাত্রছাত্রীর মাসিক ফি আসে তার দূরত্ব যে স্ল্যাবে পড়ে সেখান থেকে (ছাত্রের দূরত্ব, না থাকলে পিকআপ স্টপের দূরত্ব), সেই মাসে চালু সবচেয়ে নতুন সংস্করণ অনুযায়ী। ছাত্রের পাতায় আলাদা ফি দিলে সেটাই স্ল্যাবের বদলে চলে।"
+
+#: balseva/templates/ai/audit.html balseva/templates/base.html
+msgid "AI audit"
+msgstr "AI অডিট"
+
+#: balseva/templates/masters/sessions.html
+msgid "Academic sessions"
+msgstr "শিক্ষাবর্ষ (সেশন)"
+
+#: balseva/services/accounts.py balseva/templates/accounts/index.html
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
+
+#: balseva/templates/base.html
+msgid "Account menu"
+msgstr "অ্যাকাউন্ট মেনু"
+
+#: balseva/permissions.py
+msgid "Accountant"
+msgstr "অ্যাকাউন্ট্যান্ট"
+
+#: balseva/templates/accounts/index.html balseva/templates/base.html
+msgid "Accounts"
+msgstr "হিসাব"
+
+#: balseva/templates/base.html
+msgid "Accounts & reports"
+msgstr "হিসাব ও রিপোর্ট"
+
+#: balseva/templates/admin/audit.html
+msgid "Action"
+msgstr "কাজ"
+
+#: balseva/templates/ai/audit.html
+msgid "Actions"
+msgstr "কাজ"
+
+#: balseva/templates/masters/fee_slabs.html balseva/templates/masters/list.html
+msgid "Activate"
+msgstr "চালু করুন"
+
+#: balseva/i18n.py balseva/templates/admin/user_form.html
+#: balseva/templates/admin/users.html balseva/templates/masters/fee_slabs.html
+#: balseva/templates/masters/stops.html balseva/templates/payments/index.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
+msgid "Active"
+msgstr "সক্রিয়"
+
+#: balseva/templates/dashboard.html
+msgid "Active students"
+msgstr "সক্রিয় ছাত্রছাত্রী"
+
+#: balseva/templates/payments/index.html
+#, python-format
+msgid "Active total %(total)s"
+msgstr "সক্রিয় মোট %(total)s"
+
+#: balseva/templates/expenses/categories.html
+msgid "Add"
+msgstr "যোগ করুন"
+
+#: balseva/templates/ai/page.html
+#, python-format
+msgid "Add %(key)s to the server's %(file)s (see %(doc)s, go-live list) and restart."
+msgstr "সার্ভারের %(file)s ফাইলে %(key)s যোগ করুন (দেখুন %(doc)s, go-live তালিকা) এবং রিস্টার্ট করুন।"
+
+#: balseva/templates/masters/form.html balseva/templates/masters/list.html
+#, python-format
+msgid "Add %(thing)s"
+msgstr "%(thing)s যোগ করুন"
+
+#: balseva/templates/students/detail.html
+msgid "Add a 10-digit parent mobile to send messages."
+msgstr "মেসেজ পাঠাতে অভিভাবকের 10 সংখ্যার মোবাইল নম্বর দিন।"
+
+#: balseva/templates/accounts/modes.html
+msgid "Add a payment mode"
+msgstr "পেমেন্ট মোড যোগ করুন"
+
+#: balseva/services/fuel.py
+msgid "Add both the fuel bill photo and the odometer photo"
+msgstr "ফুয়েল বিলের ছবি আর ওডোমিটারের ছবি দুটোই দিন"
+
+#: balseva/templates/expenses/categories.html
+msgid "Add category"
+msgstr "ক্যাটেগরি যোগ করুন"
+
+#: balseva/templates/expenses/index.html balseva/templates/expenses/new.html
+msgid "Add expense"
+msgstr "খরচ যোগ করুন"
+
+#: balseva/templates/accounts/modes.html
+msgid "Add mode"
+msgstr "মোড যোগ করুন"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Add slab"
+msgstr "স্ল্যাব যোগ করুন"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Add slab / new version"
+msgstr "স্ল্যাব / নতুন সংস্করণ যোগ করুন"
+
+#: balseva/templates/masters/stops.html
+msgid "Add stop"
+msgstr "স্টপ যোগ করুন"
+
+#: balseva/templates/students/form.html balseva/templates/students/index.html
+msgid "Add student"
+msgstr "ছাত্রছাত্রী যোগ করুন"
+
+#: balseva/templates/admin/users.html
+msgid "Add user"
+msgstr "ইউজার যোগ করুন"
+
+#: balseva/templates/students/detail.html
+msgid "Add version"
+msgstr "সংস্করণ যোগ করুন"
+
+#: balseva/permissions.py balseva/templates/base.html
+msgid "Admin"
+msgstr "অ্যাডমিন"
+
+#: balseva/services/receipts.py
+msgid "Admission No"
+msgstr "ভর্তি নং"
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+#: balseva/templates/students/detail.html
+msgid "Admission no"
+msgstr "ভর্তি নং"
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "Admission no %(adm)s is already used by another student"
+msgstr "ভর্তি নং %(adm)s আগে থেকেই অন্য ছাত্রছাত্রীর"
+
+#: balseva/templates/students/_rows.html
+#, python-format
+msgid "Advance %(credit)s"
+msgstr "অগ্রিম %(credit)s"
+
+#: balseva/services/receipts.py balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Advance credit"
+msgstr "অগ্রিম জমা"
+
+#: balseva/templates/approvals/index.html
+msgid "Advance credit now"
+msgstr "এখন অগ্রিম জমা"
+
+#: balseva/templates/accounts/report.html
+#: balseva/templates/driver/students.html balseva/templates/fuel/index.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+msgid "All"
+msgstr "সব"
+
+#: balseva/templates/admin/audit.html
+msgid "All actions"
+msgstr "সব কাজ"
+
+#: balseva/templates/bulk/index.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/index.html
+#: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
+msgid "All buses"
+msgstr "সব বাস"
+
+#: balseva/templates/expenses/index.html
+msgid "All categories"
+msgstr "সব ক্যাটেগরি"
+
+#: balseva/templates/approvals/index.html
+msgid "All caught up"
+msgstr "সব কাজ শেষ"
+
+#: balseva/templates/dashboard.html
+msgid "All documents"
+msgstr "সব কাগজপত্র"
+
+#: balseva/templates/students/detail.html
+msgid "All messages →"
+msgstr "সব মেসেজ →"
+
+#: balseva/templates/payments/index.html
+msgid "All modes"
+msgstr "সব মোড"
+
+#: balseva/templates/dashboard.html
+msgid "All payments"
+msgstr "সব পেমেন্ট"
+
+#: balseva/templates/admin/audit.html
+msgid "All records"
+msgstr "সব রেকর্ড"
+
+#: balseva/templates/masters/stops.html
+msgid "All routes"
+msgstr "সব রুট"
+
+#: balseva/templates/bulk/index.html
+msgid "All rows are validated first; nothing is saved if any row has an error."
+msgstr "আগে সব সারি যাচাই হয়; একটাতেও ভুল থাকলে কিছুই সেভ হয় না।"
+
+#: balseva/templates/driver/home.html
+msgid "All →"
+msgstr "সব →"
+
+#: balseva/services/accounts.py
+msgid "Already reversed"
+msgstr "আগেই রিভার্স হয়ে গেছে"
+
+#: balseva/blueprints/accounts.py balseva/blueprints/fuel.py
+#: balseva/services/accounts.py balseva/templates/accounts/index.html
+#: balseva/templates/approvals/index.html balseva/templates/dashboard.html
+#: balseva/templates/expenses/index.html
+#: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+msgid "Amount"
+msgstr "টাকার পরিমাণ"
+
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_review.html
+#: balseva/templates/expenses/_fields.html
+msgid "Amount Rs"
+msgstr "টাকা Rs"
+
+#: balseva/services/payments.py
+msgid "Amount and discount cannot be negative"
+msgstr "টাকা আর ছাড় মাইনাস হতে পারে না"
+
+#: balseva/services/receipts.py
+#, python-format
+msgid "Amount in words: %(words)s"
+msgstr "কথায় টাকার পরিমাণ: %(words)s"
+
+#: balseva/services/heldcredit.py
+#, python-format
+msgid "Amount must be between 0 and the held credit (%(held)s)"
+msgstr "টাকা 0 থেকে আটকে রাখা জমার (%(held)s) মধ্যে হতে হবে"
+
+#: balseva/services/heldcredit.py
+#, python-format
+msgid "Amount must be between 0 and the held credit (%(unallocated)s)"
+msgstr "টাকা 0 থেকে আটকে রাখা জমার (%(unallocated)s) মধ্যে হতে হবে"
+
+#: balseva/services/receipts.py
+msgid "Amount paid"
+msgstr "জমা দেওয়া টাকা"
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+msgid "Amount received"
+msgstr "পাওয়া টাকা"
+
+#: balseva/templates/whatsapp/send.html
+msgid "Announcement text"
+msgstr "ঘোষণার লেখা"
+
+#: balseva/templates/ai/audit.html
+msgid "Answer"
+msgstr "উত্তর"
+
+#: balseva/templates/ai/_answer.html
+msgid "Answer withheld: it mentioned amounts that are not in the data."
+msgstr "উত্তর আটকে রাখা হয়েছে: এতে এমন টাকার অঙ্ক ছিল যা ডেটায় নেই।"
+
+#: balseva/templates/reports/collection.html
+msgid "Any driver"
+msgstr "যেকোনো ড্রাইভার"
+
+#: balseva/templates/whatsapp/history.html
+msgid "Any message"
+msgstr "যেকোনো মেসেজ"
+
+#: balseva/templates/expenses/index.html balseva/templates/payments/index.html
+#: balseva/templates/whatsapp/history.html
+msgid "Any status"
+msgstr "যেকোনো অবস্থা"
+
+#: balseva/blueprints/masters.py
+msgid "Applies to months on/after this date. A newer slab version wins."
+msgstr "এই তারিখ ও তার পরের মাসে লাগবে। নতুন স্ল্যাব সংস্করণই চলবে।"
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "Apply %(amount)s to this student's next dues?"
+msgstr "%(amount)s এই ছাত্রছাত্রীর পরের বকেয়ায় বসাবেন?"
+
+#: balseva/templates/fees/held_credit.html
+msgid "Apply to next dues"
+msgstr "পরের বকেয়ায় বসান"
+
+#: balseva/templates/approvals/index.html balseva/templates/base.html
+msgid "Approvals"
+msgstr "অনুমোদন"
+
+#: balseva/templates/approvals/index.html
+msgid "Approve & issue receipt"
+msgstr "অনুমোদন করে রসিদ দিন"
+
+#: balseva/templates/expenses/detail.html
+msgid "Approve & post"
+msgstr "অনুমোদন করে পোস্ট করুন"
+
+#: balseva/templates/fuel/detail.html
+msgid "Approve & post expense"
+msgstr "অনুমোদন করে খরচ পোস্ট করুন"
+
+#: balseva/templates/expenses/detail.html
+msgid "Approve (correct if needed)"
+msgstr "অনুমোদন করুন (দরকার হলে ঠিক করুন)"
+
+#: balseva/templates/approvals/index.html
+msgid "Approve fee collection"
+msgstr "ফি আদায় অনুমোদন করুন"
+
+#: balseva/i18n.py balseva/templates/approvals/index.html
+#: balseva/templates/expenses/detail.html
+msgid "Approved"
+msgstr "অনুমোদিত"
+
+#: balseva/templates/expenses/index.html
+#, python-format
+msgid "Approved %(total)s"
+msgstr "অনুমোদিত %(total)s"
+
+#: balseva/services/accounts.py
+msgid "Approved total"
+msgstr "অনুমোদিত মোট"
+
+#: balseva/blueprints/approvals.py
+#, python-format
+msgid "Approved. Receipt %(receipt_no)s issued."
+msgstr "অনুমোদিত। রসিদ %(receipt_no)s কাটা হয়েছে।"
+
+#: balseva/templates/students/detail.html
+msgid "April (full session)"
+msgstr "এপ্রিল (পুরো সেশন)"
+
+#: balseva/templates/accounts/index.html
+msgid "As of"
+msgstr "যে তারিখ পর্যন্ত"
+
+#: balseva/templates/ai/_chat.html
+msgid "Ask about fees, dues, expenses, fuel and accounts. Answers come only from your data; the data used is shown under each answer."
+msgstr "ফি, বকেয়া, খরচ, ফুয়েল আর হিসাব নিয়ে জিজ্ঞেস করুন। উত্তর শুধু আপনার ডেটা থেকেই আসে; প্রতিটি উত্তরের নিচে কোন ডেটা দেখা হয়েছে তা দেখানো হয়।"
+
+#: balseva/templates/base.html
+msgid "Ask about my bus"
+msgstr "আমার বাস নিয়ে জিজ্ঞেস করুন"
+
+#: balseva/templates/ai/_chat.html
+msgid "Ask about your bus: students, fees due, your submissions."
+msgstr "আপনার বাস নিয়ে জিজ্ঞেস করুন: ছাত্রছাত্রী, বকেয়া ফি, আপনার পাঠানো এন্ট্রি।"
+
+#: balseva/templates/errors/403.html
+msgid "Ask an administrator if you think you should."
+msgstr "আপনার অনুমতি থাকা উচিত মনে হলে অ্যাডমিনকে জিজ্ঞেস করুন।"
+
+#: balseva/templates/base.html
+msgid "Ask the assistant"
+msgstr "অ্যাসিস্ট্যান্টকে জিজ্ঞেস করুন"
+
+#: balseva/blueprints/masters.py
+msgid "Assigned conductor"
+msgstr "নির্দিষ্ট কন্ডাক্টর"
+
+#: balseva/blueprints/masters.py
+msgid "Assigned driver"
+msgstr "নির্দিষ্ট ড্রাইভার"
+
+#: balseva/templates/ai/page.html balseva/templates/base.html
+msgid "Assistant"
+msgstr "অ্যাসিস্ট্যান্ট"
+
+#: balseva/templates/auth/change_password.html
+msgid "At least 10 characters, letters and numbers."
+msgstr "কমপক্ষে 10টি অক্ষর, অক্ষর আর সংখ্যা দুটোই।"
+
+#: balseva/templates/admin/audit.html balseva/templates/base.html
+msgid "Audit log"
+msgstr "অডিট লগ"
+
+#: balseva/services/receipts.py
+msgid "Authorised Signature"
+msgstr "অনুমোদিত স্বাক্ষর"
+
+#: balseva/templates/approvals/index.html
+msgid "Awaiting approval"
+msgstr "অনুমোদনের অপেক্ষায়"
+
+#: balseva/templates/bulk/import_errors.html
+msgid "Back"
+msgstr "ফিরে যান"
+
+#: balseva/blueprints/push_pwa.py
+msgid "Bal Seva Bus"
+msgstr "বাল সেবা বাস"
+
+#: balseva/templates/approvals/index.html balseva/templates/payments/view.html
+msgid "Balance after"
+msgstr "পরের ব্যালান্স"
+
+#: balseva/templates/payments/view.html
+msgid "Balance before"
+msgstr "আগের ব্যালান্স"
+
+#: balseva/templates/accounts/_nav.html
+msgid "Balances"
+msgstr "ব্যালান্স"
+
+#: balseva/templates/accounts/index.html
+msgid "Balances are worked out from every posting; nothing is typed in by hand."
+msgstr "ব্যালান্স প্রতিটি পোস্টিং থেকে হিসাব হয়; হাতে কিছু লেখা হয় না।"
+
+#: balseva/services/ledger.py balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+msgid "Bank"
+msgstr "ব্যাংক"
+
+#: balseva/models.py balseva/services/ledger.py
+msgid "Bank Transfer"
+msgstr "ব্যাংক ট্রান্সফার"
+
+#: balseva/templates/whatsapp/batch.html
+#, python-format
+msgid "Batch %(batch)s"
+msgstr "ব্যাচ %(batch)s"
+
+#: balseva/services/expenses.py
+msgid "Batteries"
+msgstr "ব্যাটারি"
+
+#: balseva/templates/driver/fuel_review.html
+#: balseva/templates/expenses/detail.html balseva/templates/fuel/index.html
+msgid "Bill"
+msgstr "বিল"
+
+#: balseva/templates/expenses/detail.html
+msgid "Bill PDF"
+msgstr "বিল PDF"
+
+#: balseva/services/expenses.py
+msgid "Bill approved"
+msgstr "বিল অনুমোদিত"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Bill date"
+msgstr "বিলের তারিখ"
+
+#: balseva/templates/driver/fuel_review.html balseva/templates/fuel/detail.html
+msgid "Bill no"
+msgstr "বিল নং"
+
+#: balseva/templates/expenses/new.html
+msgid "Bill photo or PDF"
+msgstr "বিলের ছবি বা PDF"
+
+#: balseva/services/expenses.py
+msgid "Bill rejected"
+msgstr "বিল বাতিল"
+
+#: balseva/blueprints/driver_ops.py
+msgid "Bill sent for office approval."
+msgstr "বিল অফিসের অনুমোদনের জন্য পাঠানো হয়েছে।"
+
+#: balseva/templates/students/detail.html
+msgid "Billed"
+msgstr "বিল"
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Billed %(billed)s | Paid %(paid)s | Pending %(pending)s (%(n)s students)"
+msgstr "বিল %(billed)s | জমা %(paid)s | বাকি %(pending)s (%(n)s জন)"
+
+#: balseva/templates/reports/collection.html
+#, python-format
+msgid "Billed for %(month)s"
+msgstr "%(month)s-এর বিল"
+
+#: balseva/templates/students/form.html
+#, python-format
+msgid "Billing (%(label)s)"
+msgstr "বিলিং (%(label)s)"
+
+#: balseva/blueprints/students.py
+msgid "Billing settings saved; charges updated."
+msgstr "বিলিং সেটিং সেভ হয়েছে; চার্জ আপডেট হয়েছে।"
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "Billing · %(label)s"
+msgstr "বিলিং · %(label)s"
+
+#: balseva/templates/base.html
+msgid "Bills"
+msgstr "বিল"
+
+#: balseva/templates/masters/sessions.html
+#, python-format
+msgid "Bills every remaining month of %(label)s, moves each student's outstanding into %(next)s as an opening balance, brings active students forward, and closes %(label)s. Students who left are brought forward only if they still owe money."
+msgstr "%(label)s-এর বাকি সব মাসের বিল করে, প্রতিটি ছাত্রছাত্রীর বকেয়া %(next)s-এ শুরুর ব্যালান্স হিসেবে নিয়ে যায়, সক্রিয় ছাত্রছাত্রীদের এগিয়ে নেয় এবং %(label)s বন্ধ করে। যারা ছেড়ে দিয়েছে, টাকা বাকি থাকলে তবেই তাদের এগিয়ে নেওয়া হয়।"
+
+#: balseva/templates/base.html balseva/templates/bulk/index.html
+msgid "Bulk details entry"
+msgstr "একসাথে তথ্য ভরুন"
+
+#: balseva/templates/students/index.html
+msgid "Bulk entry"
+msgstr "একসাথে এন্ট্রি"
+
+#: balseva/blueprints/fuel.py balseva/blueprints/masters.py
+#: balseva/blueprints/students.py balseva/services/accounts.py
+#: balseva/services/bulk.py balseva/services/receipts.py
+#: balseva/services/reports.py balseva/services/stopfees.py
+#: balseva/templates/accounts/report.html balseva/templates/bulk/index.html
+#: balseva/templates/dashboard.html balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_new.html
+#: balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/index.html balseva/templates/payments/view.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
+msgid "Bus"
+msgstr "বাস"
+
+#: balseva/templates/accounts/index.html
+msgid "Bus (cash from)"
+msgstr "বাস (নগদ কোথা থেকে)"
+
+#: balseva/templates/auth/_auth_base.html balseva/templates/base.html
+msgid "Bus Management & Accounts"
+msgstr "বাস ব্যবস্থাপনা ও হিসাব"
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Bus fee collection: %(month)s (%(session)s)"
+msgstr "বাস ফি আদায়: %(month)s (%(session)s)"
+
+#: balseva/blueprints/masters.py
+msgid "Bus name / code"
+msgstr "বাসের নাম / কোড"
+
+#: balseva/templates/base.html
+msgid "Bus running"
+msgstr "বাস চালানো"
+
+#: balseva/templates/students/index.html
+msgid "Bus · route"
+msgstr "বাস · রুট"
+
+#: balseva/templates/accounts/_nav.html
+msgid "Bus-wise P&L"
+msgstr "বাস অনুযায়ী লাভ-ক্ষতি"
+
+#: balseva/blueprints/accounts.py
+msgid "Bus-wise profit and loss"
+msgstr "বাস অনুযায়ী লাভ-ক্ষতি"
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Bus-wise profit and loss %(start)s - %(end)s"
+msgstr "বাস অনুযায়ী লাভ-ক্ষতি %(start)s - %(end)s"
+
+#: balseva/blueprints/masters.py balseva/templates/base.html
+#: balseva/templates/dashboard.html
+msgid "Buses"
+msgstr "বাস"
+
+#: balseva/templates/accounts/index.html balseva/templates/payments/view.html
+msgid "By"
+msgstr "কে"
+
+#: balseva/templates/accounts/_nav.html
+msgid "By mode"
+msgstr "মোড অনুযায়ী"
+
+#: balseva/templates/driver/students.html
+msgid "Call parent"
+msgstr "অভিভাবককে ফোন করুন"
+
+#: balseva/templates/admin/user_form.html balseva/templates/expenses/new.html
+#: balseva/templates/masters/form.html balseva/templates/students/form.html
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: balseva/templates/expenses/detail.html
+msgid "Cancel (reverse) with reason"
+msgstr "কারণ দিয়ে বাতিল (রিভার্স) করুন"
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "Cancel receipt %(receipt)s?"
+msgstr "রসিদ %(receipt)s বাতিল করবেন?"
+
+#: balseva/templates/payments/view.html
+msgid "Cancel this receipt"
+msgstr "এই রসিদ বাতিল করুন"
+
+#: balseva/i18n.py balseva/services/receipts.py
+#: balseva/templates/payments/view.html
+msgid "Cancelled"
+msgstr "বাতিল"
+
+#: balseva/blueprints/masters.py
+msgid "Capacity (seats)"
+msgstr "আসন সংখ্যা"
+
+#: balseva/templates/students/detail.html
+msgid "Carried"
+msgstr "এগিয়ে নেওয়া"
+
+#: balseva/models.py balseva/services/ledger.py
+msgid "Cash"
+msgstr "নগদ"
+
+#: balseva/templates/accounts/_nav.html
+msgid "Cash flow"
+msgstr "ক্যাশ ফ্লো"
+
+#: balseva/blueprints/accounts.py
+msgid "Cash flow statement"
+msgstr "ক্যাশ ফ্লো বিবরণী"
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Cash flow statement %(start)s - %(end)s"
+msgstr "ক্যাশ ফ্লো বিবরণী %(start)s - %(end)s"
+
+#: balseva/templates/expenses/index.html
+msgid "Categories"
+msgstr "ক্যাটেগরি"
+
+#: balseva/services/accounts.py balseva/templates/accounts/report.html
+#: balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/categories.html
+#: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+msgid "Category"
+msgstr "ক্যাটেগরি"
+
+#: balseva/blueprints/expenses.py
+msgid "Category added."
+msgstr "ক্যাটেগরি যোগ হয়েছে।"
+
+#: balseva/templates/driver/collect.html
+msgid "Change"
+msgstr "বদলান"
+
+#: balseva/templates/auth/change_password.html balseva/templates/base.html
+msgid "Change password"
+msgstr "পাসওয়ার্ড বদলান"
+
+#: balseva/templates/payments/view.html
+msgid "Change payment mode"
+msgstr "পেমেন্ট মোড বদলান"
+
+#: balseva/templates/admin/audit.html
+msgid "Changes"
+msgstr "পরিবর্তন"
+
+#: balseva/templates/payments/collect.html
+msgid "Charge"
+msgstr "চার্জ"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Check fuel fill"
+msgstr "ফুয়েল এন্ট্রি দেখে নিন"
+
+#: balseva/services/expenses.py
+msgid "Check the date and amount"
+msgstr "তারিখ আর টাকার পরিমাণ দেখে নিন"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Check the details"
+msgstr "তথ্য মিলিয়ে নিন"
+
+#: balseva/templates/fuel/index.html
+msgid "Checks"
+msgstr "যাচাই"
+
+#: balseva/models.py balseva/services/ledger.py
+msgid "Cheque"
+msgstr "চেক"
+
+#: balseva/blueprints/accounts.py
+msgid "Choose Cash, Bank or UPI"
+msgstr "নগদ, ব্যাংক বা UPI বেছে নিন"
+
+#: balseva/services/expenses.py
+msgid "Choose a category"
+msgstr "ক্যাটেগরি বেছে নিন"
+
+#: balseva/blueprints/auth.py
+msgid "Choose a password different from the current one."
+msgstr "বর্তমান পাসওয়ার্ড থেকে আলাদা পাসওয়ার্ড দিন।"
+
+#: balseva/services/payments.py
+msgid "Choose a payment mode"
+msgstr "পেমেন্ট মোড বেছে নিন"
+
+#: balseva/services/payments.py
+#, python-format
+msgid "Choose a payment mode: %(modes)s"
+msgstr "পেমেন্ট মোড বেছে নিন: %(modes)s"
+
+#: balseva/templates/payments/collect.html
+msgid "Choose a student to see what is due and issue a receipt."
+msgstr "বকেয়া দেখতে আর রসিদ দিতে ছাত্রছাত্রী বেছে নিন।"
+
+#: balseva/blueprints/payments.py
+msgid "Choose a student."
+msgstr "ছাত্রছাত্রী বেছে নিন।"
+
+#: balseva/templates/driver/collect.html
+msgid "Choose a student…"
+msgstr "ছাত্রছাত্রী বেছে নিন…"
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "Choose a valid %(field)s"
+msgstr "সঠিক %(field)s বেছে নিন"
+
+#: balseva/services/payments.py
+msgid "Choose a valid payment mode"
+msgstr "সঠিক পেমেন্ট মোড বেছে নিন"
+
+#: balseva/blueprints/accounts.py
+msgid "Choose the account it posts to"
+msgstr "কোন অ্যাকাউন্টে যাবে বেছে নিন"
+
+#: balseva/blueprints/fuel.py
+msgid "Choose the account it was paid from"
+msgstr "কোন অ্যাকাউন্ট থেকে দেওয়া হয়েছে বেছে নিন"
+
+#: balseva/services/expenses.py
+msgid "Choose the account it was paid from (cash / bank / UPI)"
+msgstr "কোন অ্যাকাউন্ট থেকে দেওয়া হয়েছে বেছে নিন (নগদ / ব্যাংক / UPI)"
+
+#: balseva/services/ledger.py
+msgid "Choose the account the expense was paid from"
+msgstr "খরচ কোন অ্যাকাউন্ট থেকে দেওয়া হয়েছে বেছে নিন"
+
+#: balseva/services/heldcredit.py
+msgid "Choose the account the refund is paid from"
+msgstr "রিফান্ড কোন অ্যাকাউন্ট থেকে দেওয়া হবে বেছে নিন"
+
+#: balseva/blueprints/feeadmin.py
+msgid "Choose the filled .xlsx and the month the fees apply from."
+msgstr "ভরা .xlsx ফাইল আর কোন মাস থেকে ফি লাগবে বেছে নিন।"
+
+#: balseva/blueprints/bulk.py
+msgid "Choose the filled .xlsx template."
+msgstr "ভরা .xlsx টেমপ্লেট বেছে নিন।"
+
+#: balseva/blueprints/students.py
+msgid "Choose the last month the student used the bus (left month)."
+msgstr "ছাত্রছাত্রী শেষ কোন মাসে বাস ব্যবহার করেছে বেছে নিন (ছাড়ার মাস)।"
+
+#: balseva/blueprints/feeadmin.py
+msgid "Choose the month the fees apply from."
+msgstr "কোন মাস থেকে ফি লাগবে বেছে নিন।"
+
+#: balseva/blueprints/students.py
+msgid "Choose the month the new terms start."
+msgstr "নতুন শর্ত কোন মাস থেকে শুরু হবে বেছে নিন।"
+
+#: balseva/services/accounts.py
+msgid "Choose two different accounts"
+msgstr "দুটো আলাদা অ্যাকাউন্ট বেছে নিন"
+
+#: balseva/blueprints/students.py
+msgid "Choose valid joining / fee-till months for this session."
+msgstr "এই সেশনের জন্য সঠিক শুরুর / ফি শেষের মাস বেছে নিন।"
+
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/expenses/_fields.html
+msgid "Choose…"
+msgstr "বেছে নিন…"
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+msgid "Class"
+msgstr "ক্লাস"
+
+#: balseva/services/receipts.py
+msgid "Class / Division"
+msgstr "ক্লাস / সেকশন"
+
+#: balseva/i18n.py
+msgid "Click for the monthly statement"
+msgstr "মাসিক বিবরণী দেখতে ক্লিক করুন"
+
+#: balseva/templates/base.html
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: balseva/templates/masters/sessions.html
+msgid "Close & carry forward…"
+msgstr "বন্ধ করে এগিয়ে নিন…"
+
+#: balseva/templates/masters/sessions.html
+msgid "Close session"
+msgstr "সেশন বন্ধ করুন"
+
+#: balseva/i18n.py balseva/templates/masters/sessions.html
+msgid "Closed"
+msgstr "বন্ধ"
+
+#: balseva/services/accounts.py
+msgid "Closing"
+msgstr "শেষ"
+
+#: balseva/templates/accounts/modes.html
+msgid "Code"
+msgstr "কোড"
+
+#: balseva/templates/base.html balseva/templates/driver/home.html
+msgid "Collect"
+msgstr "আদায়"
+
+#: balseva/templates/base.html balseva/templates/dashboard.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Collect fee"
+msgstr "ফি আদায়"
+
+#: balseva/i18n.py balseva/templates/dashboard.html
+msgid "Collected"
+msgstr "আদায় হয়েছে"
+
+#: balseva/templates/fees/held_credit.html balseva/templates/payments/view.html
+msgid "Collected by"
+msgstr "কে আদায় করেছে"
+
+#: balseva/services/receipts.py
+#, python-format
+msgid "Collected by: %(name)s"
+msgstr "আদায়কারী: %(name)s"
+
+#: balseva/templates/approvals/index.html
+msgid "Collected on"
+msgstr "আদায়ের তারিখ"
+
+#: balseva/services/payments.py
+msgid "Collection approved"
+msgstr "আদায় অনুমোদিত"
+
+#: balseva/services/payments.py
+msgid "Collection rejected"
+msgstr "আদায় বাতিল"
+
+#: balseva/services/reports.py balseva/templates/base.html
+#: balseva/templates/reports/collection.html
+msgid "Collection statement"
+msgstr "আদায়ের বিবরণী"
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Collection statement: %(month)s (%(session)s) - %(bus)s"
+msgstr "আদায়ের বিবরণী: %(month)s (%(session)s) - %(bus)s"
+
+#: balseva/blueprints/accounts.py
+msgid "Collections by mode"
+msgstr "মোড অনুযায়ী আদায়"
+
+#: balseva/blueprints/accounts.py
+#, python-format
+msgid "Collections by mode %(start)s - %(end)s"
+msgstr "মোড অনুযায়ী আদায় %(start)s - %(end)s"
+
+#: balseva/templates/dashboard.html
+msgid "Collections by month"
+msgstr "মাস অনুযায়ী আদায়"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Collections − expenses · session %(session_net)s"
+msgstr "আদায় − খরচ · সেশন %(session_net)s"
+
+#: balseva/services/receipts.py
+msgid "Computer-generated receipt. Please keep it for your records."
+msgstr "এটি কম্পিউটারে তৈরি রসিদ। অনুগ্রহ করে যত্ন করে রেখে দিন।"
+
+#: balseva/blueprints/masters.py
+msgid "Conductor"
+msgstr "কন্ডাক্টর"
+
+#: balseva/blueprints/masters.py balseva/templates/base.html
+msgid "Conductors"
+msgstr "কন্ডাক্টর"
+
+#: balseva/templates/ai/_answer.html
+msgid "Confirm reject"
+msgstr "বাতিল নিশ্চিত করুন"
+
+#: balseva/templates/ai/_answer.html
+msgid "Confirm: approve & issue receipt"
+msgstr "নিশ্চিত করুন: অনুমোদন করে রসিদ দিন"
+
+#: balseva/i18n.py
+msgid "Confirmed"
+msgstr "নিশ্চিত"
+
+#: balseva/i18n.py
+msgid "Copied"
+msgstr "কপি হয়েছে"
+
+#: balseva/templates/reports/collection.html
+msgid "Copy WhatsApp text"
+msgstr "WhatsApp লেখা কপি করুন"
+
+#: balseva/templates/expenses/detail.html
+msgid "Correct"
+msgstr "ঠিক করুন"
+
+#: balseva/templates/expenses/detail.html
+msgid "Correct amount"
+msgstr "সঠিক টাকার পরিমাণ"
+
+#: balseva/templates/approvals/index.html
+msgid "Correct amount, discount or mode"
+msgstr "টাকা, ছাড় বা মোড ঠিক করুন"
+
+#: balseva/templates/payments/view.html
+msgid "Correct mode"
+msgstr "মোড ঠিক করুন"
+
+#: balseva/templates/payments/needs_mode.html
+msgid "Correct to"
+msgstr "এতে বদলান"
+
+#: balseva/templates/expenses/detail.html
+msgid "Corrected by"
+msgstr "যেটা দিয়ে ঠিক করা হয়েছে"
+
+#: balseva/blueprints/expenses.py
+#, python-format
+msgid "Corrected: #%(id)s reversed and replaced by #%(id2)s."
+msgstr "ঠিক করা হয়েছে: #%(id)s রিভার্স হয়ে তার জায়গায় #%(id2)s এসেছে।"
+
+#: balseva/templates/expenses/detail.html
+msgid "Corrects"
+msgstr "যেটা ঠিক করছে"
+
+#: balseva/blueprints/fuel.py
+msgid "Cost per km"
+msgstr "প্রতি km খরচ"
+
+#: balseva/services/ai.py
+msgid "Could not reach the AI service. Try again in a moment."
+msgstr "AI সার্ভিসে যোগাযোগ করা গেল না। একটু পরে আবার চেষ্টা করুন।"
+
+#: balseva/i18n.py
+msgid "Could not turn on notifications."
+msgstr "নোটিফিকেশন চালু করা গেল না।"
+
+#: balseva/templates/accounts/index.html
+msgid "Counted"
+msgstr "গোনা হয়েছে"
+
+#: balseva/templates/accounts/index.html
+msgid "Counted / statement"
+msgstr "গোনা / স্টেটমেন্ট"
+
+#: balseva/i18n.py
+msgid "Counter"
+msgstr "কাউন্টার"
+
+#: balseva/templates/masters/sessions.html
+msgid "Create"
+msgstr "তৈরি করুন"
+
+#: balseva/services/payments.py
+msgid "Create an academic session first"
+msgstr "আগে একটা শিক্ষাবর্ষ (সেশন) তৈরি করুন"
+
+#: balseva/templates/expenses/detail.html
+#, python-format
+msgid "Creates a reversal of #%(id)s and a new approved expense with the corrected values."
+msgstr "#%(id)s রিভার্স করে, ঠিক করা মান দিয়ে একটা নতুন অনুমোদিত খরচ তৈরি করে।"
+
+#: balseva/i18n.py balseva/templates/masters/sessions.html
+msgid "Current"
+msgstr "চালু"
+
+#: balseva/services/stopfees.py
+msgid "Current fee"
+msgstr "বর্তমান ফি"
+
+#: balseva/templates/fees/stop_fees.html
+#, python-format
+msgid "Current fee (%(month)s)"
+msgstr "বর্তমান ফি (%(month)s)"
+
+#: balseva/templates/auth/change_password.html
+msgid "Current password"
+msgstr "বর্তমান পাসওয়ার্ড"
+
+#: balseva/blueprints/auth.py
+msgid "Current password is incorrect."
+msgstr "বর্তমান পাসওয়ার্ড ভুল।"
+
+#: balseva/templates/base.html balseva/templates/dashboard.html
+msgid "Dashboard"
+msgstr "ড্যাশবোর্ড"
+
+#: balseva/templates/ai/_answer.html
+#, python-format
+msgid "Data used: %(title)s (%(rows)s rows)"
+msgstr "ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি)"
+
+#: balseva/templates/ai/_answer.html
+#, python-format
+msgid "Data used: %(title)s (%(rows)s rows, first %(shown)s shown)"
+msgstr "ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি, প্রথম %(shown)s টি দেখানো হয়েছে)"
+
+#: balseva/blueprints/fuel.py balseva/services/accounts.py
+#: balseva/templates/accounts/index.html balseva/templates/dashboard.html
+#: balseva/templates/driver/collect.html
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+#: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+msgid "Date"
+msgstr "তারিখ"
+
+#: balseva/services/accounts.py balseva/services/payments.py
+msgid "Date cannot be in the future"
+msgstr "তারিখ ভবিষ্যতের হতে পারে না"
+
+#: balseva/templates/masters/list.html
+msgid "Deactivate"
+msgstr "নিষ্ক্রিয় করুন"
+
+#: balseva/templates/masters/list.html
+#, python-format
+msgid "Deactivate this %(thing)s?"
+msgstr "এই %(thing)s নিষ্ক্রিয় করবেন?"
+
+#: balseva/blueprints/masters.py
+msgid "Default bus"
+msgstr "ডিফল্ট বাস"
+
+#: balseva/templates/payments/view.html
+msgid "Deleted in the old app"
+msgstr "পুরনো অ্যাপে মুছে ফেলা হয়েছিল"
+
+#: balseva/i18n.py balseva/templates/whatsapp/history.html
+msgid "Delivered"
+msgstr "পৌঁছেছে"
+
+#: balseva/services/accounts.py balseva/templates/expenses/_fields.html
+msgid "Description"
+msgstr "বিবরণ"
+
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/expenses/detail.html
+msgid "Details"
+msgstr "বিস্তারিত"
+
+#: balseva/services/expenses.py
+msgid "Diesel/Petrol"
+msgstr "ডিজেল/পেট্রোল"
+
+#: balseva/services/stopfees.py balseva/templates/accounts/index.html
+msgid "Difference"
+msgstr "পার্থক্য"
+
+#: balseva/services/ledger.py
+msgid "Director account"
+msgstr "ডিরেক্টর অ্যাকাউন্ট"
+
+#: balseva/templates/admin/users.html
+msgid "Disabled"
+msgstr "বন্ধ"
+
+#: balseva/services/receipts.py balseva/services/reports.py
+#: balseva/templates/approvals/index.html balseva/templates/payments/index.html
+#: balseva/templates/payments/view.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Discount"
+msgstr "ছাড়"
+
+#: balseva/templates/payments/collect.html
+msgid "Discount (optional)"
+msgstr "ছাড় (ঐচ্ছিক)"
+
+#: balseva/templates/students/detail.html
+msgid "Discount / month"
+msgstr "ছাড় / মাস"
+
+#: balseva/services/payments.py
+#, python-format
+msgid "Discount cannot exceed the amount due (%(due)s)"
+msgstr "ছাড় বকেয়ার (%(due)s) বেশি হতে পারে না"
+
+#: balseva/templates/base.html
+msgid "Dismiss"
+msgstr "সরান"
+
+#: balseva/templates/fuel/mileage.html balseva/templates/masters/fee_slabs.html
+#: balseva/templates/students/detail.html
+msgid "Distance"
+msgstr "দূরত্ব"
+
+#: balseva/blueprints/students.py
+msgid "Distance (km)"
+msgstr "দূরত্ব (km)"
+
+#: balseva/blueprints/masters.py
+msgid "Distance and order must be numbers."
+msgstr "দূরত্ব আর ক্রম সংখ্যায় দিতে হবে।"
+
+#: balseva/templates/masters/stops.html
+msgid "Distance from school (km)"
+msgstr "স্কুল থেকে দূরত্ব (km)"
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/mileage.html
+#: balseva/templates/masters/stops.html
+msgid "Distance km"
+msgstr "দূরত্ব km"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Distance-based fee slabs"
+msgstr "দূরত্ব অনুযায়ী ফি স্ল্যাব"
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+msgid "Division"
+msgstr "সেকশন"
+
+#: balseva/templates/expenses/detail.html
+msgid "Document"
+msgstr "কাগজ"
+
+#: balseva/templates/expenses/_fields.html
+msgid "Document / policy no"
+msgstr "কাগজ / পলিসি নং"
+
+#: balseva/templates/dashboard.html
+msgid "Documents expiring"
+msgstr "মেয়াদ ফুরোচ্ছে এমন কাগজপত্র"
+
+#: balseva/templates/expenses/categories.html
+msgid "Does not update a bus document"
+msgstr "বাসের কোনো কাগজ আপডেট করে না"
+
+#: balseva/i18n.py
+msgid "Done"
+msgstr "শেষ"
+
+#: balseva/templates/bulk/index.html
+msgid "Download all buses"
+msgstr "সব বাস ডাউনলোড করুন"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Download stop list"
+msgstr "স্টপ তালিকা ডাউনলোড করুন"
+
+#: balseva/templates/bulk/index.html
+msgid "Download this bus"
+msgstr "এই বাস ডাউনলোড করুন"
+
+#: balseva/i18n.py balseva/templates/payments/collect.html
+msgid "Draft"
+msgstr "খসড়া"
+
+#: balseva/blueprints/masters.py balseva/i18n.py balseva/permissions.py
+#: balseva/services/dashboard.py balseva/templates/approvals/index.html
+#: balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html balseva/templates/fuel/index.html
+#: balseva/templates/reports/collection.html
+msgid "Driver"
+msgstr "ড্রাইভার"
+
+#: balseva/templates/approvals/index.html
+msgid "Driver collections waiting for the office. Receipts are issued on approval."
+msgstr "ড্রাইভারদের আদায় অফিসের অনুমোদনের অপেক্ষায়। অনুমোদন হলে রসিদ কাটা হয়।"
+
+#: balseva/templates/fuel/detail.html
+#, python-format
+msgid "Driver note: “%(note)s”"
+msgstr "ড্রাইভারের নোট: “%(note)s”"
+
+#: balseva/templates/admin/users.html
+msgid "Driver record"
+msgstr "ড্রাইভার রেকর্ড"
+
+#: balseva/templates/admin/user_form.html
+msgid "Driver record (for driver logins)"
+msgstr "ড্রাইভার রেকর্ড (ড্রাইভার লগইনের জন্য)"
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "Driver's note: “%(notes)s”"
+msgstr "ড্রাইভারের নোট: “%(notes)s”"
+
+#: balseva/blueprints/masters.py balseva/templates/base.html
+msgid "Drivers"
+msgstr "ড্রাইভার"
+
+#: balseva/templates/auth/login.html
+msgid "Drivers: sign in with the username the office gave you. Ask the office if you are locked out."
+msgstr "ড্রাইভার: অফিস থেকে পাওয়া ইউজারনেম দিয়ে লগইন করুন। লক হয়ে গেলে অফিসে জানান।"
+
+#: balseva/i18n.py
+msgid "Drop only"
+msgstr "শুধু নামানো"
+
+#: balseva/blueprints/students.py
+msgid "Drop stop"
+msgstr "নামানোর স্টপ"
+
+#: balseva/i18n.py balseva/templates/students/_rows.html
+msgid "Due"
+msgstr "বকেয়া"
+
+#: balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Due as of today"
+msgstr "আজ পর্যন্ত বকেয়া"
+
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+msgid "Due today"
+msgstr "আজ বকেয়া"
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "Due today %(due)s"
+msgstr "আজ বকেয়া %(due)s"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Dues count months up to %(month)s; later months are shown as upcoming."
+msgstr "বকেয়ায় %(month)s পর্যন্ত মাস ধরা হয়; তার পরের মাসগুলো আসছে হিসেবে দেখানো হয়।"
+
+#: balseva/templates/fuel/detail.html
+msgid "Duplicate override"
+msgstr "ডুপ্লিকেট ছাড়"
+
+#: balseva/blueprints/feeadmin.py
+#, python-format
+msgid "Duplicate receipt %(receipt_no)s reversed."
+msgstr "ডুপ্লিকেট রসিদ %(receipt_no)s রিভার্স করা হয়েছে।"
+
+#: balseva/templates/whatsapp/templates.html
+#, python-format
+msgid "Each message must use a template that Meta has approved (category: <em>Utility</em>). Submit the texts below in WhatsApp Manager, then enter the approved name and language here. Exact steps: %(doc)s. Templates are in English; Hindi and Bangla versions need their own Meta approval."
+msgstr "প্রতিটি মেসেজে Meta-র অনুমোদিত টেমপ্লেট লাগবে (ক্যাটেগরি: <em>Utility</em>)। নিচের লেখাগুলো WhatsApp Manager-এ জমা দিন, তারপর অনুমোদিত নাম আর ভাষা এখানে লিখুন। পুরো ধাপ: %(doc)s। টেমপ্লেট ইংরেজিতে; হিন্দি আর বাংলার জন্য Meta-র আলাদা অনুমোদন লাগবে।"
+
+#: balseva/templates/students/detail.html
+msgid "Edit"
+msgstr "এডিট"
+
+#: balseva/templates/admin/user_form.html
+#, python-format
+msgid "Edit %(name)s"
+msgstr "%(name)s এডিট করুন"
+
+#: balseva/templates/masters/form.html
+#, python-format
+msgid "Edit %(thing)s"
+msgstr "%(thing)s এডিট করুন"
+
+#: balseva/templates/students/form.html
+msgid "Edit student"
+msgstr "ছাত্রছাত্রীর তথ্য এডিট করুন"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Effective from"
+msgstr "কবে থেকে চালু"
+
+#: balseva/blueprints/masters.py
+msgid "Effective from (month)"
+msgstr "কবে থেকে চালু (মাস)"
+
+#: balseva/templates/base.html
+msgid "Enable notifications"
+msgstr "নোটিফিকেশন চালু করুন"
+
+#: balseva/services/expenses.py
+msgid "Engine repairs"
+msgstr "ইঞ্জিন মেরামত"
+
+#: balseva/services/bulk.py
+msgid "Enter a 10-digit mobile number"
+msgstr "10 সংখ্যার মোবাইল নম্বর দিন"
+
+#: balseva/services/fuel.py
+msgid "Enter a valid date"
+msgstr "সঠিক তারিখ দিন"
+
+#: balseva/services/payments.py
+msgid "Enter an amount"
+msgstr "টাকার পরিমাণ দিন"
+
+#: balseva/services/accounts.py balseva/services/expenses.py
+msgid "Enter an amount greater than zero"
+msgstr "শূন্যের বেশি টাকা দিন"
+
+#: balseva/services/payments.py
+msgid "Enter the amount collected"
+msgstr "আদায় করা টাকা দিন"
+
+#: balseva/services/fuel.py
+msgid "Enter the bill amount"
+msgstr "বিলের টাকা দিন"
+
+#: balseva/services/fuel.py
+msgid "Enter the bill date"
+msgstr "বিলের তারিখ দিন"
+
+#: balseva/services/expenses.py
+msgid "Enter the expense date"
+msgstr "খরচের তারিখ দিন"
+
+#: balseva/services/fuel.py
+msgid "Enter the litres filled"
+msgstr "কত লিটার ভরা হয়েছে দিন"
+
+#: balseva/services/fuel.py
+msgid "Enter the odometer reading"
+msgstr "ওডোমিটার রিডিং দিন"
+
+#: balseva/blueprints/masters.py
+msgid "Enter the starting year, e.g. 2027."
+msgstr "শুরুর বছর দিন, যেমন 2027।"
+
+#: balseva/i18n.py
+msgid "Error"
+msgstr "সমস্যা"
+
+#: balseva/templates/payments/needs_mode.html
+msgid "Every receipt has a mode"
+msgstr "প্রতিটি রসিদের মোড ঠিক আছে"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Excel fee list"
+msgstr "Excel ফি তালিকা"
+
+#: balseva/templates/bulk/index.html
+msgid "Excel round trip"
+msgstr "Excel-এ ভরে আবার আপলোড করুন"
+
+#: balseva/templates/fuel/detail.html
+msgid "Expense"
+msgstr "খরচ"
+
+#: balseva/templates/expenses/detail.html
+#, python-format
+msgid "Expense #%(id)s"
+msgstr "খরচ #%(id)s"
+
+#: balseva/blueprints/expenses.py
+#, python-format
+msgid "Expense #%(id)s recorded and posted."
+msgstr "খরচ #%(id)s লেখা ও পোস্ট হয়েছে।"
+
+#: balseva/blueprints/expenses.py
+msgid "Expense approved and posted."
+msgstr "খরচ অনুমোদিত ও পোস্ট হয়েছে।"
+
+#: balseva/templates/expenses/categories.html
+msgid "Expense categories"
+msgstr "খরচের ক্যাটেগরি"
+
+#: balseva/blueprints/accounts.py balseva/templates/accounts/_nav.html
+msgid "Expense register"
+msgstr "খরচের খাতা"
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Expense register %(start)s - %(end)s"
+msgstr "খরচের খাতা %(start)s - %(end)s"
+
+#: balseva/blueprints/expenses.py
+msgid "Expense rejected."
+msgstr "খরচ বাতিল হয়েছে।"
+
+#: balseva/blueprints/expenses.py
+msgid "Expense reversed. It stays in the register."
+msgstr "খরচ রিভার্স হয়েছে। এটা খাতায় থেকে যাবে।"
+
+#: balseva/i18n.py balseva/services/accounts.py balseva/templates/base.html
+#: balseva/templates/dashboard.html balseva/templates/expenses/index.html
+msgid "Expenses"
+msgstr "খরচ"
+
+#: balseva/templates/expenses/new.html
+msgid "Expenses entered here are approved and posted at once. Never deleted; reverse with a reason."
+msgstr "এখানে লেখা খরচ সঙ্গে সঙ্গে অনুমোদিত ও পোস্ট হয়। কখনও মোছা হয় না; কারণ দিয়ে রিভার্স করুন।"
+
+#: balseva/templates/accounts/report.html
+msgid "Expenses paid"
+msgstr "দেওয়া খরচ"
+
+#: balseva/i18n.py
+msgid "Expired"
+msgstr "মেয়াদ শেষ"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Expired %(date)s"
+msgstr "মেয়াদ শেষ %(date)s"
+
+#: balseva/i18n.py
+msgid "Failed"
+msgstr "ব্যর্থ"
+
+#: balseva/services/fees.py
+msgid "Fee cannot be negative"
+msgstr "ফি মাইনাস হতে পারে না"
+
+#: balseva/templates/driver/collect.html
+msgid "Fee collection"
+msgstr "ফি আদায়"
+
+#: balseva/templates/fees/differs.html
+msgid "Fee differs from stop fee"
+msgstr "ফি স্টপ ফি থেকে আলাদা"
+
+#: balseva/templates/students/detail.html
+msgid "Fee history"
+msgstr "ফি-র ইতিহাস"
+
+#: balseva/services/accounts.py
+msgid "Fee income"
+msgstr "ফি থেকে আয়"
+
+#: balseva/services/receipts.py
+msgid "Fee month(s) settled"
+msgstr "মেটানো ফি-র মাস"
+
+#: balseva/templates/payments/view.html
+msgid "Fee months"
+msgstr "ফি-র মাস"
+
+#: balseva/templates/students/detail.html
+msgid "Fee override"
+msgstr "আলাদা ফি"
+
+#: balseva/templates/students/detail.html
+msgid "Fee reminder"
+msgstr "ফি রিমাইন্ডার"
+
+#: balseva/blueprints/masters.py
+msgid "Fee slab added. Open charges were re-priced where it applies."
+msgstr "ফি স্ল্যাব যোগ হয়েছে। যেখানে লাগে সেখানে খোলা চার্জের দাম নতুন করে ধরা হয়েছে।"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Fee slabs"
+msgstr "ফি স্ল্যাব"
+
+#: balseva/templates/base.html
+msgid "Fee slabs (km)"
+msgstr "ফি স্ল্যাব (km)"
+
+#: balseva/blueprints/students.py
+msgid "Fee terms saved; charges from that month were re-priced."
+msgstr "ফি-র শর্ত সেভ হয়েছে; সেই মাস থেকে চার্জ নতুন করে ধরা হয়েছে।"
+
+#: balseva/templates/students/detail.html
+msgid "Fee till"
+msgstr "ফি কবে পর্যন্ত"
+
+#: balseva/blueprints/push_pwa.py
+msgid "Fee, fuel and bill entries you make while offline stay on this phone and are sent automatically when the connection is back."
+msgstr "অফলাইনে থাকার সময় করা ফি, ফুয়েল আর বিলের এন্ট্রি এই ফোনেই থাকে, নেট ফিরলে নিজে থেকেই পাঠানো হয়।"
+
+#: balseva/templates/base.html
+msgid "Fees"
+msgstr "ফি"
+
+#: balseva/templates/driver/students.html
+msgid "Fees clear"
+msgstr "ফি পুরো জমা"
+
+#: balseva/templates/driver/home.html balseva/templates/driver/students.html
+msgid "Fees pending"
+msgstr "ফি বাকি"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Fill the “New fee” column. All rows are checked first; nothing is saved if any row is wrong."
+msgstr "“নতুন ফি” কলাম ভরুন। আগে সব সারি যাচাই হয়; একটাতেও ভুল থাকলে কিছুই সেভ হয় না।"
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/mileage.html
+msgid "Fills"
+msgstr "কতবার ভরা"
+
+#: balseva/templates/admin/audit.html balseva/templates/expenses/index.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
+msgid "Filter"
+msgstr "ফিল্টার"
+
+#: balseva/templates/payments/collect.html
+msgid "Find a student"
+msgstr "ছাত্রছাত্রী খুঁজুন"
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+msgid "Fitness"
+msgstr "ফিটনেস"
+
+#: balseva/blueprints/masters.py
+msgid "Fitness certificate no"
+msgstr "ফিটনেস সার্টিফিকেট নং"
+
+#: balseva/services/expenses.py
+msgid "Fitness certificates"
+msgstr "ফিটনেস সার্টিফিকেট"
+
+#: balseva/blueprints/masters.py
+msgid "Fitness expiry"
+msgstr "ফিটনেসের মেয়াদ শেষ"
+
+#: balseva/templates/bulk/import_errors.html
+msgid "Fix these rows in the sheet and upload it again:"
+msgstr "শিটে এই সারিগুলো ঠিক করে আবার আপলোড করুন:"
+
+#: balseva/templates/base.html
+msgid "Fleet & setup"
+msgstr "বাস ও সেটআপ"
+
+#: balseva/templates/base.html
+msgid "Fleet costs"
+msgstr "গাড়ির খরচ"
+
+#: balseva/templates/base.html
+msgid "Fleet costs & accounts"
+msgstr "গাড়ির খরচ ও হিসাব"
+
+#: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
+#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+msgid "From"
+msgstr "থেকে"
+
+#: balseva/blueprints/masters.py
+msgid "From km (inclusive)"
+msgstr "km থেকে (সহ)"
+
+#: balseva/templates/students/detail.html
+msgid "From month"
+msgstr "কোন মাস থেকে"
+
+#: balseva/i18n.py balseva/services/accounts.py balseva/templates/base.html
+#: balseva/templates/dashboard.html balseva/templates/driver/fuel_review.html
+#: balseva/templates/expenses/categories.html
+#: balseva/templates/fuel/detail.html
+msgid "Fuel"
+msgstr "ফুয়েল"
+
+#: balseva/templates/fuel/mileage.html
+msgid "Fuel & mileage"
+msgstr "ফুয়েল ও মাইলেজ"
+
+#: balseva/blueprints/fuel.py
+#, python-format
+msgid "Fuel and mileage %(start)s - %(end)s"
+msgstr "ফুয়েল ও মাইলেজ %(start)s - %(end)s"
+
+#: balseva/templates/fuel/index.html
+msgid "Fuel approvals"
+msgstr "ফুয়েল অনুমোদন"
+
+#: balseva/templates/fuel/detail.html
+msgid "Fuel bill"
+msgstr "ফুয়েল বিল"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Fuel bill photo"
+msgstr "ফুয়েল বিলের ছবি"
+
+#: balseva/templates/expenses/detail.html
+msgid "Fuel entry"
+msgstr "ফুয়েল এন্ট্রি"
+
+#: balseva/blueprints/fuel.py
+#, python-format
+msgid "Fuel entry #%(id)s approved and posted as an expense."
+msgstr "ফুয়েল এন্ট্রি #%(id)s অনুমোদিত হয়ে খরচে পোস্ট হয়েছে।"
+
+#: balseva/blueprints/fuel.py
+#, python-format
+msgid "Fuel entry #%(id)s rejected."
+msgstr "ফুয়েল এন্ট্রি #%(id)s বাতিল হয়েছে।"
+
+#: balseva/services/fuel.py
+msgid "Fuel entry approved"
+msgstr "ফুয়েল এন্ট্রি অনুমোদিত"
+
+#: balseva/services/fuel.py
+msgid "Fuel entry rejected"
+msgstr "ফুয়েল এন্ট্রি বাতিল"
+
+#: balseva/blueprints/driver_ops.py
+msgid "Fuel entry sent for office approval."
+msgstr "ফুয়েল এন্ট্রি অফিসের অনুমোদনের জন্য পাঠানো হয়েছে।"
+
+#: balseva/blueprints/push_pwa.py balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/home.html
+msgid "Fuel fill"
+msgstr "ফুয়েল ভরা"
+
+#: balseva/templates/fuel/detail.html
+#, python-format
+msgid "Fuel fill #%(id)s"
+msgstr "ফুয়েল ভরা #%(id)s"
+
+#: balseva/templates/driver/fuel_new.html
+msgid "Fuel fill photos"
+msgstr "ফুয়েল ভরার ছবি"
+
+#: balseva/templates/base.html balseva/templates/driver/fuel_list.html
+msgid "Fuel fills"
+msgstr "ফুয়েল ভরা"
+
+#: balseva/templates/dashboard.html
+msgid "Fuel spend"
+msgstr "ফুয়েল খরচ"
+
+#: balseva/templates/ai/_chat.html
+msgid "Fuel spend by bus"
+msgstr "বাস অনুযায়ী ফুয়েল খরচ"
+
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+msgid "Full"
+msgstr "ফুল"
+
+#: balseva/templates/driver/collect.html
+#, python-format
+msgid "Full due %(net_due)s"
+msgstr "পুরো বকেয়া %(net_due)s"
+
+#: balseva/templates/admin/user_form.html
+msgid "Full name"
+msgstr "পুরো নাম"
+
+#: balseva/templates/base.html
+msgid "Full page"
+msgstr "পুরো পাতা"
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
+msgid "Full tank"
+msgstr "ফুল ট্যাংক"
+
+#: balseva/blueprints/fuel.py
+msgid "Full-to-full km"
+msgstr "ফুল-থেকে-ফুল km"
+
+#: balseva/blueprints/fuel.py
+msgid "Full-to-full litres"
+msgstr "ফুল-থেকে-ফুল লিটার"
+
+#: balseva/templates/fuel/mileage.html
+msgid "Full→full L"
+msgstr "ফুল→ফুল L"
+
+#: balseva/templates/fuel/mileage.html
+msgid "Full→full km"
+msgstr "ফুল→ফুল km"
+
+#: balseva/templates/driver/expense_new.html
+msgid "Garage / shop"
+msgstr "গ্যারেজ / দোকান"
+
+#: balseva/services/accounts.py balseva/templates/expenses/detail.html
+#: balseva/templates/expenses/index.html
+msgid "General"
+msgstr "সাধারণ"
+
+#: balseva/templates/expenses/_fields.html
+msgid "General (no bus)"
+msgstr "সাধারণ (কোনো বাস নয়)"
+
+#: balseva/services/accounts.py
+msgid "General / unassigned"
+msgstr "সাধারণ / কোনো বাসের নয়"
+
+#: balseva/templates/driver/home.html
+msgid "Get approval alerts"
+msgstr "অনুমোদনের খবর পান"
+
+#: balseva/blueprints/accounts.py
+msgid "Give the new mode a unique short code and a label"
+msgstr "নতুন মোডকে একটা আলাদা ছোট কোড আর নাম দিন"
+
+#: balseva/templates/errors/403.html balseva/templates/errors/404.html
+msgid "Go home"
+msgstr "হোমে যান"
+
+#: balseva/templates/driver/collect.html
+msgid "Goes to the office for approval. The receipt is issued after approval."
+msgstr "অনুমোদনের জন্য অফিসে যায়। অনুমোদনের পরে রসিদ কাটা হয়।"
+
+#: balseva/templates/dashboard.html balseva/templates/driver/home.html
+#, python-format
+msgid "Good afternoon, %(name)s"
+msgstr "শুভ বিকেল, %(name)s"
+
+#: balseva/templates/dashboard.html balseva/templates/driver/home.html
+#, python-format
+msgid "Good evening, %(name)s"
+msgstr "শুভ সন্ধ্যা, %(name)s"
+
+#: balseva/templates/dashboard.html balseva/templates/driver/home.html
+#, python-format
+msgid "Good morning, %(name)s"
+msgstr "সুপ্রভাত, %(name)s"
+
+#: balseva/i18n.py balseva/templates/fees/held_credit.html
+msgid "Held"
+msgstr "আটকে রাখা"
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "Held %(held)s"
+msgstr "আটকে রাখা %(held)s"
+
+#: balseva/templates/students/_rows.html
+#, python-format
+msgid "Held %(held_credit)s"
+msgstr "আটকে রাখা %(held_credit)s"
+
+#: balseva/blueprints/payments.py
+msgid "Held credit released and applied to open charges."
+msgstr "আটকে রাখা জমা ছাড়া হয়েছে এবং খোলা চার্জে বসানো হয়েছে।"
+
+#: balseva/blueprints/feeadmin.py
+msgid "Held credit released and applied to the next dues."
+msgstr "আটকে রাখা জমা ছাড়া হয়েছে এবং পরের বকেয়ায় বসানো হয়েছে।"
+
+#: balseva/templates/base.html balseva/templates/fees/held_credit.html
+msgid "Held credit review"
+msgstr "আটকে রাখা জমা যাচাই"
+
+#: balseva/blueprints/feeadmin.py
+msgid "Held credit written off (kept as income)."
+msgstr "আটকে রাখা জমা রাইট-অফ করা হয়েছে (আয় হিসেবে রাখা হয়েছে)।"
+
+#: balseva/templates/masters/list.html
+msgid "Hide inactive"
+msgstr "নিষ্ক্রিয়গুলো লুকান"
+
+#: balseva/templates/base.html
+msgid "Home"
+msgstr "হোম"
+
+#: balseva/services/ai.py
+msgid "I couldn't match every amount in my answer to the data, so I'm not showing it. The data I looked up is below."
+msgstr "আমার উত্তরের সব টাকার অঙ্ক ডেটার সঙ্গে মেলেনি, তাই উত্তরটা দেখাচ্ছি না। যে ডেটা দেখেছি তা নিচে আছে।"
+
+#: balseva/services/ai.py
+msgid "I don't have that data."
+msgstr "আমার কাছে এই ডেটা নেই।"
+
+#: balseva/i18n.py balseva/templates/masters/list.html
+#: balseva/templates/masters/stops.html
+msgid "Inactive"
+msgstr "নিষ্ক্রিয়"
+
+#: balseva/services/accounts.py
+msgid "Income"
+msgstr "আয়"
+
+#: balseva/services/accounts.py
+msgid "Income = fees actually received. Outstanding fees are receivables, not income."
+msgstr "আয় = সত্যিই পাওয়া ফি। বকেয়া ফি পাওনা, আয় নয়।"
+
+#: balseva/services/accounts.py
+msgid "Income counts fees received from each bus's students; expenses are those recorded against the bus. Receivables (fees due as of today) are shown separately and are not income."
+msgstr "আয়ে প্রতিটি বাসের ছাত্রছাত্রীদের থেকে পাওয়া ফি ধরা হয়; খরচ হল সেই বাসের নামে লেখা খরচ। পাওনা (আজ পর্যন্ত বকেয়া ফি) আলাদা দেখানো হয়েছে, এটা আয় নয়।"
+
+#: balseva/templates/accounts/report.html
+msgid "Income received"
+msgstr "পাওয়া আয়"
+
+#: balseva/blueprints/accounts.py balseva/templates/accounts/_nav.html
+msgid "Income register"
+msgstr "আয়ের খাতা"
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Income register %(start)s - %(end)s"
+msgstr "আয়ের খাতা %(start)s - %(end)s"
+
+#: balseva/blueprints/accounts.py balseva/templates/accounts/_nav.html
+msgid "Income vs expenses"
+msgstr "আয় বনাম খরচ"
+
+#: balseva/templates/base.html
+msgid "Install app"
+msgstr "অ্যাপ ইনস্টল করুন"
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+#: balseva/services/expenses.py
+msgid "Insurance"
+msgstr "ইনস্যুরেন্স"
+
+#: balseva/blueprints/masters.py
+msgid "Insurance expiry"
+msgstr "ইনস্যুরেন্সের মেয়াদ শেষ"
+
+#: balseva/blueprints/masters.py
+msgid "Insurance policy no"
+msgstr "ইনস্যুরেন্স পলিসি নং"
+
+#: balseva/services/push.py
+msgid "Invalid push subscription"
+msgstr "পুশ সাবস্ক্রিপশন সঠিক নয়"
+
+#: balseva/services/storage.py
+msgid "Invalid storage key"
+msgstr "স্টোরেজ কী সঠিক নয়"
+
+#: balseva/blueprints/auth.py
+msgid "Invalid username or password."
+msgstr "ইউজারনেম বা পাসওয়ার্ড ভুল।"
+
+#: balseva/templates/students/detail.html balseva/templates/students/form.html
+msgid "Joining month"
+msgstr "যোগ দেওয়ার মাস"
+
+#: balseva/i18n.py
+msgid "KB"
+msgstr "KB"
+
+#: balseva/i18n.py
+msgid "L"
+msgstr "L"
+
+#: balseva/templates/accounts/modes.html
+msgid "Label"
+msgstr "নাম"
+
+#: balseva/templates/accounts/modes.html
+msgid "Label, e.g. Card"
+msgstr "নাম, যেমন Card"
+
+#: balseva/templates/_lang_switch.html balseva/templates/base.html
+#: balseva/templates/whatsapp/templates.html
+msgid "Language"
+msgstr "ভাষা"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Last change"
+msgstr "শেষ পরিবর্তন"
+
+#: balseva/templates/admin/users.html
+msgid "Last login"
+msgstr "শেষ লগইন"
+
+#: balseva/templates/students/detail.html
+msgid "Ledger"
+msgstr "লেজার"
+
+#: balseva/i18n.py balseva/templates/students/_rows.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
+msgid "Left"
+msgstr "ছেড়ে দিয়েছে"
+
+#: balseva/templates/students/detail.html
+msgid "Left month (last billed)"
+msgstr "ছাড়ার মাস (শেষ বিল)"
+
+#: balseva/templates/students/detail.html
+msgid "Left month was inferred from the last payment during import. Please confirm."
+msgstr "ছাড়ার মাস ইমপোর্টের সময় শেষ পেমেন্ট দেখে ধরা হয়েছিল। অনুগ্রহ করে মিলিয়ে নিন।"
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+msgid "Licence"
+msgstr "লাইসেন্স"
+
+#: balseva/blueprints/masters.py
+msgid "Licence expiry"
+msgstr "লাইসেন্সের মেয়াদ শেষ"
+
+#: balseva/blueprints/masters.py
+msgid "Licence no"
+msgstr "লাইসেন্স নং"
+
+#: balseva/blueprints/admin.py
+msgid "Link a driver record to a driver login (it decides which bus they can see)."
+msgstr "ড্রাইভার লগইনের সঙ্গে একটা ড্রাইভার রেকর্ড জুড়ুন (এতেই ঠিক হয় তিনি কোন বাস দেখবেন)।"
+
+#: balseva/blueprints/fuel.py balseva/templates/driver/fuel_review.html
+#: balseva/templates/fuel/detail.html balseva/templates/fuel/index.html
+#: balseva/templates/fuel/mileage.html
+msgid "Litres"
+msgstr "লিটার"
+
+#: balseva/templates/admin/users.html
+msgid "Logins"
+msgstr "লগইন"
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "Looks like receipt %(receipt)s already records this."
+msgstr "মনে হচ্ছে রসিদ %(receipt)s-এ এটা আগেই লেখা আছে।"
+
+#: balseva/services/expenses.py
+msgid "Maintenance"
+msgstr "রক্ষণাবেক্ষণ"
+
+#: balseva/templates/driver/expense_new.html
+msgid "Maintenance bill"
+msgstr "মেরামতের বিল"
+
+#: balseva/templates/base.html
+msgid "Maintenance bills"
+msgstr "মেরামতের বিল"
+
+#: balseva/templates/masters/sessions.html
+msgid "Make current"
+msgstr "চালু সেশন করুন"
+
+#: balseva/templates/masters/sessions.html
+msgid "Make it the current session"
+msgstr "এটাকে চালু সেশন করুন"
+
+#: balseva/i18n.py
+msgid "Matched"
+msgstr "মিলেছে"
+
+#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
+msgid "Message"
+msgstr "মেসেজ"
+
+#: balseva/templates/base.html balseva/templates/whatsapp/batch.html
+msgid "Message history"
+msgstr "মেসেজের ইতিহাস"
+
+#: balseva/templates/whatsapp/send.html
+#, python-format
+msgid "Messages are queued and sent in the background (%(rate)s per second, with retries). Students without a valid Indian mobile are skipped and listed as “not sent: no phone”."
+msgstr "মেসেজ লাইনে রেখে পেছনে পাঠানো হয় (সেকেন্ডে %(rate)s টি, আবার চেষ্টা সহ)। যাদের সঠিক ভারতীয় মোবাইল নেই তারা বাদ যায় এবং “পাঠানো হয়নি: ফোন নেই” হিসেবে দেখায়।"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Meta template name"
+msgstr "Meta টেমপ্লেটের নাম"
+
+#: balseva/templates/whatsapp/send.html
+msgid "Meta template:"
+msgstr "Meta টেমপ্লেট:"
+
+#: balseva/templates/base.html
+msgid "Mileage"
+msgstr "মাইলেজ"
+
+#: balseva/blueprints/fuel.py
+msgid "Mileage is full tank to full tank: all litres filled after the previous full tank up to this one, divided into the km between the two full-tank readings."
+msgstr "মাইলেজ ফুল ট্যাংক থেকে ফুল ট্যাংক: আগের ফুল ট্যাংকের পর থেকে এবার পর্যন্ত ভরা সব লিটার দিয়ে দুই ফুল ট্যাংক রিডিংয়ের মাঝের km ভাগ।"
+
+#: balseva/templates/fuel/mileage.html
+msgid "Mileage is measured full tank to full tank: all litres filled after the previous full tank, up to and including this one, over the km between the two full-tank readings."
+msgstr "মাইলেজ ফুল ট্যাংক থেকে ফুল ট্যাংক মাপা হয়: আগের ফুল ট্যাংকের পর থেকে এবার পর্যন্ত (এটা সহ) ভরা সব লিটার, দুই ফুল ট্যাংক রিডিংয়ের মাঝের km-এর ওপর।"
+
+#: balseva/templates/fuel/index.html
+msgid "Mileage report"
+msgstr "মাইলেজ রিপোর্ট"
+
+#: balseva/services/expenses.py
+msgid "Miscellaneous"
+msgstr "বিবিধ"
+
+#: balseva/templates/whatsapp/_notset.html
+#, python-format
+msgid "Missing: %(missing)s. Follow %(doc)s (Meta Business account, WhatsApp Cloud API number, approved templates), then put the values in the server's %(file)s. Until then nothing is sent; use the manual “Share via WhatsApp” links."
+msgstr "যা নেই: %(missing)s। %(doc)s দেখুন (Meta Business অ্যাকাউন্ট, WhatsApp Cloud API নম্বর, অনুমোদিত টেমপ্লেট), তারপর মানগুলো সার্ভারের %(file)s ফাইলে দিন। ততক্ষণ কিছু পাঠানো হবে না; হাতে “WhatsApp-এ শেয়ার” লিংক ব্যবহার করুন।"
+
+#: balseva/blueprints/accounts.py balseva/services/accounts.py
+#: balseva/services/receipts.py balseva/templates/approvals/index.html
+#: balseva/templates/dashboard.html balseva/templates/fees/held_credit.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/payments/index.html balseva/templates/payments/view.html
+#: balseva/templates/students/detail.html
+msgid "Mode"
+msgstr "মোড"
+
+#: balseva/services/accounts.py
+msgid "Money can only move out of Cash, Bank or UPI"
+msgstr "টাকা শুধু নগদ, ব্যাংক বা UPI থেকেই বেরোতে পারে"
+
+#: balseva/blueprints/fuel.py balseva/services/accounts.py
+#: balseva/templates/fees/held_credit.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Month"
+msgstr "মাস"
+
+#: balseva/blueprints/fuel.py
+msgid "Monthly"
+msgstr "মাসিক"
+
+#: balseva/templates/dashboard.html
+msgid "Monthly expenses"
+msgstr "মাসিক খরচ"
+
+#: balseva/blueprints/masters.py balseva/services/reports.py
+#: balseva/templates/masters/fee_slabs.html
+#: balseva/templates/reports/collection.html
+msgid "Monthly fee"
+msgstr "মাসিক ফি"
+
+#: balseva/templates/students/form.html
+msgid "Monthly fee override (optional)"
+msgstr "আলাদা মাসিক ফি (ঐচ্ছিক)"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Monthly fee per stop"
+msgstr "প্রতিটি স্টপের মাসিক ফি"
+
+#: balseva/services/whatsapp.py
+msgid "Monthly fee reminder"
+msgstr "মাসিক ফি রিমাইন্ডার"
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Monthly income vs expenses %(session)s"
+msgstr "মাসিক আয় বনাম খরচ %(session)s"
+
+#: balseva/templates/dashboard.html
+msgid "Monthly statement"
+msgstr "মাসিক বিবরণী"
+
+#: balseva/templates/masters/sessions.html
+msgid "Months"
+msgstr "মাস"
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "Months after %(month)s are upcoming, not due"
+msgstr "%(month)s-এর পরের মাসগুলো আসছে, এখনও দেয় নয়"
+
+#: balseva/templates/payments/collect.html
+msgid "More than the due is kept as advance credit."
+msgstr "বকেয়ার বেশি টাকা অগ্রিম জমা হিসেবে থাকে।"
+
+#: balseva/templates/driver/expense_list.html
+msgid "My bills"
+msgstr "আমার বিল"
+
+#: balseva/templates/base.html balseva/templates/driver/home.html
+msgid "My bus"
+msgstr "আমার বাস"
+
+#: balseva/templates/base.html
+msgid "My fee submissions"
+msgstr "আমার পাঠানো ফি"
+
+#: balseva/templates/driver/submissions.html
+msgid "My submissions"
+msgstr "আমার পাঠানো এন্ট্রি"
+
+#: balseva/blueprints/masters.py balseva/templates/admin/users.html
+#: balseva/templates/expenses/categories.html
+msgid "Name"
+msgstr "নাম"
+
+#: balseva/templates/students/index.html
+msgid "Name, admission no, parent phone…"
+msgstr "নাম, ভর্তি নং, অভিভাবকের ফোন…"
+
+#: balseva/templates/accounts/report.html
+msgid "Net operating surplus"
+msgstr "নিট চালু উদ্বৃত্ত"
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "Net operating surplus %(label)s"
+msgstr "নিট চালু উদ্বৃত্ত %(label)s"
+
+#: balseva/templates/students/detail.html
+msgid "Net payable now"
+msgstr "এখন মোট দেয়"
+
+#: balseva/templates/dashboard.html
+msgid "Net surplus"
+msgstr "নিট উদ্বৃত্ত"
+
+#: balseva/services/accounts.py
+msgid "Net surplus / (deficit)"
+msgstr "নিট উদ্বৃত্ত / (ঘাটতি)"
+
+#: balseva/templates/masters/form.html
+#, python-format
+msgid "New %(thing)s"
+msgstr "নতুন %(thing)s"
+
+#: balseva/services/expenses.py
+msgid "New bill to approve"
+msgstr "অনুমোদনের জন্য নতুন বিল"
+
+#: balseva/templates/expenses/new.html
+msgid "New expense"
+msgstr "নতুন খরচ"
+
+#: balseva/templates/expenses/_fields.html
+msgid "New expiry date (updates the bus)"
+msgstr "নতুন মেয়াদ শেষের তারিখ (বাসে আপডেট হবে)"
+
+#: balseva/services/stopfees.py balseva/templates/fees/stop_fees.html
+msgid "New fee"
+msgstr "নতুন ফি"
+
+#: balseva/services/payments.py
+msgid "New fee collection to verify"
+msgstr "যাচাইয়ের জন্য নতুন ফি আদায়"
+
+#: balseva/templates/students/detail.html
+msgid "New fee terms"
+msgstr "নতুন ফি-র শর্ত"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "New fees apply from"
+msgstr "নতুন ফি কবে থেকে"
+
+#: balseva/services/fuel.py
+msgid "New fuel entry to approve"
+msgstr "অনুমোদনের জন্য নতুন ফুয়েল এন্ট্রি"
+
+#: balseva/templates/driver/fuel_list.html
+#: balseva/templates/driver/fuel_new.html
+msgid "New fuel fill"
+msgstr "নতুন ফুয়েল ভরা"
+
+#: balseva/templates/admin/user_form.html
+msgid "New login"
+msgstr "নতুন লগইন"
+
+#: balseva/templates/driver/expense_list.html
+msgid "New maintenance bill"
+msgstr "নতুন মেরামতের বিল"
+
+#: balseva/templates/accounts/modes.html
+msgid "New name"
+msgstr "নতুন নাম"
+
+#: balseva/templates/auth/change_password.html
+msgid "New password"
+msgstr "নতুন পাসওয়ার্ড"
+
+#: balseva/templates/admin/user_form.html
+msgid "New password (blank = unchanged)"
+msgstr "নতুন পাসওয়ার্ড (খালি = আগেরটাই থাকবে)"
+
+#: balseva/templates/masters/sessions.html
+msgid "New session"
+msgstr "নতুন সেশন"
+
+#: balseva/templates/students/form.html
+msgid "New student"
+msgstr "নতুন ছাত্রছাত্রী"
+
+#: balseva/templates/admin/user_form.html
+msgid "New user"
+msgstr "নতুন ইউজার"
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+msgid "No"
+msgstr "না"
+
+#: balseva/templates/fuel/mileage.html
+msgid "No approved fuel entries in this period"
+msgstr "এই সময়ে কোনো অনুমোদিত ফুয়েল এন্ট্রি নেই"
+
+#: balseva/templates/fuel/detail.html
+msgid "No bill file (legacy record)"
+msgstr "বিলের ফাইল নেই (পুরনো রেকর্ড)"
+
+#: balseva/templates/driver/expense_list.html
+msgid "No bills yet"
+msgstr "এখনও কোনো বিল নেই"
+
+#: balseva/services/dashboard.py balseva/services/reports.py
+msgid "No bus"
+msgstr "বাস নেই"
+
+#: balseva/templates/driver/home.html
+msgid "No bus assigned yet"
+msgstr "এখনও কোনো বাস দেওয়া হয়নি"
+
+#: balseva/templates/driver/fuel_new.html
+msgid "No bus is assigned to you. Ask the office."
+msgstr "আপনাকে কোনো বাস দেওয়া হয়নি। অফিসে জিজ্ঞেস করুন।"
+
+#: balseva/templates/fuel/mileage.html
+msgid "No buses"
+msgstr "কোনো বাস নেই"
+
+#: balseva/templates/students/detail.html
+msgid "No charges yet"
+msgstr "এখনও কোনো চার্জ নেই"
+
+#: balseva/templates/dashboard.html
+msgid "No collections yet this month"
+msgstr "এই মাসে এখনও কোনো আদায় নেই"
+
+#: balseva/templates/fees/differs.html
+msgid "No differences (or no stop fees entered yet)"
+msgstr "কোনো পার্থক্য নেই (বা এখনও স্টপ ফি দেওয়া হয়নি)"
+
+#: balseva/templates/approvals/index.html
+msgid "No driver collections are waiting for approval."
+msgstr "কোনো ড্রাইভারের আদায় অনুমোদনের অপেক্ষায় নেই।"
+
+#: balseva/templates/admin/audit.html
+msgid "No entries"
+msgstr "কোনো এন্ট্রি নেই"
+
+#: balseva/templates/expenses/index.html
+msgid "No expenses"
+msgstr "কোনো খরচ নেই"
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "No fee configured for %(num)s month: add a slab or an override."
+msgid_plural "No fee configured for %(num)s months: add a slab or an override."
+msgstr[0] "%(num)s মাসের ফি ঠিক করা নেই: স্ল্যাব বা আলাদা ফি যোগ করুন।"
+msgstr[1] "%(num)s মাসের ফি ঠিক করা নেই: স্ল্যাব বা আলাদা ফি যোগ করুন।"
+
+#: balseva/i18n.py
+msgid "No fee set"
+msgstr "ফি ঠিক করা নেই"
+
+#: balseva/templates/driver/fuel_list.html
+msgid "No fuel fills yet"
+msgstr "এখনও কোনো ফুয়েল ভরা হয়নি"
+
+#: balseva/templates/dashboard.html
+msgid "No fuel submissions yet"
+msgstr "এখনও কোনো ফুয়েল এন্ট্রি নেই"
+
+#: balseva/templates/fees/held_credit.html
+msgid "No held credit to review"
+msgstr "যাচাইয়ের জন্য কোনো আটকে রাখা জমা নেই"
+
+#: balseva/templates/whatsapp/history.html
+msgid "No messages"
+msgstr "কোনো মেসেজ নেই"
+
+#: balseva/templates/payments/view.html
+msgid "No parent mobile: WhatsApp not available"
+msgstr "অভিভাবকের মোবাইল নেই: WhatsApp পাঠানো যাবে না"
+
+#: balseva/templates/payments/index.html
+msgid "No payments"
+msgstr "কোনো পেমেন্ট নেই"
+
+#: balseva/templates/dashboard.html balseva/templates/students/detail.html
+msgid "No payments yet"
+msgstr "এখনও কোনো পেমেন্ট নেই"
+
+#: balseva/templates/driver/home.html
+msgid "No pending fees"
+msgstr "কোনো ফি বাকি নেই"
+
+#: balseva/templates/driver/students.html
+msgid "No phone"
+msgstr "ফোন নেই"
+
+#: balseva/templates/fuel/detail.html
+msgid "No photo"
+msgstr "ছবি নেই"
+
+#: balseva/templates/ai/audit.html
+msgid "No questions yet"
+msgstr "এখনও কোনো প্রশ্ন নেই"
+
+#: balseva/templates/accounts/index.html
+msgid "No reconciliations yet"
+msgstr "এখনও কোনো মিলিয়ে দেখা হয়নি"
+
+#: balseva/templates/admin/user_form.html
+msgid "No role (cannot log in)"
+msgstr "কোনো ভূমিকা নেই (লগইন করতে পারবেন না)"
+
+#: balseva/templates/ai/_answer.html
+msgid "No rows"
+msgstr "কোনো সারি নেই"
+
+#: balseva/templates/masters/sessions.html
+msgid "No sessions yet"
+msgstr "এখনও কোনো সেশন নেই"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "No slabs yet. Students without an override have no fee until a slab covers them."
+msgstr "এখনও কোনো স্ল্যাব নেই। যাদের আলাদা ফি নেই, কোনো স্ল্যাবে না পড়া পর্যন্ত তাদের ফি থাকবে না।"
+
+#: balseva/templates/driver/students.html
+msgid "No stop"
+msgstr "স্টপ নেই"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "No stops"
+msgstr "কোনো স্টপ নেই"
+
+#: balseva/templates/masters/stops.html
+msgid "No stops yet"
+msgstr "এখনও কোনো স্টপ নেই"
+
+#: balseva/templates/bulk/index.html balseva/templates/driver/students.html
+msgid "No students"
+msgstr "কোনো ছাত্রছাত্রী নেই"
+
+#: balseva/templates/reports/collection.html
+msgid "No students for this filter"
+msgstr "এই ফিল্টারে কোনো ছাত্রছাত্রী নেই"
+
+#: balseva/templates/students/_rows.html balseva/templates/whatsapp/send.html
+msgid "No students match"
+msgstr "কোনো ছাত্রছাত্রী মেলেনি"
+
+#: balseva/templates/driver/submissions.html
+msgid "No submissions yet"
+msgstr "এখনও কিছু পাঠানো হয়নি"
+
+#: balseva/templates/accounts/index.html
+msgid "No transfers"
+msgstr "কোনো ট্রান্সফার নেই"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "No, partial"
+msgstr "না, আংশিক"
+
+#: balseva/templates/fuel/detail.html
+msgid "Not a duplicate because…"
+msgstr "ডুপ্লিকেট নয় কারণ…"
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "Not a number: %(value)s"
+msgstr "এটা সংখ্যা নয়: %(value)s"
+
+#: balseva/money.py
+#, python-format
+msgid "Not a valid amount: %(value)s"
+msgstr "সঠিক টাকার অঙ্ক নয়: %(value)s"
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Not a valid fee: %(raw)s"
+msgstr "সঠিক ফি নয়: %(raw)s"
+
+#: balseva/templates/errors/403.html
+msgid "Not allowed"
+msgstr "অনুমতি নেই"
+
+#: balseva/services/ai.py
+msgid "Not available for this role"
+msgstr "এই ভূমিকার জন্য নেই"
+
+#: balseva/i18n.py
+msgid "Not billed"
+msgstr "বিল হয়নি"
+
+#: balseva/templates/driver/fuel_list.html
+msgid "Not finished"
+msgstr "অসম্পূর্ণ"
+
+#: balseva/templates/errors/404.html
+msgid "Not found"
+msgstr "পাওয়া যায়নি"
+
+#: balseva/templates/whatsapp/batch.html
+msgid "Not sent"
+msgstr "পাঠানো হয়নি"
+
+#: balseva/blueprints/whatsapp.py
+#, python-format
+msgid "Not sent: %(reason)s."
+msgstr "পাঠানো হয়নি: %(reason)s।"
+
+#: balseva/blueprints/masters.py
+msgid "Not used for billing; fees come from slabs or student overrides."
+msgstr "বিলিংয়ে ব্যবহার হয় না; ফি আসে স্ল্যাব বা ছাত্রের আলাদা ফি থেকে।"
+
+#: balseva/blueprints/fuel.py balseva/templates/accounts/index.html
+#: balseva/templates/driver/collect.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/payments/view.html balseva/templates/whatsapp/send.html
+msgid "Note"
+msgstr "নোট"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Note (optional)"
+msgstr "নোট (ঐচ্ছিক)"
+
+#: balseva/blueprints/masters.py balseva/blueprints/students.py
+#: balseva/templates/masters/fee_slabs.html
+msgid "Notes"
+msgstr "নোট"
+
+#: balseva/templates/students/detail.html
+msgid "Nothing due today"
+msgstr "আজ কিছু বকেয়া নেই"
+
+#: balseva/templates/dashboard.html
+msgid "Nothing expires in the next 30 days"
+msgstr "আগামী 30 দিনে কিছুর মেয়াদ শেষ হচ্ছে না"
+
+#: balseva/templates/approvals/index.html balseva/templates/fuel/index.html
+msgid "Nothing here"
+msgstr "এখানে কিছু নেই"
+
+#: balseva/templates/masters/list.html
+msgid "Nothing here yet"
+msgstr "এখানে এখনও কিছু নেই"
+
+#: balseva/templates/accounts/report.html
+msgid "Nothing in this period"
+msgstr "এই সময়ে কিছু নেই"
+
+#: balseva/services/stopfees.py
+msgid "Nothing is changed automatically. To move a student to the stop fee, add new fee terms on the student page with the override left blank."
+msgstr "নিজে থেকে কিছু বদলায় না। কাউকে স্টপ ফি-তে আনতে ছাত্রের পাতায় আলাদা ফি খালি রেখে নতুন ফি-র শর্ত যোগ করুন।"
+
+#: balseva/templates/payments/collect.html
+msgid "Nothing open"
+msgstr "কিছু খোলা নেই"
+
+#: balseva/templates/driver/home.html
+msgid "Nothing submitted yet"
+msgstr "এখনও কিছু পাঠানো হয়নি"
+
+#: balseva/templates/bulk/import_errors.html
+msgid "Nothing was saved"
+msgstr "কিছুই সেভ হয়নি"
+
+#: balseva/i18n.py
+msgid "Notifications are not set up on the server yet."
+msgstr "সার্ভারে এখনও নোটিফিকেশন চালু করা হয়নি।"
+
+#: balseva/i18n.py
+msgid "Notifications are on for this device."
+msgstr "এই ফোনে নোটিফিকেশন চালু আছে।"
+
+#: balseva/i18n.py
+msgid "Notifications were not allowed."
+msgstr "নোটিফিকেশনের অনুমতি দেওয়া হয়নি।"
+
+#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html
+msgid "Number"
+msgstr "নম্বর"
+
+#: balseva/templates/fuel/index.html
+msgid "OCR"
+msgstr "OCR"
+
+#: balseva/templates/fuel/detail.html
+msgid "OCR read the photos; badges show its confidence. The driver confirmed the values below."
+msgstr "OCR ছবিগুলো পড়েছে; ব্যাজে তার ভরসা দেখানো আছে। নিচের মানগুলো ড্রাইভার মিলিয়ে দিয়েছেন।"
+
+#: balseva/i18n.py
+msgid "OK"
+msgstr "ঠিক আছে"
+
+#: balseva/templates/driver/fuel_review.html balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+msgid "Odometer"
+msgstr "ওডোমিটার"
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "Odometer %(km)s km is lower than the previous approved reading %(prev)s km on %(date)s"
+msgstr "ওডোমিটার %(km)s km, যা %(date)s-এর আগের অনুমোদিত রিডিং %(prev)s km-এর চেয়ে কম"
+
+#: balseva/blueprints/fuel.py balseva/templates/driver/fuel_review.html
+#: balseva/templates/fuel/detail.html
+msgid "Odometer km"
+msgstr "ওডোমিটার km"
+
+#: balseva/templates/fuel/detail.html
+msgid "Odometer override"
+msgstr "ওডোমিটার ছাড়"
+
+#: balseva/templates/fuel/detail.html
+msgid "Odometer override reason"
+msgstr "ওডোমিটার ছাড়ের কারণ"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Odometer photo"
+msgstr "ওডোমিটারের ছবি"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Off by default. When on, the “Fee slabs” screen appears in the menu."
+msgstr "ডিফল্টভাবে বন্ধ। চালু করলে মেনুতে “ফি স্ল্যাব” পাতা দেখা যায়।"
+
+#: balseva/templates/accounts/modes.html
+msgid "Offered"
+msgstr "দেখানো হয়"
+
+#: balseva/i18n.py
+msgid "Office"
+msgstr "অফিস"
+
+#: balseva/services/receipts.py
+msgid "Office copy"
+msgstr "অফিস কপি"
+
+#: balseva/templates/payments/collect.html
+msgid "Office counter receipt: issued immediately, no approval needed."
+msgstr "অফিস কাউন্টারের রসিদ: সঙ্গে সঙ্গে কাটা হয়, অনুমোদন লাগে না।"
+
+#: balseva/blueprints/push_pwa.py
+msgid "Offline · Bal Seva"
+msgstr "অফলাইন · বাল সেবা"
+
+#: balseva/templates/base.html
+msgid "Offline: entries are saved on this phone and sent when you're back online"
+msgstr "অফলাইন: এন্ট্রি এই ফোনেই সেভ হচ্ছে, নেট ফিরলে পাঠানো হবে"
+
+#: balseva/i18n.py
+msgid "Old app"
+msgstr "পুরনো অ্যাপ"
+
+#: balseva/templates/admin/audit.html
+msgid "Older →"
+msgstr "পুরনো →"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "On"
+msgstr "চালু"
+
+#: balseva/templates/payments/collect.html
+msgid "One-off, at most the amount due."
+msgstr "একবারের জন্য, বড়জোর বকেয়ার সমান।"
+
+#: balseva/services/heldcredit.py
+msgid "Only a payment that is entirely held credit can be reversed as a duplicate; use refund or write-off for part of a payment"
+msgstr "শুধু যে পেমেন্ট পুরোটাই আটকে রাখা জমা, সেটাই ডুপ্লিকেট হিসেবে রিভার্স করা যায়; পেমেন্টের একটা অংশের জন্য রিফান্ড বা রাইট-অফ ব্যবহার করুন"
+
+#: balseva/services/payments.py
+msgid "Only an active payment can be corrected"
+msgstr "শুধু সক্রিয় পেমেন্টই ঠিক করা যায়"
+
+#: balseva/services/expenses.py
+msgid "Only approved expenses can be reversed"
+msgstr "শুধু অনুমোদিত খরচই রিভার্স করা যায়"
+
+#: balseva/templates/bulk/index.html
+msgid "Only missing phone/class"
+msgstr "শুধু যাদের ফোন/ক্লাস নেই"
+
+#: balseva/services/fuel.py
+msgid "Only pending entries can be approved"
+msgstr "শুধু অপেক্ষায় থাকা এন্ট্রিই অনুমোদন করা যায়"
+
+#: balseva/services/fuel.py
+msgid "Only pending entries can be rejected"
+msgstr "শুধু অপেক্ষায় থাকা এন্ট্রিই বাতিল করা যায়"
+
+#: balseva/services/expenses.py
+msgid "Only pending expenses can be approved"
+msgstr "শুধু অপেক্ষায় থাকা খরচই অনুমোদন করা যায়"
+
+#: balseva/services/expenses.py
+msgid "Only pending expenses can be rejected"
+msgstr "শুধু অপেক্ষায় থাকা খরচই বাতিল করা যায়"
+
+#: balseva/templates/whatsapp/send.html
+msgid "Only with fees due today"
+msgstr "শুধু যাদের আজ ফি বকেয়া"
+
+#: balseva/i18n.py balseva/templates/expenses/index.html
+#: balseva/templates/fuel/index.html
+msgid "Open"
+msgstr "খুলুন"
+
+#: balseva/templates/fuel/detail.html
+msgid "Open full size"
+msgstr "পুরো মাপে খুলুন"
+
+#: balseva/templates/payments/collect.html
+msgid "Open months"
+msgstr "খোলা মাস"
+
+#: balseva/services/accounts.py
+msgid "Opening"
+msgstr "শুরুর"
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "Opening balances for %(label)s have not been entered, so they count as Rs 0. Balances below start from zero until the owner enters the real figures."
+msgstr "%(label)s-এর শুরুর ব্যালান্স দেওয়া হয়নি, তাই Rs 0 ধরা হয়েছে। মালিক আসল হিসাব না দেওয়া পর্যন্ত নিচের ব্যালান্স শূন্য থেকে শুরু।"
+
+#: balseva/blueprints/accounts.py
+msgid "Opening balances saved."
+msgstr "শুরুর ব্যালান্স সেভ হয়েছে।"
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "Opening balances · %(label)s"
+msgstr "শুরুর ব্যালান্স · %(label)s"
+
+#: balseva/templates/students/detail.html
+msgid "Opens WhatsApp on this device with the text filled in; you press send yourself."
+msgstr "এই ফোনে WhatsApp লেখা ভরা অবস্থায় খোলে; পাঠান বোতাম আপনাকেই টিপতে হবে।"
+
+#: balseva/services/ledger.py
+msgid "Operating expenses"
+msgstr "চালানোর খরচ"
+
+#: balseva/templates/whatsapp/history.html
+#, python-format
+msgid "Opted out (%(num)s)"
+msgstr "বন্ধ করেছে (%(num)s)"
+
+#: balseva/templates/driver/collect.html
+msgid "Optional"
+msgstr "ঐচ্ছিক"
+
+#: balseva/templates/driver/collect.html
+msgid "Optional for cash"
+msgstr "নগদে লাগবে না"
+
+#: balseva/templates/masters/stops.html
+msgid "Order"
+msgstr "ক্রম"
+
+#: balseva/templates/payments/view.html
+msgid "Origin"
+msgstr "উৎস"
+
+#: balseva/models.py
+msgid "Other"
+msgstr "অন্যান্য"
+
+#: balseva/services/ledger.py
+msgid "Other (unclassified)"
+msgstr "অন্যান্য (শ্রেণিহীন)"
+
+#: balseva/services/accounts.py
+msgid "Other expenses"
+msgstr "অন্যান্য খরচ"
+
+#: balseva/i18n.py balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Outstanding"
+msgstr "বকেয়া"
+
+#: balseva/templates/dashboard.html
+msgid "Outstanding as of today"
+msgstr "আজ পর্যন্ত বকেয়া"
+
+#: balseva/templates/dashboard.html
+msgid "Outstanding by bus"
+msgstr "বাস অনুযায়ী বকেয়া"
+
+#: balseva/services/whatsapp.py
+msgid "Outstanding fee notification"
+msgstr "বকেয়া ফি-র নোটিস"
+
+#: balseva/templates/accounts/report.html
+msgid "Outstanding fees are receivables, not income"
+msgstr "বকেয়া ফি পাওনা, আয় নয়"
+
+#: balseva/templates/students/detail.html
+msgid "Outstanding notice"
+msgstr "বকেয়ার নোটিস"
+
+#: balseva/services/stopfees.py
+msgid "Override since"
+msgstr "আলাদা ফি কবে থেকে"
+
+#: balseva/templates/base.html
+msgid "Overview"
+msgstr "সারসংক্ষেপ"
+
+#: balseva/services/ledger.py
+msgid "Owner drawings"
+msgstr "মালিকের তোলা টাকা"
+
+#: balseva/i18n.py
+msgid "PDF bill"
+msgstr "PDF বিল"
+
+#: balseva/templates/payments/index.html balseva/templates/payments/view.html
+msgid "PDF receipt"
+msgstr "PDF রসিদ"
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+#: balseva/services/expenses.py
+msgid "PUC"
+msgstr "PUC"
+
+#: balseva/blueprints/masters.py
+msgid "PUC expiry"
+msgstr "PUC-র মেয়াদ শেষ"
+
+#: balseva/blueprints/masters.py
+msgid "PUC no"
+msgstr "PUC নং"
+
+#: balseva/templates/admin/audit.html
+#, python-format
+msgid "Page %(page)s"
+msgstr "পাতা %(page)s"
+
+#: balseva/templates/errors/404.html
+msgid "Page not found"
+msgstr "পাতা পাওয়া যায়নি"
+
+#: balseva/i18n.py balseva/services/reports.py
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Paid"
+msgstr "জমা"
+
+#: balseva/templates/driver/collect.html
+msgid "Paid by"
+msgstr "কীভাবে দিয়েছে"
+
+#: balseva/services/accounts.py balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/detail.html
+msgid "Paid from"
+msgstr "কোন অ্যাকাউন্ট থেকে দেওয়া"
+
+#: balseva/templates/approvals/index.html
+msgid "Paid on"
+msgstr "পেমেন্টের তারিখ"
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/students/_rows.html
+msgid "Paid up"
+msgstr "পুরো জমা"
+
+#: balseva/services/receipts.py balseva/templates/students/detail.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+msgid "Parent"
+msgstr "অভিভাবক"
+
+#: balseva/services/receipts.py
+msgid "Parent copy"
+msgstr "অভিভাবকের কপি"
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+msgid "Parent name"
+msgstr "অভিভাবকের নাম"
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Parent phone"
+msgstr "অভিভাবকের ফোন"
+
+#: balseva/templates/bulk/index.html
+msgid "Parent phones"
+msgstr "অভিভাবকদের ফোন"
+
+#: balseva/templates/base.html
+msgid "Parents"
+msgstr "অভিভাবক"
+
+#: balseva/templates/base.html
+msgid "Parents & assistant"
+msgstr "অভিভাবক ও অ্যাসিস্ট্যান্ট"
+
+#: balseva/templates/whatsapp/history.html
+msgid "Parents who reply STOP are never messaged again until they reply START."
+msgstr "যে অভিভাবকেরা STOP লেখেন, তাঁরা START না লেখা পর্যন্ত আর কোনো মেসেজ পান না।"
+
+#: balseva/i18n.py
+msgid "Partial"
+msgstr "আংশিক"
+
+#: balseva/templates/auth/login.html
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+#: balseva/blueprints/auth.py
+msgid "Password changed."
+msgstr "পাসওয়ার্ড বদলানো হয়েছে।"
+
+#: balseva/security.py
+#, python-format
+msgid "Password must be at least %(num)s characters."
+msgstr "পাসওয়ার্ড কমপক্ষে %(num)s অক্ষরের হতে হবে।"
+
+#: balseva/i18n.py
+msgid "Paused"
+msgstr "স্থগিত"
+
+#: balseva/templates/students/detail.html
+msgid "Paused months"
+msgstr "স্থগিত মাস"
+
+#: balseva/services/receipts.py
+msgid "Payment Date"
+msgstr "পেমেন্টের তারিখ"
+
+#: balseva/services/whatsapp.py
+msgid "Payment confirmation"
+msgstr "পেমেন্টের নিশ্চিতকরণ"
+
+#: balseva/templates/payments/collect.html
+msgid "Payment date"
+msgstr "পেমেন্টের তারিখ"
+
+#: balseva/services/payments.py
+msgid "Payment date cannot be in the future"
+msgstr "পেমেন্টের তারিখ ভবিষ্যতের হতে পারে না"
+
+#: balseva/templates/payments/collect.html
+msgid "Payment details"
+msgstr "পেমেন্টের বিবরণ"
+
+#: balseva/blueprints/payments.py
+#, python-format
+msgid "Payment mode corrected. Receipt %(receipt_no)s keeps its number."
+msgstr "পেমেন্ট মোড ঠিক করা হয়েছে। রসিদ %(receipt_no)s-এর নম্বর একই থাকবে।"
+
+#: balseva/templates/accounts/_nav.html balseva/templates/accounts/modes.html
+msgid "Payment modes"
+msgstr "পেমেন্ট মোড"
+
+#: balseva/templates/accounts/modes.html
+msgid "Payment modes & accounts"
+msgstr "পেমেন্ট মোড ও অ্যাকাউন্ট"
+
+#: balseva/templates/accounts/index.html
+msgid "Payment modes & which account each posts to"
+msgstr "পেমেন্ট মোড আর প্রতিটি মোড কোন অ্যাকাউন্টে যায়"
+
+#: balseva/blueprints/payments.py
+#, python-format
+msgid "Payment saved. Receipt %(receipt_no)s."
+msgstr "পেমেন্ট সেভ হয়েছে। রসিদ %(receipt_no)s।"
+
+#: balseva/templates/base.html balseva/templates/payments/index.html
+#: balseva/templates/students/detail.html
+msgid "Payments"
+msgstr "পেমেন্ট"
+
+#: balseva/templates/base.html balseva/templates/payments/needs_mode.html
+msgid "Payments needing a mode"
+msgstr "যে পেমেন্টের মোড ঠিক নেই"
+
+#: balseva/i18n.py balseva/services/reports.py
+#: balseva/templates/reports/collection.html
+msgid "Pending"
+msgstr "বাকি"
+
+#: balseva/templates/ai/_chat.html balseva/templates/dashboard.html
+msgid "Pending approvals"
+msgstr "অপেক্ষায় থাকা অনুমোদন"
+
+#: balseva/templates/driver/home.html
+msgid "Pending fees"
+msgstr "বাকি ফি"
+
+#: balseva/templates/ai/_chat.html
+msgid "Pending fees on Bus 1"
+msgstr "Bus 1-এ বাকি ফি"
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+msgid "Permit"
+msgstr "পারমিট"
+
+#: balseva/blueprints/masters.py
+msgid "Permit expiry"
+msgstr "পারমিটের মেয়াদ শেষ"
+
+#: balseva/blueprints/masters.py
+msgid "Permit no"
+msgstr "পারমিট নং"
+
+#: balseva/services/expenses.py
+msgid "Permits"
+msgstr "পারমিট"
+
+#: balseva/services/receipts.py
+msgid "Ph"
+msgstr "ফোন"
+
+#: balseva/blueprints/masters.py balseva/templates/admin/user_form.html
+msgid "Phone"
+msgstr "ফোন"
+
+#: balseva/templates/driver/expense_new.html
+msgid "Photo of the bill"
+msgstr "বিলের ছবি"
+
+#: balseva/templates/students/detail.html
+msgid "Pickup / drop"
+msgstr "পিকআপ / নামানো"
+
+#: balseva/i18n.py
+msgid "Pickup and drop"
+msgstr "পিকআপ ও নামানো"
+
+#: balseva/i18n.py
+msgid "Pickup only"
+msgstr "শুধু পিকআপ"
+
+#: balseva/blueprints/students.py
+msgid "Pickup stop"
+msgstr "পিকআপ স্টপ"
+
+#: balseva/templates/auth/change_password.html
+msgid "Please set a new password before continuing."
+msgstr "এগোনোর আগে নতুন পাসওয়ার্ড দিন।"
+
+#: balseva/__init__.py
+msgid "Please sign in to open this page."
+msgstr "এই পাতা খুলতে লগইন করুন।"
+
+#: balseva/services/uploads.py
+msgid "Please upload a photo (JPEG/PNG), not a PDF"
+msgstr "অনুগ্রহ করে ছবি (JPEG/PNG) আপলোড করুন, PDF নয়"
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "Possible duplicate of fuel entry %(entries)s"
+msgid_plural "Possible duplicate of fuel entries %(entries)s"
+msgstr[0] "ফুয়েল এন্ট্রি %(entries)s-এর সম্ভাব্য ডুপ্লিকেট"
+msgstr[1] "ফুয়েল এন্ট্রি %(entries)s-এর সম্ভাব্য ডুপ্লিকেট"
+
+#: balseva/templates/payments/collect.html
+msgid "Possible duplicate."
+msgstr "সম্ভাব্য ডুপ্লিকেট।"
+
+#: balseva/templates/accounts/modes.html
+msgid "Posts to account"
+msgstr "কোন অ্যাকাউন্টে যায়"
+
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+msgid "Prev. balance"
+msgstr "আগের ব্যালান্স"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Preview"
+msgstr "প্রিভিউ"
+
+#: balseva/templates/whatsapp/send.html
+msgid "Preview (first recipient)"
+msgstr "প্রিভিউ (প্রথম প্রাপক)"
+
+#: balseva/services/fees.py balseva/services/heldcredit.py
+#: balseva/services/payments.py balseva/services/receipts.py
+#: balseva/templates/payments/collect.html
+msgid "Previous balance"
+msgstr "আগের বকেয়া"
+
+#: balseva/templates/accounts/report.html
+msgid "Print"
+msgstr "প্রিন্ট"
+
+#: balseva/templates/ai/_answer.html
+msgid "Proposed action: needs your confirmation"
+msgstr "প্রস্তাবিত কাজ: আপনার নিশ্চিতকরণ লাগবে"
+
+#: balseva/templates/driver/fuel_review.html balseva/templates/fuel/detail.html
+msgid "Pump"
+msgstr "পাম্প"
+
+#: balseva/blueprints/push_pwa.py
+msgid "Push is not set up on the server"
+msgstr "সার্ভারে পুশ চালু করা নেই"
+
+#: balseva/templates/ai/audit.html
+msgid "Question"
+msgstr "প্রশ্ন"
+
+#: balseva/templates/whatsapp/send.html
+msgid "Queue messages"
+msgstr "মেসেজ লাইনে রাখুন"
+
+#: balseva/i18n.py balseva/templates/whatsapp/batch.html
+msgid "Queued"
+msgstr "লাইনে আছে"
+
+#: balseva/templates/fuel/detail.html
+msgid "Rate"
+msgstr "দর"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Rate / litre"
+msgstr "দর / লিটার"
+
+#: balseva/templates/fuel/detail.html
+msgid "Rate/litre"
+msgstr "দর/লিটার"
+
+#: balseva/templates/masters/list.html
+#, python-format
+msgid "Re-activate this %(thing)s?"
+msgstr "এই %(thing)s আবার চালু করবেন?"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Re-activate this slab? Open charges will be re-priced."
+msgstr "এই স্ল্যাব আবার চালু করবেন? খোলা চার্জের দাম নতুন করে ধরা হবে।"
+
+#: balseva/i18n.py balseva/templates/whatsapp/history.html
+msgid "Read"
+msgstr "পড়া হয়েছে"
+
+#: balseva/templates/driver/_conf.html
+#, python-format
+msgid "Read from photo, confidence %(pct)s%%"
+msgstr "ছবি থেকে পড়া, ভরসা %(pct)s%%"
+
+#: balseva/templates/expenses/detail.html
+#: balseva/templates/fees/held_credit.html balseva/templates/payments/view.html
+#: balseva/templates/students/detail.html
+msgid "Reason"
+msgstr "কারণ"
+
+#: balseva/templates/fees/held_credit.html
+msgid "Reason (e.g. the fee was actually higher)"
+msgstr "কারণ (যেমন আসলে ফি বেশি ছিল)"
+
+#: balseva/templates/approvals/index.html balseva/templates/fuel/detail.html
+msgid "Reason (shown to the driver)"
+msgstr "কারণ (ড্রাইভার দেখতে পাবেন)"
+
+#: balseva/templates/driver/fuel_review.html
+#, python-format
+msgid "Reason: %(reject_reason)s"
+msgstr "কারণ: %(reject_reason)s"
+
+#: balseva/services/accounts.py balseva/templates/dashboard.html
+#: balseva/templates/fees/held_credit.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/students/detail.html
+msgid "Receipt"
+msgstr "রসিদ"
+
+#: balseva/services/receipts.py
+#, python-format
+msgid "Receipt %(number)s"
+msgstr "রসিদ %(number)s"
+
+#: balseva/templates/payments/collect.html
+#, python-format
+msgid "Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment."
+msgstr "রসিদ %(receipt)s-এ এই ছাত্রছাত্রীর জন্য %(date)s তারিখে %(mode)s-এ %(amount)s আগেই লেখা আছে। এটা আলাদা পেমেন্ট হলে তবেই আবার সেভ করুন।"
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "Receipt %(receipt_no)s"
+msgstr "রসিদ %(receipt_no)s"
+
+#: balseva/blueprints/payments.py
+#, python-format
+msgid "Receipt %(receipt_no)s cancelled. A reversal record was kept."
+msgstr "রসিদ %(receipt_no)s বাতিল হয়েছে। রিভার্সালের রেকর্ড রাখা হয়েছে।"
+
+#: balseva/templates/driver/submissions.html
+#, python-format
+msgid "Receipt %(v)s"
+msgstr "রসিদ %(v)s"
+
+#: balseva/templates/approvals/index.html
+msgid "Receipt / reason"
+msgstr "রসিদ / কারণ"
+
+#: balseva/services/receipts.py
+msgid "Receipt No."
+msgstr "রসিদ নং"
+
+#: balseva/templates/payments/view.html
+msgid "Receipt number stays; the money moves to the new mode's account in the books."
+msgstr "রসিদ নম্বর একই থাকবে; হিসাবে টাকা নতুন মোডের অ্যাকাউন্টে চলে যাবে।"
+
+#: balseva/templates/payments/collect.html
+msgid "Receipt preview"
+msgstr "রসিদের প্রিভিউ"
+
+#: balseva/blueprints/whatsapp.py
+msgid "Receipt queued for WhatsApp."
+msgstr "রসিদ WhatsApp-এ পাঠানোর লাইনে রাখা হয়েছে।"
+
+#: balseva/templates/masters/sessions.html
+msgid "Receipt series"
+msgstr "রসিদের সিরিজ"
+
+#: balseva/services/whatsapp.py
+msgid "Receipt sharing (PDF)"
+msgstr "রসিদ পাঠানো (PDF)"
+
+#: balseva/templates/students/detail.html
+msgid "Receipts"
+msgstr "রসিদ"
+
+#: balseva/services/accounts.py
+msgid "Receivable (not income)"
+msgstr "পাওনা (আয় নয়)"
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Receivables (fees outstanding as of %(date)s, not income): Rs %(amount)s"
+msgstr "পাওনা (%(date)s পর্যন্ত বকেয়া ফি, আয় নয়): Rs %(amount)s"
+
+#: balseva/i18n.py balseva/services/accounts.py
+msgid "Received"
+msgstr "পাওয়া"
+
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+#, python-format
+msgid "Received during %(month)s"
+msgstr "%(month)s-এ পাওয়া"
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Received during %(month)s:"
+msgstr "%(month)s-এ পাওয়া:"
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Received during %(month)s: %(amount)s"
+msgstr "%(month)s-এ পাওয়া: %(amount)s"
+
+#: balseva/services/accounts.py
+msgid "Received/spent include transfers between accounts (e.g. cash deposited to bank)."
+msgstr "পাওয়া/খরচে অ্যাকাউন্টের মধ্যে ট্রান্সফারও ধরা আছে (যেমন ব্যাংকে জমা দেওয়া নগদ)।"
+
+#: balseva/templates/dashboard.html
+msgid "Recent fuel submissions"
+msgstr "সাম্প্রতিক ফুয়েল এন্ট্রি"
+
+#: balseva/templates/students/detail.html
+msgid "Recent messages"
+msgstr "সাম্প্রতিক মেসেজ"
+
+#: balseva/templates/dashboard.html
+msgid "Recent payments"
+msgstr "সাম্প্রতিক পেমেন্ট"
+
+#: balseva/templates/driver/home.html
+msgid "Recent submissions"
+msgstr "সাম্প্রতিক পাঠানো"
+
+#: balseva/templates/accounts/index.html
+msgid "Reconcile"
+msgstr "মিলিয়ে দেখুন"
+
+#: balseva/blueprints/accounts.py
+#, python-format
+msgid "Reconciliation saved. Difference: Rs %(difference)s (counted minus system)."
+msgstr "মিলিয়ে দেখা সেভ হয়েছে। পার্থক্য: Rs %(difference)s (গোনা বিয়োগ সিস্টেম)।"
+
+#: balseva/templates/accounts/index.html
+msgid "Reconciliations"
+msgstr "মিলিয়ে দেখা"
+
+#: balseva/templates/admin/audit.html
+msgid "Record"
+msgstr "রেকর্ড"
+
+#: balseva/templates/driver/home.html
+msgid "Record a fee collection"
+msgstr "ফি আদায় লিখুন"
+
+#: balseva/templates/accounts/index.html
+msgid "Record a transfer"
+msgstr "ট্রান্সফার লিখুন"
+
+#: balseva/templates/base.html balseva/templates/driver/collect.html
+msgid "Record collection"
+msgstr "আদায় লিখুন"
+
+#: balseva/blueprints/push_pwa.py
+msgid "Record fee collection"
+msgstr "ফি আদায় লিখুন"
+
+#: balseva/templates/fees/held_credit.html
+msgid "Record refund"
+msgstr "রিফান্ড লিখুন"
+
+#: balseva/templates/accounts/index.html
+msgid "Record transfer"
+msgstr "ট্রান্সফার লিখুন"
+
+#: balseva/templates/payments/view.html
+msgid "Recorded"
+msgstr "লেখা হয়েছে"
+
+#: balseva/templates/masters/form.html
+msgid "Records are never deleted; deactivate instead."
+msgstr "রেকর্ড কখনও মোছা হয় না; নিষ্ক্রিয় করুন।"
+
+#: balseva/services/receipts.py
+msgid "Ref"
+msgstr "রেফ."
+
+#: balseva/templates/accounts/index.html balseva/templates/approvals/index.html
+msgid "Reference"
+msgstr "রেফারেন্স"
+
+#: balseva/templates/payments/collect.html
+msgid "Reference (UPI / cheque / bank)"
+msgstr "রেফারেন্স (UPI / চেক / ব্যাংক)"
+
+#: balseva/blueprints/masters.py
+msgid "Reference fee"
+msgstr "রেফারেন্স ফি"
+
+#: balseva/blueprints/masters.py
+msgid "Reference fee (info only)"
+msgstr "রেফারেন্স ফি (শুধু তথ্যের জন্য)"
+
+#: balseva/templates/accounts/modes.html
+msgid "Reference required"
+msgstr "রেফারেন্স লাগবে"
+
+#: balseva/blueprints/feeadmin.py
+msgid "Refund recorded."
+msgstr "রিফান্ড লেখা হয়েছে।"
+
+#: balseva/templates/fees/held_credit.html
+msgid "Refund…"
+msgstr "রিফান্ড…"
+
+#: balseva/blueprints/masters.py
+msgid "Reg. No"
+msgstr "রেজি. নং"
+
+#: balseva/blueprints/masters.py
+msgid "Registration no"
+msgstr "রেজিস্ট্রেশন নং"
+
+#: balseva/templates/approvals/index.html
+#: balseva/templates/expenses/detail.html balseva/templates/fuel/detail.html
+msgid "Reject"
+msgstr "বাতিল করুন"
+
+#: balseva/templates/expenses/detail.html
+msgid "Reject with reason"
+msgstr "কারণ দিয়ে বাতিল করুন"
+
+#: balseva/i18n.py balseva/templates/expenses/detail.html
+#: balseva/templates/fuel/detail.html
+msgid "Rejected"
+msgstr "বাতিল"
+
+#: balseva/templates/driver/expense_list.html
+#: balseva/templates/driver/fuel_list.html
+#: balseva/templates/driver/submissions.html
+#, python-format
+msgid "Rejected: %(reject_reason)s"
+msgstr "বাতিল: %(reject_reason)s"
+
+#: balseva/templates/approvals/index.html balseva/templates/fuel/detail.html
+msgid "Reject…"
+msgstr "বাতিল…"
+
+#: balseva/templates/payments/view.html
+msgid "Release held credit"
+msgstr "আটকে রাখা জমা ছাড়ুন"
+
+#: balseva/templates/payments/view.html
+msgid "Release held credit?"
+msgstr "আটকে রাখা জমা ছাড়বেন?"
+
+#: balseva/services/receipts.py
+msgid "Remaining balance"
+msgstr "বাকি ব্যালান্স"
+
+#: balseva/templates/students/index.html
+msgid "Remind parents with dues"
+msgstr "বকেয়া থাকা অভিভাবকদের মনে করান"
+
+#: balseva/templates/reports/collection.html
+msgid "Remind pending parents"
+msgstr "বাকি থাকা অভিভাবকদের মনে করান"
+
+#: balseva/templates/accounts/modes.html
+msgid "Rename"
+msgstr "নাম বদলান"
+
+#: balseva/templates/accounts/modes.html
+msgid "Rename an account"
+msgstr "অ্যাকাউন্টের নাম বদলান"
+
+#: balseva/templates/driver/expense_new.html
+msgid "Repair / maintenance bill"
+msgstr "মেরামত / রক্ষণাবেক্ষণের বিল"
+
+#: balseva/templates/driver/home.html
+msgid "Repair bill"
+msgstr "মেরামতের বিল"
+
+#: balseva/templates/auth/change_password.html
+msgid "Repeat new password"
+msgstr "নতুন পাসওয়ার্ড আবার"
+
+#: balseva/services/accounts.py
+msgid "Report"
+msgstr "রিপোর্ট"
+
+#: balseva/templates/approvals/index.html
+msgid "Reported"
+msgstr "জানানো"
+
+#: balseva/templates/payments/collect.html
+msgid "Required for cheque and bank transfer"
+msgstr "চেক আর ব্যাংক ট্রান্সফারে লাগবে"
+
+#: balseva/templates/approvals/index.html
+msgid "Resolved"
+msgstr "নিষ্পত্তি"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Retire"
+msgstr "অবসরে পাঠান"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Retire this slab? Open charges will be re-priced."
+msgstr "এই স্ল্যাব অবসরে পাঠাবেন? খোলা চার্জের দাম নতুন করে ধরা হবে।"
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Retired"
+msgstr "অবসরে"
+
+#: balseva/templates/accounts/index.html balseva/templates/expenses/detail.html
+#: balseva/templates/fees/held_credit.html
+msgid "Reverse"
+msgstr "রিভার্স করুন"
+
+#: balseva/templates/expenses/detail.html
+#, python-format
+msgid "Reverse expense #%(id)s?"
+msgstr "খরচ #%(id)s রিভার্স করবেন?"
+
+#: balseva/templates/payments/view.html
+msgid "Reverse payment"
+msgstr "পেমেন্ট রিভার্স করুন"
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "Reverse receipt %(receipt)s as a duplicate?"
+msgstr "রসিদ %(receipt)s ডুপ্লিকেট হিসেবে রিভার্স করবেন?"
+
+#: balseva/i18n.py balseva/templates/expenses/detail.html
+#: balseva/templates/payments/index.html
+msgid "Reversed"
+msgstr "রিভার্স হয়েছে"
+
+#: balseva/services/accounts.py
+msgid "Reversed expenses are listed for the record but not counted."
+msgstr "রিভার্স হওয়া খরচ রেকর্ডের জন্য দেখানো হয়েছে, কিন্তু ধরা হয়নি।"
+
+#: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
+msgid "Review"
+msgstr "দেখুন"
+
+#: balseva/templates/ai/_answer.html
+msgid "Review recipients & send"
+msgstr "প্রাপক দেখে পাঠান"
+
+#: balseva/templates/fuel/detail.html
+msgid "Reviewed"
+msgstr "দেখা হয়েছে"
+
+#: balseva/templates/admin/user_form.html balseva/templates/admin/users.html
+msgid "Role"
+msgstr "ভূমিকা"
+
+#: balseva/blueprints/masters.py balseva/blueprints/students.py
+#: balseva/services/bulk.py balseva/services/stopfees.py
+#: balseva/templates/fees/stop_fees.html balseva/templates/students/detail.html
+msgid "Route"
+msgstr "রুট"
+
+#: balseva/blueprints/masters.py
+msgid "Route name"
+msgstr "রুটের নাম"
+
+#: balseva/blueprints/masters.py
+msgid "Routes"
+msgstr "রুট"
+
+#: balseva/templates/base.html
+msgid "Routes & stops"
+msgstr "রুট ও স্টপ"
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "Row %(n)s: %(error)s"
+msgstr "সারি %(n)s: %(error)s"
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Row %(n)s: '%(value)s' is not a valid fee"
+msgstr "সারি %(n)s: '%(value)s' সঠিক ফি নয়"
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Row %(n)s: missing Stop ID"
+msgstr "সারি %(n)s: Stop ID নেই"
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "Row %(n)s: missing Student ID"
+msgstr "সারি %(n)s: Student ID নেই"
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Row %(n)s: unknown stop ID %(id)s"
+msgstr "সারি %(n)s: অজানা স্টপ ID %(id)s"
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "Row %(n)s: unknown student ID %(id)s"
+msgstr "সারি %(n)s: অজানা ছাত্র ID %(id)s"
+
+#: balseva/templates/fuel/mileage.html
+msgid "Rs / km"
+msgstr "Rs / km"
+
+#: balseva/i18n.py
+msgid "Running"
+msgstr "চলছে"
+
+#: balseva/templates/accounts/modes.html balseva/templates/admin/user_form.html
+#: balseva/templates/masters/form.html balseva/templates/masters/stops.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/students/form.html
+msgid "Save"
+msgstr "সেভ করুন"
+
+#: balseva/templates/payments/collect.html
+msgid "Save & issue receipt"
+msgstr "সেভ করে রসিদ দিন"
+
+#: balseva/templates/payments/collect.html
+msgid "Save anyway"
+msgstr "তবুও সেভ করুন"
+
+#: balseva/templates/students/detail.html
+msgid "Save billing settings"
+msgstr "বিলিং সেটিং সেভ করুন"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Save changed fees"
+msgstr "বদলানো ফি সেভ করুন"
+
+#: balseva/templates/expenses/new.html
+msgid "Save expense"
+msgstr "খরচ সেভ করুন"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Save mapping"
+msgstr "ম্যাপিং সেভ করুন"
+
+#: balseva/templates/accounts/index.html
+msgid "Save opening balances"
+msgstr "শুরুর ব্যালান্স সেভ করুন"
+
+#: balseva/templates/auth/change_password.html
+msgid "Save password"
+msgstr "পাসওয়ার্ড সেভ করুন"
+
+#: balseva/templates/accounts/index.html
+msgid "Save reconciliation"
+msgstr "মিলিয়ে দেখা সেভ করুন"
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_new.html
+msgid "Saved on this phone. It will be sent automatically when you are back online (see Home)."
+msgstr "এই ফোনে সেভ হয়েছে। নেট ফিরলেই নিজে থেকে পাঠানো হবে (হোমে দেখুন)।"
+
+#: balseva/blueprints/accounts.py
+msgid "Saved."
+msgstr "সেভ হয়েছে।"
+
+#: balseva/i18n.py
+msgid "Saving…"
+msgstr "সেভ হচ্ছে…"
+
+#: balseva/services/fuel.py
+msgid "Say whether the tank was filled full"
+msgstr "ট্যাংক ফুল ভরা হয়েছে কিনা বলুন"
+
+#: balseva/blueprints/push_pwa.py
+msgid "School bus fees, fuel and accounts"
+msgstr "স্কুল বাসের ফি, ফুয়েল আর হিসাব"
+
+#: balseva/templates/payments/collect.html
+msgid "Search by name, admission number or parent phone to see their open months."
+msgstr "খোলা মাস দেখতে নাম, ভর্তি নম্বর বা অভিভাবকের ফোন দিয়ে খুঁজুন।"
+
+#: balseva/templates/students/index.html
+msgid "Search students"
+msgstr "ছাত্রছাত্রী খুঁজুন"
+
+#: balseva/blueprints/masters.py
+msgid "Seats"
+msgstr "আসন"
+
+#: balseva/templates/whatsapp/send.html
+msgid "Select all"
+msgstr "সব বেছে নিন"
+
+#: balseva/templates/base.html balseva/templates/whatsapp/send.html
+msgid "Send WhatsApp"
+msgstr "WhatsApp পাঠান"
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_review.html
+msgid "Send for approval"
+msgstr "অনুমোদনের জন্য পাঠান"
+
+#: balseva/templates/whatsapp/history.html
+msgid "Send messages"
+msgstr "মেসেজ পাঠান"
+
+#: balseva/i18n.py
+msgid "Sending"
+msgstr "পাঠানো হচ্ছে"
+
+#: balseva/i18n.py balseva/templates/whatsapp/history.html
+msgid "Sent"
+msgstr "পাঠানো হয়েছে"
+
+#: balseva/blueprints/driver.py
+#, python-format
+msgid "Sent for office approval (#%(id)s). It becomes official once verified."
+msgstr "অফিসের অনুমোদনের জন্য পাঠানো হয়েছে (#%(id)s)। যাচাইয়ের পরে এটা পাকা হবে।"
+
+#: balseva/services/expenses.py
+msgid "Servicing"
+msgstr "সার্ভিসিং"
+
+#: balseva/services/accounts.py balseva/services/receipts.py
+#: balseva/templates/accounts/report.html
+#: balseva/templates/masters/sessions.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Session"
+msgstr "সেশন"
+
+#: balseva/templates/base.html
+#, python-format
+msgid "Session %(label)s"
+msgstr "সেশন %(label)s"
+
+#: balseva/blueprints/masters.py
+msgid "Session created."
+msgstr "সেশন তৈরি হয়েছে।"
+
+#: balseva/templates/base.html
+msgid "Sessions"
+msgstr "সেশন"
+
+#: balseva/templates/masters/sessions.html
+msgid "Sessions (June – April)"
+msgstr "সেশন (জুন – এপ্রিল)"
+
+#: balseva/blueprints/feeadmin.py
+msgid "Setting saved."
+msgstr "সেটিং সেভ হয়েছে।"
+
+#: balseva/i18n.py balseva/templates/reports/collection.html
+msgid "Settled"
+msgstr "মেটানো"
+
+#: balseva/templates/base.html
+msgid "Setup"
+msgstr "সেটআপ"
+
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+msgid "Share via WhatsApp (manual)"
+msgstr "WhatsApp-এ শেয়ার (হাতে)"
+
+#: balseva/templates/accounts/report.html balseva/templates/fuel/mileage.html
+#: balseva/templates/reports/collection.html
+msgid "Show"
+msgstr "দেখান"
+
+#: balseva/templates/masters/list.html
+msgid "Show inactive"
+msgstr "নিষ্ক্রিয়গুলোও দেখান"
+
+#: balseva/templates/auth/login.html
+msgid "Show password"
+msgstr "পাসওয়ার্ড দেখান"
+
+#: balseva/templates/driver/fuel_new.html
+msgid "Show the full km reading clearly"
+msgstr "পুরো km রিডিং পরিষ্কার দেখা যেতে হবে"
+
+#: balseva/templates/auth/_auth_base.html balseva/templates/auth/login.html
+msgid "Sign in"
+msgstr "লগইন করুন"
+
+#: balseva/templates/auth/change_password.html balseva/templates/base.html
+msgid "Sign out"
+msgstr "লগআউট"
+
+#: balseva/i18n.py
+msgid "Skipped"
+msgstr "বাদ পড়েছে"
+
+#: balseva/templates/expenses/index.html balseva/templates/payments/index.html
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+msgid "Source"
+msgstr "উৎস"
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/mileage.html
+msgid "Spend"
+msgstr "খরচ"
+
+#: balseva/services/accounts.py
+msgid "Spent"
+msgstr "খরচ হয়েছে"
+
+#: balseva/templates/masters/sessions.html
+msgid "Starting year (June)"
+msgstr "শুরুর বছর (জুন)"
+
+#: balseva/services/accounts.py balseva/services/reports.py
+#: balseva/templates/accounts/index.html balseva/templates/admin/users.html
+#: balseva/templates/ai/audit.html balseva/templates/dashboard.html
+#: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
+#: balseva/templates/masters/fee_slabs.html balseva/templates/masters/list.html
+#: balseva/templates/masters/sessions.html balseva/templates/masters/stops.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html
+msgid "Status"
+msgstr "অবস্থা"
+
+#: balseva/templates/ai/_chat.html
+msgid "Status of my submissions"
+msgstr "আমার পাঠানো এন্ট্রির অবস্থা"
+
+#: balseva/services/stopfees.py balseva/templates/approvals/index.html
+#: balseva/templates/fees/stop_fees.html balseva/templates/masters/stops.html
+msgid "Stop"
+msgstr "স্টপ"
+
+#: balseva/services/stopfees.py
+msgid "Stop ID"
+msgstr "স্টপ ID"
+
+#: balseva/services/stopfees.py
+msgid "Stop fee"
+msgstr "স্টপ ফি"
+
+#: balseva/blueprints/feeadmin.py
+#, python-format
+msgid "Stop fee list imported: %(num)s fee changed."
+msgid_plural "Stop fee list imported: %(num)s fees changed."
+msgstr[0] "স্টপ ফি তালিকা ইমপোর্ট হয়েছে: %(num)s টি ফি বদলেছে।"
+msgstr[1] "স্টপ ফি তালিকা ইমপোর্ট হয়েছে: %(num)s টি ফি বদলেছে।"
+
+#: balseva/services/stopfees.py balseva/templates/base.html
+#: balseva/templates/fees/stop_fees.html
+msgid "Stop fees"
+msgstr "স্টপ ফি"
+
+#: balseva/templates/masters/stops.html
+msgid "Stop name"
+msgstr "স্টপের নাম"
+
+#: balseva/blueprints/masters.py
+msgid "Stop name is required."
+msgstr "স্টপের নাম দিতে হবে।"
+
+#: balseva/blueprints/masters.py
+msgid "Stop saved."
+msgstr "স্টপ সেভ হয়েছে।"
+
+#: balseva/blueprints/masters.py balseva/templates/masters/list.html
+msgid "Stops"
+msgstr "স্টপ"
+
+#: balseva/templates/masters/stops.html
+#, python-format
+msgid "Stops · %(name)s"
+msgstr "স্টপ · %(name)s"
+
+#: balseva/services/accounts.py balseva/services/receipts.py
+#: balseva/services/reports.py balseva/services/stopfees.py
+#: balseva/templates/approvals/index.html balseva/templates/bulk/index.html
+#: balseva/templates/dashboard.html balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/payments/view.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
+msgid "Student"
+msgstr "ছাত্র/ছাত্রী"
+
+#: balseva/services/bulk.py
+msgid "Student ID"
+msgstr "ছাত্র ID"
+
+#: balseva/services/stopfees.py
+msgid "Student fee (override)"
+msgstr "ছাত্রের ফি (আলাদা)"
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+msgid "Student name"
+msgstr "ছাত্র/ছাত্রীর নাম"
+
+#: balseva/templates/whatsapp/history.html
+msgid "Student or number"
+msgstr "ছাত্র বা নম্বর"
+
+#: balseva/templates/payments/index.html
+msgid "Student or receipt no"
+msgstr "ছাত্র বা রসিদ নং"
+
+#: balseva/blueprints/students.py
+msgid "Student saved."
+msgstr "ছাত্রছাত্রী সেভ হয়েছে।"
+
+#: balseva/services/bulk.py balseva/templates/base.html
+#: balseva/templates/driver/home.html balseva/templates/driver/students.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+msgid "Students"
+msgstr "ছাত্রছাত্রী"
+
+#: balseva/templates/students/form.html
+msgid "Students are never deleted; mark them Left on the student page."
+msgstr "ছাত্রছাত্রী কখনও মোছা হয় না; ছাত্রের পাতায় 'ছেড়ে দিয়েছে' করে দিন।"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Students whose fee differs from their stop fee"
+msgstr "যাদের ফি স্টপ ফি থেকে আলাদা"
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Students whose fee differs from their stop fee (%(month)s)"
+msgstr "যাদের ফি স্টপ ফি থেকে আলাদা (%(month)s)"
+
+#: balseva/i18n.py
+msgid "Submission"
+msgstr "এন্ট্রি"
+
+#: balseva/blueprints/approvals.py
+msgid "Submission rejected."
+msgstr "এন্ট্রি বাতিল হয়েছে।"
+
+#: balseva/templates/expenses/detail.html
+msgid "Submitted"
+msgstr "জমা দেওয়া"
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "Submitted by %(name)s"
+msgstr "পাঠিয়েছেন %(name)s"
+
+#: balseva/templates/admin/audit.html
+msgid "Summary"
+msgstr "সারাংশ"
+
+#: balseva/permissions.py
+msgid "Super Admin"
+msgstr "সুপার অ্যাডমিন"
+
+#: balseva/templates/accounts/index.html
+msgid "System"
+msgstr "সিস্টেম"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Tank filled full?"
+msgstr "ট্যাংক ফুল ভরা হয়েছে?"
+
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_new.html
+msgid "Tap to open the camera (PDF also accepted)"
+msgstr "ক্যামেরা খুলতে ট্যাপ করুন (PDF-ও চলবে)"
+
+#: balseva/blueprints/whatsapp.py
+msgid "Template mapping saved."
+msgstr "টেমপ্লেট ম্যাপিং সেভ হয়েছে।"
+
+#: balseva/templates/whatsapp/history.html
+msgid "Templates"
+msgstr "টেমপ্লেট"
+
+#: balseva/templates/admin/user_form.html
+msgid "Temporary password"
+msgstr "অস্থায়ী পাসওয়ার্ড"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Text to submit"
+msgstr "জমা দেওয়ার লেখা"
+
+#: balseva/blueprints/students.py
+msgid "That admission number is already used by another student."
+msgstr "এই ভর্তি নম্বর আগে থেকেই অন্য ছাত্রছাত্রীর।"
+
+#: balseva/blueprints/expenses.py
+msgid "That category exists already."
+msgstr "এই ক্যাটেগরি আগে থেকেই আছে।"
+
+#: balseva/services/uploads.py
+msgid "That file is not a supported image (JPEG, PNG or WebP)"
+msgstr "এই ফাইল চলবে এমন ছবি নয় (JPEG, PNG বা WebP)"
+
+#: balseva/services/uploads.py
+msgid "That file is not a supported image (JPEG, PNG or WebP) or PDF"
+msgstr "এই ফাইল চলবে এমন ছবি (JPEG, PNG বা WebP) বা PDF নয়"
+
+#: balseva/services/bulk.py balseva/services/stopfees.py
+msgid "That file is not a valid .xlsx workbook"
+msgstr "এটা সঠিক .xlsx ফাইল নয়"
+
+#: balseva/services/payments.py
+msgid "That is already the payment mode"
+msgstr "পেমেন্ট মোড আগে থেকেই এটা"
+
+#: balseva/blueprints/masters.py
+msgid "That name / number is already in use."
+msgstr "এই নাম / নম্বর আগে থেকেই ব্যবহার হচ্ছে।"
+
+#: balseva/services/ai.py
+msgid "That needed too many steps; please ask something more specific."
+msgstr "এতে অনেক বেশি ধাপ লাগল; আর একটু নির্দিষ্ট করে জিজ্ঞেস করুন।"
+
+#: balseva/blueprints/admin.py
+msgid "That username is taken."
+msgstr "এই ইউজারনেম আগেই নেওয়া হয়েছে।"
+
+#: balseva/services/ai.py
+msgid "The AI service is busy. Try again in a minute."
+msgstr "AI সার্ভিস ব্যস্ত। এক মিনিট পরে আবার চেষ্টা করুন।"
+
+#: balseva/services/ai.py
+#, python-format
+msgid "The AI service returned an error (%(code)s)."
+msgstr "AI সার্ভিসে সমস্যা হয়েছে (%(code)s)।"
+
+#: balseva/templates/ai/page.html
+msgid "The assistant is not set up."
+msgstr "অ্যাসিস্ট্যান্ট চালু করা নেই।"
+
+#: balseva/services/fuel.py
+msgid "The bill date cannot be in the future"
+msgstr "বিলের তারিখ ভবিষ্যতের হতে পারে না"
+
+#: balseva/services/expenses.py
+msgid "The expense date cannot be in the future"
+msgstr "খরচের তারিখ ভবিষ্যতের হতে পারে না"
+
+#: balseva/templates/expenses/detail.html
+msgid "The expense stays in the register; a reversal posting undoes it."
+msgstr "খরচ খাতায় থেকে যায়; একটা রিভার্সাল পোস্টিং সেটা উল্টে দেয়।"
+
+#: balseva/services/uploads.py
+msgid "The file is empty"
+msgstr "ফাইল খালি"
+
+#: balseva/services/uploads.py
+msgid "The file is larger than 10 MB"
+msgstr "ফাইল 10 MB-র চেয়ে বড়"
+
+#: balseva/blueprints/auth.py
+msgid "The new passwords do not match."
+msgstr "দুটো নতুন পাসওয়ার্ড মিলছে না।"
+
+#: balseva/templates/students/detail.html
+msgid "The parent replied STOP; no messages are sent."
+msgstr "অভিভাবক STOP লিখেছেন; কোনো মেসেজ পাঠানো হয় না।"
+
+#: balseva/templates/payments/view.html
+msgid "The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again."
+msgstr "পেমেন্ট কখনও মোছা হয় না। রিভার্সাল রেকর্ডে থাকে কে, কবে আর কেন করেছে, আর যে মাসগুলো এটা মিটিয়েছিল সেগুলো আবার বকেয়া হয়ে যায়।"
+
+#: balseva/templates/admin/user_form.html
+msgid "The user must change it at first login."
+msgstr "ইউজারকে প্রথম লগইনে এটা বদলাতে হবে।"
+
+#: balseva/templates/fees/held_credit.html
+msgid "These payments brought in more than the month they were entered against (mostly from the old app, which ignored the extra). The extra is held, not applied, until you decide. Every action is recorded; nothing is deleted."
+msgstr "এই পেমেন্টগুলোয় যে মাসের জন্য লেখা হয়েছিল তার চেয়ে বেশি টাকা এসেছে (বেশিরভাগ পুরনো অ্যাপ থেকে, যা বাড়তি টাকা ধরত না)। আপনি ঠিক না করা পর্যন্ত বাড়তি টাকা আটকে থাকে, বসানো হয় না। প্রতিটি কাজ লেখা থাকে; কিছু মোছা হয় না।"
+
+#: balseva/templates/payments/needs_mode.html
+msgid "These receipts are held in the <strong>Unclassified receipts</strong> account because their payment mode is not known (from the old app's “Other”). Choose the real mode for each; the books move the money to the right account. Receipt numbers do not change."
+msgstr "এই রসিদগুলো <strong>শ্রেণিহীন রসিদ</strong> অ্যাকাউন্টে রাখা আছে কারণ এদের পেমেন্ট মোড জানা নেই (পুরনো অ্যাপের “Other”)। প্রতিটির আসল মোড বেছে নিন; হিসাবে টাকা সঠিক অ্যাকাউন্টে চলে যাবে। রসিদ নম্বর বদলায় না।"
+
+#: balseva/blueprints/auth.py
+#, python-format
+msgid "This account is locked after repeated failed attempts. Try again in about %(num)s minute."
+msgid_plural "This account is locked after repeated failed attempts. Try again in about %(num)s minutes."
+msgstr[0] "বারবার ভুল চেষ্টার পরে এই অ্যাকাউন্ট লক হয়ে গেছে। প্রায় %(num)s মিনিট পরে আবার চেষ্টা করুন।"
+msgstr[1] "বারবার ভুল চেষ্টার পরে এই অ্যাকাউন্ট লক হয়ে গেছে। প্রায় %(num)s মিনিট পরে আবার চেষ্টা করুন।"
+
+#: balseva/blueprints/driver_ops.py
+msgid "This bill was already sent."
+msgstr "এই বিল আগেই পাঠানো হয়েছে।"
+
+#: balseva/i18n.py
+msgid "This browser cannot show notifications. On iPhone, first add the app to the Home Screen (Share > Add to Home Screen)."
+msgstr "এই ব্রাউজারে নোটিফিকেশন দেখানো যায় না। iPhone-এ আগে অ্যাপটা হোম স্ক্রিনে যোগ করুন (Share > Add to Home Screen)।"
+
+#: balseva/services/fuel.py
+msgid "This entry cannot be changed any more"
+msgstr "এই এন্ট্রি আর বদলানো যাবে না"
+
+#: balseva/templates/driver/fuel_review.html
+#, python-format
+msgid "This entry is <strong>%(status)s</strong>."
+msgstr "এই এন্ট্রির অবস্থা: <strong>%(status)s</strong>।"
+
+#: balseva/templates/approvals/index.html
+msgid "This is not a duplicate"
+msgstr "এটা ডুপ্লিকেট নয়"
+
+#: balseva/templates/dashboard.html
+msgid "This month's collections"
+msgstr "এই মাসের আদায়"
+
+#: balseva/templates/ai/_chat.html
+msgid "This month's income vs expenses"
+msgstr "এই মাসের আয় বনাম খরচ"
+
+#: balseva/services/heldcredit.py
+msgid "This payment has no held credit"
+msgstr "এই পেমেন্টে কোনো আটকে রাখা জমা নেই"
+
+#: balseva/services/payments.py
+msgid "This payment is already reversed"
+msgstr "এই পেমেন্ট আগেই রিভার্স হয়ে গেছে"
+
+#: balseva/blueprints/payments.py
+msgid "This payment was already saved (duplicate submit ignored)."
+msgstr "এই পেমেন্ট আগেই সেভ হয়েছিল (আবার পাঠানোটা বাদ দেওয়া হয়েছে)।"
+
+#: balseva/services/payments.py
+msgid "This student is not on your bus"
+msgstr "এই ছাত্রছাত্রী আপনার বাসে নেই"
+
+#: balseva/services/payments.py
+msgid "This submission has already been resolved"
+msgstr "এই এন্ট্রির নিষ্পত্তি আগেই হয়ে গেছে"
+
+#: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
+#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+msgid "To"
+msgstr "পর্যন্ত"
+
+#: balseva/blueprints/masters.py
+msgid "To km (exclusive, blank = no limit)"
+msgstr "km পর্যন্ত (বাদে, খালি = কোনো সীমা নেই)"
+
+#: balseva/templates/masters/stops.html
+msgid "Toggle"
+msgstr "চালু/বন্ধ"
+
+#: balseva/templates/base.html
+msgid "Toggle menu"
+msgstr "মেনু খুলুন/বন্ধ করুন"
+
+#: balseva/blueprints/auth.py
+msgid "Too many failed attempts from this connection. Wait a few minutes and try again."
+msgstr "এই কানেকশন থেকে অনেকবার ভুল চেষ্টা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।"
+
+#: balseva/templates/ai/audit.html
+msgid "Tools called"
+msgstr "ব্যবহৃত টুল"
+
+#: balseva/blueprints/accounts.py balseva/services/accounts.py
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+msgid "Total"
+msgstr "মোট"
+
+#: balseva/templates/payments/needs_mode.html
+#, python-format
+msgid "Total %(total)s"
+msgstr "মোট %(total)s"
+
+#: balseva/services/accounts.py
+msgid "Total expenses"
+msgstr "মোট খরচ"
+
+#: balseva/blueprints/accounts.py
+msgid "Transfer recorded."
+msgstr "ট্রান্সফার লেখা হয়েছে।"
+
+#: balseva/blueprints/accounts.py
+msgid "Transfer reversed."
+msgstr "ট্রান্সফার রিভার্স হয়েছে।"
+
+#: balseva/templates/accounts/index.html
+msgid "Transfers"
+msgstr "ট্রান্সফার"
+
+#: balseva/services/whatsapp.py
+msgid "Transport announcement"
+msgstr "পরিবহন ঘোষণা"
+
+#: balseva/services/ledger.py
+msgid "Transport fee income"
+msgstr "পরিবহন ফি থেকে আয়"
+
+#: balseva/services/receipts.py
+msgid "Transport fee receipt"
+msgstr "পরিবহন ফি রসিদ"
+
+#: balseva/blueprints/students.py balseva/templates/students/detail.html
+msgid "Trip type"
+msgstr "যাতায়াতের ধরন"
+
+#: balseva/blueprints/push_pwa.py
+msgid "Try again"
+msgstr "আবার চেষ্টা করুন"
+
+#: balseva/templates/students/_rows.html
+msgid "Try another bus or clear the search."
+msgstr "অন্য বাস বেছে নিন বা খোঁজ মুছে দিন।"
+
+#: balseva/templates/driver/home.html
+msgid "Turn on"
+msgstr "চালু করুন"
+
+#: balseva/templates/masters/sessions.html
+#, python-format
+msgid "Type %(label)s to confirm"
+msgstr "নিশ্চিত করতে %(label)s লিখুন"
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "Type %(sess)s to confirm closing the session."
+msgstr "সেশন বন্ধ করা নিশ্চিত করতে %(sess)s লিখুন।"
+
+#: balseva/templates/payments/collect.html
+msgid "Type a name, admission no or phone…"
+msgstr "নাম, ভর্তি নং বা ফোন লিখুন…"
+
+#: balseva/services/expenses.py
+msgid "Tyres"
+msgstr "টায়ার"
+
+#: balseva/services/ledger.py
+msgid "UPI"
+msgstr "UPI"
+
+#: balseva/templates/driver/collect.html
+msgid "UPI / cheque reference"
+msgstr "UPI / চেক রেফারেন্স"
+
+#: balseva/templates/fees/held_credit.html
+msgid "UTR / voucher"
+msgstr "UTR / ভাউচার"
+
+#: balseva/services/ledger.py
+#, python-format
+msgid "Unbalanced journal entry %(source)s: %(debit)s != %(credit)s"
+msgstr "জার্নাল এন্ট্রি %(source)s মেলেনি: %(debit)s != %(credit)s"
+
+#: balseva/services/ledger.py
+msgid "Unclassified receipts"
+msgstr "শ্রেণিহীন রসিদ"
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
+msgid "Unknown"
+msgstr "জানা নেই"
+
+#: balseva/services/ledger.py
+#, python-format
+msgid "Unknown account %(code)s"
+msgstr "অজানা অ্যাকাউন্ট %(code)s"
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Unknown stop id %(stop_id)s"
+msgstr "অজানা স্টপ id %(stop_id)s"
+
+#: balseva/services/whatsapp.py
+#, python-format
+msgid "Unknown template %(key)s"
+msgstr "অজানা টেমপ্লেট %(key)s"
+
+#: balseva/i18n.py
+msgid "Unmatched"
+msgstr "মেলেনি"
+
+#: balseva/services/uploads.py
+#, python-format
+msgid "Unsupported image type %(fmt)s"
+msgstr "এই ধরনের ছবি চলে না: %(fmt)s"
+
+#: balseva/i18n.py balseva/templates/students/index.html
+msgid "Upcoming"
+msgstr "আসছে"
+
+#: balseva/i18n.py balseva/templates/dashboard.html
+msgid "Upcoming (expected)"
+msgstr "আসছে (আনুমানিক)"
+
+#: balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Upcoming (not yet due)"
+msgstr "আসছে (এখনও দেয় নয়)"
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates PUC"
+msgstr "PUC আপডেট করে"
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates bus document"
+msgstr "বাসের কাগজ আপডেট করে"
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates fitness"
+msgstr "ফিটনেস আপডেট করে"
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates insurance"
+msgstr "ইনস্যুরেন্স আপডেট করে"
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates permit"
+msgstr "পারমিট আপডেট করে"
+
+#: balseva/templates/bulk/index.html
+msgid "Upload"
+msgstr "আপলোড"
+
+#: balseva/templates/driver/fuel_new.html
+msgid "Upload & read"
+msgstr "আপলোড করে পড়ুন"
+
+#: balseva/blueprints/bulk.py
+#, python-format
+msgid "Upload applied: %(changed)s of %(rows)s students changed."
+msgstr "আপলোড হয়েছে: %(rows)s জনের মধ্যে %(changed)s জনের তথ্য বদলেছে।"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Upload fee list"
+msgstr "ফি তালিকা আপলোড করুন"
+
+#: balseva/templates/bulk/import_errors.html
+msgid "Upload not applied"
+msgstr "আপলোড হয়নি"
+
+#: balseva/services/expenses.py
+msgid "Use 'Fuel fill' for fuel bills"
+msgstr "ফুয়েল বিলের জন্য 'ফুয়েল ভরা' ব্যবহার করুন"
+
+#: balseva/security.py
+msgid "Use a mix of letters and numbers."
+msgstr "অক্ষর আর সংখ্যা মিলিয়ে দিন।"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Use distance (km) slabs for students without a stop fee"
+msgstr "যাদের স্টপ ফি নেই তাদের জন্য দূরত্ব (km) স্ল্যাব ব্যবহার করুন"
+
+#: balseva/services/stopfees.py
+msgid "Use the downloaded stop fee template"
+msgstr "ডাউনলোড করা স্টপ ফি টেমপ্লেট ব্যবহার করুন"
+
+#: balseva/services/bulk.py
+msgid "Use the downloaded template (first column must be 'Student ID')"
+msgstr "ডাউনলোড করা টেমপ্লেট ব্যবহার করুন (প্রথম কলাম 'Student ID' হতে হবে)"
+
+#: balseva/templates/accounts/index.html
+msgid "Use “Owner drawings” for cash handed to the owner."
+msgstr "মালিককে দেওয়া নগদের জন্য “মালিকের তোলা টাকা” ব্যবহার করুন।"
+
+#: balseva/blueprints/students.py
+msgid "Used for the slab fee. Blank = pickup stop distance."
+msgstr "স্ল্যাব ফি-র জন্য। খালি = পিকআপ স্টপের দূরত্ব।"
+
+#: balseva/templates/admin/audit.html balseva/templates/ai/audit.html
+msgid "User"
+msgstr "ইউজার"
+
+#: balseva/blueprints/admin.py
+msgid "User saved."
+msgstr "ইউজার সেভ হয়েছে।"
+
+#: balseva/blueprints/admin.py
+msgid "User saved. They must change the password at next login."
+msgstr "ইউজার সেভ হয়েছে। পরের লগইনে তাঁকে পাসওয়ার্ড বদলাতে হবে।"
+
+#: balseva/templates/admin/user_form.html balseva/templates/admin/users.html
+#: balseva/templates/auth/login.html
+msgid "Username"
+msgstr "ইউজারনেম"
+
+#: balseva/blueprints/admin.py
+msgid "Username is required."
+msgstr "ইউজারনেম দিতে হবে।"
+
+#: balseva/templates/admin/users.html balseva/templates/base.html
+msgid "Users & roles"
+msgstr "ইউজার ও ভূমিকা"
+
+#: balseva/templates/students/detail.html
+msgid "Using slab fee by distance"
+msgstr "দূরত্ব অনুযায়ী স্ল্যাব ফি"
+
+#: balseva/services/fuel.py
+msgid "Values cannot be negative"
+msgstr "মান মাইনাস হতে পারে না"
+
+#: balseva/templates/fuel/index.html
+msgid "Values pre-filled by OCR"
+msgstr "মান OCR আগে থেকে ভরে দিয়েছে"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Values were read from your photos. <strong>Check every number</strong> before sending."
+msgstr "মানগুলো আপনার ছবি থেকে পড়া হয়েছে। পাঠানোর আগে <strong>প্রতিটি সংখ্যা মিলিয়ে নিন</strong>।"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Variables:"
+msgstr "ভেরিয়েবল:"
+
+#: balseva/services/accounts.py balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html
+msgid "Vendor"
+msgstr "দোকান / বিক্রেতা"
+
+#: balseva/templates/expenses/index.html
+msgid "Vendor / details"
+msgstr "দোকান / বিস্তারিত"
+
+#: balseva/templates/fuel/detail.html
+msgid "View PDF bill"
+msgstr "PDF বিল দেখুন"
+
+#: balseva/i18n.py
+msgid "Void"
+msgstr "বাতিল"
+
+#: balseva/i18n.py
+#, python-format
+msgid "Waiting to send (%(n)s)"
+msgstr "পাঠানো বাকি (%(n)s)"
+
+#: balseva/templates/driver/fuel_new.html
+msgid "We read the bill and odometer for you. You check the numbers on the next screen."
+msgstr "আমরা বিল আর ওডোমিটার আপনার হয়ে পড়ে নিই। পরের পাতায় সংখ্যাগুলো মিলিয়ে নিন।"
+
+#: balseva/templates/driver/home.html
+msgid "We'll tell you when the office approves or rejects your entries."
+msgstr "অফিস আপনার এন্ট্রি অনুমোদন বা বাতিল করলে আমরা জানাব।"
+
+#: balseva/templates/driver/expense_new.html
+msgid "What was it for?"
+msgstr "এটা কীসের জন্য?"
+
+#: balseva/templates/students/detail.html
+msgid "WhatsApp API not set up yet: messages will be refused until it is (WhatsApp > Templates)."
+msgstr "WhatsApp API এখনও চালু করা নেই: চালু না হওয়া পর্যন্ত মেসেজ যাবে না (WhatsApp > Templates)।"
+
+#: balseva/templates/whatsapp/batch.html
+msgid "WhatsApp batch"
+msgstr "WhatsApp ব্যাচ"
+
+#: balseva/templates/payments/view.html
+msgid "WhatsApp confirmation"
+msgstr "WhatsApp নিশ্চিতকরণ"
+
+#: balseva/templates/whatsapp/_notset.html
+msgid "WhatsApp is not set up yet."
+msgstr "WhatsApp এখনও চালু করা নেই।"
+
+#: balseva/blueprints/whatsapp.py
+msgid "WhatsApp message queued."
+msgstr "WhatsApp মেসেজ লাইনে রাখা হয়েছে।"
+
+#: balseva/templates/whatsapp/history.html
+msgid "WhatsApp messages"
+msgstr "WhatsApp মেসেজ"
+
+#: balseva/templates/whatsapp/send.html
+msgid "WhatsApp number"
+msgstr "WhatsApp নম্বর"
+
+#: balseva/templates/payments/view.html
+msgid "WhatsApp receipt PDF"
+msgstr "WhatsApp-এ রসিদ PDF"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "WhatsApp templates"
+msgstr "WhatsApp টেমপ্লেট"
+
+#: balseva/templates/reports/collection.html
+msgid "WhatsApp-friendly summary (preview)"
+msgstr "WhatsApp-এর জন্য সারাংশ (প্রিভিউ)"
+
+#: balseva/templates/ai/audit.html balseva/templates/payments/view.html
+#: balseva/templates/whatsapp/history.html
+msgid "When"
+msgstr "কখন"
+
+#: balseva/templates/admin/audit.html
+msgid "When (UTC)"
+msgstr "কখন (UTC)"
+
+#: balseva/templates/accounts/modes.html
+msgid "Which account each way of paying posts to."
+msgstr "প্রতিটি পেমেন্টের ধরন কোন অ্যাকাউন্টে যায়।"
+
+#: balseva/templates/ai/_chat.html
+msgid "Which of my students still owe fees?"
+msgstr "আমার কোন ছাত্রছাত্রীদের ফি এখনও বাকি?"
+
+#: balseva/templates/ai/_chat.html
+msgid "Which students on Bus 1 have pending fees?"
+msgstr "Bus 1-এর কোন ছাত্রছাত্রীদের ফি বাকি?"
+
+#: balseva/templates/ai/_chat.html
+msgid "Which students owe fees?"
+msgstr "কাদের ফি বাকি?"
+
+#: balseva/templates/fees/held_credit.html
+msgid "Write off"
+msgstr "রাইট-অফ করুন"
+
+#: balseva/templates/fees/held_credit.html
+msgid "Write off…"
+msgstr "রাইট-অফ…"
+
+#: balseva/services/whatsapp.py
+msgid "Write the announcement text"
+msgstr "ঘোষণার লেখা লিখুন"
+
+#: balseva/blueprints/accounts.py balseva/services/accounts.py
+#: balseva/templates/accounts/_nav.html
+msgid "Yearly summary"
+msgstr "বার্ষিক সারাংশ"
+
+#: balseva/blueprints/fuel.py balseva/templates/expenses/categories.html
+#: balseva/templates/fuel/detail.html balseva/templates/fuel/index.html
+#: balseva/templates/fuel/mileage.html
+msgid "Yes"
+msgstr "হ্যাঁ"
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Yes, full tank"
+msgstr "হ্যাঁ, ফুল ট্যাংক"
+
+#: balseva/blueprints/admin.py
+msgid "You cannot remove your own superadmin role."
+msgstr "আপনি নিজের সুপার অ্যাডমিন ভূমিকা সরাতে পারবেন না।"
+
+#: balseva/templates/errors/403.html
+msgid "You don't have access to this page"
+msgstr "এই পাতা দেখার অনুমতি আপনার নেই"
+
+#: balseva/blueprints/auth.py
+msgid "You have been signed out."
+msgstr "আপনি লগআউট হয়েছেন।"
+
+#: balseva/blueprints/push_pwa.py
+msgid "You're offline"
+msgstr "আপনি অফলাইনে আছেন"
+
+#: balseva/blueprints/auth.py
+msgid "Your account has not been given a role yet. Ask the administrator to activate it."
+msgstr "আপনার অ্যাকাউন্টে এখনও কোনো ভূমিকা দেওয়া হয়নি। চালু করতে অ্যাডমিনকে বলুন।"
+
+#: balseva/templates/ai/_answer.html
+msgid "Your role cannot confirm this."
+msgstr "আপনার ভূমিকায় এটা নিশ্চিত করা যায় না।"
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "admission no %(adm)s repeats row %(seen_adm)s"
+msgstr "ভর্তি নং %(adm)s সারি %(seen_adm)s-এ আবার আছে"
+
+#: balseva/services/receipts.py balseva/templates/payments/view.html
+#, python-format
+msgid "advance credit %(amount)s"
+msgstr "অগ্রিম জমা %(amount)s"
+
+#: balseva/services/reports.py
+msgid "all buses"
+msgstr "সব বাস"
+
+#: balseva/templates/students/detail.html
+msgid "applied to next charges"
+msgstr "পরের চার্জে বসবে"
+
+#: balseva/templates/accounts/report.html
+msgid "approved expenses"
+msgstr "অনুমোদিত খরচ"
+
+#: balseva/templates/students/detail.html
+msgid "blank = slab"
+msgstr "খালি = স্ল্যাব"
+
+#: balseva/templates/students/form.html
+msgid "blank = slab fee by distance"
+msgstr "খালি = দূরত্ব অনুযায়ী স্ল্যাব ফি"
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "by %(name)s"
+msgstr "%(name)s"
+
+#: balseva/templates/fuel/detail.html
+#, python-format
+msgid "by %(name)s · %(when)s"
+msgstr "%(name)s · %(when)s"
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "by %(username)s"
+msgstr "%(username)s"
+
+#: balseva/services/accounts.py
+msgid "cancelled"
+msgstr "বাতিল"
+
+#: balseva/templates/driver/_conf.html
+#, python-format
+msgid "check %(pct)s%%"
+msgstr "দেখে নিন %(pct)s%%"
+
+#: balseva/templates/fuel/detail.html
+msgid "check the photos against the values, then approve or reject"
+msgstr "ছবির সঙ্গে মান মিলিয়ে তারপর অনুমোদন বা বাতিল করুন"
+
+#: balseva/templates/dashboard.html
+msgid "click a bar to remind parents"
+msgstr "অভিভাবকদের মনে করাতে বারে ক্লিক করুন"
+
+#: balseva/templates/driver/students.html
+msgid "collect"
+msgstr "আদায়"
+
+#: balseva/services/accounts.py
+msgid "credit refund"
+msgstr "জমার রিফান্ড"
+
+#: balseva/templates/accounts/modes.html
+msgid "custom"
+msgstr "নিজস্ব"
+
+#: balseva/templates/fuel/detail.html
+msgid "date not set"
+msgstr "তারিখ নেই"
+
+#: balseva/templates/accounts/index.html
+msgid "deposit slip / UTR"
+msgstr "জমার স্লিপ / UTR"
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "driver submission #%(id)s"
+msgstr "ড্রাইভারের এন্ট্রি #%(id)s"
+
+#: balseva/templates/students/detail.html
+msgid "due minus credit"
+msgstr "বকেয়া থেকে জমা বাদ দিয়ে"
+
+#: balseva/blueprints/students.py
+msgid "e.g. 5"
+msgstr "যেমন 5"
+
+#: balseva/blueprints/students.py
+msgid "e.g. A"
+msgstr "যেমন A"
+
+#: balseva/templates/whatsapp/send.html
+msgid "e.g. Bus 2 will run 15 minutes late tomorrow."
+msgstr "যেমন Bus 2 কাল 15 মিনিট দেরিতে চলবে।"
+
+#: balseva/templates/fuel/detail.html
+msgid "e.g. meter replaced"
+msgstr "যেমন মিটার বদলানো হয়েছে"
+
+#: balseva/templates/students/detail.html
+msgid "e.g. sibling"
+msgstr "যেমন ভাইবোন"
+
+#: balseva/templates/accounts/report.html
+msgid "fees received in the period"
+msgstr "এই সময়ে পাওয়া ফি"
+
+#: balseva/templates/dashboard.html balseva/templates/driver/fuel_list.html
+msgid "full tank"
+msgstr "ফুল ট্যাংক"
+
+#: balseva/templates/reports/collection.html
+msgid "future month: shown as upcoming"
+msgstr "সামনের মাস: আসছে হিসেবে দেখানো হয়েছে"
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "held %(amount)s"
+msgstr "আটকে রাখা %(amount)s"
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "held credit %(amount)s"
+msgstr "আটকে রাখা জমা %(amount)s"
+
+#: balseva/templates/admin/users.html
+msgid "imported"
+msgstr "ইমপোর্ট করা"
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "incl. previous balance %(amount)s"
+msgstr "আগের বকেয়া %(amount)s সহ"
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "income %(income)s − expenses %(expenses)s"
+msgstr "আয় %(income)s − খরচ %(expenses)s"
+
+#: balseva/templates/dashboard.html
+msgid "joined this month"
+msgstr "এই মাসে যোগ দিয়েছে"
+
+#: balseva/i18n.py
+msgid "k"
+msgstr "k"
+
+#: balseva/templates/fuel/mileage.html
+msgid "km / L"
+msgstr "km / L"
+
+#: balseva/blueprints/fuel.py
+msgid "km/litre"
+msgstr "km/লিটার"
+
+#: balseva/templates/payments/_search_results.html
+msgid "left"
+msgstr "ছেড়ে দিয়েছে"
+
+#: balseva/templates/fuel/index.html
+msgid "legacy"
+msgstr "পুরনো"
+
+#: balseva/templates/fuel/detail.html
+msgid "legacy import"
+msgstr "পুরনো ইমপোর্ট"
+
+#: balseva/templates/accounts/modes.html
+msgid "legacy only"
+msgstr "শুধু পুরনো রেকর্ড"
+
+#: balseva/templates/fees/held_credit.html
+msgid "likely duplicate"
+msgstr "সম্ভাব্য ডুপ্লিকেট"
+
+#: balseva/templates/admin/users.html
+msgid "locked"
+msgstr "লক"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "mapped"
+msgstr "ম্যাপ করা"
+
+#: balseva/templates/students/detail.html
+msgid "missing"
+msgstr "নেই"
+
+#: balseva/templates/fees/stop_fees.html
+msgid "moves down."
+msgstr "নিচে নামে।"
+
+#: balseva/templates/admin/users.html
+msgid "must change password"
+msgstr "পাসওয়ার্ড বদলাতে হবে"
+
+#: balseva/templates/dashboard.html
+msgid "next 30 days"
+msgstr "আগামী 30 দিন"
+
+#: balseva/templates/bulk/index.html
+msgid "next field"
+msgstr "পরের ঘর"
+
+#: balseva/templates/bulk/index.html
+msgid "next student · saves automatically"
+msgstr "পরের ছাত্রছাত্রী · নিজে থেকে সেভ হয়"
+
+#: balseva/templates/payments/_search_results.html
+#: balseva/templates/payments/collect.html
+msgid "no bus"
+msgstr "বাস নেই"
+
+#: balseva/templates/masters/stops.html
+msgid "no default bus"
+msgstr "ডিফল্ট বাস নেই"
+
+#: balseva/templates/fuel/mileage.html
+msgid "no full-to-full yet"
+msgstr "এখনও ফুল-থেকে-ফুল নেই"
+
+#: balseva/i18n.py balseva/templates/payments/collect.html
+msgid "no phone"
+msgstr "ফোন নেই"
+
+#: balseva/templates/whatsapp/batch.html
+msgid "no phone / opted out / nothing due"
+msgstr "ফোন নেই / বন্ধ করেছে / কিছু বাকি নেই"
+
+#: balseva/templates/admin/users.html
+msgid "no role (cannot log in)"
+msgstr "কোনো ভূমিকা নেই (লগইন করতে পারবেন না)"
+
+#: balseva/templates/students/detail.html
+msgid "no valid number"
+msgstr "সঠিক নম্বর নেই"
+
+#: balseva/templates/fuel/index.html
+msgid "none"
+msgstr "নেই"
+
+#: balseva/templates/whatsapp/templates.html
+msgid "not mapped"
+msgstr "ম্যাপ করা হয়নি"
+
+#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html
+#, python-format
+msgid "not sent: %(reason)s"
+msgstr "পাঠানো হয়নি: %(reason)s"
+
+#: balseva/templates/whatsapp/send.html
+msgid "not sent: no phone"
+msgstr "পাঠানো হয়নি: ফোন নেই"
+
+#: balseva/templates/expenses/detail.html balseva/templates/fees/stop_fees.html
+msgid "not set"
+msgstr "ঠিক করা নেই"
+
+#: balseva/i18n.py
+msgid "nothing due"
+msgstr "কিছু বাকি নেই"
+
+#: balseva/templates/driver/submissions.html
+#, python-format
+msgid "office corrected to %(approved_amount)s"
+msgstr "অফিস ঠিক করে %(approved_amount)s করেছে"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "oldest %(oldest_pending)s"
+msgstr "সবচেয়ে পুরনো %(oldest_pending)s"
+
+#: balseva/templates/driver/home.html
+msgid "on your bus"
+msgstr "আপনার বাসে"
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "opening %(ob)s"
+msgstr "শুরুর %(ob)s"
+
+#: balseva/i18n.py balseva/templates/students/detail.html
+#: balseva/templates/whatsapp/send.html
+msgid "opted out"
+msgstr "বন্ধ করেছে"
+
+#: balseva/templates/payments/collect.html
+msgid "payments settle the oldest first"
+msgstr "পেমেন্ট সবচেয়ে পুরনো মাস থেকে মেটে"
+
+#: balseva/templates/driver/_conf.html
+#, python-format
+msgid "read %(pct)s%%"
+msgstr "পড়া %(pct)s%%"
+
+#: balseva/templates/accounts/index.html balseva/templates/ai/_answer.html
+#: balseva/templates/payments/needs_mode.html
+msgid "reason"
+msgstr "কারণ"
+
+#: balseva/templates/whatsapp/history.html
+msgid "received"
+msgstr "এসেছে"
+
+#: balseva/templates/payments/view.html
+msgid "reference (if needed)"
+msgstr "রেফারেন্স (দরকার হলে)"
+
+#: balseva/templates/students/detail.html
+msgid "reply"
+msgstr "উত্তর"
+
+#: balseva/templates/students/detail.html
+msgid "rest of the session"
+msgstr "সেশনের বাকি মাস"
+
+#: balseva/templates/whatsapp/history.html
+msgid "sent"
+msgstr "পাঠানো"
+
+#: balseva/templates/whatsapp/batch.html
+msgid "sent in the background"
+msgstr "পেছনে পাঠানো হয়"
+
+#: balseva/templates/accounts/modes.html
+msgid "short code, e.g. card"
+msgstr "ছোট কোড, যেমন card"
+
+#: balseva/templates/students/detail.html
+msgid "slab fee"
+msgstr "স্ল্যাব ফি"
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "stop: %(km)s km"
+msgstr "স্টপ: %(km)s km"
+
+#: balseva/templates/admin/audit.html
+msgid "system"
+msgstr "সিস্টেম"
+
+#: balseva/templates/whatsapp/send.html
+msgid "template not mapped"
+msgstr "টেমপ্লেট ম্যাপ করা হয়নি"
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "ungrounded: %(ungrounded)s"
+msgstr "ভিত্তিহীন: %(ungrounded)s"
+
+#: balseva/templates/admin/audit.html
+msgid "values"
+msgstr "মান"
+
+#: balseva/templates/fees/held_credit.html
+msgid "why duplicate"
+msgstr "কেন ডুপ্লিকেট"
+
+#: balseva/templates/students/_rows.html
+msgid "— missing"
+msgstr "— নেই"
+
+#: balseva/templates/approvals/index.html
+msgid "₹0 · paid up"
+msgstr "₹0 · পুরো জমা"
+
+#: balseva/templates/admin/audit.html
+msgid "← Newer"
+msgstr "← নতুন"
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "− %(amount)s/month"
+msgstr "− %(amount)s/মাস"
+

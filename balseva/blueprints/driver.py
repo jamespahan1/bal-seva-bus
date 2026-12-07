@@ -1,4 +1,5 @@
 """Driver portal (phone-first). Every query is scoped to the driver's assigned buses."""
+from ..i18n import _
 import uuid
 from datetime import date
 
@@ -69,7 +70,7 @@ def collect():
                                     reference=request.form.get("reference"), notes=request.form.get("notes") or None,
                                     idempotency_key=request.form.get("idempotency_key") or None)
             db.session.commit()
-            flash(f"Sent for office approval (#{sub.id}). It becomes official once verified.", "success")
+            flash(_('Sent for office approval (#%(id)s). It becomes official once verified.', id=sub.id), "success")
             return redirect(url_for("driver.submissions"))
         except (PaymentError, ValueError) as exc:
             db.session.rollback()

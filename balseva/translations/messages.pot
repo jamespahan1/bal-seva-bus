@@ -1,0 +1,5231 @@
+#: balseva/templates/payments/view.html
+#, python-format
+msgid ""
+"%(amount)s of this payment is <strong>held credit</strong> (settled above"
+" the fee in the old app). Release it to auto-apply to open months."
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "%(amount)s still due"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "%(args)s → %(rows)s rows"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(change)s vs %(month)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(drivers)s active drivers"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "%(dues_count)s students"
+msgstr ""
+
+#: balseva/blueprints/approvals.py
+#, python-format
+msgid "%(dup)s Tick 'not a duplicate' to approve anyway."
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+#, python-format
+msgid "%(entered)s / %(total)s entered"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(fee_pending)s fee · %(fuel_pending)s fuel · %(expense_pending)s bills"
+msgstr ""
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "%(field)s is too long"
+msgstr ""
+
+#: balseva/services/sessions.py
+#, python-format
+msgid "%(from_session)s is already closed"
+msgstr ""
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "%(label)s cannot be negative"
+msgstr ""
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "%(label)s is required"
+msgstr ""
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "%(label)s: enter a 10-digit mobile number"
+msgstr ""
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "%(label)s: invalid value"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "%(mode)s received"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(month)s by mode"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "%(name)s balance"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+#, python-format
+msgid "%(net_due)s due"
+msgstr ""
+
+#: balseva/templates/driver/students.html
+#, python-format
+msgid "%(net_due)s pending"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(no_phone)s without parent phone"
+msgstr ""
+
+#: balseva/templates/students/index.html
+#, python-format
+msgid "%(num)s active"
+msgstr ""
+
+#: balseva/templates/_macros.html
+#, python-format
+msgid "%(num)s day"
+msgid_plural "%(num)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/students/index.html
+#, python-format
+msgid "%(num)s in total"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "%(num)s likely duplicate"
+msgid_plural "%(num)s likely duplicates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "%(num)s payment with held credit"
+msgid_plural "%(num)s payments with held credit"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/payments/needs_mode.html
+#, python-format
+msgid "%(num)s receipt"
+msgid_plural "%(num)s receipts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/blueprints/feeadmin.py
+#, python-format
+msgid ""
+"%(num)s stop fee saved from %(month)s. Students with their own override "
+"were not changed."
+msgid_plural ""
+"%(num)s stop fees saved from %(month)s. Students with their own override "
+"were not changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+#: balseva/templates/whatsapp/send.html
+#, python-format
+msgid "%(num)s student"
+msgid_plural "%(num)s students"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "%(num)s student with an override is on a stop that has no fee yet."
+msgid_plural "%(num)s students with an override are on stops that have no fee yet."
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/students/index.html
+#, python-format
+msgid "%(num)s who left"
+msgstr ""
+
+#: balseva/templates/students/index.html
+#, python-format
+msgid "%(num)s without a parent phone"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+#, python-format
+msgid "%(number)s valid till %(date)s"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+#, python-format
+msgid ""
+"%(ok)s can receive WhatsApp · %(skipped)s will be skipped (no valid phone"
+" / opted out)"
+msgstr ""
+
+#: balseva/templates/expenses/index.html
+#, python-format
+msgid "%(pending)s pending"
+msgstr ""
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "%(problem)s. Give a reason (e.g. meter replaced) to approve anyway."
+msgstr ""
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "%(problem)s. Give a reason to approve anyway."
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+#, python-format
+msgid "%(rows)s rows"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid ""
+"%(sess)s closed. %(students)s balances carried to %(new)s (total Rs "
+"%(total)s)."
+msgstr ""
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(sess)s is now the current session."
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+#, python-format
+msgid "%(start)s – %(end)s · Session %(label)s"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+#, python-format
+msgid "%(students)s students"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(thing)s activated."
+msgstr ""
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(thing)s deactivated."
+msgstr ""
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "%(thing)s saved."
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(upcoming)s upcoming, not yet due"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "'To km' must be greater than 'From km'"
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+#, python-format
+msgid "(+ %(kind)s header)"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "(not entered)"
+msgstr ""
+
+#: balseva/services/accounts.py
+#, python-format
+msgid ""
+"* Opening balance for %(session)s not entered yet - treated as Rs 0 until"
+" the owner enters it."
+msgstr ""
+
+#: balseva/services/reports.py
+#, python-format
+msgid "*Total*: billed %(billed)s, paid %(paid)s, pending %(pending)s"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/blueprints/students.py
+msgid "- none -"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "0 (not entered)"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+#, python-format
+msgid "1 month %(month_fee)s"
+msgstr ""
+
+#: balseva/templates/driver/fuel_new.html
+msgid "1. Photo of the fuel bill"
+msgstr ""
+
+#: balseva/templates/driver/fuel_new.html
+msgid "2. Photo of the odometer"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "A cheque number / bank reference is required for this mode"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "A driver sees only the buses assigned to this driver record."
+msgstr ""
+
+#: balseva/services/stopfees.py
+msgid "A fee cannot be negative"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid ""
+"A mapping change applies to receipts recorded from now on; use “Change "
+"payment mode” on a receipt to move an old one."
+msgstr ""
+
+#: balseva/services/accounts.py balseva/services/expenses.py
+#: balseva/services/heldcredit.py balseva/services/payments.py
+msgid "A reason is required"
+msgstr ""
+
+#: balseva/services/expenses.py balseva/services/fuel.py
+#: balseva/services/payments.py
+msgid "A reason is required to reject"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "A reason is required to reverse a payment"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid ""
+"A receipt number is issued when you save. Payments settle the oldest open"
+" month first."
+msgstr ""
+
+#: balseva/services/payments.py
+#, python-format
+msgid "A reference is required for %(m)s"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "A stop with that name already exists on this route."
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid ""
+"A student pays their pickup stop's fee unless they have their own "
+"override. Changing a fee here never changes a student's override."
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "A student who left keeps all unpaid months up to the left month."
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid ""
+"A student's monthly fee comes from the slab covering their distance "
+"(student distance, else pickup-stop distance), using the newest version "
+"effective for that month. A per-student override on the student page "
+"replaces the slab."
+msgstr ""
+
+#: balseva/templates/ai/audit.html balseva/templates/base.html
+msgid "AI audit"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Academic sessions"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/templates/accounts/index.html
+msgid "Account"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Account menu"
+msgstr ""
+
+#: balseva/permissions.py
+msgid "Accountant"
+msgstr ""
+
+#: balseva/templates/accounts/index.html balseva/templates/base.html
+msgid "Accounts"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Accounts & reports"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "Action"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+msgid "Actions"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html balseva/templates/masters/list.html
+msgid "Activate"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/admin/user_form.html
+#: balseva/templates/admin/users.html balseva/templates/masters/fee_slabs.html
+#: balseva/templates/masters/stops.html balseva/templates/payments/index.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
+msgid "Active"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Active students"
+msgstr ""
+
+#: balseva/templates/payments/index.html
+#, python-format
+msgid "Active total %(total)s"
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Add"
+msgstr ""
+
+#: balseva/templates/ai/page.html
+#, python-format
+msgid ""
+"Add %(key)s to the server's %(file)s (see %(doc)s, go-live list) and "
+"restart."
+msgstr ""
+
+#: balseva/templates/masters/form.html balseva/templates/masters/list.html
+#, python-format
+msgid "Add %(thing)s"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Add a 10-digit parent mobile to send messages."
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Add a payment mode"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Add both the fuel bill photo and the odometer photo"
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Add category"
+msgstr ""
+
+#: balseva/templates/expenses/index.html balseva/templates/expenses/new.html
+msgid "Add expense"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Add mode"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Add slab"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Add slab / new version"
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+msgid "Add stop"
+msgstr ""
+
+#: balseva/templates/students/form.html balseva/templates/students/index.html
+msgid "Add student"
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "Add user"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Add version"
+msgstr ""
+
+#: balseva/permissions.py balseva/templates/base.html
+msgid "Admin"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Admission No"
+msgstr ""
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+#: balseva/templates/students/detail.html
+msgid "Admission no"
+msgstr ""
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "Admission no %(adm)s is already used by another student"
+msgstr ""
+
+#: balseva/templates/students/_rows.html
+#, python-format
+msgid "Advance %(credit)s"
+msgstr ""
+
+#: balseva/services/receipts.py balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Advance credit"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Advance credit now"
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+#: balseva/templates/driver/students.html balseva/templates/fuel/index.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+msgid "All"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "All actions"
+msgstr ""
+
+#: balseva/templates/bulk/index.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/index.html
+#: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
+msgid "All buses"
+msgstr ""
+
+#: balseva/templates/expenses/index.html
+msgid "All categories"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "All caught up"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "All documents"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "All messages →"
+msgstr ""
+
+#: balseva/templates/payments/index.html
+msgid "All modes"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "All payments"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "All records"
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+msgid "All routes"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "All rows are validated first; nothing is saved if any row has an error."
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "All →"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Already reversed"
+msgstr ""
+
+#: balseva/blueprints/accounts.py balseva/blueprints/fuel.py
+#: balseva/services/accounts.py balseva/templates/accounts/index.html
+#: balseva/templates/approvals/index.html balseva/templates/dashboard.html
+#: balseva/templates/expenses/index.html
+#: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+msgid "Amount"
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_review.html
+#: balseva/templates/expenses/_fields.html
+msgid "Amount Rs"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Amount and discount cannot be negative"
+msgstr ""
+
+#: balseva/services/receipts.py
+#, python-format
+msgid "Amount in words: %(words)s"
+msgstr ""
+
+#: balseva/services/heldcredit.py
+#, python-format
+msgid "Amount must be between 0 and the held credit (%(held)s)"
+msgstr ""
+
+#: balseva/services/heldcredit.py
+#, python-format
+msgid "Amount must be between 0 and the held credit (%(unallocated)s)"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Amount paid"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+msgid "Amount received"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "Announcement text"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+msgid "Answer"
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+msgid "Answer withheld: it mentioned amounts that are not in the data."
+msgstr ""
+
+#: balseva/templates/reports/collection.html
+msgid "Any driver"
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "Any message"
+msgstr ""
+
+#: balseva/templates/expenses/index.html balseva/templates/payments/index.html
+#: balseva/templates/whatsapp/history.html
+msgid "Any status"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Applies to months on/after this date. A newer slab version wins."
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "Apply %(amount)s to this student's next dues?"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "Apply to next dues"
+msgstr ""
+
+#: balseva/templates/approvals/index.html balseva/templates/base.html
+msgid "Approvals"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Approve & issue receipt"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Approve & post"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Approve & post expense"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Approve (correct if needed)"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Approve fee collection"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/approvals/index.html
+#: balseva/templates/expenses/detail.html
+msgid "Approved"
+msgstr ""
+
+#: balseva/templates/expenses/index.html
+#, python-format
+msgid "Approved %(total)s"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Approved total"
+msgstr ""
+
+#: balseva/blueprints/approvals.py
+#, python-format
+msgid "Approved. Receipt %(receipt_no)s issued."
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "April (full session)"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "As of"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid ""
+"Ask about fees, dues, expenses, fuel and accounts. Answers come only from"
+" your data; the data used is shown under each answer."
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Ask about my bus"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid "Ask about your bus: students, fees due, your submissions."
+msgstr ""
+
+#: balseva/templates/errors/403.html
+msgid "Ask an administrator if you think you should."
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Ask the assistant"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Assigned conductor"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Assigned driver"
+msgstr ""
+
+#: balseva/templates/ai/page.html balseva/templates/base.html
+msgid "Assistant"
+msgstr ""
+
+#: balseva/templates/auth/change_password.html
+msgid "At least 10 characters, letters and numbers."
+msgstr ""
+
+#: balseva/templates/admin/audit.html balseva/templates/base.html
+msgid "Audit log"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Authorised Signature"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Awaiting approval"
+msgstr ""
+
+#: balseva/templates/bulk/import_errors.html
+msgid "Back"
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py
+msgid "Bal Seva Bus"
+msgstr ""
+
+#: balseva/templates/approvals/index.html balseva/templates/payments/view.html
+msgid "Balance after"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Balance before"
+msgstr ""
+
+#: balseva/templates/accounts/_nav.html
+msgid "Balances"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Balances are worked out from every posting; nothing is typed in by hand."
+msgstr ""
+
+#: balseva/services/ledger.py balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+msgid "Bank"
+msgstr ""
+
+#: balseva/models.py balseva/services/ledger.py
+msgid "Bank Transfer"
+msgstr ""
+
+#: balseva/templates/whatsapp/batch.html
+#, python-format
+msgid "Batch %(batch)s"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Batteries"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+#: balseva/templates/expenses/detail.html balseva/templates/fuel/index.html
+msgid "Bill"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Bill PDF"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Bill approved"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Bill date"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html balseva/templates/fuel/detail.html
+msgid "Bill no"
+msgstr ""
+
+#: balseva/templates/expenses/new.html
+msgid "Bill photo or PDF"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Bill rejected"
+msgstr ""
+
+#: balseva/blueprints/driver_ops.py
+msgid "Bill sent for office approval."
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Billed"
+msgstr ""
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Billed %(billed)s | Paid %(paid)s | Pending %(pending)s (%(n)s students)"
+msgstr ""
+
+#: balseva/templates/reports/collection.html
+#, python-format
+msgid "Billed for %(month)s"
+msgstr ""
+
+#: balseva/templates/students/form.html
+#, python-format
+msgid "Billing (%(label)s)"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Billing settings saved; charges updated."
+msgstr ""
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "Billing · %(label)s"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Bills"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+#, python-format
+msgid ""
+"Bills every remaining month of %(label)s, moves each student's "
+"outstanding into %(next)s as an opening balance, brings active students "
+"forward, and closes %(label)s. Students who left are brought forward only"
+" if they still owe money."
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/bulk/index.html
+msgid "Bulk details entry"
+msgstr ""
+
+#: balseva/templates/students/index.html
+msgid "Bulk entry"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/blueprints/masters.py
+#: balseva/blueprints/students.py balseva/services/accounts.py
+#: balseva/services/bulk.py balseva/services/receipts.py
+#: balseva/services/reports.py balseva/services/stopfees.py
+#: balseva/templates/accounts/report.html balseva/templates/bulk/index.html
+#: balseva/templates/dashboard.html balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_new.html
+#: balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/index.html balseva/templates/payments/view.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
+msgid "Bus"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Bus (cash from)"
+msgstr ""
+
+#: balseva/templates/auth/_auth_base.html balseva/templates/base.html
+msgid "Bus Management & Accounts"
+msgstr ""
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Bus fee collection: %(month)s (%(session)s)"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Bus name / code"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Bus running"
+msgstr ""
+
+#: balseva/templates/students/index.html
+msgid "Bus · route"
+msgstr ""
+
+#: balseva/templates/accounts/_nav.html
+msgid "Bus-wise P&L"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Bus-wise profit and loss"
+msgstr ""
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Bus-wise profit and loss %(start)s - %(end)s"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/templates/base.html
+#: balseva/templates/dashboard.html
+msgid "Buses"
+msgstr ""
+
+#: balseva/templates/accounts/index.html balseva/templates/payments/view.html
+msgid "By"
+msgstr ""
+
+#: balseva/templates/accounts/_nav.html
+msgid "By mode"
+msgstr ""
+
+#: balseva/templates/driver/students.html
+msgid "Call parent"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html balseva/templates/expenses/new.html
+#: balseva/templates/masters/form.html balseva/templates/students/form.html
+msgid "Cancel"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Cancel (reverse) with reason"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "Cancel receipt %(receipt)s?"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Cancel this receipt"
+msgstr ""
+
+#: balseva/i18n.py balseva/services/receipts.py
+#: balseva/templates/payments/view.html
+msgid "Cancelled"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Capacity (seats)"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Carried"
+msgstr ""
+
+#: balseva/models.py balseva/services/ledger.py
+msgid "Cash"
+msgstr ""
+
+#: balseva/templates/accounts/_nav.html
+msgid "Cash flow"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Cash flow statement"
+msgstr ""
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Cash flow statement %(start)s - %(end)s"
+msgstr ""
+
+#: balseva/templates/expenses/index.html
+msgid "Categories"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/templates/accounts/report.html
+#: balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/categories.html
+#: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+msgid "Category"
+msgstr ""
+
+#: balseva/blueprints/expenses.py
+msgid "Category added."
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+msgid "Change"
+msgstr ""
+
+#: balseva/templates/auth/change_password.html balseva/templates/base.html
+msgid "Change password"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Change payment mode"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "Changes"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Charge"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Check fuel fill"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Check the date and amount"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Check the details"
+msgstr ""
+
+#: balseva/templates/fuel/index.html
+msgid "Checks"
+msgstr ""
+
+#: balseva/models.py balseva/services/ledger.py
+msgid "Cheque"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Choose Cash, Bank or UPI"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Choose a category"
+msgstr ""
+
+#: balseva/blueprints/auth.py
+msgid "Choose a password different from the current one."
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Choose a payment mode"
+msgstr ""
+
+#: balseva/services/payments.py
+#, python-format
+msgid "Choose a payment mode: %(modes)s"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Choose a student to see what is due and issue a receipt."
+msgstr ""
+
+#: balseva/blueprints/payments.py
+msgid "Choose a student."
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+msgid "Choose a student…"
+msgstr ""
+
+#: balseva/blueprints/_forms.py
+#, python-format
+msgid "Choose a valid %(field)s"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Choose a valid payment mode"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Choose the account it posts to"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+msgid "Choose the account it was paid from"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Choose the account it was paid from (cash / bank / UPI)"
+msgstr ""
+
+#: balseva/services/ledger.py
+msgid "Choose the account the expense was paid from"
+msgstr ""
+
+#: balseva/services/heldcredit.py
+msgid "Choose the account the refund is paid from"
+msgstr ""
+
+#: balseva/blueprints/feeadmin.py
+msgid "Choose the filled .xlsx and the month the fees apply from."
+msgstr ""
+
+#: balseva/blueprints/bulk.py
+msgid "Choose the filled .xlsx template."
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Choose the last month the student used the bus (left month)."
+msgstr ""
+
+#: balseva/blueprints/feeadmin.py
+msgid "Choose the month the fees apply from."
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Choose the month the new terms start."
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Choose two different accounts"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Choose valid joining / fee-till months for this session."
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/expenses/_fields.html
+msgid "Choose…"
+msgstr ""
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+msgid "Class"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Class / Division"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Click for the monthly statement"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Close"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Close & carry forward…"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Close session"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/masters/sessions.html
+msgid "Closed"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Closing"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Code"
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/driver/home.html
+msgid "Collect"
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/dashboard.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Collect fee"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/dashboard.html
+msgid "Collected"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html balseva/templates/payments/view.html
+msgid "Collected by"
+msgstr ""
+
+#: balseva/services/receipts.py
+#, python-format
+msgid "Collected by: %(name)s"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Collected on"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Collection approved"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Collection rejected"
+msgstr ""
+
+#: balseva/services/reports.py balseva/templates/base.html
+#: balseva/templates/reports/collection.html
+msgid "Collection statement"
+msgstr ""
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Collection statement: %(month)s (%(session)s) - %(bus)s"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Collections by mode"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+#, python-format
+msgid "Collections by mode %(start)s - %(end)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Collections by month"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Collections − expenses · session %(session_net)s"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Computer-generated receipt. Please keep it for your records."
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Conductor"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/templates/base.html
+msgid "Conductors"
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+msgid "Confirm reject"
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+msgid "Confirm: approve & issue receipt"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Confirmed"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Copied"
+msgstr ""
+
+#: balseva/templates/reports/collection.html
+msgid "Copy WhatsApp text"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Correct"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Correct amount"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Correct amount, discount or mode"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Correct mode"
+msgstr ""
+
+#: balseva/templates/payments/needs_mode.html
+msgid "Correct to"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Corrected by"
+msgstr ""
+
+#: balseva/blueprints/expenses.py
+#, python-format
+msgid "Corrected: #%(id)s reversed and replaced by #%(id2)s."
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Corrects"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+msgid "Cost per km"
+msgstr ""
+
+#: balseva/services/ai.py
+msgid "Could not reach the AI service. Try again in a moment."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Could not turn on notifications."
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Counted"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Counted / statement"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Counter"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Create"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Create an academic session first"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+#, python-format
+msgid ""
+"Creates a reversal of #%(id)s and a new approved expense with the "
+"corrected values."
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/masters/sessions.html
+msgid "Current"
+msgstr ""
+
+#: balseva/services/stopfees.py
+msgid "Current fee"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+#, python-format
+msgid "Current fee (%(month)s)"
+msgstr ""
+
+#: balseva/templates/auth/change_password.html
+msgid "Current password"
+msgstr ""
+
+#: balseva/blueprints/auth.py
+msgid "Current password is incorrect."
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/dashboard.html
+msgid "Dashboard"
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+#, python-format
+msgid "Data used: %(title)s (%(rows)s rows)"
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+#, python-format
+msgid "Data used: %(title)s (%(rows)s rows, first %(shown)s shown)"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/services/accounts.py
+#: balseva/templates/accounts/index.html balseva/templates/dashboard.html
+#: balseva/templates/driver/collect.html
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+#: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+msgid "Date"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/services/payments.py
+msgid "Date cannot be in the future"
+msgstr ""
+
+#: balseva/templates/masters/list.html
+msgid "Deactivate"
+msgstr ""
+
+#: balseva/templates/masters/list.html
+#, python-format
+msgid "Deactivate this %(thing)s?"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Default bus"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Deleted in the old app"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/whatsapp/history.html
+msgid "Delivered"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/templates/expenses/_fields.html
+msgid "Description"
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/expenses/detail.html
+msgid "Details"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Diesel/Petrol"
+msgstr ""
+
+#: balseva/services/stopfees.py balseva/templates/accounts/index.html
+msgid "Difference"
+msgstr ""
+
+#: balseva/services/ledger.py
+msgid "Director account"
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "Disabled"
+msgstr ""
+
+#: balseva/services/receipts.py balseva/services/reports.py
+#: balseva/templates/approvals/index.html balseva/templates/payments/index.html
+#: balseva/templates/payments/view.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Discount"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Discount (optional)"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Discount / month"
+msgstr ""
+
+#: balseva/services/payments.py
+#, python-format
+msgid "Discount cannot exceed the amount due (%(due)s)"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Dismiss"
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html balseva/templates/masters/fee_slabs.html
+#: balseva/templates/students/detail.html
+msgid "Distance"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Distance (km)"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Distance and order must be numbers."
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+msgid "Distance from school (km)"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/mileage.html
+#: balseva/templates/masters/stops.html
+msgid "Distance km"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Distance-based fee slabs"
+msgstr ""
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+msgid "Division"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Document"
+msgstr ""
+
+#: balseva/templates/expenses/_fields.html
+msgid "Document / policy no"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Documents expiring"
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Does not update a bus document"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Done"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "Download all buses"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Download stop list"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "Download this bus"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/payments/collect.html
+msgid "Draft"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/i18n.py balseva/permissions.py
+#: balseva/services/dashboard.py balseva/templates/approvals/index.html
+#: balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html balseva/templates/fuel/index.html
+#: balseva/templates/reports/collection.html
+msgid "Driver"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid ""
+"Driver collections waiting for the office. Receipts are issued on "
+"approval."
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+#, python-format
+msgid "Driver note: “%(note)s”"
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "Driver record"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "Driver record (for driver logins)"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "Driver's note: “%(notes)s”"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/templates/base.html
+msgid "Drivers"
+msgstr ""
+
+#: balseva/templates/auth/login.html
+msgid ""
+"Drivers: sign in with the username the office gave you. Ask the office if"
+" you are locked out."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Drop only"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Drop stop"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/students/_rows.html
+msgid "Due"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Due as of today"
+msgstr ""
+
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+msgid "Due today"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "Due today %(due)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Dues count months up to %(month)s; later months are shown as upcoming."
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Duplicate override"
+msgstr ""
+
+#: balseva/blueprints/feeadmin.py
+#, python-format
+msgid "Duplicate receipt %(receipt_no)s reversed."
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+#, python-format
+msgid ""
+"Each message must use a template that Meta has approved (category: "
+"<em>Utility</em>). Submit the texts below in WhatsApp Manager, then enter"
+" the approved name and language here. Exact steps: %(doc)s. Templates are"
+" in English; Hindi and Bangla versions need their own Meta approval."
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Edit"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+#, python-format
+msgid "Edit %(name)s"
+msgstr ""
+
+#: balseva/templates/masters/form.html
+#, python-format
+msgid "Edit %(thing)s"
+msgstr ""
+
+#: balseva/templates/students/form.html
+msgid "Edit student"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Effective from"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Effective from (month)"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Enable notifications"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Engine repairs"
+msgstr ""
+
+#: balseva/services/bulk.py
+msgid "Enter a 10-digit mobile number"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Enter a valid date"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Enter an amount"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/services/expenses.py
+msgid "Enter an amount greater than zero"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Enter the amount collected"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Enter the bill amount"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Enter the bill date"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Enter the expense date"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Enter the litres filled"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Enter the odometer reading"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Enter the starting year, e.g. 2027."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Error"
+msgstr ""
+
+#: balseva/templates/payments/needs_mode.html
+msgid "Every receipt has a mode"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Excel fee list"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "Excel round trip"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Expense"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+#, python-format
+msgid "Expense #%(id)s"
+msgstr ""
+
+#: balseva/blueprints/expenses.py
+#, python-format
+msgid "Expense #%(id)s recorded and posted."
+msgstr ""
+
+#: balseva/blueprints/expenses.py
+msgid "Expense approved and posted."
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Expense categories"
+msgstr ""
+
+#: balseva/blueprints/accounts.py balseva/templates/accounts/_nav.html
+msgid "Expense register"
+msgstr ""
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Expense register %(start)s - %(end)s"
+msgstr ""
+
+#: balseva/blueprints/expenses.py
+msgid "Expense rejected."
+msgstr ""
+
+#: balseva/blueprints/expenses.py
+msgid "Expense reversed. It stays in the register."
+msgstr ""
+
+#: balseva/i18n.py balseva/services/accounts.py balseva/templates/base.html
+#: balseva/templates/dashboard.html balseva/templates/expenses/index.html
+msgid "Expenses"
+msgstr ""
+
+#: balseva/templates/expenses/new.html
+msgid ""
+"Expenses entered here are approved and posted at once. Never deleted; "
+"reverse with a reason."
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+msgid "Expenses paid"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Expired"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Expired %(date)s"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Failed"
+msgstr ""
+
+#: balseva/services/fees.py
+msgid "Fee cannot be negative"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+msgid "Fee collection"
+msgstr ""
+
+#: balseva/templates/fees/differs.html
+msgid "Fee differs from stop fee"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Fee history"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Fee income"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Fee month(s) settled"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Fee months"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Fee override"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Fee reminder"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Fee slab added. Open charges were re-priced where it applies."
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Fee slabs"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Fee slabs (km)"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Fee terms saved; charges from that month were re-priced."
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Fee till"
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py
+msgid ""
+"Fee, fuel and bill entries you make while offline stay on this phone and "
+"are sent automatically when the connection is back."
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Fees"
+msgstr ""
+
+#: balseva/templates/driver/students.html
+msgid "Fees clear"
+msgstr ""
+
+#: balseva/templates/driver/home.html balseva/templates/driver/students.html
+msgid "Fees pending"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid ""
+"Fill the “New fee” column. All rows are checked first; nothing is saved "
+"if any row is wrong."
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/mileage.html
+msgid "Fills"
+msgstr ""
+
+#: balseva/templates/admin/audit.html balseva/templates/expenses/index.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
+msgid "Filter"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Find a student"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+msgid "Fitness"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Fitness certificate no"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Fitness certificates"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Fitness expiry"
+msgstr ""
+
+#: balseva/templates/bulk/import_errors.html
+msgid "Fix these rows in the sheet and upload it again:"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Fleet & setup"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Fleet costs"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Fleet costs & accounts"
+msgstr ""
+
+#: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
+#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+msgid "From"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "From km (inclusive)"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "From month"
+msgstr ""
+
+#: balseva/i18n.py balseva/services/accounts.py balseva/templates/base.html
+#: balseva/templates/dashboard.html balseva/templates/driver/fuel_review.html
+#: balseva/templates/expenses/categories.html
+#: balseva/templates/fuel/detail.html
+msgid "Fuel"
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid "Fuel & mileage"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+#, python-format
+msgid "Fuel and mileage %(start)s - %(end)s"
+msgstr ""
+
+#: balseva/templates/fuel/index.html
+msgid "Fuel approvals"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Fuel bill"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Fuel bill photo"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Fuel entry"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+#, python-format
+msgid "Fuel entry #%(id)s approved and posted as an expense."
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+#, python-format
+msgid "Fuel entry #%(id)s rejected."
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Fuel entry approved"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Fuel entry rejected"
+msgstr ""
+
+#: balseva/blueprints/driver_ops.py
+msgid "Fuel entry sent for office approval."
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/home.html
+msgid "Fuel fill"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+#, python-format
+msgid "Fuel fill #%(id)s"
+msgstr ""
+
+#: balseva/templates/driver/fuel_new.html
+msgid "Fuel fill photos"
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/driver/fuel_list.html
+msgid "Fuel fills"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Fuel spend"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid "Fuel spend by bus"
+msgstr ""
+
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+msgid "Full"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+#, python-format
+msgid "Full due %(net_due)s"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "Full name"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Full page"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
+msgid "Full tank"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+msgid "Full-to-full km"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+msgid "Full-to-full litres"
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid "Full→full L"
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid "Full→full km"
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+msgid "Garage / shop"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/templates/expenses/detail.html
+#: balseva/templates/expenses/index.html
+msgid "General"
+msgstr ""
+
+#: balseva/templates/expenses/_fields.html
+msgid "General (no bus)"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "General / unassigned"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Get approval alerts"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Give the new mode a unique short code and a label"
+msgstr ""
+
+#: balseva/templates/errors/403.html balseva/templates/errors/404.html
+msgid "Go home"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+msgid "Goes to the office for approval. The receipt is issued after approval."
+msgstr ""
+
+#: balseva/templates/dashboard.html balseva/templates/driver/home.html
+#, python-format
+msgid "Good afternoon, %(name)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html balseva/templates/driver/home.html
+#, python-format
+msgid "Good evening, %(name)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html balseva/templates/driver/home.html
+#, python-format
+msgid "Good morning, %(name)s"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/fees/held_credit.html
+msgid "Held"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "Held %(held)s"
+msgstr ""
+
+#: balseva/templates/students/_rows.html
+#, python-format
+msgid "Held %(held_credit)s"
+msgstr ""
+
+#: balseva/blueprints/payments.py
+msgid "Held credit released and applied to open charges."
+msgstr ""
+
+#: balseva/blueprints/feeadmin.py
+msgid "Held credit released and applied to the next dues."
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/fees/held_credit.html
+msgid "Held credit review"
+msgstr ""
+
+#: balseva/blueprints/feeadmin.py
+msgid "Held credit written off (kept as income)."
+msgstr ""
+
+#: balseva/templates/masters/list.html
+msgid "Hide inactive"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Home"
+msgstr ""
+
+#: balseva/services/ai.py
+msgid ""
+"I couldn't match every amount in my answer to the data, so I'm not "
+"showing it. The data I looked up is below."
+msgstr ""
+
+#: balseva/services/ai.py
+msgid "I don't have that data."
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/masters/list.html
+#: balseva/templates/masters/stops.html
+msgid "Inactive"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Income"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid ""
+"Income = fees actually received. Outstanding fees are receivables, not "
+"income."
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid ""
+"Income counts fees received from each bus's students; expenses are those "
+"recorded against the bus. Receivables (fees due as of today) are shown "
+"separately and are not income."
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+msgid "Income received"
+msgstr ""
+
+#: balseva/blueprints/accounts.py balseva/templates/accounts/_nav.html
+msgid "Income register"
+msgstr ""
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Income register %(start)s - %(end)s"
+msgstr ""
+
+#: balseva/blueprints/accounts.py balseva/templates/accounts/_nav.html
+msgid "Income vs expenses"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Install app"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+#: balseva/services/expenses.py
+msgid "Insurance"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Insurance expiry"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Insurance policy no"
+msgstr ""
+
+#: balseva/services/push.py
+msgid "Invalid push subscription"
+msgstr ""
+
+#: balseva/services/storage.py
+msgid "Invalid storage key"
+msgstr ""
+
+#: balseva/blueprints/auth.py
+msgid "Invalid username or password."
+msgstr ""
+
+#: balseva/templates/students/detail.html balseva/templates/students/form.html
+msgid "Joining month"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "KB"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "L"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Label"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Label, e.g. Card"
+msgstr ""
+
+#: balseva/templates/_lang_switch.html balseva/templates/base.html
+#: balseva/templates/whatsapp/templates.html
+msgid "Language"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Last change"
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "Last login"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Ledger"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/students/_rows.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
+msgid "Left"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Left month (last billed)"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid ""
+"Left month was inferred from the last payment during import. Please "
+"confirm."
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+msgid "Licence"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Licence expiry"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Licence no"
+msgstr ""
+
+#: balseva/blueprints/admin.py
+msgid ""
+"Link a driver record to a driver login (it decides which bus they can "
+"see)."
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/driver/fuel_review.html
+#: balseva/templates/fuel/detail.html balseva/templates/fuel/index.html
+#: balseva/templates/fuel/mileage.html
+msgid "Litres"
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "Logins"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "Looks like receipt %(receipt)s already records this."
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Maintenance"
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+msgid "Maintenance bill"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Maintenance bills"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Make current"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Make it the current session"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Matched"
+msgstr ""
+
+#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
+msgid "Message"
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/whatsapp/batch.html
+msgid "Message history"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+#, python-format
+msgid ""
+"Messages are queued and sent in the background (%(rate)s per second, with"
+" retries). Students without a valid Indian mobile are skipped and listed "
+"as “not sent: no phone”."
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Meta template name"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "Meta template:"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Mileage"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+msgid ""
+"Mileage is full tank to full tank: all litres filled after the previous "
+"full tank up to this one, divided into the km between the two full-tank "
+"readings."
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid ""
+"Mileage is measured full tank to full tank: all litres filled after the "
+"previous full tank, up to and including this one, over the km between the"
+" two full-tank readings."
+msgstr ""
+
+#: balseva/templates/fuel/index.html
+msgid "Mileage report"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Miscellaneous"
+msgstr ""
+
+#: balseva/templates/whatsapp/_notset.html
+#, python-format
+msgid ""
+"Missing: %(missing)s. Follow %(doc)s (Meta Business account, WhatsApp "
+"Cloud API number, approved templates), then put the values in the "
+"server's %(file)s. Until then nothing is sent; use the manual “Share via "
+"WhatsApp” links."
+msgstr ""
+
+#: balseva/blueprints/accounts.py balseva/services/accounts.py
+#: balseva/services/receipts.py balseva/templates/approvals/index.html
+#: balseva/templates/dashboard.html balseva/templates/fees/held_credit.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/payments/index.html balseva/templates/payments/view.html
+#: balseva/templates/students/detail.html
+msgid "Mode"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Money can only move out of Cash, Bank or UPI"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/services/accounts.py
+#: balseva/templates/fees/held_credit.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Month"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+msgid "Monthly"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Monthly expenses"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/services/reports.py
+#: balseva/templates/masters/fee_slabs.html
+#: balseva/templates/reports/collection.html
+msgid "Monthly fee"
+msgstr ""
+
+#: balseva/templates/students/form.html
+msgid "Monthly fee override (optional)"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Monthly fee per stop"
+msgstr ""
+
+#: balseva/services/whatsapp.py
+msgid "Monthly fee reminder"
+msgstr ""
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Monthly income vs expenses %(session)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Monthly statement"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Months"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "Months after %(month)s are upcoming, not due"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "More than the due is kept as advance credit."
+msgstr ""
+
+#: balseva/templates/driver/expense_list.html
+msgid "My bills"
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/driver/home.html
+msgid "My bus"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "My fee submissions"
+msgstr ""
+
+#: balseva/templates/driver/submissions.html
+msgid "My submissions"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/templates/admin/users.html
+#: balseva/templates/expenses/categories.html
+msgid "Name"
+msgstr ""
+
+#: balseva/templates/students/index.html
+msgid "Name, admission no, parent phone…"
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+msgid "Net operating surplus"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "Net operating surplus %(label)s"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Net payable now"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Net surplus"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Net surplus / (deficit)"
+msgstr ""
+
+#: balseva/templates/masters/form.html
+#, python-format
+msgid "New %(thing)s"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "New bill to approve"
+msgstr ""
+
+#: balseva/templates/expenses/new.html
+msgid "New expense"
+msgstr ""
+
+#: balseva/templates/expenses/_fields.html
+msgid "New expiry date (updates the bus)"
+msgstr ""
+
+#: balseva/services/stopfees.py balseva/templates/fees/stop_fees.html
+msgid "New fee"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "New fee collection to verify"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "New fee terms"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "New fees apply from"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "New fuel entry to approve"
+msgstr ""
+
+#: balseva/templates/driver/fuel_list.html
+#: balseva/templates/driver/fuel_new.html
+msgid "New fuel fill"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "New login"
+msgstr ""
+
+#: balseva/templates/driver/expense_list.html
+msgid "New maintenance bill"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "New name"
+msgstr ""
+
+#: balseva/templates/auth/change_password.html
+msgid "New password"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "New password (blank = unchanged)"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "New session"
+msgstr ""
+
+#: balseva/templates/students/form.html
+msgid "New student"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "New user"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+msgid "No"
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid "No approved fuel entries in this period"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "No bill file (legacy record)"
+msgstr ""
+
+#: balseva/templates/driver/expense_list.html
+msgid "No bills yet"
+msgstr ""
+
+#: balseva/services/dashboard.py balseva/services/reports.py
+msgid "No bus"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "No bus assigned yet"
+msgstr ""
+
+#: balseva/templates/driver/fuel_new.html
+msgid "No bus is assigned to you. Ask the office."
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid "No buses"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "No charges yet"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "No collections yet this month"
+msgstr ""
+
+#: balseva/templates/fees/differs.html
+msgid "No differences (or no stop fees entered yet)"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "No driver collections are waiting for approval."
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "No entries"
+msgstr ""
+
+#: balseva/templates/expenses/index.html
+msgid "No expenses"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "No fee configured for %(num)s month: add a slab or an override."
+msgid_plural "No fee configured for %(num)s months: add a slab or an override."
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/i18n.py
+msgid "No fee set"
+msgstr ""
+
+#: balseva/templates/driver/fuel_list.html
+msgid "No fuel fills yet"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "No fuel submissions yet"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "No held credit to review"
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "No messages"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "No parent mobile: WhatsApp not available"
+msgstr ""
+
+#: balseva/templates/payments/index.html
+msgid "No payments"
+msgstr ""
+
+#: balseva/templates/dashboard.html balseva/templates/students/detail.html
+msgid "No payments yet"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "No pending fees"
+msgstr ""
+
+#: balseva/templates/driver/students.html
+msgid "No phone"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "No photo"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+msgid "No questions yet"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "No reconciliations yet"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "No role (cannot log in)"
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+msgid "No rows"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "No sessions yet"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid ""
+"No slabs yet. Students without an override have no fee until a slab "
+"covers them."
+msgstr ""
+
+#: balseva/templates/driver/students.html
+msgid "No stop"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "No stops"
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+msgid "No stops yet"
+msgstr ""
+
+#: balseva/templates/bulk/index.html balseva/templates/driver/students.html
+msgid "No students"
+msgstr ""
+
+#: balseva/templates/reports/collection.html
+msgid "No students for this filter"
+msgstr ""
+
+#: balseva/templates/students/_rows.html balseva/templates/whatsapp/send.html
+msgid "No students match"
+msgstr ""
+
+#: balseva/templates/driver/submissions.html
+msgid "No submissions yet"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "No transfers"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "No, partial"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Not a duplicate because…"
+msgstr ""
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "Not a number: %(value)s"
+msgstr ""
+
+#: balseva/money.py
+#, python-format
+msgid "Not a valid amount: %(value)s"
+msgstr ""
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Not a valid fee: %(raw)s"
+msgstr ""
+
+#: balseva/templates/errors/403.html
+msgid "Not allowed"
+msgstr ""
+
+#: balseva/services/ai.py
+msgid "Not available for this role"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Not billed"
+msgstr ""
+
+#: balseva/templates/driver/fuel_list.html
+msgid "Not finished"
+msgstr ""
+
+#: balseva/templates/errors/404.html
+msgid "Not found"
+msgstr ""
+
+#: balseva/templates/whatsapp/batch.html
+msgid "Not sent"
+msgstr ""
+
+#: balseva/blueprints/whatsapp.py
+#, python-format
+msgid "Not sent: %(reason)s."
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Not used for billing; fees come from slabs or student overrides."
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/accounts/index.html
+#: balseva/templates/driver/collect.html balseva/templates/fuel/mileage.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/payments/view.html balseva/templates/whatsapp/send.html
+msgid "Note"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Note (optional)"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/blueprints/students.py
+#: balseva/templates/masters/fee_slabs.html
+msgid "Notes"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Nothing due today"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Nothing expires in the next 30 days"
+msgstr ""
+
+#: balseva/templates/approvals/index.html balseva/templates/fuel/index.html
+msgid "Nothing here"
+msgstr ""
+
+#: balseva/templates/masters/list.html
+msgid "Nothing here yet"
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+msgid "Nothing in this period"
+msgstr ""
+
+#: balseva/services/stopfees.py
+msgid ""
+"Nothing is changed automatically. To move a student to the stop fee, add "
+"new fee terms on the student page with the override left blank."
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Nothing open"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Nothing submitted yet"
+msgstr ""
+
+#: balseva/templates/bulk/import_errors.html
+msgid "Nothing was saved"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Notifications are not set up on the server yet."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Notifications are on for this device."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Notifications were not allowed."
+msgstr ""
+
+#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html
+msgid "Number"
+msgstr ""
+
+#: balseva/templates/fuel/index.html
+msgid "OCR"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid ""
+"OCR read the photos; badges show its confidence. The driver confirmed the"
+" values below."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "OK"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+msgid "Odometer"
+msgstr ""
+
+#: balseva/services/fuel.py
+#, python-format
+msgid ""
+"Odometer %(km)s km is lower than the previous approved reading %(prev)s "
+"km on %(date)s"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/driver/fuel_review.html
+#: balseva/templates/fuel/detail.html
+msgid "Odometer km"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Odometer override"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Odometer override reason"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Odometer photo"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Off by default. When on, the “Fee slabs” screen appears in the menu."
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Offered"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Office"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Office copy"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Office counter receipt: issued immediately, no approval needed."
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py
+msgid "Offline · Bal Seva"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Offline: entries are saved on this phone and sent when you're back online"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Old app"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "Older →"
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "On"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "One-off, at most the amount due."
+msgstr ""
+
+#: balseva/services/heldcredit.py
+msgid ""
+"Only a payment that is entirely held credit can be reversed as a "
+"duplicate; use refund or write-off for part of a payment"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Only an active payment can be corrected"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Only approved expenses can be reversed"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "Only missing phone/class"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Only pending entries can be approved"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Only pending entries can be rejected"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Only pending expenses can be approved"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Only pending expenses can be rejected"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "Only with fees due today"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/expenses/index.html
+#: balseva/templates/fuel/index.html
+msgid "Open"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Open full size"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Open months"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Opening"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid ""
+"Opening balances for %(label)s have not been entered, so they count as Rs"
+" 0. Balances below start from zero until the owner enters the real "
+"figures."
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Opening balances saved."
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "Opening balances · %(label)s"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid ""
+"Opens WhatsApp on this device with the text filled in; you press send "
+"yourself."
+msgstr ""
+
+#: balseva/services/ledger.py
+msgid "Operating expenses"
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+#, python-format
+msgid "Opted out (%(num)s)"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+msgid "Optional"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+msgid "Optional for cash"
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+msgid "Order"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Origin"
+msgstr ""
+
+#: balseva/models.py
+msgid "Other"
+msgstr ""
+
+#: balseva/services/ledger.py
+msgid "Other (unclassified)"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Other expenses"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Outstanding"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Outstanding as of today"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Outstanding by bus"
+msgstr ""
+
+#: balseva/services/whatsapp.py
+msgid "Outstanding fee notification"
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+msgid "Outstanding fees are receivables, not income"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Outstanding notice"
+msgstr ""
+
+#: balseva/services/stopfees.py
+msgid "Override since"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Overview"
+msgstr ""
+
+#: balseva/services/ledger.py
+msgid "Owner drawings"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "PDF bill"
+msgstr ""
+
+#: balseva/templates/payments/index.html balseva/templates/payments/view.html
+msgid "PDF receipt"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+#: balseva/services/expenses.py
+msgid "PUC"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "PUC expiry"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "PUC no"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+#, python-format
+msgid "Page %(page)s"
+msgstr ""
+
+#: balseva/templates/errors/404.html
+msgid "Page not found"
+msgstr ""
+
+#: balseva/i18n.py balseva/services/reports.py
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Paid"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+msgid "Paid by"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/detail.html
+msgid "Paid from"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Paid on"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/students/_rows.html
+msgid "Paid up"
+msgstr ""
+
+#: balseva/services/receipts.py balseva/templates/students/detail.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+msgid "Parent"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Parent copy"
+msgstr ""
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+msgid "Parent name"
+msgstr ""
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Parent phone"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "Parent phones"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Parents"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Parents & assistant"
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "Parents who reply STOP are never messaged again until they reply START."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Partial"
+msgstr ""
+
+#: balseva/templates/auth/login.html
+msgid "Password"
+msgstr ""
+
+#: balseva/blueprints/auth.py
+msgid "Password changed."
+msgstr ""
+
+#: balseva/security.py
+#, python-format
+msgid "Password must be at least %(num)s characters."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Paused"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Paused months"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Payment Date"
+msgstr ""
+
+#: balseva/services/whatsapp.py
+msgid "Payment confirmation"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Payment date"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "Payment date cannot be in the future"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Payment details"
+msgstr ""
+
+#: balseva/blueprints/payments.py
+#, python-format
+msgid "Payment mode corrected. Receipt %(receipt_no)s keeps its number."
+msgstr ""
+
+#: balseva/templates/accounts/_nav.html balseva/templates/accounts/modes.html
+msgid "Payment modes"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Payment modes & accounts"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Payment modes & which account each posts to"
+msgstr ""
+
+#: balseva/blueprints/payments.py
+#, python-format
+msgid "Payment saved. Receipt %(receipt_no)s."
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/payments/index.html
+#: balseva/templates/students/detail.html
+msgid "Payments"
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/payments/needs_mode.html
+msgid "Payments needing a mode"
+msgstr ""
+
+#: balseva/i18n.py balseva/services/reports.py
+#: balseva/templates/reports/collection.html
+msgid "Pending"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html balseva/templates/dashboard.html
+msgid "Pending approvals"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Pending fees"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid "Pending fees on Bus 1"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/services/dashboard.py
+msgid "Permit"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Permit expiry"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Permit no"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Permits"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Ph"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/templates/admin/user_form.html
+msgid "Phone"
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+msgid "Photo of the bill"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Pickup / drop"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Pickup and drop"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Pickup only"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Pickup stop"
+msgstr ""
+
+#: balseva/templates/auth/change_password.html
+msgid "Please set a new password before continuing."
+msgstr ""
+
+#: balseva/__init__.py
+msgid "Please sign in to open this page."
+msgstr ""
+
+#: balseva/services/uploads.py
+msgid "Please upload a photo (JPEG/PNG), not a PDF"
+msgstr ""
+
+#: balseva/services/fuel.py
+#, python-format
+msgid "Possible duplicate of fuel entry %(entries)s"
+msgid_plural "Possible duplicate of fuel entries %(entries)s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/payments/collect.html
+msgid "Possible duplicate."
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Posts to account"
+msgstr ""
+
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+msgid "Prev. balance"
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Preview"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "Preview (first recipient)"
+msgstr ""
+
+#: balseva/services/fees.py balseva/services/heldcredit.py
+#: balseva/services/payments.py balseva/services/receipts.py
+#: balseva/templates/payments/collect.html
+msgid "Previous balance"
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+msgid "Print"
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+msgid "Proposed action: needs your confirmation"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html balseva/templates/fuel/detail.html
+msgid "Pump"
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py
+msgid "Push is not set up on the server"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+msgid "Question"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "Queue messages"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/whatsapp/batch.html
+msgid "Queued"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Rate"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Rate / litre"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Rate/litre"
+msgstr ""
+
+#: balseva/templates/masters/list.html
+#, python-format
+msgid "Re-activate this %(thing)s?"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Re-activate this slab? Open charges will be re-priced."
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/whatsapp/history.html
+msgid "Read"
+msgstr ""
+
+#: balseva/templates/driver/_conf.html
+#, python-format
+msgid "Read from photo, confidence %(pct)s%%"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+#: balseva/templates/fees/held_credit.html balseva/templates/payments/view.html
+#: balseva/templates/students/detail.html
+msgid "Reason"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "Reason (e.g. the fee was actually higher)"
+msgstr ""
+
+#: balseva/templates/approvals/index.html balseva/templates/fuel/detail.html
+msgid "Reason (shown to the driver)"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+#, python-format
+msgid "Reason: %(reject_reason)s"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/templates/dashboard.html
+#: balseva/templates/fees/held_credit.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/students/detail.html
+msgid "Receipt"
+msgstr ""
+
+#: balseva/services/receipts.py
+#, python-format
+msgid "Receipt %(number)s"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+#, python-format
+msgid ""
+"Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s "
+"for this student. Save again only if this is a separate payment."
+msgstr ""
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "Receipt %(receipt_no)s"
+msgstr ""
+
+#: balseva/blueprints/payments.py
+#, python-format
+msgid "Receipt %(receipt_no)s cancelled. A reversal record was kept."
+msgstr ""
+
+#: balseva/templates/driver/submissions.html
+#, python-format
+msgid "Receipt %(v)s"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Receipt / reason"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Receipt No."
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid ""
+"Receipt number stays; the money moves to the new mode's account in the "
+"books."
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Receipt preview"
+msgstr ""
+
+#: balseva/blueprints/whatsapp.py
+msgid "Receipt queued for WhatsApp."
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Receipt series"
+msgstr ""
+
+#: balseva/services/whatsapp.py
+msgid "Receipt sharing (PDF)"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Receipts"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Receivable (not income)"
+msgstr ""
+
+#: balseva/services/accounts.py
+#, python-format
+msgid "Receivables (fees outstanding as of %(date)s, not income): Rs %(amount)s"
+msgstr ""
+
+#: balseva/i18n.py balseva/services/accounts.py
+msgid "Received"
+msgstr ""
+
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+#, python-format
+msgid "Received during %(month)s"
+msgstr ""
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Received during %(month)s:"
+msgstr ""
+
+#: balseva/services/reports.py
+#, python-format
+msgid "Received during %(month)s: %(amount)s"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid ""
+"Received/spent include transfers between accounts (e.g. cash deposited to"
+" bank)."
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Recent fuel submissions"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Recent messages"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Recent payments"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Recent submissions"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Reconcile"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+#, python-format
+msgid ""
+"Reconciliation saved. Difference: Rs %(difference)s (counted minus "
+"system)."
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Reconciliations"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "Record"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Record a fee collection"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Record a transfer"
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/driver/collect.html
+msgid "Record collection"
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py
+msgid "Record fee collection"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "Record refund"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Record transfer"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Recorded"
+msgstr ""
+
+#: balseva/templates/masters/form.html
+msgid "Records are never deleted; deactivate instead."
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Ref"
+msgstr ""
+
+#: balseva/templates/accounts/index.html balseva/templates/approvals/index.html
+msgid "Reference"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Reference (UPI / cheque / bank)"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Reference fee"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Reference fee (info only)"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Reference required"
+msgstr ""
+
+#: balseva/blueprints/feeadmin.py
+msgid "Refund recorded."
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "Refund…"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Reg. No"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Registration no"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+#: balseva/templates/expenses/detail.html balseva/templates/fuel/detail.html
+msgid "Reject"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Reject with reason"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/expenses/detail.html
+#: balseva/templates/fuel/detail.html
+msgid "Rejected"
+msgstr ""
+
+#: balseva/templates/driver/expense_list.html
+#: balseva/templates/driver/fuel_list.html
+#: balseva/templates/driver/submissions.html
+#, python-format
+msgid "Rejected: %(reject_reason)s"
+msgstr ""
+
+#: balseva/templates/approvals/index.html balseva/templates/fuel/detail.html
+msgid "Reject…"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Release held credit"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Release held credit?"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Remaining balance"
+msgstr ""
+
+#: balseva/templates/students/index.html
+msgid "Remind parents with dues"
+msgstr ""
+
+#: balseva/templates/reports/collection.html
+msgid "Remind pending parents"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Rename"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Rename an account"
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+msgid "Repair / maintenance bill"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Repair bill"
+msgstr ""
+
+#: balseva/templates/auth/change_password.html
+msgid "Repeat new password"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Report"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Reported"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Required for cheque and bank transfer"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "Resolved"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Retire"
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Retire this slab? Open charges will be re-priced."
+msgstr ""
+
+#: balseva/templates/masters/fee_slabs.html
+msgid "Retired"
+msgstr ""
+
+#: balseva/templates/accounts/index.html balseva/templates/expenses/detail.html
+#: balseva/templates/fees/held_credit.html
+msgid "Reverse"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+#, python-format
+msgid "Reverse expense #%(id)s?"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "Reverse payment"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+#, python-format
+msgid "Reverse receipt %(receipt)s as a duplicate?"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/expenses/detail.html
+#: balseva/templates/payments/index.html
+msgid "Reversed"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Reversed expenses are listed for the record but not counted."
+msgstr ""
+
+#: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
+msgid "Review"
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+msgid "Review recipients & send"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "Reviewed"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html balseva/templates/admin/users.html
+msgid "Role"
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/blueprints/students.py
+#: balseva/services/bulk.py balseva/services/stopfees.py
+#: balseva/templates/fees/stop_fees.html balseva/templates/students/detail.html
+msgid "Route"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Route name"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Routes"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Routes & stops"
+msgstr ""
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "Row %(n)s: %(error)s"
+msgstr ""
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Row %(n)s: '%(value)s' is not a valid fee"
+msgstr ""
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Row %(n)s: missing Stop ID"
+msgstr ""
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "Row %(n)s: missing Student ID"
+msgstr ""
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Row %(n)s: unknown stop ID %(id)s"
+msgstr ""
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "Row %(n)s: unknown student ID %(id)s"
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid "Rs / km"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Running"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html balseva/templates/admin/user_form.html
+#: balseva/templates/masters/form.html balseva/templates/masters/stops.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/students/form.html
+msgid "Save"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Save & issue receipt"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Save anyway"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Save billing settings"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Save changed fees"
+msgstr ""
+
+#: balseva/templates/expenses/new.html
+msgid "Save expense"
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Save mapping"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Save opening balances"
+msgstr ""
+
+#: balseva/templates/auth/change_password.html
+msgid "Save password"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Save reconciliation"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_new.html
+msgid ""
+"Saved on this phone. It will be sent automatically when you are back "
+"online (see Home)."
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Saved."
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Saving…"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Say whether the tank was filled full"
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py
+msgid "School bus fees, fuel and accounts"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Search by name, admission number or parent phone to see their open months."
+msgstr ""
+
+#: balseva/templates/students/index.html
+msgid "Search students"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Seats"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "Select all"
+msgstr ""
+
+#: balseva/templates/base.html balseva/templates/whatsapp/send.html
+msgid "Send WhatsApp"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_review.html
+msgid "Send for approval"
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "Send messages"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Sending"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/whatsapp/history.html
+msgid "Sent"
+msgstr ""
+
+#: balseva/blueprints/driver.py
+#, python-format
+msgid "Sent for office approval (#%(id)s). It becomes official once verified."
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Servicing"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/services/receipts.py
+#: balseva/templates/accounts/report.html
+#: balseva/templates/masters/sessions.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html
+msgid "Session"
+msgstr ""
+
+#: balseva/templates/base.html
+#, python-format
+msgid "Session %(label)s"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Session created."
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Sessions"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Sessions (June – April)"
+msgstr ""
+
+#: balseva/blueprints/feeadmin.py
+msgid "Setting saved."
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/reports/collection.html
+msgid "Settled"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Setup"
+msgstr ""
+
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+msgid "Share via WhatsApp (manual)"
+msgstr ""
+
+#: balseva/templates/accounts/report.html balseva/templates/fuel/mileage.html
+#: balseva/templates/reports/collection.html
+msgid "Show"
+msgstr ""
+
+#: balseva/templates/masters/list.html
+msgid "Show inactive"
+msgstr ""
+
+#: balseva/templates/auth/login.html
+msgid "Show password"
+msgstr ""
+
+#: balseva/templates/driver/fuel_new.html
+msgid "Show the full km reading clearly"
+msgstr ""
+
+#: balseva/templates/auth/_auth_base.html balseva/templates/auth/login.html
+msgid "Sign in"
+msgstr ""
+
+#: balseva/templates/auth/change_password.html balseva/templates/base.html
+msgid "Sign out"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Skipped"
+msgstr ""
+
+#: balseva/templates/expenses/index.html balseva/templates/payments/index.html
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+msgid "Source"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/mileage.html
+msgid "Spend"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Spent"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+msgid "Starting year (June)"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/services/reports.py
+#: balseva/templates/accounts/index.html balseva/templates/admin/users.html
+#: balseva/templates/ai/audit.html balseva/templates/dashboard.html
+#: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
+#: balseva/templates/masters/fee_slabs.html balseva/templates/masters/list.html
+#: balseva/templates/masters/sessions.html balseva/templates/masters/stops.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html
+msgid "Status"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid "Status of my submissions"
+msgstr ""
+
+#: balseva/services/stopfees.py balseva/templates/approvals/index.html
+#: balseva/templates/fees/stop_fees.html balseva/templates/masters/stops.html
+msgid "Stop"
+msgstr ""
+
+#: balseva/services/stopfees.py
+msgid "Stop ID"
+msgstr ""
+
+#: balseva/services/stopfees.py
+msgid "Stop fee"
+msgstr ""
+
+#: balseva/blueprints/feeadmin.py
+#, python-format
+msgid "Stop fee list imported: %(num)s fee changed."
+msgid_plural "Stop fee list imported: %(num)s fees changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/services/stopfees.py balseva/templates/base.html
+#: balseva/templates/fees/stop_fees.html
+msgid "Stop fees"
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+msgid "Stop name"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Stop name is required."
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "Stop saved."
+msgstr ""
+
+#: balseva/blueprints/masters.py balseva/templates/masters/list.html
+msgid "Stops"
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+#, python-format
+msgid "Stops · %(name)s"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/services/receipts.py
+#: balseva/services/reports.py balseva/services/stopfees.py
+#: balseva/templates/approvals/index.html balseva/templates/bulk/index.html
+#: balseva/templates/dashboard.html balseva/templates/driver/collect.html
+#: balseva/templates/payments/collect.html
+#: balseva/templates/payments/index.html
+#: balseva/templates/payments/needs_mode.html
+#: balseva/templates/payments/view.html
+#: balseva/templates/reports/collection.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
+msgid "Student"
+msgstr ""
+
+#: balseva/services/bulk.py
+msgid "Student ID"
+msgstr ""
+
+#: balseva/services/stopfees.py
+msgid "Student fee (override)"
+msgstr ""
+
+#: balseva/blueprints/students.py balseva/services/bulk.py
+msgid "Student name"
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "Student or number"
+msgstr ""
+
+#: balseva/templates/payments/index.html
+msgid "Student or receipt no"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Student saved."
+msgstr ""
+
+#: balseva/services/bulk.py balseva/templates/base.html
+#: balseva/templates/driver/home.html balseva/templates/driver/students.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+msgid "Students"
+msgstr ""
+
+#: balseva/templates/students/form.html
+msgid "Students are never deleted; mark them Left on the student page."
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Students whose fee differs from their stop fee"
+msgstr ""
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Students whose fee differs from their stop fee (%(month)s)"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Submission"
+msgstr ""
+
+#: balseva/blueprints/approvals.py
+msgid "Submission rejected."
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Submitted"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+#, python-format
+msgid "Submitted by %(name)s"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "Summary"
+msgstr ""
+
+#: balseva/permissions.py
+msgid "Super Admin"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "System"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Tank filled full?"
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_new.html
+msgid "Tap to open the camera (PDF also accepted)"
+msgstr ""
+
+#: balseva/blueprints/whatsapp.py
+msgid "Template mapping saved."
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "Templates"
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "Temporary password"
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Text to submit"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "That admission number is already used by another student."
+msgstr ""
+
+#: balseva/blueprints/expenses.py
+msgid "That category exists already."
+msgstr ""
+
+#: balseva/services/uploads.py
+msgid "That file is not a supported image (JPEG, PNG or WebP)"
+msgstr ""
+
+#: balseva/services/uploads.py
+msgid "That file is not a supported image (JPEG, PNG or WebP) or PDF"
+msgstr ""
+
+#: balseva/services/bulk.py balseva/services/stopfees.py
+msgid "That file is not a valid .xlsx workbook"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "That is already the payment mode"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "That name / number is already in use."
+msgstr ""
+
+#: balseva/services/ai.py
+msgid "That needed too many steps; please ask something more specific."
+msgstr ""
+
+#: balseva/blueprints/admin.py
+msgid "That username is taken."
+msgstr ""
+
+#: balseva/services/ai.py
+msgid "The AI service is busy. Try again in a minute."
+msgstr ""
+
+#: balseva/services/ai.py
+#, python-format
+msgid "The AI service returned an error (%(code)s)."
+msgstr ""
+
+#: balseva/templates/ai/page.html
+msgid "The assistant is not set up."
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "The bill date cannot be in the future"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "The expense date cannot be in the future"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "The expense stays in the register; a reversal posting undoes it."
+msgstr ""
+
+#: balseva/services/uploads.py
+msgid "The file is empty"
+msgstr ""
+
+#: balseva/services/uploads.py
+msgid "The file is larger than 10 MB"
+msgstr ""
+
+#: balseva/blueprints/auth.py
+msgid "The new passwords do not match."
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "The parent replied STOP; no messages are sent."
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid ""
+"The payment is never deleted. A reversal record keeps who, when and why, "
+"and the months it settled become due again."
+msgstr ""
+
+#: balseva/templates/admin/user_form.html
+msgid "The user must change it at first login."
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid ""
+"These payments brought in more than the month they were entered against "
+"(mostly from the old app, which ignored the extra). The extra is held, "
+"not applied, until you decide. Every action is recorded; nothing is "
+"deleted."
+msgstr ""
+
+#: balseva/templates/payments/needs_mode.html
+msgid ""
+"These receipts are held in the <strong>Unclassified receipts</strong> "
+"account because their payment mode is not known (from the old app's "
+"“Other”). Choose the real mode for each; the books move the money to the "
+"right account. Receipt numbers do not change."
+msgstr ""
+
+#: balseva/blueprints/auth.py
+#, python-format
+msgid ""
+"This account is locked after repeated failed attempts. Try again in about"
+" %(num)s minute."
+msgid_plural ""
+"This account is locked after repeated failed attempts. Try again in about"
+" %(num)s minutes."
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/blueprints/driver_ops.py
+msgid "This bill was already sent."
+msgstr ""
+
+#: balseva/i18n.py
+msgid ""
+"This browser cannot show notifications. On iPhone, first add the app to "
+"the Home Screen (Share > Add to Home Screen)."
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "This entry cannot be changed any more"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+#, python-format
+msgid "This entry is <strong>%(status)s</strong>."
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "This is not a duplicate"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "This month's collections"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid "This month's income vs expenses"
+msgstr ""
+
+#: balseva/services/heldcredit.py
+msgid "This payment has no held credit"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "This payment is already reversed"
+msgstr ""
+
+#: balseva/blueprints/payments.py
+msgid "This payment was already saved (duplicate submit ignored)."
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "This student is not on your bus"
+msgstr ""
+
+#: balseva/services/payments.py
+msgid "This submission has already been resolved"
+msgstr ""
+
+#: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
+#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+msgid "To"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+msgid "To km (exclusive, blank = no limit)"
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+msgid "Toggle"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Toggle menu"
+msgstr ""
+
+#: balseva/blueprints/auth.py
+msgid ""
+"Too many failed attempts from this connection. Wait a few minutes and try"
+" again."
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+msgid "Tools called"
+msgstr ""
+
+#: balseva/blueprints/accounts.py balseva/services/accounts.py
+#: balseva/services/reports.py balseva/templates/reports/collection.html
+msgid "Total"
+msgstr ""
+
+#: balseva/templates/payments/needs_mode.html
+#, python-format
+msgid "Total %(total)s"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "Total expenses"
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Transfer recorded."
+msgstr ""
+
+#: balseva/blueprints/accounts.py
+msgid "Transfer reversed."
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Transfers"
+msgstr ""
+
+#: balseva/services/whatsapp.py
+msgid "Transport announcement"
+msgstr ""
+
+#: balseva/services/ledger.py
+msgid "Transport fee income"
+msgstr ""
+
+#: balseva/services/receipts.py
+msgid "Transport fee receipt"
+msgstr ""
+
+#: balseva/blueprints/students.py balseva/templates/students/detail.html
+msgid "Trip type"
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py
+msgid "Try again"
+msgstr ""
+
+#: balseva/templates/students/_rows.html
+msgid "Try another bus or clear the search."
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Turn on"
+msgstr ""
+
+#: balseva/templates/masters/sessions.html
+#, python-format
+msgid "Type %(label)s to confirm"
+msgstr ""
+
+#: balseva/blueprints/masters.py
+#, python-format
+msgid "Type %(sess)s to confirm closing the session."
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "Type a name, admission no or phone…"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Tyres"
+msgstr ""
+
+#: balseva/services/ledger.py
+msgid "UPI"
+msgstr ""
+
+#: balseva/templates/driver/collect.html
+msgid "UPI / cheque reference"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "UTR / voucher"
+msgstr ""
+
+#: balseva/services/ledger.py
+#, python-format
+msgid "Unbalanced journal entry %(source)s: %(debit)s != %(credit)s"
+msgstr ""
+
+#: balseva/services/ledger.py
+msgid "Unclassified receipts"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
+msgid "Unknown"
+msgstr ""
+
+#: balseva/services/ledger.py
+#, python-format
+msgid "Unknown account %(code)s"
+msgstr ""
+
+#: balseva/services/stopfees.py
+#, python-format
+msgid "Unknown stop id %(stop_id)s"
+msgstr ""
+
+#: balseva/services/whatsapp.py
+#, python-format
+msgid "Unknown template %(key)s"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Unmatched"
+msgstr ""
+
+#: balseva/services/uploads.py
+#, python-format
+msgid "Unsupported image type %(fmt)s"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/students/index.html
+msgid "Upcoming"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/dashboard.html
+msgid "Upcoming (expected)"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+#: balseva/templates/students/detail.html
+msgid "Upcoming (not yet due)"
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates PUC"
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates bus document"
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates fitness"
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates insurance"
+msgstr ""
+
+#: balseva/templates/expenses/categories.html
+msgid "Updates permit"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "Upload"
+msgstr ""
+
+#: balseva/templates/driver/fuel_new.html
+msgid "Upload & read"
+msgstr ""
+
+#: balseva/blueprints/bulk.py
+#, python-format
+msgid "Upload applied: %(changed)s of %(rows)s students changed."
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Upload fee list"
+msgstr ""
+
+#: balseva/templates/bulk/import_errors.html
+msgid "Upload not applied"
+msgstr ""
+
+#: balseva/services/expenses.py
+msgid "Use 'Fuel fill' for fuel bills"
+msgstr ""
+
+#: balseva/security.py
+msgid "Use a mix of letters and numbers."
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "Use distance (km) slabs for students without a stop fee"
+msgstr ""
+
+#: balseva/services/stopfees.py
+msgid "Use the downloaded stop fee template"
+msgstr ""
+
+#: balseva/services/bulk.py
+msgid "Use the downloaded template (first column must be 'Student ID')"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "Use “Owner drawings” for cash handed to the owner."
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "Used for the slab fee. Blank = pickup stop distance."
+msgstr ""
+
+#: balseva/templates/admin/audit.html balseva/templates/ai/audit.html
+msgid "User"
+msgstr ""
+
+#: balseva/blueprints/admin.py
+msgid "User saved."
+msgstr ""
+
+#: balseva/blueprints/admin.py
+msgid "User saved. They must change the password at next login."
+msgstr ""
+
+#: balseva/templates/admin/user_form.html balseva/templates/admin/users.html
+#: balseva/templates/auth/login.html
+msgid "Username"
+msgstr ""
+
+#: balseva/blueprints/admin.py
+msgid "Username is required."
+msgstr ""
+
+#: balseva/templates/admin/users.html balseva/templates/base.html
+msgid "Users & roles"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "Using slab fee by distance"
+msgstr ""
+
+#: balseva/services/fuel.py
+msgid "Values cannot be negative"
+msgstr ""
+
+#: balseva/templates/fuel/index.html
+msgid "Values pre-filled by OCR"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid ""
+"Values were read from your photos. <strong>Check every number</strong> "
+"before sending."
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "Variables:"
+msgstr ""
+
+#: balseva/services/accounts.py balseva/templates/expenses/_fields.html
+#: balseva/templates/expenses/detail.html
+msgid "Vendor"
+msgstr ""
+
+#: balseva/templates/expenses/index.html
+msgid "Vendor / details"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "View PDF bill"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "Void"
+msgstr ""
+
+#: balseva/i18n.py
+#, python-format
+msgid "Waiting to send (%(n)s)"
+msgstr ""
+
+#: balseva/templates/driver/fuel_new.html
+msgid ""
+"We read the bill and odometer for you. You check the numbers on the next "
+"screen."
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "We'll tell you when the office approves or rejects your entries."
+msgstr ""
+
+#: balseva/templates/driver/expense_new.html
+msgid "What was it for?"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid ""
+"WhatsApp API not set up yet: messages will be refused until it is "
+"(WhatsApp > Templates)."
+msgstr ""
+
+#: balseva/templates/whatsapp/batch.html
+msgid "WhatsApp batch"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "WhatsApp confirmation"
+msgstr ""
+
+#: balseva/templates/whatsapp/_notset.html
+msgid "WhatsApp is not set up yet."
+msgstr ""
+
+#: balseva/blueprints/whatsapp.py
+msgid "WhatsApp message queued."
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "WhatsApp messages"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "WhatsApp number"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "WhatsApp receipt PDF"
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "WhatsApp templates"
+msgstr ""
+
+#: balseva/templates/reports/collection.html
+msgid "WhatsApp-friendly summary (preview)"
+msgstr ""
+
+#: balseva/templates/ai/audit.html balseva/templates/payments/view.html
+#: balseva/templates/whatsapp/history.html
+msgid "When"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "When (UTC)"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "Which account each way of paying posts to."
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid "Which of my students still owe fees?"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid "Which students on Bus 1 have pending fees?"
+msgstr ""
+
+#: balseva/templates/ai/_chat.html
+msgid "Which students owe fees?"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "Write off"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "Write off…"
+msgstr ""
+
+#: balseva/services/whatsapp.py
+msgid "Write the announcement text"
+msgstr ""
+
+#: balseva/blueprints/accounts.py balseva/services/accounts.py
+#: balseva/templates/accounts/_nav.html
+msgid "Yearly summary"
+msgstr ""
+
+#: balseva/blueprints/fuel.py balseva/templates/expenses/categories.html
+#: balseva/templates/fuel/detail.html balseva/templates/fuel/index.html
+#: balseva/templates/fuel/mileage.html
+msgid "Yes"
+msgstr ""
+
+#: balseva/templates/driver/fuel_review.html
+msgid "Yes, full tank"
+msgstr ""
+
+#: balseva/blueprints/admin.py
+msgid "You cannot remove your own superadmin role."
+msgstr ""
+
+#: balseva/templates/errors/403.html
+msgid "You don't have access to this page"
+msgstr ""
+
+#: balseva/blueprints/auth.py
+msgid "You have been signed out."
+msgstr ""
+
+#: balseva/blueprints/push_pwa.py
+msgid "You're offline"
+msgstr ""
+
+#: balseva/blueprints/auth.py
+msgid ""
+"Your account has not been given a role yet. Ask the administrator to "
+"activate it."
+msgstr ""
+
+#: balseva/templates/ai/_answer.html
+msgid "Your role cannot confirm this."
+msgstr ""
+
+#: balseva/services/bulk.py
+#, python-format
+msgid "admission no %(adm)s repeats row %(seen_adm)s"
+msgstr ""
+
+#: balseva/services/receipts.py balseva/templates/payments/view.html
+#, python-format
+msgid "advance credit %(amount)s"
+msgstr ""
+
+#: balseva/services/reports.py
+msgid "all buses"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "applied to next charges"
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+msgid "approved expenses"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "blank = slab"
+msgstr ""
+
+#: balseva/templates/students/form.html
+msgid "blank = slab fee by distance"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "by %(name)s"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+#, python-format
+msgid "by %(name)s · %(when)s"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "by %(username)s"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "cancelled"
+msgstr ""
+
+#: balseva/templates/driver/_conf.html
+#, python-format
+msgid "check %(pct)s%%"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "check the photos against the values, then approve or reject"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "click a bar to remind parents"
+msgstr ""
+
+#: balseva/templates/driver/students.html
+msgid "collect"
+msgstr ""
+
+#: balseva/services/accounts.py
+msgid "credit refund"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "custom"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "date not set"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+msgid "deposit slip / UTR"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "driver submission #%(id)s"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "due minus credit"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "e.g. 5"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid "e.g. A"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "e.g. Bus 2 will run 15 minutes late tomorrow."
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "e.g. meter replaced"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "e.g. sibling"
+msgstr ""
+
+#: balseva/templates/accounts/report.html
+msgid "fees received in the period"
+msgstr ""
+
+#: balseva/templates/dashboard.html balseva/templates/driver/fuel_list.html
+msgid "full tank"
+msgstr ""
+
+#: balseva/templates/reports/collection.html
+msgid "future month: shown as upcoming"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "held %(amount)s"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+#, python-format
+msgid "held credit %(amount)s"
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "imported"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "incl. previous balance %(amount)s"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "income %(income)s − expenses %(expenses)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "joined this month"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "k"
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid "km / L"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+msgid "km/litre"
+msgstr ""
+
+#: balseva/templates/payments/_search_results.html
+msgid "left"
+msgstr ""
+
+#: balseva/templates/fuel/index.html
+msgid "legacy"
+msgstr ""
+
+#: balseva/templates/fuel/detail.html
+msgid "legacy import"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "legacy only"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "likely duplicate"
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "locked"
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "mapped"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "missing"
+msgstr ""
+
+#: balseva/templates/fees/stop_fees.html
+msgid "moves down."
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "must change password"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "next 30 days"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "next field"
+msgstr ""
+
+#: balseva/templates/bulk/index.html
+msgid "next student · saves automatically"
+msgstr ""
+
+#: balseva/templates/payments/_search_results.html
+#: balseva/templates/payments/collect.html
+msgid "no bus"
+msgstr ""
+
+#: balseva/templates/masters/stops.html
+msgid "no default bus"
+msgstr ""
+
+#: balseva/templates/fuel/mileage.html
+msgid "no full-to-full yet"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/payments/collect.html
+msgid "no phone"
+msgstr ""
+
+#: balseva/templates/whatsapp/batch.html
+msgid "no phone / opted out / nothing due"
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "no role (cannot log in)"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "no valid number"
+msgstr ""
+
+#: balseva/templates/fuel/index.html
+msgid "none"
+msgstr ""
+
+#: balseva/templates/whatsapp/templates.html
+msgid "not mapped"
+msgstr ""
+
+#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/whatsapp/history.html
+#, python-format
+msgid "not sent: %(reason)s"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "not sent: no phone"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html balseva/templates/fees/stop_fees.html
+msgid "not set"
+msgstr ""
+
+#: balseva/i18n.py
+msgid "nothing due"
+msgstr ""
+
+#: balseva/templates/driver/submissions.html
+#, python-format
+msgid "office corrected to %(approved_amount)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "oldest %(oldest_pending)s"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "on your bus"
+msgstr ""
+
+#: balseva/templates/accounts/index.html
+#, python-format
+msgid "opening %(ob)s"
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/students/detail.html
+#: balseva/templates/whatsapp/send.html
+msgid "opted out"
+msgstr ""
+
+#: balseva/templates/payments/collect.html
+msgid "payments settle the oldest first"
+msgstr ""
+
+#: balseva/templates/driver/_conf.html
+#, python-format
+msgid "read %(pct)s%%"
+msgstr ""
+
+#: balseva/templates/accounts/index.html balseva/templates/ai/_answer.html
+#: balseva/templates/payments/needs_mode.html
+msgid "reason"
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "received"
+msgstr ""
+
+#: balseva/templates/payments/view.html
+msgid "reference (if needed)"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "reply"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "rest of the session"
+msgstr ""
+
+#: balseva/templates/whatsapp/history.html
+msgid "sent"
+msgstr ""
+
+#: balseva/templates/whatsapp/batch.html
+msgid "sent in the background"
+msgstr ""
+
+#: balseva/templates/accounts/modes.html
+msgid "short code, e.g. card"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "slab fee"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "stop: %(km)s km"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "system"
+msgstr ""
+
+#: balseva/templates/whatsapp/send.html
+msgid "template not mapped"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "ungrounded: %(ungrounded)s"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "values"
+msgstr ""
+
+#: balseva/templates/fees/held_credit.html
+msgid "why duplicate"
+msgstr ""
+
+#: balseva/templates/students/_rows.html
+msgid "— missing"
+msgstr ""
+
+#: balseva/templates/approvals/index.html
+msgid "₹0 · paid up"
+msgstr ""
+
+#: balseva/templates/admin/audit.html
+msgid "← Newer"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "− %(amount)s/month"
+msgstr ""
+

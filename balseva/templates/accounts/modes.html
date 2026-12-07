@@ -1,30 +1,30 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Payment modes &amp; accounts{% endblock %}
+{% block title %}{{ _('Payment modes & accounts') }}{% endblock %}
 {% block page_head %}{% include "accounts/_nav.html" %}
-<div class="page-head"><div><h2>Payment modes &amp; accounts</h2><p>Which account each way of paying posts to.</p></div></div>{% endblock %}
+<div class="page-head"><div><h2>{{ _('Payment modes & accounts') }}</h2><p>{{ _('Which account each way of paying posts to.') }}</p></div></div>{% endblock %}
 {% block content %}
 <div class="row g-3">
-  <div class="col-xl-8"><div class="card-x"><div class="hd"><h2>Payment modes</h2><span class="small text-muted">A mapping change applies to receipts recorded from now on; use “Change payment mode” on a receipt to move an old one.</span></div>
-    <div class="table-wrap"><table class="table-x"><thead><tr><th>Code</th><th>Label</th><th>Posts to account</th><th>Reference required</th><th>Offered</th><th></th></tr></thead><tbody>
+  <div class="col-xl-8"><div class="card-x"><div class="hd"><h2>{{ _('Payment modes') }}</h2><span class="small text-muted">{{ _('A mapping change applies to receipts recorded from now on; use “Change payment mode” on a receipt to move an old one.') }}</span></div>
+    <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Code') }}</th><th>{{ _('Label') }}</th><th>{{ _('Posts to account') }}</th><th>{{ _('Reference required') }}</th><th>{{ _('Offered') }}</th><th></th></tr></thead><tbody>
     {% for m in modes %}<tr>
-      <td><code>{{ m.code }}</code>{% if not m.builtin %} <span class="badge-x b-upcoming">custom</span>{% endif %}</td>
+      <td><code>{{ m.code }}</code>{% if not m.builtin %} <span class="badge-x b-upcoming">{{ _('custom') }}</span>{% endif %}</td>
       <td><input class="form-control form-control-sm" form="mf{{ m.id }}" name="label" value="{{ m.label }}" {{ 'disabled' if not can('accounts.edit') }}></td>
-      <td><select class="form-select form-select-sm" form="mf{{ m.id }}" name="account" {{ 'disabled' if not can('accounts.edit') }}>{% for a in accounts %}<option value="{{ a.code }}" {{ 'selected' if a.code == m.account_code }}>{{ a.name }}</option>{% endfor %}</select></td>
+      <td><select class="form-select form-select-sm" form="mf{{ m.id }}" name="account" {{ 'disabled' if not can('accounts.edit') }}>{% for a in accounts %}<option value="{{ a.code }}" {{ 'selected' if a.code == m.account_code }}>{{ a.name|tr }}</option>{% endfor %}</select></td>
       <td><input class="form-check-input" type="checkbox" form="mf{{ m.id }}" name="needs_reference" {{ 'checked' if m.needs_reference }}></td>
-      <td>{% if m.code != 'other' %}<input class="form-check-input" type="checkbox" form="mf{{ m.id }}" name="selectable" {{ 'checked' if m.selectable }}>{% else %}<span class="small text-muted">legacy only</span>{% endif %}</td>
-      <td>{% if can('accounts.edit') %}<form id="mf{{ m.id }}" method="post">{{ csrf() }}<input type="hidden" name="action" value="update"><input type="hidden" name="mode_id" value="{{ m.id }}"><button class="btn btn-ghost btn-sm">Save</button></form>{% endif %}</td></tr>{% endfor %}
+      <td>{% if m.code != 'other' %}<input class="form-check-input" type="checkbox" form="mf{{ m.id }}" name="selectable" {{ 'checked' if m.selectable }}>{% else %}<span class="small text-muted">{{ _('legacy only') }}</span>{% endif %}</td>
+      <td>{% if can('accounts.edit') %}<form id="mf{{ m.id }}" method="post">{{ csrf() }}<input type="hidden" name="action" value="update"><input type="hidden" name="mode_id" value="{{ m.id }}"><button class="btn btn-ghost btn-sm">{{ _('Save') }}</button></form>{% endif %}</td></tr>{% endfor %}
     </tbody></table></div></div></div>
   {% if can('accounts.edit') %}
   <div class="col-xl-4 d-flex flex-column gap-3">
-    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="add"><div class="hd"><h3>Add a payment mode</h3></div><div class="bd d-grid gap-2">
-      <input class="form-control" name="code" placeholder="short code, e.g. card" required maxlength="16"><input class="form-control" name="label" placeholder="Label, e.g. Card" required>
-      <select class="form-select" name="account">{% for a in accounts %}<option value="{{ a.code }}">{{ a.name }}</option>{% endfor %}</select>
-      <div class="form-check"><input class="form-check-input" type="checkbox" name="needs_reference" id="nr"><label class="form-check-label" for="nr">Reference required</label></div>
-      <button class="btn btn-brand">Add mode</button></div></form>
-    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="rename"><div class="hd"><h3>Rename an account</h3></div><div class="bd d-grid gap-2">
-      <select class="form-select" name="account">{% for a in accounts %}<option value="{{ a.code }}">{{ a.name }}</option>{% endfor %}</select>
-      <input class="form-control" name="name" placeholder="New name" required><button class="btn btn-ghost">Rename</button></div></form>
+    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="add"><div class="hd"><h3>{{ _('Add a payment mode') }}</h3></div><div class="bd d-grid gap-2">
+      <input class="form-control" name="code" placeholder="{{ _('short code, e.g. card') }}" required maxlength="16"><input class="form-control" name="label" placeholder="{{ _('Label, e.g. Card') }}" required>
+      <select class="form-select" name="account">{% for a in accounts %}<option value="{{ a.code }}">{{ a.name|tr }}</option>{% endfor %}</select>
+      <div class="form-check"><input class="form-check-input" type="checkbox" name="needs_reference" id="nr"><label class="form-check-label" for="nr">{{ _('Reference required') }}</label></div>
+      <button class="btn btn-brand">{{ _('Add mode') }}</button></div></form>
+    <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="rename"><div class="hd"><h3>{{ _('Rename an account') }}</h3></div><div class="bd d-grid gap-2">
+      <select class="form-select" name="account">{% for a in accounts %}<option value="{{ a.code }}">{{ a.name|tr }}</option>{% endfor %}</select>
+      <input class="form-control" name="name" placeholder="{{ _('New name') }}" required><button class="btn btn-ghost">{{ _('Rename') }}</button></div></form>
   </div>{% endif %}
 </div>
 {% endblock %}

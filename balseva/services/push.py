@@ -3,6 +3,7 @@ generate them with `flask vapid-keys`. Without keys, or on browsers without push
 app is installed to the home screen), everything is a silent no-op."""
 from __future__ import annotations
 
+from ..i18n import _
 import base64
 import json
 import os
@@ -38,7 +39,7 @@ def subscribe(user, sub: dict, user_agent=None) -> PushSubscription:
     endpoint = sub.get("endpoint", "")
     k = sub.get("keys") or {}
     if not endpoint.startswith("https://") or not k.get("p256dh") or not k.get("auth"):
-        raise ValueError("Invalid push subscription")
+        raise ValueError(_('Invalid push subscription'))
     row = db.session.scalar(select(PushSubscription).where(PushSubscription.endpoint == endpoint))
     fields = dict(user_id=user.id, p256dh=k["p256dh"], auth=k["auth"], active=True, user_agent=(user_agent or "")[:255])
     if row is None:
@@ -62,11 +63,14 @@ def notify_users(users, title, body, url="/"):
     """Queue a push to every active subscription of these users (no-op without keys)."""
     if keys() is None:
         return 0
+    from ..i18n import _, force_locale, valid
     n = 0
     for u in users:
+        with force_locale(valid(getattr(u, "language", None)) or "en"):
+            t = _(title)  # title is an N_()-marked English string; each user gets it in their language
         for s in db.session.scalars(select(PushSubscription).where(PushSubscription.user_id == u.id,
                                                                    PushSubscription.active.is_(True))):
-            jobs.enqueue("push.send", {"subscription_id": s.id, "title": title, "body": body, "url": url},
+            jobs.enqueue("push.send", {"subscription_id": s.id, "title": t, "body": body, "url": url},
                          max_attempts=3)
             n += 1
     return n

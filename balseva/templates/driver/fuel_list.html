@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge %}
-{% block title %}Fuel fills{% endblock %}
+{% block title %}{{ _('Fuel fills') }}{% endblock %}
 {% block content %}
-<a class="btn btn-brand w-100 py-3 mb-3 fs-6" href="{{ url_for('driver_ops.fuel_new') }}"><i class="bi bi-camera"></i> New fuel fill</a>
+<a class="btn btn-brand w-100 py-3 mb-3 fs-6" href="{{ url_for('driver_ops.fuel_new') }}"><i class="bi bi-camera"></i> {{ _('New fuel fill') }}</a>
 <div class="card-x">
 {% for e in rows %}
   <a class="student-card text-reset" href="{{ url_for('driver_ops.fuel_review', entry_id=e.id) }}"><div class="avatar"><i class="bi bi-fuel-pump"></i></div>
-    <div class="flex-grow-1" style="min-width:0"><div class="fw-semibold">{{ e.fill_date|d if e.fill_date else 'Not finished' }} · {{ e.bus.name }}</div>
-      <div class="small text-muted">{{ (e.litres|qty ~ ' L') if e.litres else '' }}{% if e.odometer_km %} · {{ e.odometer_km|qty }} km{% endif %}{% if e.full_tank %} · full tank{% endif %}</div>
-      {% if e.reject_reason %}<div class="small text-danger">Rejected: {{ e.reject_reason }}</div>{% endif %}</div>
-    <div class="text-end"><div class="fw-bold">{{ e.amount|inr if e.amount else '' }}</div>{{ badge('pending' if e.status == 'draft' else e.status) if e.status != 'draft' else '<span class="badge-x b-muted">Draft</span>'|safe }}</div></a>
-{% else %}<div class="empty"><i class="bi bi-fuel-pump"></i>No fuel fills yet</div>{% endfor %}
+    <div class="flex-grow-1" style="min-width:0"><div class="fw-semibold">{{ e.fill_date|d if e.fill_date else _('Not finished') }} · {{ e.bus.name }}</div>
+      <div class="small text-muted">{{ (e.litres|qty ~ ' L') if e.litres else '' }}{% if e.odometer_km %} · {{ e.odometer_km|qty }} km{% endif %}{% if e.full_tank %} · {{ _('full tank') }}{% endif %}</div>
+      {% if e.reject_reason %}<div class="small text-danger">{{ _('Rejected: %(reject_reason)s', reject_reason=e.reject_reason) }}</div>{% endif %}</div>
+    <div class="text-end"><div class="fw-bold">{{ e.amount|inr if e.amount else '' }}</div>{{ badge('pending' if e.status == 'draft' else e.status) if e.status != 'draft' else badge('draft') }}</div></a>
+{% else %}<div class="empty"><i class="bi bi-fuel-pump"></i>{{ _('No fuel fills yet') }}</div>{% endfor %}
 </div>
 {% endblock %}

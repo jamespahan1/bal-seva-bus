@@ -1,35 +1,35 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Held credit review{% endblock %}
+{% block title %}{{ _('Held credit review') }}{% endblock %}
 {% block content %}
-<div class="alert alert-info py-2">These payments brought in more than the month they were entered against (mostly from the old app, which ignored the extra). The extra is held, not applied, until you decide. Every action is recorded; nothing is deleted.</div>
+<div class="alert alert-info py-2">{{ _('These payments brought in more than the month they were entered against (mostly from the old app, which ignored the extra). The extra is held, not applied, until you decide. Every action is recorded; nothing is deleted.') }}</div>
 {% for c in cases %}
 <div class="card-x mb-3">
   <div class="hd flex-wrap"><div><h3><a href="{{ url_for('students.detail', student_id=c.student.id) }}">{{ c.student.name }}</a> <span class="small text-muted">· {{ c.student.bus.name if c.student.bus else '' }} · {{ c.session.label }}</span></h3>
-    <div class="small text-muted">{{ c.held_payments|length }} payment(s) with held credit</div></div>
-    <div class="d-flex gap-2 align-items-center">{% if c.likely_duplicates %}<span class="badge-x b-due"><i class="bi bi-files"></i> {{ c.likely_duplicates|length }} likely duplicate(s)</span>{% endif %}<span class="chip">Held {{ c.held|inr }}</span></div></div>
-  <div class="table-wrap"><table class="table-x"><thead><tr><th>Receipt</th><th>Date</th><th>Month</th><th class="num">Amount</th><th>Mode</th><th>Collected by</th><th class="num">Held</th><th></th></tr></thead><tbody>
+    <div class="small text-muted">{{ ngettext('%(num)s payment with held credit', '%(num)s payments with held credit', c.held_payments|length) }}</div></div>
+    <div class="d-flex gap-2 align-items-center">{% if c.likely_duplicates %}<span class="badge-x b-due"><i class="bi bi-files"></i> {{ ngettext('%(num)s likely duplicate', '%(num)s likely duplicates', c.likely_duplicates|length) }}</span>{% endif %}<span class="chip">{{ _('Held %(held)s', held=c.held|inr) }}</span></div></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Receipt') }}</th><th>{{ _('Date') }}</th><th>{{ _('Month') }}</th><th class="num">{{ _('Amount') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Collected by') }}</th><th class="num">{{ _('Held') }}</th><th></th></tr></thead><tbody>
     {% for q, label, held, dup in c.rows %}<tr class="{{ 'fw-semibold' if held }}"><td><a href="{{ url_for('payments.view', payment_id=q.id) }}">{{ q.receipt_no }}</a></td><td>{{ q.paid_on|d }}</td><td>{{ label }}</td><td class="num">{{ q.amount|inr }}</td><td>{{ q.mode_label }}</td><td>{{ q.collected_by_name or '-' }}</td>
       <td class="num">{{ held|inr if held else '' }}</td>
-      <td>{% if dup %}<span class="badge-x b-due">likely duplicate</span>
-        {% if can('payments.reverse') %}<form class="d-inline-flex gap-1 ms-1" method="post" action="{{ url_for('feeadmin.held_credit_reverse', payment_id=q.id) }}">{{ csrf() }}<input class="form-control form-control-sm" name="reason" placeholder="why duplicate" required style="width:130px"><button class="btn btn-danger-ghost btn-sm" data-confirm="Reverse receipt {{ q.receipt_no }} as a duplicate?">Reverse</button></form>{% endif %}{% endif %}</td></tr>{% endfor %}
+      <td>{% if dup %}<span class="badge-x b-due">{{ _('likely duplicate') }}</span>
+        {% if can('payments.reverse') %}<form class="d-inline-flex gap-1 ms-1" method="post" action="{{ url_for('feeadmin.held_credit_reverse', payment_id=q.id) }}">{{ csrf() }}<input class="form-control form-control-sm" name="reason" placeholder="{{ _('why duplicate') }}" required style="width:130px"><button class="btn btn-danger-ghost btn-sm" data-confirm="{{ _('Reverse receipt %(receipt)s as a duplicate?', receipt=q.receipt_no) }}">{{ _('Reverse') }}</button></form>{% endif %}{% endif %}</td></tr>{% endfor %}
   </tbody></table></div>
   {% if can('payments.reverse') %}{% set act = url_for('feeadmin.held_credit_case', student_id=c.student.id, session_id=c.session.id) %}
   <div class="bd border-top" style="border-color:var(--line)!important"><div class="d-flex flex-wrap gap-2">
-    <form method="post" action="{{ act }}">{{ csrf() }}<input type="hidden" name="action" value="apply"><button class="btn btn-ghost btn-sm" data-confirm="Apply {{ c.held|inr }} to this student's next dues?"><i class="bi bi-arrow-down-circle"></i> Apply to next dues</button></form>
-    <button class="btn btn-ghost btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#rf{{ c.key }}"><i class="bi bi-cash"></i> Refund…</button>
-    <button class="btn btn-ghost btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#wo{{ c.key }}"><i class="bi bi-journal-x"></i> Write off…</button></div>
+    <form method="post" action="{{ act }}">{{ csrf() }}<input type="hidden" name="action" value="apply"><button class="btn btn-ghost btn-sm" data-confirm="{{ _("Apply %(amount)s to this student's next dues?", amount=c.held|inr) }}"><i class="bi bi-arrow-down-circle"></i> {{ _('Apply to next dues') }}</button></form>
+    <button class="btn btn-ghost btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#rf{{ c.key }}"><i class="bi bi-cash"></i> {{ _('Refund…') }}</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#wo{{ c.key }}"><i class="bi bi-journal-x"></i> {{ _('Write off…') }}</button></div>
     <form class="collapse" id="rf{{ c.key }}" method="post" action="{{ act }}">{{ csrf() }}<input type="hidden" name="action" value="refund"><div class="row g-2 mt-1">
       <div class="col-md-2"><input class="form-control form-control-sm" name="amount" type="number" step="0.01" value="{{ c.held }}" max="{{ c.held }}"></div>
-      <div class="col-md-2"><select class="form-select form-select-sm" name="account">{% for a in accounts %}<option value="{{ a.code }}">{{ a.name }}</option>{% endfor %}</select></div>
-      <div class="col-md-2"><input class="form-control form-control-sm" name="reference" placeholder="UTR / voucher"></div>
-      <div class="col-md-4"><input class="form-control form-control-sm" name="reason" placeholder="Reason" required></div>
-      <div class="col-md-2"><button class="btn btn-brand btn-sm w-100">Record refund</button></div></div></form>
+      <div class="col-md-2"><select class="form-select form-select-sm" name="account">{% for a in accounts %}<option value="{{ a.code }}">{{ a.name|tr }}</option>{% endfor %}</select></div>
+      <div class="col-md-2"><input class="form-control form-control-sm" name="reference" placeholder="{{ _('UTR / voucher') }}"></div>
+      <div class="col-md-4"><input class="form-control form-control-sm" name="reason" placeholder="{{ _('Reason') }}" required></div>
+      <div class="col-md-2"><button class="btn btn-brand btn-sm w-100">{{ _('Record refund') }}</button></div></div></form>
     <form class="collapse" id="wo{{ c.key }}" method="post" action="{{ act }}">{{ csrf() }}<input type="hidden" name="action" value="write_off"><div class="row g-2 mt-1">
       <div class="col-md-2"><input class="form-control form-control-sm" name="amount" type="number" step="0.01" value="{{ c.held }}" max="{{ c.held }}"></div>
-      <div class="col-md-8"><input class="form-control form-control-sm" name="reason" placeholder="Reason (e.g. the fee was actually higher)" required></div>
-      <div class="col-md-2"><button class="btn btn-ghost btn-sm w-100">Write off</button></div></div></form>
+      <div class="col-md-8"><input class="form-control form-control-sm" name="reason" placeholder="{{ _('Reason (e.g. the fee was actually higher)') }}" required></div>
+      <div class="col-md-2"><button class="btn btn-ghost btn-sm w-100">{{ _('Write off') }}</button></div></div></form>
   </div>{% endif %}
 </div>
-{% else %}<div class="card-x"><div class="empty"><i class="bi bi-check2-circle"></i>No held credit to review</div></div>{% endfor %}
+{% else %}<div class="card-x"><div class="empty"><i class="bi bi-check2-circle"></i>{{ _('No held credit to review') }}</div></div>{% endfor %}
 {% endblock %}

@@ -1,4 +1,5 @@
 """Admin: fuel approvals and the mileage report."""
+from ..i18n import _, ldate, lmonth
 from datetime import date
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, send_file, url_for
@@ -41,13 +42,13 @@ def detail(entry_id):
         try:
             if request.form.get("action") == "reject":
                 fuel.reject(e, current_user, request.form.get("reason", ""))
-                flash(f"Fuel entry #{e.id} rejected.", "info")
+                flash(_('Fuel entry #%(id)s rejected.', id=e.id), "info")
             else:
                 code = request.form.get("paid_from", "cash")
                 if code not in ledger.ASSET_CODES:
-                    raise fuel.FuelError("Choose the account it was paid from")
+                    raise fuel.FuelError(_('Choose the account it was paid from'))
                 fuel.approve(e, current_user, request.form, ledger.account(code))
-                flash(f"Fuel entry #{e.id} approved and posted as an expense.", "success")
+                flash(_('Fuel entry #%(id)s approved and posted as an expense.', id=e.id), "success")
             db.session.commit()
             return redirect(url_for("fuel.index"))
         except fuel.FuelError as exc:
@@ -88,24 +89,25 @@ def mileage():
 @require("reports.export")
 def mileage_export(fmt):
     start, end = _period()
-    _, _, reports = _mileage(start, end)
-    t = Table(f"Fuel and mileage {start:%d %b %Y} - {end:%d %b %Y}",
-              ["Bus", "Date", "Odometer km", "Distance km", "Litres", "Amount", "Full tank",
-               "Full-to-full km", "Full-to-full litres", "km/litre", "Cost per km", "Note"], numeric={5, 10})
+    _a, _b, reports = _mileage(start, end)
+    t = Table(_("Fuel and mileage %(start)s - %(end)s", start=ldate(start), end=ldate(end)),
+              [_("Bus"), _("Date"), _("Odometer km"), _("Distance km"), _("Litres"), _("Amount"), _("Full tank"),
+               _("Full-to-full km"), _("Full-to-full litres"), _("km/litre"), _("Cost per km"), _("Note")], numeric={5, 10})
     for r in reports:
         for row in r.rows:
             e = row.entry
             t.rows.append([r.bus.name, e.fill_date, e.odometer_km, row.distance, e.litres, e.amount or ZERO,
-                           {True: "Yes", False: "No", None: "Unknown"}[e.full_tank], row.segment_km,
+                           {True: _("Yes"), False: _("No"), None: _("Unknown")}[e.full_tank], row.segment_km,
                            row.segment_litres, row.mileage, row.cost_per_km, row.note])
     t.rows.append([])
-    t.rows.append(["Monthly", "Month", "Fills", "Distance km", "Litres", "Spend", "", "", "", "km/litre", "Cost per km", ""])
+    t.rows.append([_("Monthly"), _("Month"), _("Fills"), _("Distance km"), _("Litres"), _("Spend"), "", "", "", _("km/litre"),
+                   _("Cost per km"), ""])
     for r in reports:
         for m in r.months:
-            t.rows.append([r.bus.name, m.month.strftime("%b %Y"), m.fills, m.km, m.litres, m.spend, "", "", "",
+            t.rows.append([r.bus.name, lmonth(m.month, short=True), m.fills, m.km, m.litres, m.spend, "", "", "",
                            m.kmpl, m.cost_per_km, ""])
-    t.notes.append("Mileage is full tank to full tank: all litres filled after the previous full tank up to this one, "
-                   "divided into the km between the two full-tank readings.")
+    t.notes.append(_("Mileage is full tank to full tank: all litres filled after the previous full tank up to this one, "
+                     "divided into the km between the two full-tank readings."))
     if fmt == "xlsx":
         return send_file(table_xlsx(t), as_attachment=True, download_name="fuel-mileage.xlsx")
     if fmt == "pdf":

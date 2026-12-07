@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Fee differs from stop fee{% endblock %}
+{% block title %}{{ _('Fee differs from stop fee') }}{% endblock %}
 {% block content %}
 <div class="card-x"><div class="hd"><h2>{{ t.title }}</h2><div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('feeadmin.differs', fmt='xlsx') }}"><i class="bi bi-file-earmark-excel"></i> Excel</a><a class="btn btn-ghost btn-sm" href="{{ url_for('feeadmin.differs', fmt='pdf') }}"><i class="bi bi-file-earmark-pdf"></i> PDF</a></div></div>
 <div class="table-wrap"><table class="table-x"><thead><tr>{% for c in t.columns %}<th class="{{ 'num' if loop.index0 in t.numeric }}">{{ c }}</th>{% endfor %}</tr></thead><tbody>
 {% for r in t.rows %}<tr><td><a href="{{ url_for('students.detail', student_id=names.get(r[0], 0)) }}">{{ r[0] }}</a></td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td class="num">{{ r[3]|inr }}</td><td class="num">{{ r[4]|inr }}</td><td class="num {{ 'text-danger' if r[5] < 0 else 'text-success' }}">{{ r[5]|inr }}</td><td>{{ r[6] }}</td></tr>
-{% else %}<tr><td colspan="7"><div class="empty">No differences (or no stop fees entered yet)</div></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<tr><td colspan="7"><div class="empty">{{ _('No differences (or no stop fees entered yet)') }}</div></td></tr>{% endfor %}</tbody></table></div>
 {% for n in t.notes %}<div class="bd py-2 small text-muted border-top" style="border-color:var(--line)!important">{{ n }}</div>{% endfor %}</div>
 {% endblock %}

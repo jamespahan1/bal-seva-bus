@@ -1,28 +1,28 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
-{% block title %}Send WhatsApp{% endblock %}
+{% block title %}{{ _('Send WhatsApp') }}{% endblock %}
 {% block content %}
 {% include "whatsapp/_notset.html" %}
 <div class="card-x mb-3"><div class="hd flex-wrap"><form class="d-flex flex-wrap gap-2 align-items-end">
-  <div><label class="form-label">Message</label><select class="form-select form-select-sm" name="template" onchange="this.form.submit()">{% for k, t in templates.items() if k not in ('payment_confirmation', 'receipt') %}<option value="{{ k }}" {{ 'selected' if k == key }}>{{ t.label }}</option>{% endfor %}</select></div>
-  <div><label class="form-label">Bus</label><select class="form-select form-select-sm" name="bus"><option value="">All buses</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if args.get('bus') == b.id|string }}>{{ b.name }}</option>{% endfor %}</select></div>
-  <div><label class="form-label">Students</label><select class="form-select form-select-sm" name="status">{% for v, l in [('active','Active'),('left','Left'),('all','All')] %}<option value="{{ v }}" {{ 'selected' if args.get('status', 'active') == v }}>{{ l }}</option>{% endfor %}</select></div>
-  <div class="form-check mb-1"><input class="form-check-input" type="checkbox" name="due" value="1" id="due" {{ 'checked' if args.get('due') == '1' or (key in ('fee_reminder','outstanding') and 'due' not in args) }}><label class="form-check-label small" for="due">Only with fees due today</label></div>
-  <button class="btn btn-ghost btn-sm">Filter</button></form>
-  {% set t = mapped.get(key) %}<span class="chip">{% if t and t.meta_name %}Meta template: <code>{{ t.meta_name }}</code> ({{ t.language }}){% else %}<span class="text-warning">template not mapped</span>{% endif %}</span></div>
-  {% if preview %}<div class="bd border-top" style="border-color:var(--line)!important"><div class="small-caps mb-1">Preview (first recipient)</div><div class="wa-bubble">{{ preview }}</div></div>{% endif %}
+  <div><label class="form-label">{{ _('Message') }}</label><select class="form-select form-select-sm" name="template" onchange="this.form.submit()">{% for k, t in templates.items() if k not in ('payment_confirmation', 'receipt') %}<option value="{{ k }}" {{ 'selected' if k == key }}>{{ t.label|tr }}</option>{% endfor %}</select></div>
+  <div><label class="form-label">{{ _('Bus') }}</label><select class="form-select form-select-sm" name="bus"><option value="">{{ _('All buses') }}</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if args.get('bus') == b.id|string }}>{{ b.name }}</option>{% endfor %}</select></div>
+  <div><label class="form-label">{{ _('Students') }}</label><select class="form-select form-select-sm" name="status">{% for v, l in [('active', _('Active')), ('left', _('Left')), ('all', _('All'))] %}<option value="{{ v }}" {{ 'selected' if args.get('status', 'active') == v }}>{{ l|tr }}</option>{% endfor %}</select></div>
+  <div class="form-check mb-1"><input class="form-check-input" type="checkbox" name="due" value="1" id="due" {{ 'checked' if args.get('due') == '1' or (key in ('fee_reminder','outstanding') and 'due' not in args) }}><label class="form-check-label small" for="due">{{ _('Only with fees due today') }}</label></div>
+  <button class="btn btn-ghost btn-sm">{{ _('Filter') }}</button></form>
+  {% set t = mapped.get(key) %}<span class="chip">{% if t and t.meta_name %}{{ _('Meta template:') }} <code>{{ t.meta_name }}</code> ({{ t.language }}){% else %}<span class="text-warning">{{ _('template not mapped') }}</span>{% endif %}</span></div>
+  {% if preview %}<div class="bd border-top" style="border-color:var(--line)!important"><div class="small-caps mb-1">{{ _('Preview (first recipient)') }}</div><div class="wa-bubble">{{ preview }}</div></div>{% endif %}
 </div>
 <form method="post" class="card-x" data-once>{{ csrf() }}<input type="hidden" name="template" value="{{ key }}"><input type="hidden" name="ai_action_id" value="{{ args.get('ai_action', '') }}">
-  {% if key == 'announcement' %}<div class="bd"><label class="form-label">Announcement text</label><textarea class="form-control" name="text" rows="2" required placeholder="e.g. Bus 2 will run 15 minutes late tomorrow."></textarea></div>{% endif %}
-  <div class="hd"><div><h2>{{ rows|length }} students</h2><div class="small text-muted">{{ sendable }} can receive WhatsApp · {{ rows|length - sendable }} will be skipped (no valid phone / opted out)</div></div>
-    <div class="d-flex gap-2"><button class="btn btn-ghost btn-sm" type="button" onclick="document.querySelectorAll('.pick:not(:disabled)').forEach(c=>c.checked=true)">Select all</button>
-    {% if can('whatsapp.send') %}<button class="btn btn-brand btn-sm"><i class="bi bi-whatsapp"></i> Queue messages</button>{% endif %}</div></div>
-  <div class="table-wrap"><table class="table-x"><thead><tr><th style="width:36px"></th><th>Student</th><th>Bus</th><th>Parent</th><th>WhatsApp number</th><th class="num">Due today</th><th>Note</th></tr></thead><tbody>
+  {% if key == 'announcement' %}<div class="bd"><label class="form-label">{{ _('Announcement text') }}</label><textarea class="form-control" name="text" rows="2" required placeholder="{{ _('e.g. Bus 2 will run 15 minutes late tomorrow.') }}"></textarea></div>{% endif %}
+  <div class="hd"><div><h2>{{ ngettext('%(num)s student', '%(num)s students', rows|length) }}</h2><div class="small text-muted">{{ _('%(ok)s can receive WhatsApp · %(skipped)s will be skipped (no valid phone / opted out)', ok=sendable, skipped=rows|length - sendable) }}</div></div>
+    <div class="d-flex gap-2"><button class="btn btn-ghost btn-sm" type="button" onclick="document.querySelectorAll('.pick:not(:disabled)').forEach(c=>c.checked=true)">{{ _('Select all') }}</button>
+    {% if can('whatsapp.send') %}<button class="btn btn-brand btn-sm"><i class="bi bi-whatsapp"></i> {{ _('Queue messages') }}</button>{% endif %}</div></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th style="width:36px"></th><th>{{ _('Student') }}</th><th>{{ _('Bus') }}</th><th>{{ _('Parent') }}</th><th>{{ _('WhatsApp number') }}</th><th class="num">{{ _('Due today') }}</th><th>{{ _('Note') }}</th></tr></thead><tbody>
   {% for s, b, phone, opted in rows %}<tr class="{{ 'text-muted' if not phone or opted }}">
     <td><input class="form-check-input pick" type="checkbox" name="student_id" value="{{ s.id }}" {{ 'checked' if phone and not opted }}></td>
     <td>{{ s.name }}</td><td>{{ s.bus.name if s.bus else '-' }}</td><td>{{ s.parent_name or '-' }}</td><td>{{ phone or '' }}</td><td class="num">{{ b.net_due|inr }}</td>
-    <td>{% if not phone %}<span class="badge-x b-pending">not sent: no phone</span>{% elif opted %}<span class="badge-x b-muted">opted out</span>{% endif %}</td></tr>
-  {% else %}<tr><td colspan="7"><div class="empty">No students match</div></td></tr>{% endfor %}</tbody></table></div>
-  <div class="bd small text-muted">Messages are queued and sent in the background ({{ config.get('WHATSAPP_RATE_PER_SEC', 5) }} per second, with retries). Students without a valid Indian mobile are skipped and listed as “not sent: no phone”.</div>
+    <td>{% if not phone %}<span class="badge-x b-pending">{{ _('not sent: no phone') }}</span>{% elif opted %}<span class="badge-x b-muted">{{ _('opted out') }}</span>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="7"><div class="empty">{{ _('No students match') }}</div></td></tr>{% endfor %}</tbody></table></div>
+  <div class="bd small text-muted">{{ _('Messages are queued and sent in the background (%(rate)s per second, with retries). Students without a valid Indian mobile are skipped and listed as “not sent: no phone”.', rate=config.get('WHATSAPP_RATE_PER_SEC', 5)) }}</div>
 </form>
 {% endblock %}

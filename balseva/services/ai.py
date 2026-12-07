@@ -24,6 +24,8 @@ from flask import current_app
 from sqlalchemy import or_, select
 
 from ..extensions import db
+from ..i18n import _
+from ..i18n import current as i18n_current
 from ..models import (AiAction, AiAudit, Bus, Expense, ExpenseCategory, FuelEntry, Payment,
                       PaymentSubmission, Student, utcnow)
 from ..money import D, ZERO
@@ -44,7 +46,13 @@ If the tools cannot answer, reply "I don't have that data." Keep answers short a
 or a short list). Dues are always "as of today"; never call future months due.
 When the user asks you to DO something (send reminders, approve or reject a submission), do not claim it
 is done: call propose_action, then tell the user to confirm on the card shown below the answer.
-Today is {today}. The user is a {role}."""
+Today is {today}. The user is a {role}.{language}"""
+LANGUAGE_NOTE = {"hi": "\nReply in simple everyday Hindi (Devanagari script), as spoken in a Pune transport office. Keep "
+                       "names, receipt numbers, bus numbers and amounts exactly as the tools return them, with Western "
+                       "digits (Rs 1,00,000). Common English words such as bus, UPI, receipt and km may stay in English.",
+                 "bn": "\nReply in simple everyday Bangla (Bengali script). Keep names, receipt numbers, bus numbers and "
+                       "amounts exactly as the tools return them, with Western digits (Rs 1,00,000). Common English words "
+                       "such as bus, UPI, receipt and km may stay in English."}
 
 
 class NotConfigured(RuntimeError):
@@ -424,7 +432,7 @@ def ask(user, question: str) -> Result:
     entry = AiAudit(user_id=user.id, role=user.role, question=question, model=model)
     db.session.add(entry)
     if not allowed_tools(user):
-        entry.status, entry.answer = "error", "Not available for this role"
+        entry.status, entry.answer = "error", _("Not available for this role")
         db.session.flush()
         return Result(entry.answer, "error", audit=entry)
     if not configured():
@@ -438,10 +446,11 @@ def ask(user, question: str) -> Result:
     calls, results, tables, proposals = [], [], [], []
     text, status = "", "ok"
     try:
-        for _ in range(MAX_ROUNDS):
+        for _round in range(MAX_ROUNDS):
             resp = client.beta.messages.create(
                 model=model, max_tokens=4096,
-                system=SYSTEM.format(today=today().strftime("%d %B %Y"), role=user.role),
+                system=SYSTEM.format(today=today().strftime("%d %B %Y"), role=user.role,
+                                     language=LANGUAGE_NOTE.get(i18n_current(), "")),
                 tools=tool_specs(user), messages=messages,
                 betas=["server-side-fallback-2026-07-01"], fallbacks="default",
             )
@@ -467,22 +476,22 @@ def ask(user, question: str) -> Result:
                                      "content": json.dumps(out, default=str), "is_error": "error" in out})
             messages.append({"role": "user", "content": tool_results})
         else:
-            text, status = "That needed too many steps; please ask something more specific.", "error"
+            text, status = _("That needed too many steps; please ask something more specific."), "error"
     except anthropic.APIConnectionError:
-        text, status = "Could not reach the AI service. Try again in a moment.", "error"
+        text, status = _("Could not reach the AI service. Try again in a moment."), "error"
     except anthropic.RateLimitError:
-        text, status = "The AI service is busy. Try again in a minute.", "error"
+        text, status = _("The AI service is busy. Try again in a minute."), "error"
     except anthropic.APIStatusError as exc:
-        text, status = f"The AI service returned an error ({exc.status_code}).", "error"
+        text, status = _("The AI service returned an error (%(code)s).", code=exc.status_code), "error"
     if status == "ok":
         bad = ungrounded_figures(text, results)
         if bad:
             entry.ungrounded = json.dumps(bad)
             status = "ungrounded"
-            text = ("I couldn't match every amount in my answer to the data, so I'm not showing it. "
-                    "The data I looked up is below.") if tables else "I don't have that data."
+            text = _("I couldn't match every amount in my answer to the data, so I'm not showing it. "
+                     "The data I looked up is below.") if tables else _("I don't have that data.")
         elif not text:
-            text = "I don't have that data."
+            text = _("I don't have that data.")
     entry.tool_calls = json.dumps(calls, default=str)
     entry.answer, entry.status = text, status
     db.session.flush()

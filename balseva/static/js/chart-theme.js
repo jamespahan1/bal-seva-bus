@@ -10,7 +10,7 @@
     muted: v('--chart-muted'), grid: v('--chart-grid'), axis: v('--chart-axis'), text: v('--text'),
     success: v('--success-fill'), warning: v('--warning-fill'), danger: v('--danger-fill'),
     inr: function (n) { return '₹' + Number(n).toLocaleString('en-IN'); },
-    inrShort: function (n) { return n >= 100000 ? '₹' + (n / 100000).toFixed(1).replace(/\.0$/, '') + 'L' : n >= 1000 ? '₹' + Math.round(n / 1000) + 'k' : '₹' + n; }
+    inrShort: function (n) { var L = window.I18N || {}; return n >= 100000 ? '₹' + (n / 100000).toFixed(1).replace(/\.0$/, '') + (L.lakh_short || 'L') : n >= 1000 ? '₹' + Math.round(n / 1000) + (L.thousand_short || 'k') : '₹' + n; }
   };
   var T = window.BS_CHART;
   C.defaults.font.family = v('--font-sans');

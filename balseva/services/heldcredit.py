@@ -3,6 +3,7 @@ which ignored over-settlement). Each case is resolved by the owner: apply to nex
 from an account, write off (keep as income), or reverse a duplicate entry. Nothing is deleted."""
 from __future__ import annotations
 
+from ..i18n import _, ldate
 import re
 from dataclasses import dataclass, field
 from datetime import date
@@ -44,7 +45,7 @@ def _month_label(p: Payment) -> str:
     if m:
         return m.group(1)
     months = sorted({(a.charge.period, a.charge.kind) for a in p.allocations if a.released_at is None})
-    return ", ".join("Previous balance" if k == "opening" else d.strftime("%B") for d, k in months) or "-"
+    return ", ".join(_("Previous balance") if k == "opening" else ldate(d, "%B") for d, k in months) or "-"
 
 
 def cases() -> list[Case]:
@@ -84,7 +85,7 @@ def _spread(case: Case, amount):
     """Split an amount over the case's held payments, oldest first."""
     amount = D(amount)
     if amount <= 0 or amount > case.held:
-        raise PaymentError(f"Amount must be between 0 and the held credit ({case.held})")
+        raise PaymentError(_('Amount must be between 0 and the held credit (%(held)s)', held=case.held))
     out = []
     for p in case.held_payments:
         take = min(amount, p.unallocated)
@@ -111,9 +112,9 @@ def write_off_case(case: Case, actor, amount, reason):
 
 def _guard(p: Payment, amount):
     if not p.credit_hold or p.status != "active":
-        raise PaymentError("This payment has no held credit")
+        raise PaymentError(_('This payment has no held credit'))
     if amount <= 0 or amount > p.unallocated:
-        raise PaymentError(f"Amount must be between 0 and the held credit ({p.unallocated})")
+        raise PaymentError(_('Amount must be between 0 and the held credit (%(unallocated)s)', unallocated=p.unallocated))
 
 
 def apply_to_dues(p: Payment, actor, reason=None):
@@ -131,9 +132,9 @@ def refund(p: Payment, actor, amount, account_code, reference, reason, when: dat
     amount = D(amount)
     _guard(p, amount)
     if account_code not in ledger.ASSET_CODES:
-        raise PaymentError("Choose the account the refund is paid from")
+        raise PaymentError(_('Choose the account the refund is paid from'))
     if not (reason or "").strip():
-        raise PaymentError("A reason is required")
+        raise PaymentError(_('A reason is required'))
     s = CreditSettlement(payment=p, kind="refund", amount=amount, account_id=ledger.account(account_code).id,
                          reference=(reference or "").strip() or None, reason=reason.strip()[:255],
                          settled_on=when or today(), created_by_id=actor.id)
@@ -149,7 +150,7 @@ def write_off(p: Payment, actor, amount, reason):
     amount = D(amount)
     _guard(p, amount)
     if not (reason or "").strip():
-        raise PaymentError("A reason is required")
+        raise PaymentError(_('A reason is required'))
     s = CreditSettlement(payment=p, kind="write_off", amount=amount, reason=reason.strip()[:255],
                          settled_on=today(), created_by_id=actor.id)
     db.session.add(s)
@@ -161,6 +162,5 @@ def write_off(p: Payment, actor, amount, reason):
 
 def reverse_duplicate(p: Payment, actor, reason):
     if p.unallocated != p.amount:
-        raise PaymentError("Only a payment that is entirely held credit can be reversed as a duplicate; "
-                           "use refund or write-off for part of a payment")
+        raise PaymentError(_('Only a payment that is entirely held credit can be reversed as a duplicate; use refund or write-off for part of a payment'))
     return reverse_payment(p, f"Duplicate entry: {reason}" if reason else "", actor)

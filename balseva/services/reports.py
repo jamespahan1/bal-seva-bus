@@ -12,7 +12,9 @@ from sqlalchemy.orm import selectinload
 from ..extensions import db
 from ..models import AcademicSession, Bus, FeeCharge, Payment, Student, StudentEnrolment
 from ..money import ZERO, inr
-from ..months import month_label
+from ..i18n import _, lmonth, ngettext, status_label
+from ..models import mode_label
+from xml.sax.saxutils import escape
 from .fees import chargeable_months, current_month, rate_for
 
 
@@ -107,13 +109,19 @@ def collection_statement(session: AcademicSession, month: date, bus_id: int | No
     return out
 
 
-HEAD = ["#", "Student", "Class", "Parent phone", "Bus", "Monthly fee", "Paid", "Discount", "Pending", "Status",
-        "Prev. balance"]
+def head():
+    return ["#", _("Student"), _("Class"), _("Parent phone"), _("Bus"), _("Monthly fee"), _("Paid"), _("Discount"),
+            _("Pending"), _("Status"), _("Prev. balance")]
 
 
 def _row_values(i, r: StatementRow):
     return [i, r.student.name, r.student.class_division, r.student.parent_phone or "",
-            r.bus.name if r.bus else "", r.fee, r.paid, r.discount, r.pending, r.status, r.previous_balance]
+            r.bus.name if r.bus else "", r.fee, r.paid, r.discount, r.pending, status_label(r.status), r.previous_balance]
+
+
+def _title(st: Statement) -> str:
+    return _("Collection statement: %(month)s (%(session)s) - %(bus)s", month=lmonth(st.month), session=st.session.label,
+             bus=st.bus.label if st.bus else _("all buses"))
 
 
 def statement_xlsx(st: Statement) -> BytesIO:
@@ -122,19 +130,18 @@ def statement_xlsx(st: Statement) -> BytesIO:
 
     wb = Workbook()
     ws = wb.active
-    ws.title = month_label(st.month, short=True)
-    ws.append([f"Collection statement - {month_label(st.month)} ({st.session.label})"
-               + (f" - {st.bus.label}" if st.bus else " - all buses")])
+    ws.title = lmonth(st.month, short=True)[:31]
+    ws.append([_title(st)])
     ws["A1"].font = Font(bold=True, size=13)
     ws.append([])
-    ws.append(HEAD)
+    ws.append(head())
     for cell in ws[3]:
         cell.font = Font(bold=True, color="FFFFFF")
         cell.fill = PatternFill("solid", fgColor="0A64E6")
     for i, r in enumerate(st.rows, 1):
         ws.append(_row_values(i, r))
     t = st.totals
-    ws.append(["", "Total", "", "", "", t["fee"], t["paid"], t["discount"], t["pending"], "", t["previous_balance"]])
+    ws.append(["", _("Total"), "", "", "", t["fee"], t["paid"], t["discount"], t["pending"], "", t["previous_balance"]])
     for cell in ws[ws.max_row]:
         cell.font = Font(bold=True)
     for row in ws.iter_rows(min_row=4, min_col=6, max_col=11):
@@ -144,7 +151,7 @@ def statement_xlsx(st: Statement) -> BytesIO:
                 cell.number_format = "#,##,##0"
                 cell.alignment = Alignment(horizontal="right")
     ws.append([])
-    ws.append(["", f"Received during {month_label(st.month)}", "", "", "", float(st.collected_in_month)])
+    ws.append(["", _("Received during %(month)s", month=lmonth(st.month)), "", "", "", float(st.collected_in_month)])
     for col, width in zip("ABCDEFGHIJK", (5, 28, 9, 14, 12, 12, 12, 10, 12, 11, 13)):
         ws.column_dimensions[col].width = width
     buf = BytesIO()
@@ -159,48 +166,55 @@ def statement_pdf(st: Statement, school_name: str) -> BytesIO:
     from reportlab.lib.units import mm
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
     from reportlab.lib.styles import getSampleStyleSheet
+    from .pdftext import PdfText
 
+    T = PdfText()
     buf = BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=landscape(A4), leftMargin=10 * mm, rightMargin=10 * mm,
-                            topMargin=10 * mm, bottomMargin=10 * mm, title="Collection statement")
+                            topMargin=10 * mm, bottomMargin=10 * mm, title=_("Collection statement"))
     styles = getSampleStyleSheet()
-    story = [Paragraph(f"<b>{school_name}</b>", styles["Title"]),
-             Paragraph(f"Collection statement: {month_label(st.month)} ({st.session.label}) - "
-                       f"{st.bus.label if st.bus else 'all buses'}", styles["Heading3"]), Spacer(1, 4)]
-    data = [HEAD]
+    money = lambda v: inr(v, symbol=False)  # noqa: E731
+    story = [Paragraph(f"<b>{escape(school_name)}</b>", T.style(styles["Title"])),
+             Paragraph(escape(_title(st)), T.style(styles["Heading3"])), Spacer(1, 4)]
+    data = [head()]
     for i, r in enumerate(st.rows, 1):
         vals = _row_values(i, r)
-        data.append([str(v) if not isinstance(v, Decimal) else inr(v, symbol=False) for v in vals])
+        data.append([str(v) if not isinstance(v, Decimal) else money(v) for v in vals])
     t = st.totals
-    data.append(["", "Total", "", "", "", inr(t["fee"], False), inr(t["paid"], False), inr(t["discount"], False),
-                 inr(t["pending"], False), "", inr(t["previous_balance"], False)])
-    table = Table(data, repeatRows=1, colWidths=[8 * mm, 62 * mm, 16 * mm, 26 * mm, 22 * mm, 22 * mm, 22 * mm,
-                                                  20 * mm, 22 * mm, 20 * mm, 22 * mm])
+    data.append(["", _("Total"), "", "", "", money(t["fee"]), money(t["paid"]), money(t["discount"]),
+                 money(t["pending"]), "", money(t["previous_balance"])])
+    table = Table(T.cells(data, styles["Normal"], 8, numeric={5, 6, 7, 8, 10}, bold_rows={0, len(data) - 1},
+                          header_color=colors.white),
+                  repeatRows=1, colWidths=[8 * mm, 62 * mm, 16 * mm, 26 * mm, 22 * mm, 22 * mm, 22 * mm,
+                                           20 * mm, 22 * mm, 20 * mm, 22 * mm])
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0a64e6")),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-        ("FONT", (0, 0), (-1, -1), "Helvetica", 8),
-        ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8),
-        ("FONT", (0, -1), (-1, -1), "Helvetica-Bold", 8),
+        ("FONT", (0, 0), (-1, -1), T.regular, 8),
+        ("FONT", (0, 0), (-1, 0), T.bold, 8),
+        ("FONT", (0, -1), (-1, -1), T.bold, 8),
         ("ALIGN", (5, 1), (8, -1), "RIGHT"), ("ALIGN", (10, 1), (10, -1), "RIGHT"),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("ROWBACKGROUNDS", (0, 1), (-1, -2), [colors.white, colors.HexColor("#f4f7fb")]),
         ("LINEBELOW", (0, 0), (-1, -1), 0.25, colors.HexColor("#d5dbe3")),
     ]))
+    by_mode = ", ".join(f"{escape(mode_label(m))}: {T.money(v[1])} ({v[0]})" for m, v in sorted(st.collected_by_mode.items()))
     story += [table, Spacer(1, 6),
-              Paragraph(f"Received during {month_label(st.month)}: <b>{inr(st.collected_in_month)}</b> "
-                        + ", ".join(f"{m}: {inr(v[1])} ({v[0]})" for m, v in sorted(st.collected_by_mode.items())),
-                        styles["Normal"])]
+              Paragraph(escape(_("Received during %(month)s:", month=lmonth(st.month)))
+                        + f" <b>{T.money(st.collected_in_month)}</b> " + by_mode, T.style(styles["Normal"]))]
     doc.build(story)
     buf.seek(0)
     return buf
 
 
 def statement_text(st: Statement, school_name: str) -> str:
-    """Plain-text summary per bus for pasting into WhatsApp (no names of children in groups)."""
-    lines = [f"*{school_name}*", f"Bus fee collection: {month_label(st.month)} ({st.session.label})", ""]
+    """Plain-text summary per bus for pasting into WhatsApp by hand (no names of children in groups).
+    Written in the office user's language; it is not a Meta template."""
+    lines = [f"*{school_name}*", _("Bus fee collection: %(month)s (%(session)s)", month=lmonth(st.month),
+                                   session=st.session.label), ""]
     buses = {}
     for r in st.rows:
-        key = r.bus.name if r.bus else "No bus"
+        key = r.bus.name if r.bus else _("No bus")
         b = buses.setdefault(key, {"students": 0, "fee": ZERO, "settled": ZERO, "pending": ZERO, "pending_n": 0})
         b["students"] += 1
         b["fee"] += r.fee
@@ -208,9 +222,11 @@ def statement_text(st: Statement, school_name: str) -> str:
         b["pending"] += r.pending
         b["pending_n"] += 1 if r.pending > 0 and r.status != "upcoming" else 0
     for name, b in sorted(buses.items()):
-        lines.append(f"*{name}*: {b['students']} students")
-        lines.append(f"  Billed {inr(b['fee'])} | Paid {inr(b['settled'])} | Pending {inr(b['pending'])} ({b['pending_n']} students)")
+        lines.append(f"*{name}*: " + ngettext("%(num)s student", "%(num)s students", b["students"]))
+        lines.append("  " + _("Billed %(billed)s | Paid %(paid)s | Pending %(pending)s (%(n)s students)",
+                              billed=inr(b["fee"]), paid=inr(b["settled"]), pending=inr(b["pending"]), n=b["pending_n"]))
     t = st.totals
-    lines += ["", f"*Total*: billed {inr(t['fee'])}, paid {inr(t['paid'] + t['discount'])}, pending {inr(t['pending'])}",
-              f"Received during {month_label(st.month)}: {inr(st.collected_in_month)}"]
+    lines += ["", _("*Total*: billed %(billed)s, paid %(paid)s, pending %(pending)s", billed=inr(t["fee"]),
+                    paid=inr(t["paid"] + t["discount"]), pending=inr(t["pending"])),
+              _("Received during %(month)s: %(amount)s", month=lmonth(st.month), amount=inr(st.collected_in_month))]
     return "\n".join(lines)

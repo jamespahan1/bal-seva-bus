@@ -50,6 +50,9 @@ def create_app(overrides: dict | None = None) -> Flask:
     login_manager.init_app(app)
     login_manager.login_view = "auth.login"
     login_manager.login_message_category = "warning"
+    from .i18n import _l, init_app as init_i18n
+    init_i18n(app)
+    login_manager.login_message = _l("Please sign in to open this page.")
 
     with app.app_context():
         if db.engine.dialect.name == "sqlite":

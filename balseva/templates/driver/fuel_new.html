@@ -1,28 +1,28 @@
 {% extends "base.html" %}
-{% block title %}Fuel fill<div id="offline-saved" class="alert alert-warning mt-3 d-none" style="max-width:560px"><i class="bi bi-cloud-arrow-up"></i> Saved on this phone. It will be sent automatically when you are back online (see Home).</div>
-{% endblock %}
+{% block title %}{{ _('Fuel fill') }}{% endblock %}
 {% block content %}
-<form method="post" enctype="multipart/form-data" class="card-x" style="max-width:560px" data-once data-offline-queue data-offline-label="Fuel fill photos">
+<form method="post" enctype="multipart/form-data" class="card-x" style="max-width:560px" data-once data-offline-queue data-offline-label="{{ _('Fuel fill photos') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="idempotency_key" value="{{ key }}">
-  <div class="hd"><h2><i class="bi bi-fuel-pump text-success"></i> New fuel fill</h2></div>
+  <div class="hd"><h2><i class="bi bi-fuel-pump text-success"></i> {{ _('New fuel fill') }}</h2></div>
   <div class="bd d-grid gap-3">
-    {% if buses|length > 1 %}<div><label class="form-label">Bus</label><select class="form-select" name="bus_id">{% for b in buses %}<option value="{{ b.id }}">{{ b.label }}</option>{% endfor %}</select></div>
+    {% if buses|length > 1 %}<div><label class="form-label">{{ _('Bus') }}</label><select class="form-select" name="bus_id">{% for b in buses %}<option value="{{ b.id }}">{{ b.label }}</option>{% endfor %}</select></div>
     {% elif buses %}<input type="hidden" name="bus_id" value="{{ buses[0].id }}"><div><span class="chip"><i class="bi bi-bus-front"></i> {{ buses[0].label }}</span></div>
-    {% else %}<div class="alert alert-warning">No bus is assigned to you. Ask the office.</div>{% endif %}
-    <label class="photo-drop" for="bill_photo"><i class="bi bi-receipt"></i><span><strong>1. Photo of the fuel bill</strong><br><small class="text-muted">Tap to open the camera (PDF also accepted)</small></span>
+    {% else %}<div class="alert alert-warning">{{ _('No bus is assigned to you. Ask the office.') }}</div>{% endif %}
+    <label class="photo-drop" for="bill_photo"><i class="bi bi-receipt"></i><span><strong>{{ _('1. Photo of the fuel bill') }}</strong><br><small class="text-muted">{{ _('Tap to open the camera (PDF also accepted)') }}</small></span>
       <input id="bill_photo" type="file" name="bill_photo" accept="image/*,application/pdf" capture="environment" required></label>
-    <label class="photo-drop" for="odometer_photo"><i class="bi bi-speedometer2"></i><span><strong>2. Photo of the odometer</strong><br><small class="text-muted">Show the full km reading clearly</small></span>
+    <label class="photo-drop" for="odometer_photo"><i class="bi bi-speedometer2"></i><span><strong>{{ _('2. Photo of the odometer') }}</strong><br><small class="text-muted">{{ _('Show the full km reading clearly') }}</small></span>
       <input id="odometer_photo" type="file" name="odometer_photo" accept="image/*" capture="environment" required></label>
-    <div class="small text-muted"><i class="bi bi-magic"></i> We read the bill and odometer for you. You check the numbers on the next screen.</div>
-    <button class="btn btn-brand btn-lg" {{ 'disabled' if not buses }}><i class="bi bi-upload"></i> Upload &amp; read</button>
+    <div class="small text-muted"><i class="bi bi-magic"></i> {{ _('We read the bill and odometer for you. You check the numbers on the next screen.') }}</div>
+    <button class="btn btn-brand btn-lg" {{ 'disabled' if not buses }}><i class="bi bi-upload"></i> {{ _('Upload & read') }}</button>
   </div>
 </form>
+<div id="offline-saved" class="alert alert-warning mt-3 d-none" style="max-width:560px"><i class="bi bi-cloud-arrow-up"></i> {{ _('Saved on this phone. It will be sent automatically when you are back online (see Home).') }}</div>
 {% endblock %}
 {% block scripts %}<script>
 document.querySelectorAll('.photo-drop input').forEach(function (inp) {
   inp.addEventListener('change', function () {
     var lab = inp.closest('.photo-drop'); lab.classList.toggle('has-file', inp.files.length > 0);
-    var s = lab.querySelector('small'); if (inp.files[0]) s.textContent = inp.files[0].name + ' · ' + Math.round(inp.files[0].size / 1024) + ' KB';
+    var s = lab.querySelector('small'); if (inp.files[0]) s.textContent = inp.files[0].name + ' · ' + Math.round(inp.files[0].size / 1024) + ' ' + window.I18N.kb;
   });
 });
 </script>{% endblock %}

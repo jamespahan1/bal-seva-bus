@@ -2,6 +2,7 @@
    included) when the phone is offline or the request fails, and is re-sent when the connection returns.
    Every form carries an idempotency key, so a resend can never create a second record on the server. */
 (function () {
+  const L = window.I18N || {};
   const DB = 'balseva-offline', STORE = 'outbox';
   function open() {
     return new Promise((res, rej) => { const r = indexedDB.open(DB, 1);
@@ -14,7 +15,7 @@
   function key(form) { let k = form.querySelector('[name=idempotency_key]'); return k ? k.value : (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())); }
   async function save(form) {
     const fields = []; for (const [n, v] of new FormData(form).entries()) fields.push([n, v]);
-    const item = {key: key(form), url: form.action || location.href, label: form.dataset.offlineLabel || 'Submission', fields, at: new Date().toISOString()};
+    const item = {key: key(form), url: form.action || location.href, label: form.dataset.offlineLabel || L.submission || 'Submission', fields, at: new Date().toISOString()};
     await tx('readwrite', s => s.put(item)); render(); return item;
   }
   async function sendOne(item) {
@@ -33,8 +34,8 @@
   async function render() {
     const box = document.getElementById('offline-queue'); if (!box) return;
     const items = await all();
-    box.innerHTML = items.length ? '<div class="small-caps px-3 pt-3">Waiting to send (' + items.length + ')</div>' + items.map(i =>
-      '<div class="queue-item"><span><i class="bi bi-cloud-upload text-warning"></i> ' + i.label + '</span><span class="text-muted small">' + new Date(i.at).toLocaleString() + '</span></div>').join('') : '';
+    box.innerHTML = items.length ? '<div class="small-caps px-3 pt-3">' + (L.waiting_to_send || 'Waiting to send ({n})').replace('{n}', items.length) + '</div>' + items.map(i =>
+      '<div class="queue-item"><span><i class="bi bi-cloud-upload text-warning"></i> ' + i.label + '</span><span class="text-muted small">' + new Date(i.at).toLocaleString(document.documentElement.lang === 'en' ? 'en-IN' : document.documentElement.lang + '-IN-u-nu-latn') + '</span></div>').join('') : '';
     box.closest('.card-x') && box.closest('.card-x').classList.toggle('d-none', !items.length);
   }
   document.addEventListener('submit', async e => {

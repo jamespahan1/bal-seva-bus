@@ -1,18 +1,18 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge %}
-{% block title %}Fuel approvals{% endblock %}
+{% block title %}{{ _('Fuel approvals') }}{% endblock %}
 {% block content %}
-<div class="d-flex flex-wrap gap-2 mb-3">{% for s in ['pending', 'approved', 'rejected', 'all'] %}<a class="btn btn-sm {{ 'btn-brand' if status == s else 'btn-ghost' }}" href="?status={{ s }}">{{ s|capitalize }}</a>{% endfor %}
-  <a class="btn btn-ghost btn-sm ms-auto" href="{{ url_for('fuel.mileage') }}"><i class="bi bi-speedometer"></i> Mileage report</a></div>
-<div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>#</th><th>Bill</th><th>Date</th><th>Bus</th><th>Driver</th><th class="num">Litres</th><th class="num">Amount</th><th class="num">Odometer</th><th>Full</th><th>Status</th><th>Checks</th><th></th></tr></thead><tbody>
+<div class="d-flex flex-wrap gap-2 mb-3">{% for s in ['pending', 'approved', 'rejected', 'all'] %}<a class="btn btn-sm {{ 'btn-brand' if status == s else 'btn-ghost' }}" href="?status={{ s }}">{{ status_label(s) if s != 'all' else _('All') }}</a>{% endfor %}
+  <a class="btn btn-ghost btn-sm ms-auto" href="{{ url_for('fuel.mileage') }}"><i class="bi bi-speedometer"></i> {{ _('Mileage report') }}</a></div>
+<div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>#</th><th>{{ _('Bill') }}</th><th>{{ _('Date') }}</th><th>{{ _('Bus') }}</th><th>{{ _('Driver') }}</th><th class="num">{{ _('Litres') }}</th><th class="num">{{ _('Amount') }}</th><th class="num">{{ _('Odometer') }}</th><th>{{ _('Full') }}</th><th>{{ _('Status') }}</th><th>{{ _('Checks') }}</th><th></th></tr></thead><tbody>
 {% for e in rows %}<tr>
   <td class="text-muted">{{ e.id }}</td>
-  <td style="width:64px">{% if e.bill_file and e.bill_file.content_type != 'application/pdf' %}<img src="{{ url_for('files.view', file_id=e.bill_file_id) }}" style="width:48px;height:48px;object-fit:cover;border-radius:8px" alt="">{% elif e.bill_file %}<span class="badge-x b-muted">PDF</span>{% else %}<span class="text-muted small">none</span>{% endif %}</td>
-  <td>{{ e.fill_date|d }}</td><td>{{ e.bus.name }}</td><td>{{ e.submitted_by.name if e.submitted_by else (e.driver.name if e.driver else 'legacy') }}</td>
+  <td style="width:64px">{% if e.bill_file and e.bill_file.content_type != 'application/pdf' %}<img src="{{ url_for('files.view', file_id=e.bill_file_id) }}" style="width:48px;height:48px;object-fit:cover;border-radius:8px" alt="">{% elif e.bill_file %}<span class="badge-x b-muted">PDF</span>{% else %}<span class="text-muted small">{{ _('none') }}</span>{% endif %}</td>
+  <td>{{ e.fill_date|d }}</td><td>{{ e.bus.name }}</td><td>{{ e.submitted_by.name if e.submitted_by else (e.driver.name if e.driver else _('legacy')) }}</td>
   <td class="num">{{ e.litres|qty or '-' }}</td><td class="num">{{ e.amount|inr if e.amount else '-' }}</td><td class="num">{{ e.odometer_km|qty or '-' }}</td>
-  <td>{{ {True: 'Yes', False: 'No', None: '?'}[e.full_tank] }}</td><td>{{ badge(e.status) }}</td>
-  <td>{% for k, w in warns.get(e.id, {}).items() %}<span class="badge-x b-due" title="{{ w }}"><i class="bi bi-exclamation-triangle"></i> {{ k }}</span> {% endfor %}{% if e.ocr_provider == 'claude' %}<span class="badge-x b-upcoming" title="Values pre-filled by OCR"><i class="bi bi-magic"></i> OCR</span>{% endif %}</td>
-  <td><a class="btn btn-sm {{ 'btn-brand' if e.status == 'pending' else 'btn-ghost' }}" href="{{ url_for('fuel.detail', entry_id=e.id) }}">{{ 'Review' if e.status == 'pending' else 'Open' }}</a></td></tr>
-{% else %}<tr><td colspan="12"><div class="empty"><i class="bi bi-fuel-pump"></i>Nothing here</div></td></tr>{% endfor %}
+  <td>{{ {True: _('Yes'), False: _('No'), None: '?'}[e.full_tank] }}</td><td>{{ badge(e.status) }}</td>
+  <td>{% for k, w in warns.get(e.id, {}).items() %}<span class="badge-x b-due" title="{{ w }}"><i class="bi bi-exclamation-triangle"></i> {{ status_label(k) }}</span> {% endfor %}{% if e.ocr_provider == 'claude' %}<span class="badge-x b-upcoming" title="{{ _('Values pre-filled by OCR') }}"><i class="bi bi-magic"></i> {{ _('OCR') }}</span>{% endif %}</td>
+  <td><a class="btn btn-sm {{ 'btn-brand' if e.status == 'pending' else 'btn-ghost' }}" href="{{ url_for('fuel.detail', entry_id=e.id) }}">{{ _('Review') if e.status == 'pending' else _('Open') }}</a></td></tr>
+{% else %}<tr><td colspan="12"><div class="empty"><i class="bi bi-fuel-pump"></i>{{ _('Nothing here') }}</div></td></tr>{% endfor %}
 </tbody></table></div></div>
 {% endblock %}

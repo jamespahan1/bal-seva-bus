@@ -2,6 +2,7 @@
 Nothing here is hard-deleted; records are deactivated."""
 from __future__ import annotations
 
+from ..i18n import N_, _, _l
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 from sqlalchemy import select
@@ -20,58 +21,58 @@ bp = Blueprint("masters", __name__, url_prefix="/masters")
 
 
 def _drivers():
-    return [("", "- none -")] + [(d.id, d.name) for d in db.session.scalars(
+    return [("", _("- none -"))] + [(d.id, d.name) for d in db.session.scalars(
         select(Driver).where(Driver.active.is_(True)).order_by(Driver.name))]
 
 
 def _conductors():
-    return [("", "- none -")] + [(c.id, c.name) for c in db.session.scalars(
+    return [("", _("- none -"))] + [(c.id, c.name) for c in db.session.scalars(
         select(Conductor).where(Conductor.active.is_(True)).order_by(Conductor.name))]
 
 
 def _buses():
-    return [("", "- none -")] + [(b.id, b.label) for b in db.session.scalars(
+    return [("", _("- none -"))] + [(b.id, b.label) for b in db.session.scalars(
         select(Bus).where(Bus.active.is_(True)).order_by(Bus.name))]
 
 
 MASTERS = {
     "buses": dict(
-        model=Bus, title="Buses", singular="Bus", icon="bi-bus-front", order=Bus.name,
-        columns=[("name", "Name"), ("registration_no", "Reg. No"), ("capacity", "Seats"),
-                 ("driver.name", "Driver"), ("conductor.name", "Conductor"),
-                 ("insurance_expiry", "Insurance"), ("permit_expiry", "Permit"),
-                 ("fitness_expiry", "Fitness"), ("puc_expiry", "PUC")],
+        model=Bus, title=N_("Buses"), singular=N_("Bus"), icon="bi-bus-front", order=Bus.name,
+        columns=[("name", _l("Name")), ("registration_no", _l("Reg. No")), ("capacity", _l("Seats")),
+                 ("driver.name", _l("Driver")), ("conductor.name", _l("Conductor")),
+                 ("insurance_expiry", _l("Insurance")), ("permit_expiry", _l("Permit")),
+                 ("fitness_expiry", _l("Fitness")), ("puc_expiry", _l("PUC"))],
         expiry_columns={"insurance_expiry", "permit_expiry", "fitness_expiry", "puc_expiry"},
-        fields=[Field("name", "Bus name / code", required=True, col=4),
-                Field("registration_no", "Registration no", col=4, attrs={"placeholder": "MH14AB1234"}),
-                Field("capacity", "Capacity (seats)", "int", col=4),
-                Field("driver_id", "Assigned driver", "select", choices=_drivers),
-                Field("conductor_id", "Assigned conductor", "select", choices=_conductors),
-                Field("insurance_no", "Insurance policy no", col=6), Field("insurance_expiry", "Insurance expiry", "date", col=6),
-                Field("permit_no", "Permit no", col=6), Field("permit_expiry", "Permit expiry", "date", col=6),
-                Field("fitness_no", "Fitness certificate no", col=6), Field("fitness_expiry", "Fitness expiry", "date", col=6),
-                Field("puc_no", "PUC no", col=6), Field("puc_expiry", "PUC expiry", "date", col=6),
-                Field("notes", "Notes", "textarea", col=12)]),
+        fields=[Field("name", _l('Bus name / code'), required=True, col=4),
+                Field("registration_no", _l('Registration no'), col=4, attrs={"placeholder": "MH14AB1234"}),
+                Field("capacity", _l('Capacity (seats)'), "int", col=4),
+                Field("driver_id", _l('Assigned driver'), "select", choices=_drivers),
+                Field("conductor_id", _l('Assigned conductor'), "select", choices=_conductors),
+                Field("insurance_no", _l('Insurance policy no'), col=6), Field("insurance_expiry", _l('Insurance expiry'), "date", col=6),
+                Field("permit_no", _l('Permit no'), col=6), Field("permit_expiry", _l('Permit expiry'), "date", col=6),
+                Field("fitness_no", _l('Fitness certificate no'), col=6), Field("fitness_expiry", _l('Fitness expiry'), "date", col=6),
+                Field("puc_no", _l('PUC no'), col=6), Field("puc_expiry", _l('PUC expiry'), "date", col=6),
+                Field("notes", _l('Notes'), "textarea", col=12)]),
     "drivers": dict(
-        model=Driver, title="Drivers", singular="Driver", icon="bi-person-badge", order=Driver.name,
-        columns=[("name", "Name"), ("phone", "Phone"), ("license_no", "Licence"), ("license_expiry", "Licence expiry")],
+        model=Driver, title=N_("Drivers"), singular=N_("Driver"), icon="bi-person-badge", order=Driver.name,
+        columns=[("name", _l("Name")), ("phone", _l("Phone")), ("license_no", _l("Licence")), ("license_expiry", _l("Licence expiry"))],
         expiry_columns={"license_expiry"},
-        fields=[Field("name", "Name", required=True), Field("phone", "Phone", "tel"),
-                Field("license_no", "Licence no"), Field("license_expiry", "Licence expiry", "date"),
-                Field("notes", "Notes", "textarea", col=12)]),
+        fields=[Field("name", _l('Name'), required=True), Field("phone", _l('Phone'), "tel"),
+                Field("license_no", _l('Licence no')), Field("license_expiry", _l('Licence expiry'), "date"),
+                Field("notes", _l('Notes'), "textarea", col=12)]),
     "conductors": dict(
-        model=Conductor, title="Conductors", singular="Conductor", icon="bi-person-vcard", order=Conductor.name,
-        columns=[("name", "Name"), ("phone", "Phone")], expiry_columns=set(),
-        fields=[Field("name", "Name", required=True), Field("phone", "Phone", "tel"),
-                Field("notes", "Notes", "textarea", col=12)]),
+        model=Conductor, title=N_("Conductors"), singular=N_("Conductor"), icon="bi-person-vcard", order=Conductor.name,
+        columns=[("name", _l("Name")), ("phone", _l("Phone"))], expiry_columns=set(),
+        fields=[Field("name", _l('Name'), required=True), Field("phone", _l('Phone'), "tel"),
+                Field("notes", _l('Notes'), "textarea", col=12)]),
     "routes": dict(
-        model=Route, title="Routes", singular="Route", icon="bi-signpost-split", order=Route.name,
-        columns=[("name", "Name"), ("bus.label", "Default bus"), ("stop_count", "Stops"),
-                 ("reference_fee", "Reference fee")], expiry_columns=set(),
-        fields=[Field("name", "Route name", required=True), Field("bus_id", "Default bus", "select", choices=_buses),
-                Field("reference_fee", "Reference fee (info only)", "decimal",
-                      help="Not used for billing; fees come from slabs or student overrides."),
-                Field("notes", "Notes", "textarea", col=12)]),
+        model=Route, title=N_("Routes"), singular=N_("Route"), icon="bi-signpost-split", order=Route.name,
+        columns=[("name", _l("Name")), ("bus.label", _l("Default bus")), ("stop_count", _l("Stops")),
+                 ("reference_fee", _l("Reference fee"))], expiry_columns=set(),
+        fields=[Field("name", _l('Route name'), required=True), Field("bus_id", _l('Default bus'), "select", choices=_buses),
+                Field("reference_fee", _l('Reference fee (info only)'), "decimal",
+                      help=_l('Not used for billing; fees come from slabs or student overrides.')),
+                Field("notes", _l('Notes'), "textarea", col=12)]),
 }
 
 
@@ -127,7 +128,7 @@ def master_edit(kind, item_id=None):
             audit.record("update" if before else "create", item, f"{cfg['singular']} {getattr(item, 'name', '')} saved",
                          before=before)
             db.session.commit()
-            flash(f"{cfg['singular']} saved.", "success")
+            flash(_('%(thing)s saved.', thing=_(cfg['singular'])), "success")
             if kind == "routes":
                 return redirect(url_for("masters.route_stops", route_id=item.id))
             return redirect(url_for("masters.master_list", kind=kind))
@@ -137,7 +138,7 @@ def master_edit(kind, item_id=None):
             values = {k: request.form.get(k) for k in request.form}
         except IntegrityError:
             db.session.rollback()
-            flash("That name / number is already in use.", "danger")
+            flash(_('That name / number is already in use.'), "danger")
             values = {k: request.form.get(k) for k in request.form}
     return render_template("masters/form.html", kind=kind, cfg=cfg, item=item, values=values)
 
@@ -151,7 +152,7 @@ def master_toggle(kind, item_id):
     audit.record("update", item, f"{cfg['singular']} {'re-activated' if item.active else 'deactivated'}",
                  after={"active": item.active})
     db.session.commit()
-    flash(f"{cfg['singular']} {'activated' if item.active else 'deactivated'}.", "info")
+    flash(_('%(thing)s activated.', thing=_(cfg['singular'])) if item.active else _('%(thing)s deactivated.', thing=_(cfg['singular'])), "info")
     return redirect(url_for("masters.master_list", kind=kind))
 
 
@@ -169,11 +170,11 @@ def route_stops(route_id):
             km = D(request.form.get("distance_km")) if request.form.get("distance_km") else None
             seq = int(request.form.get("sequence") or (len(route.stops) + 1))
         except ValueError:
-            flash("Distance and order must be numbers.", "danger")
+            flash(_('Distance and order must be numbers.'), "danger")
             return redirect(url_for("masters.route_stops", route_id=route.id))
         stop_id = request.form.get("stop_id")
         if not name:
-            flash("Stop name is required.", "danger")
+            flash(_('Stop name is required.'), "danger")
         else:
             stop = db.session.get(Stop, int(stop_id)) if stop_id else None
             before = audit.snapshot(stop) if stop else None
@@ -185,10 +186,10 @@ def route_stops(route_id):
                 db.session.flush()
                 audit.record("update" if before else "create", stop, f"Stop {name} on route {route.name}", before=before)
                 db.session.commit()
-                flash("Stop saved.", "success")
+                flash(_('Stop saved.'), "success")
             except IntegrityError:
                 db.session.rollback()
-                flash("A stop with that name already exists on this route.", "danger")
+                flash(_('A stop with that name already exists on this route.'), "danger")
         return redirect(url_for("masters.route_stops", route_id=route.id))
     return render_template("masters/stops.html", route=route)
 
@@ -211,12 +212,12 @@ def require_edit():
 
 # ---------------------------------------------------------------- fee slabs
 
-SLAB_FIELDS = [Field("min_km", "From km (inclusive)", "decimal", required=True, col=3),
-               Field("max_km", "To km (exclusive, blank = no limit)", "decimal", col=3),
-               Field("monthly_fee", "Monthly fee", "decimal", required=True, col=3),
-               Field("effective_from", "Effective from (month)", "date", required=True, col=3,
-                     help="Applies to months on/after this date. A newer slab version wins."),
-               Field("notes", "Notes", col=12)]
+SLAB_FIELDS = [Field("min_km", _l('From km (inclusive)'), "decimal", required=True, col=3),
+               Field("max_km", _l('To km (exclusive, blank = no limit)'), "decimal", col=3),
+               Field("monthly_fee", _l('Monthly fee'), "decimal", required=True, col=3),
+               Field("effective_from", _l('Effective from (month)'), "date", required=True, col=3,
+                     help=_l('Applies to months on/after this date. A newer slab version wins.')),
+               Field("notes", _l('Notes'), col=12)]
 
 
 @bp.route("/fee-slabs", methods=["GET", "POST"])
@@ -229,7 +230,7 @@ def fee_slabs():
         try:
             values = parse_form(SLAB_FIELDS, request.form)
             if values["max_km"] is not None and values["max_km"] <= values["min_km"]:
-                raise FormError("'To km' must be greater than 'From km'")
+                raise FormError(_("'To km' must be greater than 'From km'"))
             values["effective_from"] = month_start(values["effective_from"])
             slab = FeeSlab(**values, created_by_id=current_user.id)
             db.session.add(slab)
@@ -238,7 +239,7 @@ def fee_slabs():
             from ..services.fees import sync_all
             sync_all()
             db.session.commit()
-            flash("Fee slab added. Open charges were re-priced where it applies.", "success")
+            flash(_('Fee slab added. Open charges were re-priced where it applies.'), "success")
         except FormError as exc:
             db.session.rollback()
             flash(str(exc), "danger")
@@ -275,24 +276,23 @@ def sessions():
                 year = int(request.form.get("start_year", ""))
                 create_session(year, make_current=bool(request.form.get("make_current")), actor=current_user)
                 db.session.commit()
-                flash("Session created.", "success")
+                flash(_('Session created.'), "success")
             except ValueError:
-                flash("Enter the starting year, e.g. 2027.", "danger")
+                flash(_('Enter the starting year, e.g. 2027.'), "danger")
         elif action == "current":
             sess = db.session.get(AcademicSession, int(request.form["session_id"])) or abort(404)
             set_current(sess, current_user)
             db.session.commit()
-            flash(f"{sess.label} is now the current session.", "success")
+            flash(_('%(sess)s is now the current session.', sess=sess.label), "success")
         elif action == "carry":
             sess = db.session.get(AcademicSession, int(request.form["session_id"])) or abort(404)
             if request.form.get("confirm") != sess.label:
-                flash(f"Type {sess.label} to confirm closing the session.", "danger")
+                flash(_('Type %(sess)s to confirm closing the session.', sess=sess.label), "danger")
             else:
                 try:
                     new, stats = carry_forward(sess, current_user)
                     db.session.commit()
-                    flash(f"{sess.label} closed. {stats['carried_students']} balances carried to {new.label} "
-                          f"(total Rs {stats['carried_total']}).", "success")
+                    flash(_('%(sess)s closed. %(students)s balances carried to %(new)s (total Rs %(total)s).', sess=sess.label, students=stats['carried_students'], new=new.label, total=stats['carried_total']), "success")
                 except ValueError as exc:
                     db.session.rollback()
                     flash(str(exc), "danger")

@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% from "_macros.html" import field, csrf %}
-{% block title %}{{ 'Edit student' if student else 'Add student' }}{% endblock %}
+{% block title %}{{ _('Edit student') if student else _('Add student') }}{% endblock %}
 {% block content %}
 <form method="post" class="card-x" style="max-width:1040px" data-once>{{ csrf() }}
-  <div class="hd"><h2>{{ student.name if student else 'New student' }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('students.detail', student_id=student.id) if student else url_for('students.index') }}">Cancel</a></div>
+  <div class="hd"><h2>{{ student.name if student else _('New student') }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('students.detail', student_id=student.id) if student else url_for('students.index') }}">{{ _('Cancel') }}</a></div>
   <div class="bd"><div class="row g-3">
     {% for f in fields %}{{ field(f, values) }}{% endfor %}
     {% if not student and session %}
-      <div class="col-12"><hr class="my-1"><div class="small-caps mb-2">Billing ({{ session.label }})</div></div>
-      <div class="col-md-4"><label class="form-label">Joining month</label><select class="form-select" name="join_month">{% for m in session.months %}<option value="{{ m.isoformat()[:7] }}" {{ 'selected' if m == today.replace(day=1) }}>{{ m|month }}</option>{% endfor %}</select></div>
-      <div class="col-md-4"><label class="form-label">Monthly fee override (optional)</label><input class="form-control" name="monthly_fee" type="number" min="0" step="0.01" placeholder="blank = slab fee by distance"></div>
+      <div class="col-12"><hr class="my-1"><div class="small-caps mb-2">{{ _('Billing (%(label)s)', label=session.label) }}</div></div>
+      <div class="col-md-4"><label class="form-label">{{ _('Joining month') }}</label><select class="form-select" name="join_month">{% for m in session.months %}<option value="{{ m.isoformat()[:7] }}" {{ 'selected' if m == today.replace(day=1) }}>{{ m|month }}</option>{% endfor %}</select></div>
+      <div class="col-md-4"><label class="form-label">{{ _('Monthly fee override (optional)') }}</label><input class="form-control" name="monthly_fee" type="number" min="0" step="0.01" placeholder="{{ _('blank = slab fee by distance') }}"></div>
     {% endif %}
   </div></div>
-  <div class="hd border-0" style="border-top:1px solid var(--line)"><span class="text-muted small">Students are never deleted; mark them Left on the student page.</span><button class="btn btn-brand"><i class="bi bi-check2"></i> Save</button></div>
+  <div class="hd border-0" style="border-top:1px solid var(--line)"><span class="text-muted small">{{ _('Students are never deleted; mark them Left on the student page.') }}</span><button class="btn btn-brand"><i class="bi bi-check2"></i> {{ _('Save') }}</button></div>
 </form>
 {% endblock %}

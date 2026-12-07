@@ -1,6 +1,6 @@
-{% set tabs = [('income', 'Income register'), ('expenses', 'Expense register'), ('cashflow', 'Cash flow'), ('monthly', 'Income vs expenses'), ('buspnl', 'Bus-wise P&L'), ('yearly', 'Yearly summary'), ('modes', 'By mode')] %}
+{% set tabs = [('income', _('Income register')), ('expenses', _('Expense register')), ('cashflow', _('Cash flow')), ('monthly', _('Income vs expenses')), ('buspnl', _('Bus-wise P&L')), ('yearly', _('Yearly summary')), ('modes', _('By mode'))] %}
 <div class="seg lg" style="flex-wrap:wrap;justify-self:start">
-  <a class="{{ 'on' if request.endpoint == 'accounts.index' }}" href="{{ url_for('accounts.index') }}">Balances</a>
+  <a class="{{ 'on' if request.endpoint == 'accounts.index' }}" href="{{ url_for('accounts.index') }}">{{ _('Balances') }}</a>
   {% for key, label in tabs %}<a class="{{ 'on' if request.view_args and request.view_args.get('name') == key }}" href="{{ url_for('accounts.report', name=key) }}">{{ label }}</a>{% endfor %}
-  <a class="{{ 'on' if request.endpoint == 'accounts.modes' }}" href="{{ url_for('accounts.modes') }}">Payment modes</a>
+  <a class="{{ 'on' if request.endpoint == 'accounts.modes' }}" href="{{ url_for('accounts.modes') }}">{{ _('Payment modes') }}</a>
 </div>

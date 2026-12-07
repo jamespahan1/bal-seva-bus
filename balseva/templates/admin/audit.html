@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Audit log{% endblock %}
+{% block title %}{{ _('Audit log') }}{% endblock %}
 {% block content %}
 <div class="card-x"><div class="hd flex-wrap"><form class="d-flex gap-2">
-  <select class="form-select form-select-sm" name="entity" style="width:200px"><option value="">All records</option>{% for e in entities %}<option {{ 'selected' if e == entity }}>{{ e }}</option>{% endfor %}</select>
-  <select class="form-select form-select-sm" name="action" style="width:150px"><option value="">All actions</option>{% for a in ['create','update','approve','reject','reverse'] %}<option {{ 'selected' if a == action }}>{{ a }}</option>{% endfor %}</select>
-  <button class="btn btn-ghost btn-sm">Filter</button></form><span class="small text-muted">Page {{ page }}</span></div>
-<div class="table-wrap"><table class="table-x"><thead><tr><th>When (UTC)</th><th>User</th><th>Action</th><th>Record</th><th>Summary</th><th>Changes</th></tr></thead><tbody>
-{% for r in rows %}<tr><td class="text-nowrap small">{{ r.created_at|dt }}</td><td>{{ r.actor.username if r.actor else 'system' }}</td><td><span class="badge-x b-{{ {'create':'paid','update':'upcoming','approve':'paid','reject':'due','reverse':'due'}.get(r.action, 'muted') }}">{{ r.action }}</span></td><td class="small">{{ r.entity_type }} #{{ r.entity_id }}</td><td class="small">{{ r.summary }}</td>
-<td class="small">{% set b = loads(r.before) %}{% set a = loads(r.after) %}{% if b and a %}{% for k in a if b.get(k) != a.get(k) %}<div><span class="text-muted">{{ k }}:</span> {{ b.get(k) }} → {{ a.get(k) }}</div>{% endfor %}{% elif a %}<details><summary class="text-muted">values</summary>{% for k, v in a.items() %}<div><span class="text-muted">{{ k }}:</span> {{ v }}</div>{% endfor %}</details>{% endif %}</td></tr>
-{% else %}<tr><td colspan="6"><div class="empty">No entries</div></td></tr>{% endfor %}
+  <select class="form-select form-select-sm" name="entity" style="width:200px"><option value="">{{ _('All records') }}</option>{% for e in entities %}<option {{ 'selected' if e == entity }}>{{ e }}</option>{% endfor %}</select>
+  <select class="form-select form-select-sm" name="action" style="width:150px"><option value="">{{ _('All actions') }}</option>{% for a in ['create','update','approve','reject','reverse'] %}<option {{ 'selected' if a == action }}>{{ a }}</option>{% endfor %}</select>
+  <button class="btn btn-ghost btn-sm">{{ _('Filter') }}</button></form><span class="small text-muted">{{ _('Page %(page)s', page=page) }}</span></div>
+<div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('When (UTC)') }}</th><th>{{ _('User') }}</th><th>{{ _('Action') }}</th><th>{{ _('Record') }}</th><th>{{ _('Summary') }}</th><th>{{ _('Changes') }}</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="text-nowrap small">{{ r.created_at|dt }}</td><td>{{ r.actor.username if r.actor else _('system') }}</td><td><span class="badge-x b-{{ {'create':'paid','update':'upcoming','approve':'paid','reject':'due','reverse':'due'}.get(r.action, 'muted') }}">{{ r.action }}</span></td><td class="small">{{ r.entity_type }} #{{ r.entity_id }}</td><td class="small">{{ r.summary }}</td>
+<td class="small">{% set b = loads(r.before) %}{% set a = loads(r.after) %}{% if b and a %}{% for k in a if b.get(k) != a.get(k) %}<div><span class="text-muted">{{ k }}:</span> {{ b.get(k) }} → {{ a.get(k) }}</div>{% endfor %}{% elif a %}<details><summary class="text-muted">{{ _('values') }}</summary>{% for k, v in a.items() %}<div><span class="text-muted">{{ k }}:</span> {{ v }}</div>{% endfor %}</details>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6"><div class="empty">{{ _('No entries') }}</div></td></tr>{% endfor %}
 </tbody></table></div>
-<div class="hd border-0"><a class="btn btn-ghost btn-sm {{ 'disabled' if page == 1 }}" href="?page={{ page - 1 }}&entity={{ entity or '' }}&action={{ action or '' }}">← Newer</a><a class="btn btn-ghost btn-sm" href="?page={{ page + 1 }}&entity={{ entity or '' }}&action={{ action or '' }}">Older →</a></div></div>
+<div class="hd border-0"><a class="btn btn-ghost btn-sm {{ 'disabled' if page == 1 }}" href="?page={{ page - 1 }}&entity={{ entity or '' }}&action={{ action or '' }}">{{ _('← Newer') }}</a><a class="btn btn-ghost btn-sm" href="?page={{ page + 1 }}&entity={{ entity or '' }}&action={{ action or '' }}">{{ _('Older →') }}</a></div></div>
 {% endblock %}

@@ -1,4 +1,6 @@
 """Accounts: balances, opening balances, transfers, reconciliation, and reports (screen + PDF/Excel)."""
+from ..i18n import _, _l, ldate
+from ..models import mode_label
 from datetime import date
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, send_file, url_for
@@ -40,7 +42,7 @@ def index():
         rows.append((a, ob, entered, ledger.balance(a, sess, as_of)))
     transfers = db.session.scalars(select(Transfer).order_by(Transfer.transfer_date.desc(), Transfer.id.desc()).limit(20)).all()
     recs = db.session.scalars(select(Reconciliation).order_by(Reconciliation.id.desc()).limit(20)).all()
-    s0, _ = ledger.session_range(sess)
+    s0, _end = ledger.session_range(sess)
     return render_template("accounts/index.html", sess=sess, rows=rows, as_of=as_of,
                            missing_opening=any(not r[2] for r in rows), transfers=transfers, recs=recs,
                            sessions=db.session.scalars(select(AcademicSession).order_by(AcademicSession.start_year.desc())).all(),
@@ -64,7 +66,7 @@ def opening():
             if raw != "":
                 acc.set_opening(a, sess, raw, current_user)
         db.session.commit()
-        flash("Opening balances saved.", "success")
+        flash(_('Opening balances saved.'), "success")
     except ValueError as exc:
         db.session.rollback()
         flash(str(exc), "danger")
@@ -81,7 +83,7 @@ def transfer():
                           date.fromisoformat(f.get("date") or today().isoformat()), f.get("reference"), f.get("notes"),
                           f.get("bus_id", type=int))
         db.session.commit()
-        flash("Transfer recorded.", "success")
+        flash(_('Transfer recorded.'), "success")
     except ValueError as exc:
         db.session.rollback()
         flash(str(exc), "danger")
@@ -96,7 +98,7 @@ def transfer_reverse(tid):
     try:
         acc.reverse_transfer(t, current_user, request.form.get("reason"))
         db.session.commit()
-        flash("Transfer reversed.", "warning")
+        flash(_('Transfer reversed.'), "warning")
     except ValueError as exc:
         db.session.rollback()
         flash(str(exc), "danger")
@@ -111,11 +113,11 @@ def reconcile():
     try:
         a = ledger.account(request.form.get("account"))
         if a.kind != "asset":
-            raise ValueError("Choose Cash, Bank or UPI")
+            raise ValueError(_('Choose Cash, Bank or UPI'))
         r = acc.reconcile(current_user, a, sess, date.fromisoformat(request.form.get("as_of") or today().isoformat()),
                           request.form.get("counted") or 0, request.form.get("note"))
         db.session.commit()
-        flash(f"Reconciliation saved. Difference: Rs {r.difference} (counted minus system).",
+        flash(_('Reconciliation saved. Difference: Rs %(difference)s (counted minus system).', difference=r.difference),
               "success" if r.difference == 0 else "warning")
     except ValueError as exc:
         db.session.rollback()
@@ -136,9 +138,9 @@ def modes():
                 code = "".join(ch for ch in (f.get("code") or "").lower().replace(" ", "_") if ch.isalnum() or ch == "_")[:16]
                 label = (f.get("label") or "").strip()[:40]
                 if not code or not label or ledger.mode(code) is not None:
-                    raise ValueError("Give the new mode a unique short code and a label")
+                    raise ValueError(_('Give the new mode a unique short code and a label'))
                 if f.get("account") not in ledger.ASSET_CODES:
-                    raise ValueError("Choose the account it posts to")
+                    raise ValueError(_('Choose the account it posts to'))
                 m = PaymentMode(code=code, label=label, account_code=f["account"], needs_reference=bool(f.get("needs_reference")),
                                 selectable=True, builtin=False)
                 db.session.add(m)
@@ -148,7 +150,7 @@ def modes():
                 m = db.session.get(PaymentMode, f.get("mode_id", type=int)) or abort(404)
                 before = audit.snapshot(m)
                 if f.get("account") not in ledger.ASSET_CODES:
-                    raise ValueError("Choose the account it posts to")
+                    raise ValueError(_('Choose the account it posts to'))
                 m.account_code = f["account"]
                 m.label = (f.get("label") or m.label).strip()[:40]
                 m.needs_reference = bool(f.get("needs_reference"))
@@ -160,7 +162,7 @@ def modes():
                 a.name = (f.get("name") or a.name).strip()[:80]
                 audit.record("update", a, f"Account renamed to {a.name}", before=before, after={"name": a.name})
             db.session.commit()
-            flash("Saved.", "success")
+            flash(_('Saved.'), "success")
         except ValueError as exc:
             db.session.rollback()
             flash(str(exc), "danger")
@@ -169,9 +171,9 @@ def modes():
 
 
 REPORTS = {
-    "income": "Income register", "expenses": "Expense register", "cashflow": "Cash flow statement",
-    "monthly": "Income vs expenses", "buspnl": "Bus-wise profit and loss", "yearly": "Yearly summary",
-    "modes": "Collections by mode",
+    "income": _l("Income register"), "expenses": _l("Expense register"), "cashflow": _l("Cash flow statement"),
+    "monthly": _l("Income vs expenses"), "buspnl": _l("Bus-wise profit and loss"), "yearly": _l("Yearly summary"),
+    "modes": _l("Collections by mode"),
 }
 
 
@@ -192,10 +194,11 @@ def build(name):
         return acc.yearly_summary()
     if name == "modes":
         modes = acc.collections_by_mode(start, end)
-        t = acc.Table(f"Collections by mode {start:%d %b %Y} - {end:%d %b %Y}", ["Mode", "Amount"], numeric={1})
+        t = acc.Table(_("Collections by mode %(start)s - %(end)s", start=ldate(start), end=ldate(end)),
+                      [_("Mode"), _("Amount")], numeric={1})
         for m in ledger.modes():
-            t.rows.append([m.label, modes.get(m.code, 0)])
-        t.totals = ["Total", sum(modes.values(), 0)]
+            t.rows.append([mode_label(m.code), modes.get(m.code, 0)])
+        t.totals = [_("Total"), sum(modes.values(), 0)]
         return t
     abort(404)
 

@@ -4,10 +4,10 @@
     <span><strong>{{ s.name }}</strong>{% if s.admission_no %}<span class="sub">{{ s.admission_no }}</span>{% endif %}</span></a></td>
   <td>{{ s.class_division }}</td>
   <td>{{ s.bus.name if s.bus else '-' }}{% if s.route %} · {{ s.route.name }}{% endif %}</td>
-  <td>{% if s.parent_phone %}<a href="tel:{{ s.parent_phone }}">{{ s.parent_phone }}</a>{% if s.parent_name %}<span class="sub">{{ s.parent_name }}</span>{% endif %}{% else %}<span class="text-muted">— missing</span>{% endif %}</td>
+  <td>{% if s.parent_phone %}<a href="tel:{{ s.parent_phone }}">{{ s.parent_phone }}</a>{% if s.parent_name %}<span class="sub">{{ s.parent_name }}</span>{% endif %}{% else %}<span class="text-muted">{{ _('— missing') }}</span>{% endif %}</td>
   <td class="num {{ 'text-danger' if b.net_due > 0 }}">{{ b.net_due|inr }}</td>
   <td class="num text-muted">{{ b.upcoming|inr }}</td>
-  <td>{% if s.status == 'left' %}<span class="badge-x b-left">Left</span>{% elif b.net_due > 0 %}<span class="badge-x b-due">Due</span>{% else %}<span class="badge-x b-paid">Paid up</span>{% endif %}
-    {% if b.credit > 0 %} <span class="badge-x b-upcoming">Advance {{ b.credit|inr }}</span>{% endif %}{% if b.held_credit > 0 %} <span class="badge-x b-pending">Held {{ b.held_credit|inr }}</span>{% endif %}</td>
+  <td>{% if s.status == 'left' %}<span class="badge-x b-left">{{ _('Left') }}</span>{% elif b.net_due > 0 %}<span class="badge-x b-due">{{ _('Due') }}</span>{% else %}<span class="badge-x b-paid">{{ _('Paid up') }}</span>{% endif %}
+    {% if b.credit > 0 %} <span class="badge-x b-upcoming">{{ _('Advance %(credit)s', credit=b.credit|inr) }}</span>{% endif %}{% if b.held_credit > 0 %} <span class="badge-x b-pending">{{ _('Held %(held_credit)s', held_credit=b.held_credit|inr) }}</span>{% endif %}</td>
 </tr>
-{% else %}<tr><td colspan="7"><div class="empty"><i class="bi bi-people"></i><b>No students match</b><p>Try another bus or clear the search.</p></div></td></tr>{% endfor %}
+{% else %}<tr><td colspan="7"><div class="empty"><i class="bi bi-people"></i><b>{{ _('No students match') }}</b><p>{{ _('Try another bus or clear the search.') }}</p></div></td></tr>{% endfor %}

@@ -1,19 +1,19 @@
 {% extends "base.html" %}
-{% block title %}Students{% endblock %}
+{% block title %}{{ _('Students') }}{% endblock %}
 {% block content %}
-<div class="d-flex gap-2 mb-3"><a class="btn btn-sm {{ 'btn-ghost' if only_due else 'btn-brand' }}" href="{{ url_for('driver.students') }}">All</a><a class="btn btn-sm {{ 'btn-brand' if only_due else 'btn-ghost' }}" href="{{ url_for('driver.students', due=1) }}">Fees pending</a></div>
+<div class="d-flex gap-2 mb-3"><a class="btn btn-sm {{ 'btn-ghost' if only_due else 'btn-brand' }}" href="{{ url_for('driver.students') }}">{{ _('All') }}</a><a class="btn btn-sm {{ 'btn-brand' if only_due else 'btn-ghost' }}" href="{{ url_for('driver.students', due=1) }}">{{ _('Fees pending') }}</a></div>
 <div class="card-x">
 {% set ns = namespace(stop=None) %}
 {% for s in students %}{% set b = balances[s.id] %}
-  {% set stop = s.pickup_stop.name if s.pickup_stop else 'No stop' %}
+  {% set stop = s.pickup_stop.name if s.pickup_stop else _('No stop') %}
   {% if stop != ns.stop %}<div class="px-3 pt-3 pb-1 small-caps"><i class="bi bi-geo-alt"></i> {{ stop }}{% if s.pickup_stop and s.pickup_stop.distance_km %} · {{ s.pickup_stop.distance_km }} km{% endif %}</div>{% set ns.stop = stop %}{% endif %}
   <div class="student-card">
     <div class="avatar">{{ s.name|initials }}</div>
     <div class="flex-grow-1" style="min-width:0"><div class="fw-semibold text-truncate">{{ s.name }}</div>
-      <div class="small text-muted text-truncate">{{ s.class_division }} · {{ s.trip_type }}{% if s.parent_name %} · {{ s.parent_name }}{% endif %}</div>
-      {% if b.net_due > 0 %}<div class="small"><span class="text-danger fw-semibold">{{ b.net_due|inr }} pending</span> · <a href="{{ url_for('driver.collect', student_id=s.id) }}">collect</a></div>{% else %}<div class="small text-success">Fees clear</div>{% endif %}</div>
-    {% if s.parent_phone %}<a class="call-btn" href="tel:{{ s.parent_phone }}" aria-label="Call parent"><i class="bi bi-telephone"></i></a>{% else %}<span class="call-btn" style="opacity:.3" title="No phone"><i class="bi bi-telephone-x"></i></span>{% endif %}
+      <div class="small text-muted text-truncate">{{ s.class_division }} · {{ trip_label(s.trip_type) }}{% if s.parent_name %} · {{ s.parent_name }}{% endif %}</div>
+      {% if b.net_due > 0 %}<div class="small"><span class="text-danger fw-semibold">{{ _('%(net_due)s pending', net_due=b.net_due|inr) }}</span> · <a href="{{ url_for('driver.collect', student_id=s.id) }}">{{ _('collect') }}</a></div>{% else %}<div class="small text-success">{{ _('Fees clear') }}</div>{% endif %}</div>
+    {% if s.parent_phone %}<a class="call-btn" href="tel:{{ s.parent_phone }}" aria-label="{{ _('Call parent') }}"><i class="bi bi-telephone"></i></a>{% else %}<span class="call-btn" style="opacity:.3" title="{{ _('No phone') }}"><i class="bi bi-telephone-x"></i></span>{% endif %}
   </div>
-{% else %}<div class="empty"><i class="bi bi-people"></i>No students</div>{% endfor %}
+{% else %}<div class="empty"><i class="bi bi-people"></i>{{ _('No students') }}</div>{% endfor %}
 </div>
 {% endblock %}

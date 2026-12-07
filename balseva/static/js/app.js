@@ -1,4 +1,5 @@
 (function () {
+  var L = window.I18N || {};
   // Sidebar: collapsible on desktop (remembered), off-canvas on mobile.
   var body = document.body;
   try { if (localStorage.getItem('sidebar-mini') === '1') body.classList.add('sidebar-mini'); } catch (e) {}
@@ -32,7 +33,7 @@
     if (f.hasAttribute('data-once')) {
       if (f.dataset.sent) { e.preventDefault(); return; }
       f.dataset.sent = '1';
-      f.querySelectorAll('button[type=submit],button:not([type])').forEach(function (b) { b.disabled = true; b.dataset.orig = b.innerHTML; b.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Saving…'; });
+      f.querySelectorAll('button[type=submit],button:not([type])').forEach(function (b) { b.disabled = true; b.dataset.orig = b.innerHTML; b.innerHTML = '<span class="spinner-border spinner-border-sm"></span> ' + (L.saving || 'Saving…'); });
     }
   });
   // Confirm prompts.

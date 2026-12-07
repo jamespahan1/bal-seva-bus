@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Assistant{% endblock %}
+{% block title %}{{ _('Assistant') }}{% endblock %}
 {% block content %}
-{% if not configured %}<div class="alert alert-warning py-2"><i class="bi bi-stars"></i> <strong>The assistant is not set up.</strong> Add <code>ANTHROPIC_API_KEY</code> to the server's <code>.env</code> (see <code>docs/M3_REPORT.md</code>, go-live list) and restart.</div>{% endif %}
+{% if not configured %}<div class="alert alert-warning py-2"><i class="bi bi-stars"></i> <strong>{{ _('The assistant is not set up.') }}</strong> {{ _("Add %(key)s to the server's %(file)s (see %(doc)s, go-live list) and restart.", key='<code>ANTHROPIC_API_KEY</code>'|safe, file='<code>.env</code>'|safe, doc='<code>docs/M3_REPORT.md</code>'|safe) }}</div>{% endif %}
 <div class="card-x ai-page" style="max-width:980px"><div class="bd d-flex flex-column" style="min-height:70vh">
   {% for r in recent %}<div class="ai-msg ai-q small"><i class="bi bi-clock-history"></i> {{ r.question }}</div><div class="ai-msg ai-a small text-muted">{{ r.answer }}</div>{% endfor %}
   {% include "ai/_chat.html" %}

@@ -14,3 +14,6 @@ psycopg[binary]==3.3.9
 anthropic==2.14.0
 Pillow==13.0.0
 pywebpush==2.5.0
+Flask-Babel==4.0.0
+Babel==2.19.0
+uharfbuzz==0.57.0

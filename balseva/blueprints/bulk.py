@@ -1,4 +1,5 @@
 """Fast entry of parent phone / name / class / division / admission no, per bus."""
+from ..i18n import _
 from flask import Blueprint, abort, flash, redirect, render_template, request, send_file, url_for
 from flask_login import current_user
 from sqlalchemy import select
@@ -63,7 +64,7 @@ def export():
 def upload():
     file = request.files.get("file")
     if not file or not file.filename.lower().endswith(".xlsx"):
-        flash("Choose the filled .xlsx template.", "danger")
+        flash(_('Choose the filled .xlsx template.'), "danger")
         return redirect(url_for("bulk.index"))
     try:
         result = import_xlsx(file.stream, current_user)
@@ -74,5 +75,5 @@ def upload():
         db.session.rollback()
         return render_template("bulk/import_errors.html", errors=result["errors"]), 422
     db.session.commit()
-    flash(f"Upload applied: {result['updated']} of {result['rows']} students changed.", "success")
+    flash(_('Upload applied: %(changed)s of %(rows)s students changed.', changed=result['updated'], rows=result['rows']), "success")
     return redirect(url_for("bulk.index"))

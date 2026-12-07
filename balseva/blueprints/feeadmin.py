@@ -1,4 +1,5 @@
 """Stop fees (grid + Excel), override-differs report, fee-slab setting, held-credit review."""
+from ..i18n import _, lmonth, ngettext
 from datetime import date
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, send_file, url_for
@@ -24,13 +25,13 @@ def stop_fees():
             abort(403)
         eff = parse_month(request.form.get("effective_from"))
         if eff is None:
-            flash("Choose the month the fees apply from.", "danger")
+            flash(_('Choose the month the fees apply from.'), "danger")
             return redirect(url_for("feeadmin.stop_fees"))
         changes = {int(k[4:]): v for k, v in request.form.items() if k.startswith("fee_") and v.strip() != ""}
         try:
             n = stopfees.set_fees(changes, eff, current_user)
             db.session.commit()
-            flash(f"{n} stop fee(s) saved from {eff:%B %Y}. Students with their own override were not changed.", "success")
+            flash(ngettext('%(num)s stop fee saved from %(month)s. Students with their own override were not changed.', '%(num)s stop fees saved from %(month)s. Students with their own override were not changed.', n, month=lmonth(eff)), "success")
         except stopfees.StopFeeError as exc:
             db.session.rollback()
             flash(str(exc), "danger")
@@ -53,7 +54,7 @@ def stop_fees_import():
     eff = parse_month(request.form.get("effective_from"))
     f = request.files.get("file")
     if eff is None or not f or not f.filename.lower().endswith(".xlsx"):
-        flash("Choose the filled .xlsx and the month the fees apply from.", "danger")
+        flash(_('Choose the filled .xlsx and the month the fees apply from.'), "danger")
         return redirect(url_for("feeadmin.stop_fees"))
     try:
         result = stopfees.import_xlsx(f.stream, eff, current_user)
@@ -64,7 +65,7 @@ def stop_fees_import():
         db.session.rollback()
         return render_template("bulk/import_errors.html", errors=result["errors"]), 422
     db.session.commit()
-    flash(f"Stop fee list imported: {result['changed']} fee(s) changed.", "success")
+    flash(ngettext('Stop fee list imported: %(num)s fee changed.', 'Stop fee list imported: %(num)s fees changed.', result['changed']), "success")
     return redirect(url_for("feeadmin.stop_fees"))
 
 
@@ -81,7 +82,7 @@ def slabs_setting():
     from ..services.fees import sync_all
     sync_all()
     db.session.commit()
-    flash("Setting saved.", "success")
+    flash(_('Setting saved.'), "success")
     return redirect(url_for("feeadmin.stop_fees"))
 
 
@@ -116,14 +117,14 @@ def held_credit_case(student_id, session_id):
     try:
         if action == "apply":
             heldcredit.apply_case(case, current_user, f.get("reason"))
-            msg = "Held credit released and applied to the next dues."
+            msg = _("Held credit released and applied to the next dues.")
         elif action == "refund":
             heldcredit.refund_case(case, current_user, f.get("amount") or 0, f.get("account"), f.get("reference"),
                                    f.get("reason"), date.fromisoformat(f["date"]) if f.get("date") else None)
-            msg = "Refund recorded."
+            msg = _("Refund recorded.")
         elif action == "write_off":
             heldcredit.write_off_case(case, current_user, f.get("amount") or 0, f.get("reason"))
-            msg = "Held credit written off (kept as income)."
+            msg = _("Held credit written off (kept as income).")
         else:
             abort(400)
         db.session.commit()
@@ -141,7 +142,7 @@ def held_credit_reverse(payment_id):
     try:
         heldcredit.reverse_duplicate(p, current_user, request.form.get("reason"))
         db.session.commit()
-        flash(f"Duplicate receipt {p.receipt_no} reversed.", "success")
+        flash(_('Duplicate receipt %(receipt_no)s reversed.', receipt_no=p.receipt_no), "success")
     except PaymentError as exc:
         db.session.rollback()
         flash(str(exc), "danger")

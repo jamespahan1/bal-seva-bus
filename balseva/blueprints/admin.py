@@ -1,4 +1,5 @@
 """User management (superadmin) and audit log."""
+from ..i18n import _
 import json
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
@@ -38,10 +39,10 @@ def user_edit(user_id=None):
             abort(400)
         driver_id = f.get("driver_id", type=int) if role == "driver" else None
         if role == "driver" and not driver_id:
-            flash("Link a driver record to a driver login (it decides which bus they can see).", "danger")
+            flash(_('Link a driver record to a driver login (it decides which bus they can see).'), "danger")
             return render_template("admin/user_form.html", user=user, drivers=drivers, roles=ROLES, form=f)
         if user is not None and user.id == current_user.id and role != "superadmin":
-            flash("You cannot remove your own superadmin role.", "danger")
+            flash(_('You cannot remove your own superadmin role.'), "danger")
             return redirect(url_for("admin.user_edit", user_id=user.id))
         password = f.get("password", "")
         if (user is None or password) and (problem := password_problem(password)):
@@ -63,7 +64,7 @@ def user_edit(user_id=None):
         user.driver_id = driver_id
         user.active = bool(f.get("active")) if user.id != current_user.id else True
         if not user.username:
-            flash("Username is required.", "danger")
+            flash(_('Username is required.'), "danger")
             db.session.rollback()
             return render_template("admin/user_form.html", user=None, drivers=drivers, roles=ROLES, form=f)
         try:
@@ -72,9 +73,9 @@ def user_edit(user_id=None):
             db.session.commit()
         except IntegrityError:
             db.session.rollback()
-            flash("That username is taken.", "danger")
+            flash(_('That username is taken.'), "danger")
             return render_template("admin/user_form.html", user=None, drivers=drivers, roles=ROLES, form=f)
-        flash("User saved." + (" They must change the password at next login." if password else ""), "success")
+        flash(_("User saved. They must change the password at next login.") if password else _("User saved."), "success")
         return redirect(url_for("admin.users"))
     return render_template("admin/user_form.html", user=user, drivers=drivers, roles=ROLES, form={})
 

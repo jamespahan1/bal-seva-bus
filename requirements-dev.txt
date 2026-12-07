@@ -1,2 +1,4 @@
 -r requirements.txt
 pytest==9.2.0
+fonttools==4.69.1  # scripts/build_fonts.py only
+playwright==1.48.0  # screenshots only

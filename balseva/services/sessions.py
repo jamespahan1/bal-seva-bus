@@ -5,6 +5,7 @@ adjustment and opens one 'opening' charge in the new session for the total, so a
 never counted twice and the trail from old charge to new balance is kept."""
 from __future__ import annotations
 
+from ..i18n import _
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 
@@ -60,7 +61,7 @@ def carry_forward(from_session: AcademicSession, actor=None) -> tuple[AcademicSe
     opening balance, close the old session. Students who left are brought forward only
     if they still owe money (status stays 'left')."""
     if from_session.is_closed:
-        raise ValueError(f"{from_session.label} is already closed")
+        raise ValueError(_('%(from_session)s is already closed', from_session=from_session.label))
     new = create_session(from_session.start_year + 1, actor=actor)
     stats = {"students": 0, "carried_students": 0, "carried_total": ZERO, "left_carried": 0}
     enrolments = db.session.scalars(select(StudentEnrolment).where(StudentEnrolment.session_id == from_session.id)

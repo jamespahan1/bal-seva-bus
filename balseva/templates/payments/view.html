@@ -1,53 +1,53 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge, csrf %}
-{% block title %}Receipt {{ payment.receipt_no }}{% endblock %}
+{% block title %}{{ _('Receipt %(receipt_no)s', receipt_no=payment.receipt_no) }}{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-lg-7"><div class="card-x">
     <div class="hd"><h2>{{ payment.receipt_no }} {{ badge(payment.status) }}</h2>
-      <div class="d-flex gap-2"><a class="btn btn-brand btn-sm" href="{{ url_for('payments.receipt', payment_id=payment.id) }}" target="_blank"><i class="bi bi-printer"></i> PDF receipt</a>
+      <div class="d-flex gap-2"><a class="btn btn-brand btn-sm" href="{{ url_for('payments.receipt', payment_id=payment.id) }}" target="_blank"><i class="bi bi-printer"></i> {{ _('PDF receipt') }}</a>
       <a class="btn btn-ghost btn-sm" href="{{ url_for('payments.receipt', payment_id=payment.id, download=1) }}"><i class="bi bi-download"></i></a></div></div>
     {% if payment.status == 'active' %}<div class="bd pb-0 d-flex flex-wrap gap-2 align-items-center">
-      {% if can('whatsapp.send') and wa.phone %}{% for key, label in [('receipt', 'WhatsApp receipt PDF'), ('payment_confirmation', 'WhatsApp confirmation')] %}
+      {% if can('whatsapp.send') and wa.phone %}{% for key, label in [('receipt', _('WhatsApp receipt PDF')), ('payment_confirmation', _('WhatsApp confirmation'))] %}
         <form method="post" action="{{ url_for('whatsapp.send_payment', payment_id=payment.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="template" value="{{ key }}"><button class="btn btn-ghost btn-sm"><i class="bi bi-whatsapp"></i> {{ label }}</button></form>{% endfor %}{% endif %}
-      {% if wa.manual %}<a class="btn btn-ghost btn-sm" href="{{ wa.manual }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Share via WhatsApp (manual)</a>{% elif not wa.phone %}<span class="small text-muted">No parent mobile: WhatsApp not available</span>{% endif %}
+      {% if wa.manual %}<a class="btn btn-ghost btn-sm" href="{{ wa.manual }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> {{ _('Share via WhatsApp (manual)') }}</a>{% elif not wa.phone %}<span class="small text-muted">{{ _('No parent mobile: WhatsApp not available') }}</span>{% endif %}
     </div>{% endif %}
     <div class="bd"><dl class="kv">
-      <dt>Student</dt><dd><a href="{{ url_for('students.detail', student_id=payment.student_id) }}">{{ payment.student.name }}</a> · {{ payment.student.class_division }}</dd>
-      <dt>Bus</dt><dd>{{ payment.student.bus.label if payment.student.bus else '-' }}</dd>
-      <dt>Date</dt><dd>{{ payment.paid_on|d }}</dd>
-      <dt>Amount</dt><dd class="fs-5 fw-bold">{{ payment.amount|inr }}</dd>
-      {% if payment.discount %}<dt>Discount</dt><dd>{{ payment.discount|inr }}</dd>{% endif %}
-      <dt>Mode</dt><dd>{{ payment.mode_label }}{% if payment.reference %} · {{ payment.reference }}{% endif %}</dd>
-      <dt>Fee months</dt><dd>{{ breakdown.months|join(', ') or '-' }}{% if breakdown.advance > 0 %} <span class="badge-x {{ 'b-pending' if payment.credit_hold else 'b-upcoming' }}">{{ 'held' if payment.credit_hold else 'advance' }} credit {{ breakdown.advance|inr }}</span>{% endif %}</dd>
-      <dt>Balance before</dt><dd>{{ payment.balance_before|inr if payment.balance_before is not none else '-' }}</dd>
-      <dt>Balance after</dt><dd>{{ payment.balance_after|inr if payment.balance_after is not none else '-' }}</dd>
-      <dt>Source</dt><dd>{{ payment.source }}{% if payment.submission %} · driver submission #{{ payment.submission.id }}{% endif %}</dd>
-      <dt>Collected by</dt><dd>{{ payment.collected_by_name or '-' }}</dd>
-      <dt>Recorded</dt><dd>{{ payment.created_at|dt }}{% if payment.created_by %} by {{ payment.created_by.name }}{% endif %}</dd>
-      {% if payment.notes %}<dt>Note</dt><dd>{{ payment.notes }}</dd>{% endif %}
+      <dt>{{ _('Student') }}</dt><dd><a href="{{ url_for('students.detail', student_id=payment.student_id) }}">{{ payment.student.name }}</a> · {{ payment.student.class_division }}</dd>
+      <dt>{{ _('Bus') }}</dt><dd>{{ payment.student.bus.label if payment.student.bus else '-' }}</dd>
+      <dt>{{ _('Date') }}</dt><dd>{{ payment.paid_on|d }}</dd>
+      <dt>{{ _('Amount') }}</dt><dd class="fs-5 fw-bold">{{ payment.amount|inr }}</dd>
+      {% if payment.discount %}<dt>{{ _('Discount') }}</dt><dd>{{ payment.discount|inr }}</dd>{% endif %}
+      <dt>{{ _('Mode') }}</dt><dd>{{ payment.mode_label }}{% if payment.reference %} · {{ payment.reference }}{% endif %}</dd>
+      <dt>{{ _('Fee months') }}</dt><dd>{{ breakdown.months|join(', ') or '-' }}{% if breakdown.advance > 0 %} <span class="badge-x {{ 'b-pending' if payment.credit_hold else 'b-upcoming' }}">{{ _('held credit %(amount)s', amount=breakdown.advance|inr) if payment.credit_hold else _('advance credit %(amount)s', amount=breakdown.advance|inr) }}</span>{% endif %}</dd>
+      <dt>{{ _('Balance before') }}</dt><dd>{{ payment.balance_before|inr if payment.balance_before is not none else '-' }}</dd>
+      <dt>{{ _('Balance after') }}</dt><dd>{{ payment.balance_after|inr if payment.balance_after is not none else '-' }}</dd>
+      <dt>{{ _('Source') }}</dt><dd>{{ status_label(payment.source) }}{% if payment.submission %} · {{ _('driver submission #%(id)s', id=payment.submission.id) }}{% endif %}</dd>
+      <dt>{{ _('Collected by') }}</dt><dd>{{ payment.collected_by_name or '-' }}</dd>
+      <dt>{{ _('Recorded') }}</dt><dd>{{ payment.created_at|dt }}{% if payment.created_by %} {{ _('by %(name)s', name=payment.created_by.name) }}{% endif %}</dd>
+      {% if payment.notes %}<dt>{{ _('Note') }}</dt><dd>{{ payment.notes }}</dd>{% endif %}
     </dl></div></div></div>
   <div class="col-lg-5 d-flex flex-column gap-3">
     {% if payment.reversal %}
-    <div class="card-x"><div class="hd"><h3 class="text-danger"><i class="bi bi-x-octagon"></i> Cancelled</h3></div><div class="bd"><dl class="kv">
-      <dt>When</dt><dd>{{ payment.reversal.reversed_at|dt }}</dd><dt>By</dt><dd>{{ payment.reversal.reversed_by.name if payment.reversal.reversed_by else (payment.reversal.reversed_by_name or '-') }}</dd><dt>Reason</dt><dd>{{ payment.reversal.reason }}</dd>
-      {% if payment.reversal.legacy %}<dt>Origin</dt><dd>Deleted in the old app</dd>{% endif %}</dl></div></div>
+    <div class="card-x"><div class="hd"><h3 class="text-danger"><i class="bi bi-x-octagon"></i> {{ _('Cancelled') }}</h3></div><div class="bd"><dl class="kv">
+      <dt>{{ _('When') }}</dt><dd>{{ payment.reversal.reversed_at|dt }}</dd><dt>{{ _('By') }}</dt><dd>{{ payment.reversal.reversed_by.name if payment.reversal.reversed_by else (payment.reversal.reversed_by_name or '-') }}</dd><dt>{{ _('Reason') }}</dt><dd>{{ payment.reversal.reason }}</dd>
+      {% if payment.reversal.legacy %}<dt>{{ _('Origin') }}</dt><dd>{{ _('Deleted in the old app') }}</dd>{% endif %}</dl></div></div>
     {% elif can('payments.reverse') %}
     <form method="post" action="{{ url_for('payments.reverse', payment_id=payment.id) }}" class="card-x">{{ csrf() }}
-      <div class="hd"><h3>Cancel this receipt</h3></div>
-      <div class="bd"><p class="small text-muted">The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again.</p>
-      <label class="form-label">Reason</label><input class="form-control" name="reason" required minlength="4">
-      <button class="btn btn-danger-ghost mt-3" data-confirm="Cancel receipt {{ payment.receipt_no }}?">Reverse payment</button></div></form>
+      <div class="hd"><h3>{{ _('Cancel this receipt') }}</h3></div>
+      <div class="bd"><p class="small text-muted">{{ _('The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again.') }}</p>
+      <label class="form-label">{{ _('Reason') }}</label><input class="form-control" name="reason" required minlength="4">
+      <button class="btn btn-danger-ghost mt-3" data-confirm="{{ _('Cancel receipt %(receipt)s?', receipt=payment.receipt_no) }}">{{ _('Reverse payment') }}</button></div></form>
       {% if can('payments.correct') %}
       <form method="post" action="{{ url_for('payments.change_mode', payment_id=payment.id) }}" class="card-x">{{ csrf() }}
-        <div class="hd"><h3>Change payment mode</h3></div>
-        <div class="bd"><div class="row g-2"><div class="col-6"><select class="form-select form-select-sm" name="mode">{% for v, l in modes %}<option value="{{ v }}" {{ 'selected' if v == payment.mode }}>{{ l }}</option>{% endfor %}</select></div>
-          <div class="col-6"><input class="form-control form-control-sm" name="reference" placeholder="reference (if needed)"></div>
-          <div class="col-12"><input class="form-control form-control-sm" name="reason" placeholder="Reason" required></div></div>
-          <button class="btn btn-ghost btn-sm mt-2">Correct mode</button><div class="form-text small">Receipt number stays; the money moves to the new mode's account in the books.</div></div></form>
+        <div class="hd"><h3>{{ _('Change payment mode') }}</h3></div>
+        <div class="bd"><div class="row g-2"><div class="col-6"><select class="form-select form-select-sm" name="mode">{% for v, l in modes %}<option value="{{ v }}" {{ 'selected' if v == payment.mode }}>{{ l|tr }}</option>{% endfor %}</select></div>
+          <div class="col-6"><input class="form-control form-control-sm" name="reference" placeholder="{{ _('reference (if needed)') }}"></div>
+          <div class="col-12"><input class="form-control form-control-sm" name="reason" placeholder="{{ _('Reason') }}" required></div></div>
+          <button class="btn btn-ghost btn-sm mt-2">{{ _('Correct mode') }}</button><div class="form-text small">{{ _("Receipt number stays; the money moves to the new mode's account in the books.") }}</div></div></form>
       {% endif %}
       {% if payment.credit_hold and payment.unallocated > 0 %}
-      <form method="post" action="{{ url_for('payments.release_credit', payment_id=payment.id) }}" class="card-x">{{ csrf() }}<div class="bd"><p class="small mb-2">{{ payment.unallocated|inr }} of this payment is <strong>held credit</strong> (settled above the fee in the old app). Release it to auto-apply to open months.</p><button class="btn btn-ghost btn-sm" data-confirm="Release held credit?">Release held credit</button></div></form>
+      <form method="post" action="{{ url_for('payments.release_credit', payment_id=payment.id) }}" class="card-x">{{ csrf() }}<div class="bd"><p class="small mb-2">{{ _('%(amount)s of this payment is <strong>held credit</strong> (settled above the fee in the old app). Release it to auto-apply to open months.', amount=payment.unallocated|inr) }}</p><button class="btn btn-ghost btn-sm" data-confirm="{{ _('Release held credit?') }}">{{ _('Release held credit') }}</button></div></form>
       {% endif %}
     {% endif %}
   </div>
