@@ -105,7 +105,16 @@ def summary() -> dict:
         if not before:
             return None
         return float(round((D(now) - D(before)) / D(before) * 100, 1))
-    joined = sum(1 for st in active if st.created_at and st.created_at.date() >= month)
+    # "Joined this month": the student's real joining month in the current session is this month, and they
+    # were not carried over from an earlier session. Never the row's created_at (an import is not a join).
+    joined = 0
+    if sess:
+        for st in active:
+            enr = next((e for e in st.enrolments if e.session_id == sess.id), None)
+            earlier = any(e.session_id != sess.id and e.join_month and e.join_month < sess.start_date
+                          for e in st.enrolments)
+            if enr and enr.join_month and enr.join_month == month and not earlier:
+                joined += 1
     out = {
         "session": sess, "month": month,
         "students": len(active), "students_left": len(students) - len(active),

@@ -103,7 +103,8 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .topbar {
-  position: sticky; top: 0; z-index: 1030; height: var(--topbar-h); display: flex; align-items: center; gap: 12px; padding: 0 28px;
+  position: sticky; top: 0; z-index: 1030; height: var(--topbar-h); display: flex; align-items: center; gap: 12px;
+  padding: 0 max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
   background: rgba(246, 249, 253, .62);
   -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--saturate));
   backdrop-filter: blur(var(--blur)) saturate(var(--saturate));
@@ -137,7 +138,10 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 .avatar.c3 { background: linear-gradient(160deg, #fff0d9, #fde0b0); color: #7f4600; }
 .avatar.c4 { background: linear-gradient(160deg, #ece6ff, #d9cffd); color: #4b33b5; }
 
-.content { padding: 24px 28px 48px; max-width: 1480px; width: 100%; display: grid; gap: 18px; align-content: start; }
+/* Page frame: content is centred in the space right of the sidebar with equal gutters, up to --page-max wide.
+   The topbar pads its inner row to the same left/right edges, so the title and menus line up with the page. */
+:root { --page-max: 1600px; --page-pad: clamp(20px, 2vw, 40px); }
+.content { padding: 24px var(--page-pad) 48px; max-width: var(--page-max); width: 100%; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; }
 .page-head { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 .page-head h2 { margin: 0; font-size: var(--fs-h1); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.15; }
 .page-head p { margin: 3px 0 0; color: var(--text-2); font-size: 13.5px; }
