@@ -31,7 +31,7 @@ from ..months import month_start, parse_month
 from ..permissions import can
 from . import audit
 from .fees import ledger as fee_ledger
-from .fees import student_balance, today
+from .fees import balances_for, student_balance, today
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
 MAX_ROUNDS = 6
@@ -204,7 +204,7 @@ def t_income_vs_expenditure(user, month=None):
     m = parse_month(month) or month_start(today())
     end = date(m.year + (m.month == 12), m.month % 12 + 1, 1) - timedelta(days=1)
     s = summary(m, end)
-    receivable = sum((student_balance(st).net_due for st in db.session.scalars(select(Student))), ZERO)
+    receivable = sum((b.net_due for b in balances_for(db.session.scalars(select(Student)).all()).values()), ZERO)
     return _table(f"Income vs expenditure {m:%B %Y}", ["Income received", "Expenses", "Net surplus / (deficit)"],
                   [[_m(s["income"]), _m(s["expenses"]), _m(s["net"])]],
                   {"income": _m(s["income"]), "expenses": _m(s["expenses"]), "net": _m(s["net"]),

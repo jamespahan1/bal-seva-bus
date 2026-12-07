@@ -93,6 +93,11 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     @app.after_request
     def security_headers(resp):
+        if request.endpoint == "static" and resp.status_code in (200, 304):
+            # Versioned URLs (asset() adds ?v=<newest file mtime>) never change: cache for a year, no revalidation.
+            # Unversioned ones (fonts and icon fonts referenced from CSS, icons) are revalidated after a day.
+            resp.headers["Cache-Control"] = ("public, max-age=31536000, immutable" if request.args.get("v")
+                                             else "public, max-age=86400")
         resp.headers.setdefault("X-Content-Type-Options", "nosniff")
         resp.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
         resp.headers.setdefault("Referrer-Policy", "same-origin")

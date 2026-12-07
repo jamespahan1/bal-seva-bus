@@ -1,6 +1,6 @@
 /* Bal Seva service worker: cache-first static assets, network-first pages with an offline fallback,
    and Web Push notifications. Form POSTs are never cached; offline submissions are queued by offline.js. */
-const VERSION = 'balseva-v5';  // static URLs carry ?v=<asset version>, so updated files are new cache entries
+const VERSION = 'balseva-v6';  // static URLs carry ?v=<asset version>, so updated files are new cache entries
 const STATIC = VERSION + '-static';
 const PAGES = VERSION + '-pages';
 const PRECACHE = ['/offline', '/static/css/tokens.css', '/static/css/porcelain.css', '/static/css/app.css', '/static/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2', '/static/js/app.js', '/static/js/offline.js',
@@ -13,6 +13,8 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => !k.startsWith(VERSION)).map(k => caches.delete(k))))
+    // Navigation preload: the page request starts while the worker boots, instead of after (faster page changes).
+    .then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable())
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
@@ -27,7 +29,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (req.mode === 'navigate') {  // network-first, fall back to the last copy, then the offline page
-    e.respondWith(fetch(req).then(res => {
+    e.respondWith(Promise.resolve(e.preloadResponse).then(pre => pre || fetch(req)).then(res => {
       if (res.ok && url.pathname.startsWith('/driver')) { const copy = res.clone(); caches.open(PAGES).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req).then(hit => hit || caches.match('/offline'))));

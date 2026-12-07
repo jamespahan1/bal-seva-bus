@@ -6,9 +6,13 @@
    .auth-card, .empty, .conf, .thumb, .kv …) and adds new ones
    (.seg, .sheet, .toast-x, .table-dense, .page-head, .kpi-grid …).
 
-   Performance: backdrop-filter is used on only four layers — sidebar,
-   topbar, bottom tab bar, and floating sheets/toasts. Cards are plain
-   translucent white over a static gradient, which needs no blur.
+   Performance (measured, see docs/PERFORMANCE.md): backdrop-filter is kept
+   only on small, short-lived layers (dropdown menus, toasts, photo captions,
+   the login card). Large chrome (sidebar, topbar, tab bar, sheets, the AI
+   panel) uses translucent or near-solid fills tuned to look the same, because
+   a backdrop blur at Retina resolution is re-rendered on every scroll frame.
+   The mesh background is painted once on a fixed layer (body::before), not
+   with background-attachment: fixed, which repaints the page on scroll.
    ===================================================================== */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -16,13 +20,17 @@ html, body { color: var(--text); }
 body {
   font-family: var(--font-sans); font-size: var(--fs-base); line-height: 1.45; min-height: 100vh;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  background: var(--bg);
+}
+/* The mesh: one fixed, composited layer that never repaints while the page scrolls. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; will-change: transform;
   background:
     radial-gradient(60% 55% at 8% 0%, var(--mesh-1), transparent 70%),
     radial-gradient(45% 50% at 95% 10%, var(--mesh-2), transparent 70%),
     radial-gradient(55% 60% at 80% 100%, var(--mesh-3), transparent 70%),
     radial-gradient(70% 70% at 15% 95%, var(--mesh-4), transparent 80%),
     var(--bg);
-  background-attachment: fixed;
 }
 h1, h2, h3, h4 { letter-spacing: var(--tracking-tight); color: var(--text); }
 a { color: var(--primary-text); text-decoration: none; }
@@ -48,20 +56,18 @@ a:hover { color: var(--primary-strong); }
   backdrop-filter: blur(var(--blur)) saturate(var(--saturate));
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .frost, .sidebar, .topbar, .bottom-nav, .sheet, .modal-content, .toast-x, .dropdown-menu { background: var(--surface-solid) !important; }
-  .scrim { background: rgba(30, 45, 70, .38) !important; }
+  .frost, .toast-x, .dropdown-menu { background: var(--surface-solid) !important; }
 }
 
 /* ---------------- App shell ---------------- */
 .app { display: flex; min-height: 100vh; }
 .sidebar {
   width: var(--sidebar); flex: 0 0 var(--sidebar); position: sticky; top: 0; height: 100vh; overflow-y: auto; z-index: 1040;
-  background: var(--surface-frost);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--saturate));
-  backdrop-filter: blur(var(--blur)) saturate(var(--saturate));
+  /* Sits over the fixed mesh only (nothing scrolls under it), so a blur would change nothing visible. */
+  background: var(--surface-frost-solid);
   border-right: 1px solid var(--border-glass);
   box-shadow: inset -1px 0 0 var(--hairline);
-  transition: width var(--dur) var(--ease), flex-basis var(--dur) var(--ease);
+  /* No width transition: animating width re-lays out the whole page on every frame. */
   scrollbar-width: thin;
 }
 .brand { display: flex; align-items: center; gap: 11px; padding: 18px 18px 14px; }
@@ -105,11 +111,12 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 .topbar {
   position: sticky; top: 0; z-index: 1030; height: var(--topbar-h); display: flex; align-items: center; gap: 12px;
   padding: 0 max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
-  background: rgba(246, 249, 253, .62);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--saturate));
-  backdrop-filter: blur(var(--blur)) saturate(var(--saturate));
+  background: var(--topbar-bg);
   border-bottom: 1px solid var(--hairline);
+  transition: background-color var(--dur-fast) linear;
 }
+/* Once content scrolls under the bar (app.js toggles .scrolled), go near-opaque instead of blurring. */
+body.scrolled .topbar { background: var(--topbar-bg-scrolled); }
 .topbar h1 { font-size: 17px; margin: 0; font-weight: 650; letter-spacing: var(--tracking-tight); }
 .crumb { color: var(--text-3); font-size: 13px; font-weight: 500; }
 .crumb + h1::before { content: "/"; color: var(--text-disabled); margin: 0 8px 0 0; font-weight: 400; }
@@ -158,7 +165,7 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 .card-x > .hd .right { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 12.5px; }
 .card-x > .bd { padding: 4px 18px 18px; }
 .card-x > .ft { padding: 10px 18px; border-top: 1px solid var(--hairline); color: var(--text-3); font-size: 12.5px; background: rgba(255,255,255,.35); }
-.lift { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.lift { transition: transform var(--dur) var(--ease); }
 .lift:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-2); }
 
 /* KPI / stat cards */
@@ -295,7 +302,7 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 .kv { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; font-size: 13.5px; margin: 0; }
 .kv dt { color: var(--text-3); font-weight: 500; }
 .kv dd { margin: 0; font-weight: 550; }
-.search-results { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface-raised); -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--saturate)); backdrop-filter: blur(var(--blur)) saturate(var(--saturate)); border: 1px solid var(--border-glass); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-3); padding: 4px; }
+.search-results { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface-solid); border: 1px solid var(--border-glass); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-3); padding: 4px; }
 .search-results a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; color: var(--text); }
 .search-results a:hover, .search-results a.on { background: var(--primary-soft); }
 .search-results .s { font-size: 12px; color: var(--text-3); }
@@ -322,14 +329,12 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 /* ---------------- Sheets / modals ---------------- */
 .scrim {
   position: fixed; inset: 0; z-index: 1050; display: grid; place-items: center; padding: 16px;
-  background: var(--scrim);
-  -webkit-backdrop-filter: blur(4px) saturate(120%); backdrop-filter: blur(4px) saturate(120%);
+  background: var(--scrim-solid);
   animation: fade var(--dur) var(--ease) both;
 }
 .sheet, .modal-content {
   width: 540px; max-width: 100%; border-radius: var(--radius-xl); color: var(--text);
-  background: var(--surface-raised);
-  -webkit-backdrop-filter: blur(30px) saturate(var(--saturate)); backdrop-filter: blur(30px) saturate(var(--saturate));
+  background: var(--overlay-bg);
   border: 1px solid var(--border-glass);
   box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-3);
 }
@@ -398,7 +403,7 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 /* ---------------- Phone / driver ---------------- */
 .mobile-only { display: none; }
 @media (max-width: 991.98px) {
-  .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); transition: transform var(--dur) var(--ease); width: 280px !important; box-shadow: var(--shadow-3); background: var(--surface-raised); }
+  .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); transition: transform var(--dur) var(--ease); width: 280px !important; box-shadow: var(--shadow-3); background: var(--overlay-bg); }
   body.sidebar-open .sidebar { transform: none; }
   .sidebar-backdrop { display: none; position: fixed; inset: 0; background: var(--scrim); z-index: 1035; }
   body.sidebar-open .sidebar-backdrop { display: block; }
@@ -416,8 +421,7 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 .bottom-nav {
   position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 1030; height: var(--tabbar-h);
   display: flex; align-items: center; border-radius: 24px;
-  background: rgba(255,255,255,.62);
-  -webkit-backdrop-filter: blur(26px) saturate(200%); backdrop-filter: blur(26px) saturate(200%);
+  background: var(--tabbar-bg);
   border: 1px solid var(--border-glass); box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-2);
 }
 .bottom-nav a { flex: 1; display: grid; justify-items: center; gap: 2px; color: var(--text-3); font-size: 10.5px; font-weight: 600; }
@@ -461,6 +465,7 @@ hr { border-color: var(--hairline); opacity: 1; }
   @page { size: A4; margin: 14mm 12mm; }
   :root { --surface: #fff; --surface-raised: #fff; --hairline: #c9d0db; }
   html, body { background: #fff !important; color: #000; font-size: 11pt; }
+  body::before { display: none; }
   .sidebar, .topbar, .bottom-nav, .page-head .actions, .no-print, .toast-stack, .scrim, .btn, .seg { display: none !important; }
   .app, .main { display: block; }
   .content { padding: 0; max-width: none; }

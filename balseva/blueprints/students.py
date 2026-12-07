@@ -14,7 +14,7 @@ from ..models import TRIP_TYPES, Bus, Payment, Route, Stop, Student, StudentEnro
 from ..months import parse_month
 from ..permissions import require
 from ..services import audit
-from ..services.fees import (current_session, enrolment_for, ledger, set_fee_terms, student_balance,
+from ..services.fees import (balances_for, current_session, enrolment_for, ledger, set_fee_terms, student_balance,
                              sync_student)
 from ._forms import Field, FormError, parse_form
 
@@ -72,7 +72,7 @@ def index():
     if status in ("active", "left"):
         stmt = stmt.where(Student.status == status)
     students = db.session.scalars(stmt.order_by(Student.name)).all()
-    balances = {s.id: student_balance(s) for s in students}
+    balances = balances_for(students)
     buses = db.session.scalars(select(Bus).order_by(Bus.name)).all()
     template = "students/_rows.html" if request.headers.get("HX-Request") else "students/index.html"
     return render_template(template, students=students, balances=balances, buses=buses, q=q, bus_id=bus_id,

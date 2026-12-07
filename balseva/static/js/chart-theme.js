@@ -18,8 +18,9 @@
   C.defaults.color = T.axis;
   C.defaults.borderColor = T.grid;
   C.defaults.maintainAspectRatio = false;
-  C.defaults.animation.duration = 500;
-  C.defaults.animation.easing = 'easeOutQuart';
+  // No draw-in or resize animation: charts appear fully drawn on load (the 500 ms draw-in ran while
+  // the page was still settling and cost frames on phones). Tooltips still show on hover.
+  C.defaults.animation = false;
   C.defaults.elements.bar.borderRadius = 6;
   C.defaults.elements.bar.borderSkipped = 'start';
   C.defaults.elements.line.borderWidth = 2;

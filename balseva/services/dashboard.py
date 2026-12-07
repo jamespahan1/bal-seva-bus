@@ -7,7 +7,7 @@ from sqlalchemy.orm import selectinload
 from ..extensions import db
 from ..models import Bus, Driver, Payment, PaymentSubmission, Student, mode_label
 from ..money import ZERO, D
-from .fees import current_month, current_session, student_balance, today
+from .fees import balances_for, current_month, current_session, today
 
 
 def _next_month(m: date) -> date:
@@ -22,8 +22,9 @@ def summary() -> dict:
     active = [s for s in students if s.status == "active"]
     outstanding = upcoming = credit = held = ZERO
     by_bus = {}
+    balances = balances_for(students)
     for s in students:
-        b = student_balance(s)
+        b = balances[s.id]
         outstanding += b.due
         upcoming += b.upcoming
         credit += b.credit

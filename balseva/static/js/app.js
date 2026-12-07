@@ -8,6 +8,15 @@
     body.classList.toggle('sidebar-mini');
     try { localStorage.setItem('sidebar-mini', body.classList.contains('sidebar-mini') ? '1' : '0'); } catch (e) {}
   });
+  // Topbar: near-opaque once content scrolls under it (replaces a costly backdrop blur).
+  // An IntersectionObserver on a marker at the top of the page: no scroll listener at all.
+  if ('IntersectionObserver' in window) {
+    var mark = document.createElement('div');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:12px;pointer-events:none;visibility:hidden';
+    body.prepend(mark);
+    new IntersectionObserver(function (e) { body.classList.toggle('scrolled', !e[e.length - 1].isIntersecting); }).observe(mark);
+  }
   // Flash toasts: success/info hide after 6 s; errors stay until dismissed.
   document.querySelectorAll('.toast-x[data-autohide="yes"]').forEach(function (t) {
     setTimeout(function () { t.classList.add('hide'); setTimeout(function () { t.remove(); }, 260); }, 6000);

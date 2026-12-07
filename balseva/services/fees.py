@@ -223,12 +223,15 @@ def sync_enrolment(enrolment: StudentEnrolment, as_of: date | None = None, slabs
     return warnings
 
 
-def available_credit(student_id: int) -> tuple[list[Payment], Decimal, Decimal]:
-    """(payments with free credit, free credit total, held credit total)."""
-    payments = db.session.scalars(
-        select(Payment).where(Payment.student_id == student_id, Payment.status == "active")
-        .options(selectinload(Payment.allocations)).order_by(Payment.paid_on, Payment.id)
-    ).all()
+def available_credit(student_id: int, payments: list[Payment] | None = None) -> tuple[list[Payment], Decimal, Decimal]:
+    """(payments with free credit, free credit total, held credit total).
+    `payments` may be the student's active payments preloaded by balances_for()."""
+    if payments is None:
+        payments = db.session.scalars(
+            select(Payment).where(Payment.student_id == student_id, Payment.status == "active")
+            .options(selectinload(Payment.allocations), selectinload(Payment.settlements))
+            .order_by(Payment.paid_on, Payment.id)
+        ).all()
     free = [p for p in payments if not p.credit_hold and p.unallocated > 0]
     held = sum((p.unallocated for p in payments if p.credit_hold), ZERO)
     return free, sum((p.unallocated for p in free), ZERO), held
@@ -316,7 +319,7 @@ class Balance:
         return max(ZERO, self.due - self.credit)
 
 
-def student_balance(student: Student, as_of: date | None = None, charges=None, slabs=None) -> Balance:
+def student_balance(student: Student, as_of: date | None = None, charges=None, slabs=None, payments=None) -> Balance:
     as_of = month_start(as_of or current_month())
     if charges is None:
         charges = _charges_for(student.id)
@@ -344,8 +347,36 @@ def student_balance(student: Student, as_of: date | None = None, charges=None, s
                     bal.missing_fee_months += 1
                 else:
                     bal.upcoming += rate.net
-    _, bal.credit, bal.held_credit = available_credit(student.id)
+    _, bal.credit, bal.held_credit = available_credit(student.id, payments)
     return bal
+
+
+def balances_for(students, as_of: date | None = None) -> dict[int, Balance]:
+    """student_balance() for many students with a fixed number of queries (no per-student N+1):
+    charges, payments, fee terms, enrolments and stop fees are loaded in bulk first."""
+    students = list(students)
+    if not students:
+        return {}
+    from ..models import Stop  # local: Stop.fees is attached at the end of models.py
+    ids = [s.id for s in students]
+    # Fill in the relationships the fee engine reads, on the same (identity-mapped) instances.
+    db.session.scalars(select(Student).where(Student.id.in_(ids)).options(
+        selectinload(Student.enrolments).selectinload(StudentEnrolment.session),
+        selectinload(Student.enrolments).selectinload(StudentEnrolment.pauses),
+        selectinload(Student.fee_rates),
+        selectinload(Student.pickup_stop).selectinload(Stop.fees))).all()
+    charges: dict[int, list[FeeCharge]] = {i: [] for i in ids}
+    for c in db.session.scalars(select(FeeCharge).where(FeeCharge.student_id.in_(ids)).options(
+            selectinload(FeeCharge.allocations), selectinload(FeeCharge.adjustments))):
+        charges[c.student_id].append(c)
+    payments: dict[int, list[Payment]] = {i: [] for i in ids}
+    for p in db.session.scalars(select(Payment).where(Payment.student_id.in_(ids), Payment.status == "active")
+                                .options(selectinload(Payment.allocations), selectinload(Payment.settlements))
+                                .order_by(Payment.paid_on, Payment.id)):
+        payments[p.student_id].append(p)
+    slabs = db.session.scalars(select(FeeSlab).where(FeeSlab.active.is_(True))).all()
+    return {s.id: student_balance(s, as_of, charges=charges[s.id], slabs=slabs, payments=payments[s.id])
+            for s in students}
 
 
 @dataclass

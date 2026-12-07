@@ -13,7 +13,7 @@ from ..extensions import db
 from ..models import AcademicSession, Bus, FeeCharge, Payment, Student, StudentEnrolment
 from ..money import ZERO, inr
 from ..months import month_label
-from .fees import _charges_for, chargeable_months, current_month, rate_for
+from .fees import chargeable_months, current_month, rate_for
 
 
 @dataclass
@@ -58,9 +58,15 @@ def collection_statement(session: AcademicSession, month: date, bus_id: int | No
         stmt = stmt.where(StudentEnrolment.bus_id.in_(bus_ids))
     out = Statement(session=session, month=month, bus=bus)
     is_future = month > current_month()
-    for enr in db.session.scalars(stmt).all():
+    enrolments = db.session.scalars(stmt).all()
+    by_student = {e.student_id: [] for e in enrolments}  # every charge of these students, in one query
+    if by_student:
+        for c in db.session.scalars(select(FeeCharge).where(FeeCharge.student_id.in_(list(by_student))).options(
+                selectinload(FeeCharge.allocations), selectinload(FeeCharge.adjustments))):
+            by_student[c.student_id].append(c)
+    for enr in enrolments:
         student = enr.student
-        charges = _charges_for(student.id)
+        charges = by_student[student.id]
         charge = next((c for c in charges if c.enrolment_id == enr.id and c.kind == "monthly"
                        and c.period == month and not c.void), None)
         opening = sum((c.outstanding for c in charges if c.enrolment_id == enr.id and c.kind == "opening"), ZERO)

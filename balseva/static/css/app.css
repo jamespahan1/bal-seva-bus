@@ -58,9 +58,8 @@ a.card-x.stat:hover { color: var(--text); }
 .ai-a .table-x { font-size: 12.5px; }
 .ai-a .table-x th { position: static; }
 .ai-action { border: 1px solid var(--warning-line); background: rgba(254,245,226,.9); border-radius: 14px; padding: 10px 12px; margin-top: 10px; }
-.offcanvas.ai-panel { background: var(--surface-raised); -webkit-backdrop-filter: blur(30px) saturate(var(--saturate)); backdrop-filter: blur(30px) saturate(var(--saturate)); border-left: 1px solid var(--border-glass); color: var(--text); box-shadow: var(--shadow-3); }
+.offcanvas.ai-panel { background: var(--overlay-dim-bg); border-left: 1px solid var(--border-glass); color: var(--text); box-shadow: var(--shadow-3); }
 .offcanvas.ai-panel .offcanvas-header { border-bottom: 1px solid var(--hairline); }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .offcanvas.ai-panel { background: var(--surface-solid); } }
 
 /* Offline queue (driver) */
 .offline-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbar-h) + 22px + env(safe-area-inset-bottom)); z-index: 1050;

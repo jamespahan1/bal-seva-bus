@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#e9eef5">
   <meta name="color-scheme" content="light">
   <title>{% block title %}{% endblock %} · Bal Seva</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
   <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
   <link rel="stylesheet" href="{{ asset('css/porcelain.css') }}">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
@@ -145,11 +145,20 @@
     <div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('ai.page') }}">Full page</a><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div></div>
   <div class="offcanvas-body d-flex flex-column">{% include "ai/_chat.html" %}</div></div>
 {% endif %}
-<script defer src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
-<script defer src="{{ url_for('static', filename='vendor/htmx/htmx.min.js') }}"></script>
+<script defer src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script defer src="{{ asset('vendor/htmx/htmx.min.js') }}"></script>
 <script defer src="{{ asset('js/app.js') }}"></script>
 <script defer src="{{ asset('js/offline.js') }}"></script>
 <script defer src="{{ asset('js/pwa.js') }}"></script>
 {% block scripts %}{% endblock %}
+{# Chrome/Edge/Android: fetch a page in the background when a link is hovered (~200 ms) or touched, so the click
+   opens it at once. GET pages only; downloads, uploaded files and anything marked data-no-prefetch are left alone. #}
+<script type="speculationrules">
+{"prefetch": [{"source": "document", "eagerness": "moderate", "where": {"and": [
+  {"href_matches": "/*"},
+  {"not": {"href_matches": "/static/*"}}, {"not": {"href_matches": "/files/*"}}, {"not": {"href_matches": "/webhooks/*"}},
+  {"not": {"selector_matches": "[download], [target=_blank], [data-no-prefetch], [href*='.xlsx'], [href*='.pdf'], [href*='.csv'], [href*='export']"}}
+]}}]}
+</script>
 </body>
 </html>

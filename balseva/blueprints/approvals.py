@@ -8,7 +8,7 @@ from ..models import Payment, PaymentSubmission
 from ..services.ledger import selectable_modes
 from ..money import D
 from ..permissions import require
-from ..services.fees import student_balance
+from ..services.fees import balances_for
 from ..services.payments import (DuplicateWarning, PaymentError, approve_submission, payment_signature,
                                  reject_submission)
 
@@ -23,7 +23,8 @@ def index():
     if status in ("pending", "approved", "rejected"):
         stmt = stmt.where(PaymentSubmission.status == status)
     subs = db.session.scalars(stmt.limit(300)).all()
-    balances = {s.student_id: student_balance(s.student) for s in subs if s.status == "pending"}
+    pending_students = {s.student_id: s.student for s in subs if s.status == "pending"}
+    balances = balances_for(pending_students.values())
     dups = {}
     for s in subs:
         if s.status == "pending":

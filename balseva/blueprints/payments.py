@@ -6,6 +6,7 @@ from datetime import date
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, send_file, url_for
 from flask_login import current_user
+from sqlalchemy.orm import selectinload
 from sqlalchemy import or_, select
 
 from ..extensions import db
@@ -101,7 +102,7 @@ def index():
         stmt = stmt.where(Student.bus_id == bus_id)
     if q:
         stmt = stmt.where(or_(Student.name.ilike(f"%{q}%"), Payment.receipt_no.ilike(f"%{q}%")))
-    payments = db.session.scalars(stmt.order_by(Payment.paid_on.desc(), Payment.id.desc()).limit(500)).all()
+    payments = db.session.scalars(stmt.options(selectinload(Payment.student)).order_by(Payment.paid_on.desc(), Payment.id.desc()).limit(500)).all()
     total = sum((p.amount for p in payments if p.status == "active"), D(0))
     return render_template("payments/index.html", payments=payments, total=total, modes=PAYMENT_MODES,
                            buses=db.session.scalars(select(Bus).order_by(Bus.name)).all(), args=request.args)

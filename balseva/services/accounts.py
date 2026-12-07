@@ -9,6 +9,7 @@ from datetime import date
 from decimal import Decimal
 
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
 from ..extensions import db
 from ..models import (AcademicSession, Account, Bus, Expense, ExpenseCategory, JournalEntry, JournalLine, OpeningBalance, Payment,
@@ -16,7 +17,7 @@ from ..models import (AcademicSession, Account, Bus, Expense, ExpenseCategory, J
 from ..money import D, ZERO
 from ..months import month_label
 from . import audit, ledger
-from .fees import student_balance, today
+from .fees import balances_for, today
 
 
 class AccountsError(ValueError):
@@ -104,12 +105,13 @@ def _lines(kind_prefix, start, end):
     return db.session.scalars(q).all()
 
 
-def _amount(entry: JournalEntry, code: str) -> Decimal:
+def _amount(entry: JournalEntry, code: str, acc_id: int | None = None) -> Decimal:
     """Net effect on an income/expense account: + for income credited / expense debited."""
-    acc = ledger.account(code)
+    if acc_id is None:
+        acc_id = ledger.account(code).id
     total = ZERO
     for l in entry.lines:
-        if l.account_id == acc.id:
+        if l.account_id == acc_id:
             total += (l.credit - l.debit) if code == "fee_income" else (l.debit - l.credit)
     return total
 
@@ -169,13 +171,15 @@ def cash_flow_table(sess, start, end) -> Table:
 def _income_expense_by(start, end, key):
     income, expense = defaultdict(lambda: ZERO), defaultdict(lambda: ZERO)
     q = select(JournalEntry).where(JournalEntry.entry_date >= start, JournalEntry.entry_date <= end,
-                                   JournalEntry.kind.in_(("fee", "fee_reversal", "fee_refund", "expense", "expense_reversal")))
+                                   JournalEntry.kind.in_(("fee", "fee_reversal", "fee_refund", "expense", "expense_reversal"))) \
+        .options(selectinload(JournalEntry.lines), selectinload(JournalEntry.bus))
+    income_id, expense_id = ledger.account("fee_income").id, ledger.account("expenses").id
     for e in db.session.scalars(q):
         k = key(e)
         if e.kind.startswith("fee"):
-            income[k] += _amount(e, "fee_income")
+            income[k] += _amount(e, "fee_income", income_id)
         else:
-            expense[k] += _amount(e, "expenses")
+            expense[k] += _amount(e, "expenses", expense_id)
     return income, expense
 
 
@@ -204,8 +208,10 @@ def bus_pnl(start, end) -> Table:
     for l in db.session.scalars(q):
         fuel[l.entry.bus.name if l.entry.bus else "General / unassigned"] += l.debit - l.credit
     receivable = defaultdict(lambda: ZERO)
-    for s in db.session.scalars(select(Student)):
-        receivable[s.bus.name if s.bus else "General / unassigned"] += student_balance(s).net_due
+    students = db.session.scalars(select(Student).options(selectinload(Student.bus))).all()
+    bal = balances_for(students)
+    for s in students:
+        receivable[s.bus.name if s.bus else "General / unassigned"] += bal[s.id].net_due
     t = Table(f"Bus-wise profit and loss {start:%d %b %Y} - {end:%d %b %Y}",
               ["Bus", "Fee income", "Fuel", "Other expenses", "Total expenses", "Net surplus / (deficit)",
                "Receivable (not income)"], numeric={1, 2, 3, 4, 5, 6})
@@ -230,7 +236,7 @@ def yearly_summary() -> Table:
         t.rows.append([sess.label, income[0], expense[0], income[0] - expense[0]]
                       + [by_mode.get(m.code, ZERO) for m in all_modes])
     t.totals = ["Total"] + [sum((r[i] for r in t.rows), ZERO) for i in range(1, 4 + len(all_modes))]
-    receivable = sum((student_balance(s).net_due for s in db.session.scalars(select(Student))), ZERO)
+    receivable = sum((b.net_due for b in balances_for(db.session.scalars(select(Student)).all()).values()), ZERO)
     t.notes.append(f"Receivables (fees outstanding as of {today():%d %b %Y}, not income): Rs {receivable}")
     return t
 

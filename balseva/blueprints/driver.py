@@ -12,7 +12,7 @@ from ..models import Bus, PaymentSubmission, Student
 from ..services.ledger import selectable_modes
 from ..money import ZERO, D
 from ..permissions import require
-from ..services.fees import student_balance, today
+from ..services.fees import balances_for, student_balance, today
 from ..services.payments import PaymentError, submit_collection
 from ..services.scope import driver_bus_ids, driver_can_see_student, driver_students_query, driver_submissions_query
 
@@ -32,7 +32,7 @@ def _my_students():
 def home():
     buses = db.session.scalars(select(Bus).where(Bus.id.in_(driver_bus_ids(current_user) or [-1]))).all()
     students = _my_students()
-    balances = {s.id: student_balance(s) for s in students}
+    balances = balances_for(students)
     pending_total = sum((b.net_due for b in balances.values()), ZERO)
     subs = db.session.scalars(driver_submissions_query(current_user).order_by(
         PaymentSubmission.created_at.desc()).limit(5)).all()
@@ -45,7 +45,7 @@ def home():
 @require("driver.portal")
 def students():
     students = _my_students()
-    balances = {s.id: student_balance(s) for s in students}
+    balances = balances_for(students)
     only_due = request.args.get("due") == "1"
     if only_due:
         students = [s for s in students if balances[s.id].net_due > 0]

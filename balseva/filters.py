@@ -45,7 +45,7 @@ def register_filters(app):
     import os
     static_root = app.static_folder
     newest = 0
-    for sub in ("css", "js", "icons"):
+    for sub in ("css", "js", "icons", "vendor", "fonts"):
         for root, _, files in os.walk(os.path.join(static_root, sub)):
             for f in files:
                 newest = max(newest, int(os.path.getmtime(os.path.join(root, f))))
@@ -76,8 +76,10 @@ def register_filters(app):
             expense_pending = db.session.scalar(select(func.count(Expense.id)).where(Expense.status == "pending"))
             from .models import Payment
             from .services.fees import slabs_enabled
+            from sqlalchemy.orm import selectinload
             held_count = len({(p.student_id, p.session_id) for p in db.session.scalars(select(Payment).where(
-                Payment.credit_hold.is_(True), Payment.status == "active")) if p.unallocated > 0})
+                Payment.credit_hold.is_(True), Payment.status == "active").options(
+                selectinload(Payment.allocations), selectinload(Payment.settlements))) if p.unallocated > 0})
             slabs_on = slabs_enabled()
         from datetime import datetime as _dt
         return {"now_local": _dt.now(), "can": lambda perm: can(current_user, perm), "ROLE_LABELS": ROLE_LABELS, "pending_count": pending, "fuel_pending": fuel_pending,
