@@ -1385,6 +1385,10 @@ msgstr ""
 msgid "Current password is incorrect."
 msgstr ""
 
+#: balseva/templates/_theme_switch.html
+msgid "Dark"
+msgstr ""
+
 #: balseva/templates/base.html balseva/templates/dashboard.html
 msgid "Dashboard"
 msgstr ""
@@ -2088,6 +2092,7 @@ msgid "Give the new mode a unique short code and a label"
 msgstr ""
 
 #: balseva/templates/errors/403.html balseva/templates/errors/404.html
+#: balseva/templates/errors/500.html
 msgid "Go home"
 msgstr ""
 
@@ -2289,6 +2294,10 @@ msgstr ""
 
 #: balseva/blueprints/masters.py
 msgid "Licence no"
+msgstr ""
+
+#: balseva/templates/_theme_switch.html
+msgid "Light"
 msgstr ""
 
 #: balseva/blueprints/admin.py
@@ -4055,6 +4064,10 @@ msgstr ""
 msgid "Skipped"
 msgstr ""
 
+#: balseva/templates/errors/500.html
+msgid "Something went wrong"
+msgstr ""
+
 #: balseva/templates/expenses/index.html balseva/templates/payments/index.html
 #: balseva/templates/payments/view.html balseva/templates/students/detail.html
 msgid "Source"
@@ -4219,7 +4232,7 @@ msgstr ""
 msgid "Super Admin"
 msgstr ""
 
-#: balseva/templates/accounts/index.html
+#: balseva/templates/_theme_switch.html balseva/templates/accounts/index.html
 msgid "System"
 msgstr ""
 
@@ -4321,6 +4334,12 @@ msgstr ""
 msgid "The new passwords do not match."
 msgstr ""
 
+#: balseva/templates/errors/500.html
+msgid ""
+"The page could not be shown. Please try again in a moment; if it keeps "
+"happening, tell the office."
+msgstr ""
+
 #: balseva/templates/students/detail.html
 msgid "The parent replied STOP; no messages are sent."
 msgstr ""
@@ -4333,6 +4352,10 @@ msgstr ""
 
 #: balseva/templates/admin/user_form.html
 msgid "The user must change it at first login."
+msgstr ""
+
+#: balseva/templates/_theme_switch.html
+msgid "Theme"
 msgstr ""
 
 #: balseva/templates/fees/held_credit.html

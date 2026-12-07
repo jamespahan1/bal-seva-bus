@@ -4,8 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <meta name="theme-color" content="#e9eef5">
-  <meta name="color-scheme" content="light">
+  {% include "_theme_head.html" %}
   <title>{% block title %}{% endblock %} · Bal Seva</title>
   <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
@@ -19,7 +18,7 @@
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bal Seva">
 </head>
-<body class="{% block body_class %}{% endblock %}{{ ' driver-ui' if current_user.is_authenticated and current_user.role == 'driver' }}" data-bs-theme="light">
+<body class="{% block body_class %}{% endblock %}{{ ' driver-ui' if current_user.is_authenticated and current_user.role == 'driver' }}">
 {% set ep = request.endpoint or '' %}
 <div class="app">
   <aside class="sidebar" id="sidebar">
@@ -107,10 +106,11 @@
         {% if can('ai.use') or can('ai.driver') %}<button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="{{ _('Ask the assistant') }}" aria-label="{{ _('Ask the assistant') }}"><i class="bi bi-stars"></i></button>{% endif %}
         {% if active_session %}<span class="chip desktop-only"><span class="dot"></span>{{ _('Session %(label)s', label=active_session.label|replace('-20', '–')) }}</span>{% endif %}
         <div class="dropdown">
-          <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-label="{{ _('Account menu') }}"><span class="avatar sm">{{ initials[:2] }}</span><span class="desktop-only">{{ (current_user.name or current_user.username).split()[0] }}</span><i class="bi bi-chevron-down small text-muted desktop-only"></i></button>
+          <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="{{ _('Account menu') }}"><span class="avatar sm">{{ initials[:2] }}</span><span class="desktop-only">{{ (current_user.name or current_user.username).split()[0] }}</span><i class="bi bi-chevron-down small text-muted desktop-only"></i></button>
           <ul class="dropdown-menu dropdown-menu-end">
             <li><span class="dropdown-item-text small text-muted">{{ ROLE_LABELS.get(current_user.role, '') }}</span></li>
             <li class="lang-item"><span class="dropdown-item-text small text-muted"><i class="bi bi-translate"></i> {{ _('Language') }}</span>{% include "_lang_switch.html" %}</li>
+            <li>{% include "_theme_switch.html" %}</li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><i class="bi bi-key"></i> {{ _('Change password') }}</a></li>
             <li><button class="dropdown-item" type="button" id="pushBtn"><i class="bi bi-bell"></i> {{ _('Enable notifications') }}</button></li>
@@ -122,6 +122,7 @@
     <main class="content">
       {% block page_head %}<div class="page-head"><div>{% block eyebrow %}{% endblock %}<h2>{{ self.title() }}</h2>{% block lede %}{% endblock %}</div>{% block head_actions %}{% endblock %}</div>{% endblock %}
       {% block content %}{% endblock %}
+      {% if ep == 'driver.home' %}<div class="card-x d-lg-none"><div class="bd pt-3">{% include "_theme_switch.html" %}</div></div>{% endif %}
     </main>
   </div>
 </div>

@@ -1,0 +1,10 @@
+{# Theme choice: Light / Dark / System (translated: hi / bn catalogs). app.js handles the clicks: applies the theme at once, saves it on this device and (signed in) on
+   the user. #}
+<div class="theme-switch" data-theme-url="{{ url_for('prefs.set_theme') }}">
+  <div class="theme-switch-label">{{ _('Theme') }}</div>
+  <div class="seg block" role="group" aria-label="{{ _('Theme') }}">
+    <button type="button" data-theme-choice="light" aria-pressed="false"><i class="bi bi-sun"></i> {{ _('Light') }}</button>
+    <button type="button" data-theme-choice="dark" aria-pressed="false"><i class="bi bi-moon-stars"></i> {{ _('Dark') }}</button>
+    <button type="button" data-theme-choice="system" aria-pressed="false"><i class="bi bi-circle-half"></i> {{ _('System') }}</button>
+  </div>
+</div>

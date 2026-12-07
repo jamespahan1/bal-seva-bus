@@ -1,0 +1,42 @@
+{# Theme (Light / Dark / System) applied before first paint, so no page flashes white. Included at the top of
+   <head> on every page. The signed-in user's saved choice wins (and is copied to localStorage so the login
+   and offline pages match); otherwise this device's choice; otherwise the system setting.
+   Pages that must not touch the user (offline copy, 500 page) set no_user_theme = true first.
+   The two theme-color values match --theme-color in tokens.css (checked by tests/test_theme.py). #}
+{%- set _theme_saved = none -%}
+{%- if not no_user_theme and current_user is defined and current_user.is_authenticated -%}{%- set _theme_saved = current_user.theme -%}{%- endif %}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e9eef5">
+<script>
+(function () {
+  var d = document.documentElement, saved = {{ _theme_saved|tojson }}, pref = saved;
+  try { if (saved) localStorage.setItem('theme', saved); else pref = localStorage.getItem('theme'); } catch (e) {}
+  if (pref !== 'light' && pref !== 'dark') pref = 'system';
+  var mq = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+  function apply(p) {
+    var t = p === 'system' ? (mq && mq.matches ? 'dark' : 'light') : p;
+    d.setAttribute('data-theme', t); d.setAttribute('data-bs-theme', t); d.setAttribute('data-theme-pref', p);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0f1726' : '#e9eef5');
+    return t;
+  }
+  var api = window.BalSevaTheme = {
+    pref: pref, theme: apply(pref),
+    set: function (p) {
+      api.pref = p;
+      try { localStorage.setItem('theme', p); } catch (e) {}
+      // Switch colours in one step: no hover transitions running on every element.
+      d.classList.add('theme-switching');
+      api.theme = apply(p);
+      d.dispatchEvent(new CustomEvent('themechange', { detail: { theme: api.theme, pref: p } }));
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.remove('theme-switching'); }); });
+    }
+  };
+  if (mq) {
+    var follow = function () { if (api.pref === 'system') api.set('system'); };
+    if (mq.addEventListener) mq.addEventListener('change', follow); else if (mq.addListener) mq.addListener(follow);
+  }
+  // Another tab changed the theme.
+  window.addEventListener('storage', function (e) { if (e.key === 'theme' && e.newValue && e.newValue !== api.pref) api.set(e.newValue); });
+})();
+</script>

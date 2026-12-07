@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ current_lang() }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{# Standalone (no database, no signed-in user lookup): it must render even when the error came from those. #}
+{% set no_user_theme = true %}{% include "_theme_head.html" %}
+<title>{{ _('Something went wrong') }} · Bal Seva</title>
+<link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+<link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
+<link rel="stylesheet" href="{{ asset('css/porcelain.css') }}">
+<link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head><body>
+<div class="auth-wrap"><span class="auth-blob b1" aria-hidden="true"></span><span class="auth-blob b3" aria-hidden="true"></span>
+  <div class="auth-card text-center"><div class="brand-mark"><i class="bi bi-exclamation-triangle"></i></div>
+    <h1>{{ _('Something went wrong') }}</h1>
+    <p class="lede">{{ _('The page could not be shown. Please try again in a moment; if it keeps happening, tell the office.') }}</p>
+    <a class="btn btn-brand btn-lg w-100" href="/"><i class="bi bi-house"></i> {{ _('Go home') }}</a></div></div>
+</body></html>

@@ -6,3 +6,5 @@ def register_blueprints(app):
         app.register_blueprint(module.bp)
     app.register_blueprint(whatsapp.hook)
     app.register_blueprint(push_pwa.root)
+    from . import prefs
+    app.register_blueprint(prefs.bp)

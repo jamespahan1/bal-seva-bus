@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="{{ current_lang() }}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e9eef5"><meta name="color-scheme" content="light">
+{% include "_theme_head.html" %}
 <title>{% block title %}{{ _('Sign in') }}{% endblock %} · Bal Seva</title>
 <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
@@ -12,7 +12,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='icons/favicon-32.png') }}">
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
-</head><body data-bs-theme="light">
+</head><body>
 <div class="auth-wrap">
   <span class="auth-blob b1" aria-hidden="true"></span><span class="auth-blob b2" aria-hidden="true"></span><span class="auth-blob b3" aria-hidden="true"></span>
   <div class="auth-card fade-in">

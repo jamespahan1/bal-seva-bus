@@ -1,13 +1,22 @@
 /* =====================================================================
-   Bal Seva — "Porcelain Light" design tokens
-   Apple-like light mode: white/frosted glass over a soft blue-grey mesh,
-   deep navy text, blue primary, green / amber / red semantics.
+   Bal Seva — "Porcelain" design tokens, light and dark
+   Light: white/frosted glass over a soft blue-grey mesh, deep navy text,
+   blue primary, green / amber / red semantics.
+   Dark: the same design on deep navy-graphite, with lighter surfaces for
+   each elevation step (canvas < card < raised < overlay), the blue
+   accent and the status colours tuned to read on dark.
 
    Load order in the app (base.html):
-     bootstrap.min.css → fonts.css → tokens.css → porcelain.css
-   and set <body data-bs-theme="light">.
-   Contrast figures are WORST CASE: glass card composited over the
-   bluest part of the mesh (≈ #e9f0fe). Verified with a WCAG script.
+     bootstrap.min.css → tokens.css → porcelain.css → app.css
+   The inline script in templates/_theme_head.html sets
+   <html data-theme="light|dark" data-bs-theme="…"> before first paint
+   (choice: Light / Dark / System, saved per user and in localStorage).
+   Without JS, prefers-color-scheme picks the theme.
+   Print always uses the light tokens (the dark ones are screen-only).
+
+   Every text/background pair is checked against WCAG AA in both themes
+   by tests/test_theme_contrast.py (worst case: translucent surfaces
+   composited over the brightest part of the mesh).
    ===================================================================== */
 
 @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
@@ -64,6 +73,8 @@
   --primary-strong: #0052c7; /* gradient bottom / pressed */
   --primary-text: #0a5ad0;   /* links on glass 5.4:1 */
   --on-primary: #ffffff;
+  --btn-primary-top: #1873f0;  /* primary button gradient: top stop (bottom is --primary-strong) */
+  --text-rgb: 13, 27, 51; --primary-rgb: 10, 100, 230; --primary-text-rgb: 10, 90, 208;
   --primary-soft: rgba(10, 100, 230, 0.10);
   --primary-ring: rgba(10, 100, 230, 0.28);
 
@@ -75,6 +86,7 @@
   --neutral: #4a576d;  --neutral-soft: rgba(15, 35, 75, 0.06);   --neutral-line: rgba(15, 35, 75, 0.12);
   /* Saturated fills for marks/dots (non-text) */
   --success-fill: #16a35e; --warning-fill: #e69614; --danger-fill: #dc3a30; --info-fill: #0e9ab8;
+  --success-fill-rgb: 22, 163, 94; --warning-fill-rgb: 230, 150, 20; --danger-fill-rgb: 220, 58, 48; --info-fill-rgb: 14, 154, 184;
 
   /* ---------- Charts (Chart.js reads these via chart-theme.js) ---------- */
   --chart-1: #0a64e6;   /* primary series: collections */
@@ -85,6 +97,64 @@
   --chart-muted: #c3d3ea;          /* expected / not-yet-due bars */
   --chart-grid: rgba(15, 35, 75, 0.07);
   --chart-axis: #525e74;
+
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.96);
+  --chart-tooltip-border: rgba(15, 35, 75, 0.10);
+  --chart-arc-border: #ffffff;
+
+  /* ---------- Component fills (were hard-coded whites in porcelain.css / app.css) ---------- */
+  --control-bg: rgba(255, 255, 255, 0.70);       /* icon buttons, chips, user button */
+  --control-bg-hover: #ffffff;
+  --btn-ghost-bg: rgba(255, 255, 255, 0.80);
+  --btn-ghost-hover-border: rgba(15, 35, 75, 0.24);
+  --field-bg: rgba(255, 255, 255, 0.85);         /* inputs, selects */
+  --field-bg-focus: #ffffff;
+  --field-border: rgba(15, 35, 75, 0.16);
+  --field-autofill-bg: #f1f6ff;                  /* solid: autofill can only paint an inset shadow */
+  --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23525e74' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  --seg-track: rgba(15, 35, 75, 0.06);           /* segmented controls, mode pills */
+  --seg-on-bg: #ffffff;
+  --seg-on-shadow: 0 1px 3px rgba(20, 40, 80, 0.14), 0 0 0 .5px rgba(15, 35, 75, 0.06);
+  --side-active-bg: rgba(255, 255, 255, 0.90);
+  --side-active-shadow: 0 1px 2px rgba(20, 40, 80, 0.08);
+  --well-bg: rgba(255, 255, 255, 0.55);          /* sidebar footer, table footer, facts, photo drop */
+  --well-bg-soft: rgba(255, 255, 255, 0.35);     /* card footer */
+  --tile-bg: rgba(255, 255, 255, 0.90);          /* list / document icon tiles */
+  --table-head-bg: #eef2f8;                      /* sticky headers: opaque */
+  --table-group-bg: rgba(232, 238, 247, 0.60);
+  --zebra-bg: rgba(240, 244, 250, 0.55);
+  --total-rule: rgba(15, 35, 75, 0.18);
+  --kbd-bg: #ffffff;
+  --check-bg: #ffffff;
+  --media-bg: #ffffff;                           /* behind photos and receipts */
+  --pip-ring: #ffffff;
+  --grabber: rgba(15, 35, 75, 0.20);
+  --meter-track: rgba(15, 35, 75, 0.07);
+  --primary-line: rgba(10, 100, 230, 0.22);
+  --primary-dash: rgba(10, 100, 230, 0.35);
+  --danger-hover-bg: rgba(220, 50, 40, 0.16);
+  --danger-hover-text: #8f1c15;
+  --violet: #5a3fd0;  --violet-soft: rgba(122, 90, 245, 0.12);
+  --selection: rgba(10, 100, 230, 0.18);
+  --alert-bg: rgba(255, 255, 255, 0.70);
+  --alert-success-bg: rgba(232, 248, 239, 0.85);
+  --alert-danger-bg: rgba(253, 236, 234, 0.85);
+  --alert-warning-bg: rgba(254, 245, 226, 0.90);
+  --alert-info-bg: rgba(230, 246, 250, 0.85);
+  --empty-ic-bg: linear-gradient(160deg, #ffffff, #e6eefc);
+  --avatar-1-bg: linear-gradient(160deg, #e3edff, #c9dafc); --avatar-1-fg: #1d4fa8;
+  --avatar-2-bg: linear-gradient(160deg, #e1f6ea, #c5ecd6); --avatar-2-fg: #0f6b3e;
+  --avatar-3-bg: linear-gradient(160deg, #fff0d9, #fde0b0); --avatar-3-fg: #7f4600;
+  --avatar-4-bg: linear-gradient(160deg, #ece6ff, #d9cffd); --avatar-4-fg: #4b33b5;
+  --avatar-ring: rgba(10, 100, 230, 0.10);
+  --wa-bg: #e3f7d9; --wa-text: #10301b; --wa-line: rgba(22, 163, 94, 0.22);   /* WhatsApp preview bubble */
+  --ai-answer-bg: rgba(255, 255, 255, 0.82);
+  --auth-card-bg: rgba(255, 255, 255, 0.68);
+  --auth-blob-1: radial-gradient(circle at 35% 35%, #b9d2ff, #7ea9f5);
+  --auth-blob-2: radial-gradient(circle at 35% 35%, #ece4ff, #bba6f3);
+  --auth-blob-3: radial-gradient(circle at 35% 35%, #d2f1e4, #8fd3b8);
+  --auth-blob-opacity: 0.8;
+  --theme-color: #e9eef5;                        /* browser / PWA title bar (set by _theme_head.html) */
 
   /* ---------- Shape, depth, motion ---------- */
   --radius-xs: 8px; --radius-sm: 10px; --radius: 14px; --radius-lg: 18px; --radius-xl: 22px; --radius-pill: 999px;
@@ -105,12 +175,12 @@
 /* =====================================================================
    Bootstrap 5.3 bridge — Bootstrap components pick these up directly.
    ===================================================================== */
-:root, [data-bs-theme="light"] {
+:root, [data-bs-theme] {
   --bs-font-sans-serif: var(--font-sans);
   --bs-font-monospace: var(--font-mono);
   --bs-body-font-size: var(--fs-base);
   --bs-body-color: var(--text);
-  --bs-body-color-rgb: 13, 27, 51;
+  --bs-body-color-rgb: var(--text-rgb);
   --bs-body-bg: var(--bg);
   --bs-emphasis-color: var(--text);
   --bs-secondary-color: var(--text-2);
@@ -127,15 +197,15 @@
   --bs-box-shadow: var(--shadow-1);
   --bs-box-shadow-lg: var(--shadow-3);
   --bs-link-color: var(--primary-text);
-  --bs-link-color-rgb: 10, 90, 208;
+  --bs-link-color-rgb: var(--primary-text-rgb);
   --bs-link-hover-color: var(--primary-strong);
-  --bs-link-hover-color-rgb: 0, 82, 199;
+  --bs-link-hover-color-rgb: var(--primary-text-rgb);
   --bs-focus-ring-color: var(--primary-ring);
-  --bs-primary: #0a64e6;      --bs-primary-rgb: 10, 100, 230;
-  --bs-success: #16a35e;      --bs-success-rgb: 22, 163, 94;
-  --bs-warning: #e69614;      --bs-warning-rgb: 230, 150, 20;
-  --bs-danger: #dc3a30;       --bs-danger-rgb: 220, 58, 48;
-  --bs-info: #0e9ab8;         --bs-info-rgb: 14, 154, 184;
+  --bs-primary: var(--primary);         --bs-primary-rgb: var(--primary-rgb);
+  --bs-success: var(--success-fill);    --bs-success-rgb: var(--success-fill-rgb);
+  --bs-warning: var(--warning-fill);    --bs-warning-rgb: var(--warning-fill-rgb);
+  --bs-danger: var(--danger-fill);      --bs-danger-rgb: var(--danger-fill-rgb);
+  --bs-info: var(--info-fill);          --bs-info-rgb: var(--info-fill-rgb);
   --bs-primary-text-emphasis: var(--primary-text);
   --bs-success-text-emphasis: var(--success);
   --bs-warning-text-emphasis: var(--warning);
@@ -150,4 +220,274 @@
   --bs-warning-border-subtle: var(--warning-line);
   --bs-danger-border-subtle: var(--danger-line);
   --bs-info-border-subtle: var(--info-line);
+  --bs-primary-border-subtle: var(--primary-line);
+  --bs-form-select-bg-img: var(--select-arrow);
+}
+
+/* =====================================================================
+   Dark theme ("Porcelain Dark"). Screen only, so printing is always light.
+   Two copies of the same block: one for an explicit choice (data-theme,
+   set by the inline head script) and one for "System" before/without JS.
+   tests/test_theme_contrast.py checks the two copies are identical and
+   that every pair meets WCAG AA.
+   ===================================================================== */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Canvas / mesh: deep navy-graphite with a faint blue/teal/violet glow */
+    --bg: #0d1420;
+    --mesh-1: rgba(40, 92, 210, 0.30);
+    --mesh-2: rgba(20, 120, 150, 0.20);
+    --mesh-3: rgba(95, 75, 200, 0.20);
+    --mesh-4: rgba(13, 20, 32, 0.95);
+
+    /* Surfaces: each elevation step is a little lighter (no pure black) */
+    --surface: rgba(30, 41, 61, 0.74);             /* cards */
+    --surface-frost: rgba(22, 31, 48, 0.72);
+    --surface-raised: rgba(37, 49, 72, 0.94);      /* menus, toasts */
+    --surface-solid: #1a2334;
+    --surface-frost-solid: rgba(18, 26, 41, 0.82); /* sidebar */
+    --topbar-bg: rgba(15, 23, 37, 0.72);
+    --topbar-bg-scrolled: rgba(17, 25, 40, 0.98);
+    --tabbar-bg: rgba(27, 37, 56, 0.98);
+    --scrim-solid: rgba(3, 7, 15, 0.60);
+    --overlay-bg: #1f2a3e;                         /* sheets, modals, phone menu */
+    --overlay-dim-bg: #1a2436;                     /* AI side panel */
+    --surface-sunken: rgba(6, 11, 20, 0.40);       /* inputs, wells */
+    --surface-hover: rgba(120, 170, 255, 0.07);
+    --hairline: rgba(170, 195, 240, 0.11);
+    --border-glass: rgba(170, 195, 240, 0.09);
+    --border-strong: rgba(170, 195, 240, 0.22);
+    --highlight: rgba(255, 255, 255, 0.05);
+
+    /* Text */
+    --text: #e9eef7;
+    --text-2: #b9c4d6;
+    --text-3: #9aa7bc;
+    --text-disabled: #64718a;
+    --text-rgb: 233, 238, 247;
+
+    /* Brand: the same blue, a step brighter for dark */
+    --primary: #2a6ddf;
+    --primary-strong: #1f5fd0;
+    --primary-text: #82b4ff;
+    --on-primary: #ffffff;
+    --btn-primary-top: #2a6ddf;
+    --primary-rgb: 42, 109, 223; --primary-text-rgb: 130, 180, 255;
+    --primary-soft: rgba(90, 150, 255, 0.16);
+    --primary-ring: rgba(90, 150, 255, 0.45);
+
+    /* Semantics: paid / pending / due still read green / amber / red */
+    --success: #5fd394;  --success-soft: rgba(52, 199, 120, 0.15);  --success-line: rgba(52, 199, 120, 0.36);
+    --warning: #f2b65a;  --warning-soft: rgba(240, 165, 40, 0.15);  --warning-line: rgba(240, 165, 40, 0.38);
+    --danger:  #ff8a80;  --danger-soft:  rgba(255, 95, 85, 0.15);   --danger-line:  rgba(255, 95, 85, 0.36);
+    --info:    #5ccde6;  --info-soft:    rgba(40, 180, 215, 0.15);  --info-line:    rgba(40, 180, 215, 0.36);
+    --neutral: #a9b5c8;  --neutral-soft: rgba(170, 195, 240, 0.09); --neutral-line: rgba(170, 195, 240, 0.18);
+    --success-fill: #24a05e; --warning-fill: #e9a12e; --danger-fill: #ef5a4f; --info-fill: #1fa9c7;
+    --success-fill-rgb: 36, 160, 94; --warning-fill-rgb: 233, 161, 46; --danger-fill-rgb: 239, 90, 79; --info-fill-rgb: 31, 169, 199;
+
+    /* Charts */
+    --chart-1: #4a8cf7;
+    --chart-2: #34bf78;
+    --chart-3: #f0a83c;
+    --chart-4: #9a84ff;
+    --chart-5: #2fb6d3;
+    --chart-muted: #3a4c6b;
+    --chart-grid: rgba(170, 195, 240, 0.10);
+    --chart-axis: #9aa7bc;
+    --chart-tooltip-bg: rgba(37, 49, 72, 0.97);
+    --chart-tooltip-border: rgba(170, 195, 240, 0.16);
+    --chart-arc-border: #1e293c;
+
+    /* Component fills */
+    --control-bg: rgba(170, 195, 240, 0.07);
+    --control-bg-hover: rgba(170, 195, 240, 0.13);
+    --btn-ghost-bg: rgba(170, 195, 240, 0.08);
+    --btn-ghost-hover-border: rgba(170, 195, 240, 0.32);
+    --field-bg: rgba(8, 13, 23, 0.45);
+    --field-bg-focus: rgba(8, 13, 23, 0.60);
+  --field-border: rgba(170, 195, 240, 0.50);
+    --field-autofill-bg: #16233a;
+    --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2395a2b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    --seg-track: rgba(6, 11, 20, 0.35);
+    --seg-on-bg: #2b3850;
+    --seg-on-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 .5px rgba(170, 195, 240, 0.12);
+    --side-active-bg: rgba(170, 195, 240, 0.11);
+    --side-active-shadow: none;
+    --well-bg: rgba(170, 195, 240, 0.045);
+    --well-bg-soft: rgba(170, 195, 240, 0.03);
+    --tile-bg: rgba(170, 195, 240, 0.08);
+    --table-head-bg: #1c2638;
+    --table-group-bg: rgba(170, 195, 240, 0.05);
+    --zebra-bg: rgba(170, 195, 240, 0.03);
+    --total-rule: rgba(170, 195, 240, 0.24);
+    --kbd-bg: rgba(170, 195, 240, 0.10);
+    --check-bg: rgba(8, 13, 23, 0.45);
+    --media-bg: #111a29;
+    --pip-ring: #1b2436;
+    --grabber: rgba(170, 195, 240, 0.28);
+    --meter-track: rgba(170, 195, 240, 0.10);
+    --primary-line: rgba(90, 150, 255, 0.32);
+    --primary-dash: rgba(90, 150, 255, 0.45);
+    --danger-hover-bg: rgba(255, 95, 85, 0.24);
+    --danger-hover-text: #ffb0a8;
+    --violet: #b9a8ff;  --violet-soft: rgba(150, 125, 255, 0.16);
+    --selection: rgba(90, 150, 255, 0.35);
+    --alert-bg: rgba(170, 195, 240, 0.06);
+    --alert-success-bg: rgba(52, 199, 120, 0.10);
+    --alert-danger-bg: rgba(255, 95, 85, 0.10);
+    --alert-warning-bg: rgba(240, 165, 40, 0.10);
+    --alert-info-bg: rgba(40, 180, 215, 0.10);
+    --empty-ic-bg: linear-gradient(160deg, #2b3953, #1e2940);
+    --avatar-1-bg: linear-gradient(160deg, #27406e, #1d335c); --avatar-1-fg: #b5d0ff;
+    --avatar-2-bg: linear-gradient(160deg, #1e4a37, #17392b); --avatar-2-fg: #a6ecc4;
+    --avatar-3-bg: linear-gradient(160deg, #54401c, #423115); --avatar-3-fg: #fbd79b;
+    --avatar-4-bg: linear-gradient(160deg, #3b3170, #2f2759); --avatar-4-fg: #d4c9ff;
+    --avatar-ring: rgba(130, 180, 255, 0.16);
+    --wa-bg: #1c3a2b; --wa-text: #d9f5e3; --wa-line: rgba(52, 199, 120, 0.30);
+    --ai-answer-bg: rgba(37, 49, 72, 0.80);
+    --auth-card-bg: rgba(27, 37, 56, 0.78);
+    --auth-blob-1: radial-gradient(circle at 35% 35%, #2c5bb8, #1a3c84);
+    --auth-blob-2: radial-gradient(circle at 35% 35%, #5a48a8, #3a2d7a);
+    --auth-blob-3: radial-gradient(circle at 35% 35%, #1f6a52, #144c3b);
+    --auth-blob-opacity: 0.42;
+    --theme-color: #0f1726;
+
+    /* Depth: shadows need more weight to show on dark */
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 20px -10px rgba(0, 0, 0, 0.55);
+    --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.32), 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+    --shadow-3: 0 4px 12px rgba(0, 0, 0, 0.36), 0 36px 80px -20px rgba(0, 0, 0, 0.75);
+    --scrim: rgba(3, 7, 15, 0.55);
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    /* Canvas / mesh: deep navy-graphite with a faint blue/teal/violet glow */
+    --bg: #0d1420;
+    --mesh-1: rgba(40, 92, 210, 0.30);
+    --mesh-2: rgba(20, 120, 150, 0.20);
+    --mesh-3: rgba(95, 75, 200, 0.20);
+    --mesh-4: rgba(13, 20, 32, 0.95);
+
+    /* Surfaces: each elevation step is a little lighter (no pure black) */
+    --surface: rgba(30, 41, 61, 0.74);             /* cards */
+    --surface-frost: rgba(22, 31, 48, 0.72);
+    --surface-raised: rgba(37, 49, 72, 0.94);      /* menus, toasts */
+    --surface-solid: #1a2334;
+    --surface-frost-solid: rgba(18, 26, 41, 0.82); /* sidebar */
+    --topbar-bg: rgba(15, 23, 37, 0.72);
+    --topbar-bg-scrolled: rgba(17, 25, 40, 0.98);
+    --tabbar-bg: rgba(27, 37, 56, 0.98);
+    --scrim-solid: rgba(3, 7, 15, 0.60);
+    --overlay-bg: #1f2a3e;                         /* sheets, modals, phone menu */
+    --overlay-dim-bg: #1a2436;                     /* AI side panel */
+    --surface-sunken: rgba(6, 11, 20, 0.40);       /* inputs, wells */
+    --surface-hover: rgba(120, 170, 255, 0.07);
+    --hairline: rgba(170, 195, 240, 0.11);
+    --border-glass: rgba(170, 195, 240, 0.09);
+    --border-strong: rgba(170, 195, 240, 0.22);
+    --highlight: rgba(255, 255, 255, 0.05);
+
+    /* Text */
+    --text: #e9eef7;
+    --text-2: #b9c4d6;
+    --text-3: #9aa7bc;
+    --text-disabled: #64718a;
+    --text-rgb: 233, 238, 247;
+
+    /* Brand: the same blue, a step brighter for dark */
+    --primary: #2a6ddf;
+    --primary-strong: #1f5fd0;
+    --primary-text: #82b4ff;
+    --on-primary: #ffffff;
+    --btn-primary-top: #2a6ddf;
+    --primary-rgb: 42, 109, 223; --primary-text-rgb: 130, 180, 255;
+    --primary-soft: rgba(90, 150, 255, 0.16);
+    --primary-ring: rgba(90, 150, 255, 0.45);
+
+    /* Semantics: paid / pending / due still read green / amber / red */
+    --success: #5fd394;  --success-soft: rgba(52, 199, 120, 0.15);  --success-line: rgba(52, 199, 120, 0.36);
+    --warning: #f2b65a;  --warning-soft: rgba(240, 165, 40, 0.15);  --warning-line: rgba(240, 165, 40, 0.38);
+    --danger:  #ff8a80;  --danger-soft:  rgba(255, 95, 85, 0.15);   --danger-line:  rgba(255, 95, 85, 0.36);
+    --info:    #5ccde6;  --info-soft:    rgba(40, 180, 215, 0.15);  --info-line:    rgba(40, 180, 215, 0.36);
+    --neutral: #a9b5c8;  --neutral-soft: rgba(170, 195, 240, 0.09); --neutral-line: rgba(170, 195, 240, 0.18);
+    --success-fill: #24a05e; --warning-fill: #e9a12e; --danger-fill: #ef5a4f; --info-fill: #1fa9c7;
+    --success-fill-rgb: 36, 160, 94; --warning-fill-rgb: 233, 161, 46; --danger-fill-rgb: 239, 90, 79; --info-fill-rgb: 31, 169, 199;
+
+    /* Charts */
+    --chart-1: #4a8cf7;
+    --chart-2: #34bf78;
+    --chart-3: #f0a83c;
+    --chart-4: #9a84ff;
+    --chart-5: #2fb6d3;
+    --chart-muted: #3a4c6b;
+    --chart-grid: rgba(170, 195, 240, 0.10);
+    --chart-axis: #9aa7bc;
+    --chart-tooltip-bg: rgba(37, 49, 72, 0.97);
+    --chart-tooltip-border: rgba(170, 195, 240, 0.16);
+    --chart-arc-border: #1e293c;
+
+    /* Component fills */
+    --control-bg: rgba(170, 195, 240, 0.07);
+    --control-bg-hover: rgba(170, 195, 240, 0.13);
+    --btn-ghost-bg: rgba(170, 195, 240, 0.08);
+    --btn-ghost-hover-border: rgba(170, 195, 240, 0.32);
+    --field-bg: rgba(8, 13, 23, 0.45);
+    --field-bg-focus: rgba(8, 13, 23, 0.60);
+  --field-border: rgba(170, 195, 240, 0.50);
+    --field-autofill-bg: #16233a;
+    --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2395a2b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    --seg-track: rgba(6, 11, 20, 0.35);
+    --seg-on-bg: #2b3850;
+    --seg-on-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 .5px rgba(170, 195, 240, 0.12);
+    --side-active-bg: rgba(170, 195, 240, 0.11);
+    --side-active-shadow: none;
+    --well-bg: rgba(170, 195, 240, 0.045);
+    --well-bg-soft: rgba(170, 195, 240, 0.03);
+    --tile-bg: rgba(170, 195, 240, 0.08);
+    --table-head-bg: #1c2638;
+    --table-group-bg: rgba(170, 195, 240, 0.05);
+    --zebra-bg: rgba(170, 195, 240, 0.03);
+    --total-rule: rgba(170, 195, 240, 0.24);
+    --kbd-bg: rgba(170, 195, 240, 0.10);
+    --check-bg: rgba(8, 13, 23, 0.45);
+    --media-bg: #111a29;
+    --pip-ring: #1b2436;
+    --grabber: rgba(170, 195, 240, 0.28);
+    --meter-track: rgba(170, 195, 240, 0.10);
+    --primary-line: rgba(90, 150, 255, 0.32);
+    --primary-dash: rgba(90, 150, 255, 0.45);
+    --danger-hover-bg: rgba(255, 95, 85, 0.24);
+    --danger-hover-text: #ffb0a8;
+    --violet: #b9a8ff;  --violet-soft: rgba(150, 125, 255, 0.16);
+    --selection: rgba(90, 150, 255, 0.35);
+    --alert-bg: rgba(170, 195, 240, 0.06);
+    --alert-success-bg: rgba(52, 199, 120, 0.10);
+    --alert-danger-bg: rgba(255, 95, 85, 0.10);
+    --alert-warning-bg: rgba(240, 165, 40, 0.10);
+    --alert-info-bg: rgba(40, 180, 215, 0.10);
+    --empty-ic-bg: linear-gradient(160deg, #2b3953, #1e2940);
+    --avatar-1-bg: linear-gradient(160deg, #27406e, #1d335c); --avatar-1-fg: #b5d0ff;
+    --avatar-2-bg: linear-gradient(160deg, #1e4a37, #17392b); --avatar-2-fg: #a6ecc4;
+    --avatar-3-bg: linear-gradient(160deg, #54401c, #423115); --avatar-3-fg: #fbd79b;
+    --avatar-4-bg: linear-gradient(160deg, #3b3170, #2f2759); --avatar-4-fg: #d4c9ff;
+    --avatar-ring: rgba(130, 180, 255, 0.16);
+    --wa-bg: #1c3a2b; --wa-text: #d9f5e3; --wa-line: rgba(52, 199, 120, 0.30);
+    --ai-answer-bg: rgba(37, 49, 72, 0.80);
+    --auth-card-bg: rgba(27, 37, 56, 0.78);
+    --auth-blob-1: radial-gradient(circle at 35% 35%, #2c5bb8, #1a3c84);
+    --auth-blob-2: radial-gradient(circle at 35% 35%, #5a48a8, #3a2d7a);
+    --auth-blob-3: radial-gradient(circle at 35% 35%, #1f6a52, #144c3b);
+    --auth-blob-opacity: 0.42;
+    --theme-color: #0f1726;
+
+    /* Depth: shadows need more weight to show on dark */
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 20px -10px rgba(0, 0, 0, 0.55);
+    --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.32), 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+    --shadow-3: 0 4px 12px rgba(0, 0, 0, 0.36), 0 36px 80px -20px rgba(0, 0, 0, 0.75);
+    --scrim: rgba(3, 7, 15, 0.55);
+  }
 }

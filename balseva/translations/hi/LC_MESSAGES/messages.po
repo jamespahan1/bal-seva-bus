@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 19:02+0530\n"
+"POT-Creation-Date: 2026-12-07 19:14+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -1373,6 +1373,10 @@ msgstr "मौजूदा पासवर्ड"
 msgid "Current password is incorrect."
 msgstr "मौजूदा पासवर्ड गलत है।"
 
+#: balseva/templates/_theme_switch.html
+msgid "Dark"
+msgstr "डार्क"
+
 #: balseva/templates/base.html balseva/templates/dashboard.html
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
@@ -2062,6 +2066,7 @@ msgid "Give the new mode a unique short code and a label"
 msgstr "नए मोड को एक अलग छोटा कोड और नाम दें"
 
 #: balseva/templates/errors/403.html balseva/templates/errors/404.html
+#: balseva/templates/errors/500.html
 msgid "Go home"
 msgstr "होम पर जाएँ"
 
@@ -2255,6 +2260,10 @@ msgstr "लाइसेंस समाप्ति"
 #: balseva/blueprints/masters.py
 msgid "Licence no"
 msgstr "लाइसेंस नं."
+
+#: balseva/templates/_theme_switch.html
+msgid "Light"
+msgstr "लाइट"
 
 #: balseva/blueprints/admin.py
 msgid "Link a driver record to a driver login (it decides which bus they can see)."
@@ -3980,6 +3989,10 @@ msgstr "लॉग आउट"
 msgid "Skipped"
 msgstr "छोड़ा गया"
 
+#: balseva/templates/errors/500.html
+msgid "Something went wrong"
+msgstr "कुछ गड़बड़ हो गई"
+
 #: balseva/templates/expenses/index.html balseva/templates/payments/index.html
 #: balseva/templates/payments/view.html balseva/templates/students/detail.html
 msgid "Source"
@@ -4144,7 +4157,7 @@ msgstr "सारांश"
 msgid "Super Admin"
 msgstr "सुपर एडमिन"
 
-#: balseva/templates/accounts/index.html
+#: balseva/templates/_theme_switch.html balseva/templates/accounts/index.html
 msgid "System"
 msgstr "सिस्टम"
 
@@ -4246,6 +4259,10 @@ msgstr "फ़ाइल 10 MB से बड़ी है"
 msgid "The new passwords do not match."
 msgstr "दोनों नए पासवर्ड मेल नहीं खाते।"
 
+#: balseva/templates/errors/500.html
+msgid "The page could not be shown. Please try again in a moment; if it keeps happening, tell the office."
+msgstr "पेज नहीं दिखाया जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें; अगर ऐसा बार-बार हो, तो ऑफ़िस को बताएँ।"
+
 #: balseva/templates/students/detail.html
 msgid "The parent replied STOP; no messages are sent."
 msgstr "अभिभावक ने STOP लिखा है; कोई मैसेज नहीं भेजा जाता।"
@@ -4257,6 +4274,10 @@ msgstr "भुगतान कभी हटाया नहीं जाता�
 #: balseva/templates/admin/user_form.html
 msgid "The user must change it at first login."
 msgstr "यूज़र को पहले लॉगिन पर इसे बदलना होगा।"
+
+#: balseva/templates/_theme_switch.html
+msgid "Theme"
+msgstr "थीम"
 
 #: balseva/templates/fees/held_credit.html
 msgid "These payments brought in more than the month they were entered against (mostly from the old app, which ignored the extra). The extra is held, not applied, until you decide. Every action is recorded; nothing is deleted."

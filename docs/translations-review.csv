@@ -317,6 +317,7 @@ Current fee (%(month)s),,मौजूदा फ़ीस (%(month)s),,বর্�
 Current password,,मौजूदा पासवर्ड,,বর্তমান পাসওয়ার্ড,,templates/auth/change_password.html
 Current password is incorrect.,,मौजूदा पासवर्ड गलत है।,,বর্তমান পাসওয়ার্ড ভুল।,,blueprints/auth.py
 custom,,अपना,,নিজস্ব,,templates/accounts/modes.html
+Dark,,डार्क,,ডার্ক,,templates/_theme_switch.html
 Dashboard,,डैशबोर्ड,,ড্যাশবোর্ড,,templates/base.html templates/dashboard.html
 Data used: %(title)s (%(rows)s rows),,इस्तेमाल हुआ डेटा: %(title)s (%(rows)s पंक्तियाँ),,ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি),,templates/ai/_answer.html
 "Data used: %(title)s (%(rows)s rows, first %(shown)s shown)",,"इस्तेमाल हुआ डेटा: %(title)s (%(rows)s पंक्तियाँ, पहली %(shown)s दिखाई गईं)",,"ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি, প্রথম %(shown)s টি দেখানো হয়েছে)",,templates/ai/_answer.html
@@ -488,7 +489,7 @@ General (no bus),,सामान्य (कोई बस नहीं),,সা�
 General / unassigned,,सामान्य / किसी बस का नहीं,,সাধারণ / কোনো বাসের নয়,,services/accounts.py
 Get approval alerts,,मंज़ूरी के अलर्ट पाएँ,,অনুমোদনের খবর পান,,templates/driver/home.html
 Give the new mode a unique short code and a label,,नए मोड को एक अलग छोटा कोड और नाम दें,,নতুন মোডকে একটা আলাদা ছোট কোড আর নাম দিন,,blueprints/accounts.py
-Go home,,होम पर जाएँ,,হোমে যান,,templates/errors/403.html templates/errors/404.html
+Go home,,होम पर जाएँ,,হোমে যান,,templates/errors/403.html templates/errors/404.html templates/errors/500.html
 Goes to the office for approval. The receipt is issued after approval.,,मंज़ूरी के लिए ऑफ़िस जाता है। मंज़ूरी के बाद रसीद बनती है।,,অনুমোদনের জন্য অফিসে যায়। অনুমোদনের পরে রসিদ কাটা হয়।,,templates/driver/collect.html
 "Good afternoon, %(name)s",,"नमस्ते, %(name)s",,"শুভ বিকেল, %(name)s",,templates/dashboard.html templates/driver/home.html
 "Good evening, %(name)s",,"शुभ संध्या, %(name)s",,"শুভ সন্ধ্যা, %(name)s",,templates/dashboard.html templates/driver/home.html
@@ -547,6 +548,7 @@ legacy only,,सिर्फ़ पुराने रिकॉर्ड,,শু
 Licence,,लाइसेंस,,লাইসেন্স,,blueprints/masters.py services/dashboard.py
 Licence expiry,,लाइसेंस समाप्ति,,লাইসেন্সের মেয়াদ শেষ,,blueprints/masters.py
 Licence no,,लाइसेंस नं.,,লাইসেন্স নং,,blueprints/masters.py
+Light,,लाइट,,লাইট,,templates/_theme_switch.html
 likely duplicate,,संभावित डुप्लिकेट,,সম্ভাব্য ডুপ্লিকেট,,templates/fees/held_credit.html
 Link a driver record to a driver login (it decides which bus they can see).,,ड्राइवर लॉगिन से एक ड्राइवर रिकॉर्ड जोड़ें (इसी से तय होता है कि उसे कौन-सी बस दिखेगी)।,,ড্রাইভার লগইনের সঙ্গে একটা ড্রাইভার রেকর্ড জুড়ুন (এতেই ঠিক হয় তিনি কোন বাস দেখবেন)।,,blueprints/admin.py
 Litres,,लीटर,,লিটার,,blueprints/fuel.py templates/driver/fuel_review.html templates/fuel/detail.html templates/fuel/index.html …
@@ -987,6 +989,7 @@ Sign in,,लॉग इन करें,,লগইন করুন,,templates/aut
 Sign out,,लॉग आउट,,লগআউট,,templates/auth/change_password.html templates/base.html
 Skipped,,छोड़ा गया,,বাদ পড়েছে,,i18n.py
 slab fee,,स्लैब फ़ीस,,স্ল্যাব ফি,,templates/students/detail.html
+Something went wrong,,कुछ गड़बड़ हो गई,,কিছু একটা ভুল হয়েছে,,templates/errors/500.html
 Source,,स्रोत,,উৎস,,templates/expenses/index.html templates/payments/index.html templates/payments/view.html templates/students/detail.html
 Spend,,ख़र्च,,খরচ,,blueprints/fuel.py templates/fuel/mileage.html
 Spent,,दिया,,খরচ হয়েছে,,services/accounts.py
@@ -1021,7 +1024,7 @@ Submitted,,भेजा गया,,জমা দেওয়া,,templates/expen
 Submitted by %(name)s,,%(name)s ने भेजा,,পাঠিয়েছেন %(name)s,,templates/approvals/index.html
 Summary,,सारांश,,সারাংশ,,templates/admin/audit.html
 Super Admin,,सुपर एडमिन,,সুপার অ্যাডমিন,,permissions.py
-System,,सिस्टम,,সিস্টেম,,templates/accounts/index.html
+System,,सिस्टम,,সিস্টেম,,templates/_theme_switch.html templates/accounts/index.html
 system,,सिस्टम,,সিস্টেম,,templates/admin/audit.html
 Tank filled full?,,टैंक फ़ुल भरा?,,ট্যাংক ফুল ভরা হয়েছে?,,templates/driver/fuel_review.html
 Tap to open the camera (PDF also accepted),,कैमरा खोलने के लिए टैप करें (PDF भी चलेगा),,ক্যামেরা খুলতে ট্যাপ করুন (PDF-ও চলবে),,templates/driver/expense_new.html templates/driver/fuel_new.html
@@ -1048,9 +1051,11 @@ The expense stays in the register; a reversal posting undoes it.,,ख़र्�
 The file is empty,,फ़ाइल ख़ाली है,,ফাইল খালি,,services/uploads.py
 The file is larger than 10 MB,,फ़ाइल 10 MB से बड़ी है,,ফাইল 10 MB-র চেয়ে বড়,,services/uploads.py
 The new passwords do not match.,,दोनों नए पासवर्ड मेल नहीं खाते।,,দুটো নতুন পাসওয়ার্ড মিলছে না।,,blueprints/auth.py
+"The page could not be shown. Please try again in a moment; if it keeps happening, tell the office.",,"पेज नहीं दिखाया जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें; अगर ऐसा बार-बार हो, तो ऑफ़िस को बताएँ।",,পেজটি দেখানো যায়নি। একটু পরে আবার চেষ্টা করুন; বারবার এমন হলে অফিসকে জানান।,,templates/errors/500.html
 The parent replied STOP; no messages are sent.,,अभिभावक ने STOP लिखा है; कोई मैसेज नहीं भेजा जाता।,,অভিভাবক STOP লিখেছেন; কোনো মেসেজ পাঠানো হয় না।,,templates/students/detail.html
 "The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again.",,"भुगतान कभी हटाया नहीं जाता। रिवर्सल रिकॉर्ड में रहता है कि किसने, कब और क्यों किया, और जिन महीनों को इसने चुकाया था वे फिर से बकाया हो जाते हैं।",,"পেমেন্ট কখনও মোছা হয় না। রিভার্সাল রেকর্ডে থাকে কে, কবে আর কেন করেছে, আর যে মাসগুলো এটা মিটিয়েছিল সেগুলো আবার বকেয়া হয়ে যায়।",,templates/payments/view.html
 The user must change it at first login.,,यूज़र को पहले लॉगिन पर इसे बदलना होगा।,,ইউজারকে প্রথম লগইনে এটা বদলাতে হবে।,,templates/admin/user_form.html
+Theme,,थीम,,থিম,,templates/_theme_switch.html
 "These payments brought in more than the month they were entered against (mostly from the old app, which ignored the extra). The extra is held, not applied, until you decide. Every action is recorded; nothing is deleted.",,"इन भुगतानों में उस महीने से ज़्यादा पैसा आया जिसके लिए वे दर्ज हुए थे (ज़्यादातर पुराने ऐप से, जो ज़्यादा रकम को नज़रअंदाज़ करता था)। ज़्यादा रकम तब तक रोकी रहती है, लगाई नहीं जाती, जब तक आप तय न करें। हर काम दर्ज होता है; कुछ हटाया नहीं जाता।",,"এই পেমেন্টগুলোয় যে মাসের জন্য লেখা হয়েছিল তার চেয়ে বেশি টাকা এসেছে (বেশিরভাগ পুরনো অ্যাপ থেকে, যা বাড়তি টাকা ধরত না)। আপনি ঠিক না করা পর্যন্ত বাড়তি টাকা আটকে থাকে, বসানো হয় না। প্রতিটি কাজ লেখা থাকে; কিছু মোছা হয় না।",,templates/fees/held_credit.html
 These receipts are held in the <strong>Unclassified receipts</strong> account because their payment mode is not known (from the old app's “Other”). Choose the real mode for each; the books move the money to the right account. Receipt numbers do not change.,,ये रसीदें <strong>बिना श्रेणी की रसीदें</strong> खाते में रखी हैं क्योंकि इनका भुगतान मोड पता नहीं है (पुराने ऐप का “Other”)। हर एक का असली मोड चुनें; हिसाब में पैसा सही खाते में चला जाएगा। रसीद नंबर नहीं बदलते।,,এই রসিদগুলো <strong>শ্রেণিহীন রসিদ</strong> অ্যাকাউন্টে রাখা আছে কারণ এদের পেমেন্ট মোড জানা নেই (পুরনো অ্যাপের “Other”)। প্রতিটির আসল মোড বেছে নিন; হিসাবে টাকা সঠিক অ্যাকাউন্টে চলে যাবে। রসিদ নম্বর বদলায় না।,,templates/payments/needs_mode.html
 This account is locked after repeated failed attempts. Try again in about %(num)s minute.,This account is locked after repeated failed attempts. Try again in about %(num)s minutes.,बार-बार गलत कोशिश के बाद यह अकाउंट लॉक हो गया है। लगभग %(num)s मिनट बाद फिर कोशिश करें।,बार-बार गलत कोशिश के बाद यह अकाउंट लॉक हो गया है। लगभग %(num)s मिनट बाद फिर कोशिश करें।,বারবার ভুল চেষ্টার পরে এই অ্যাকাউন্ট লক হয়ে গেছে। প্রায় %(num)s মিনিট পরে আবার চেষ্টা করুন।,বারবার ভুল চেষ্টার পরে এই অ্যাকাউন্ট লক হয়ে গেছে। প্রায় %(num)s মিনিট পরে আবার চেষ্টা করুন।,blueprints/auth.py

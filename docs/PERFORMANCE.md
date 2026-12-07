@@ -83,3 +83,20 @@ raster work before and 50 to 68 ms after; collapsing the sidebar 305 to 435 ms b
 `screenshots/performance/`, demo data). The only visible change: once content scrolls under the topbar, the bar
 turns near-opaque instead of frosted. The topbar now also sits 1 px above the viewport, which removes a
 one-pixel seam of scrolled content that showed above it on phones with a fractional device scale (2.625).
+
+## Dark mode re-check (December 2026)
+
+The dark theme (docs/THEMES.md) only swaps CSS tokens: no new blurs, no new fixed or animated layers. Same
+measurement as above, local demo data, desktop 1800 x 1050 at 2x and phone at 2.625x with 4x CPU throttling, before
+(commit 6ac6b86, light) and after (light and dark):
+
+| Interaction | Before (light) | After, light | After, dark |
+|---|---|---|---|
+| Scroll whole page, desktop (6 pages) | 0 to 2 dropped | 0 to 2 dropped | 0 to 3 dropped |
+| Collapse/expand sidebar, desktop | 0 dropped | 0 dropped | 0 dropped |
+| Open account menu / Assistant panel | 0 dropped | 0 dropped | 0 to 1 dropped |
+| Scroll, phone (admin and driver) | 0 to 5 dropped | 0 to 5 dropped | 0 to 4 dropped |
+| Page change, desktop (click to load) | 54 to 125 ms | 50 to 112 ms | 54 to 124 ms |
+
+Switching theme is one repaint: `.theme-switching` turns transitions off for a frame, and charts are recoloured with
+`chart.update('none')`.

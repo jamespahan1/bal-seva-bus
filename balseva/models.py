@@ -95,6 +95,8 @@ class User(UserMixin, db.Model):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     driver = relationship("Driver", foreign_keys=[driver_id])
+    # Appearance: 'light' | 'dark' | 'system'; NULL = not chosen yet (the device's saved choice, else system).
+    theme: Mapped[str | None] = mapped_column(String(6))
 
     __table_args__ = (CheckConstraint("role IS NULL OR role IN ('superadmin','admin','accountant','driver')",
                                       name="role_valid"),)

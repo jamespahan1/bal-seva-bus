@@ -18,6 +18,29 @@
     body.prepend(mark);
     new IntersectionObserver(function (e) { body.classList.toggle('scrolled', !e[e.length - 1].isIntersecting); }).observe(mark);
   }
+  // Theme switch (Light / Dark / System): applied at once by the head script's BalSevaTheme, kept on this
+  // device (localStorage) and, signed in, saved on the user so other devices follow.
+  var markTheme = function () {
+    var p = window.BalSevaTheme ? window.BalSevaTheme.pref : 'system';
+    document.querySelectorAll('[data-theme-choice]').forEach(function (b) {
+      var on = b.getAttribute('data-theme-choice') === p;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  };
+  markTheme();
+  document.documentElement.addEventListener('themechange', markTheme);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-choice]');
+    if (!b || !window.BalSevaTheme) return;
+    var p = b.getAttribute('data-theme-choice'), box = b.closest('[data-theme-url]');
+    window.BalSevaTheme.set(p);
+    var m = document.querySelector('meta[name="csrf-token"]');
+    if (box && m && window.fetch) fetch(box.getAttribute('data-theme-url'), {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'X-CSRFToken': m.content, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'theme=' + encodeURIComponent(p)
+    }).catch(function () {});
+  });
   // Flash toasts: success/info hide after 6 s; errors stay until dismissed.
   document.querySelectorAll('.toast-x[data-autohide="yes"]').forEach(function (t) {
     setTimeout(function () { t.classList.add('hide'); setTimeout(function () { t.remove(); }, 260); }, 6000);
