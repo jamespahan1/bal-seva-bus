@@ -46,4 +46,40 @@ opening the account menu and the Assistant side panel, and changing pages by cli
 was measured as the time to first byte of each logged-in page (median of 5). A software-raster run (GPU off) was
 used to make paint and raster costs visible on a fast Mac; it stands in for weaker GPUs.
 
-See the results below.
+## Results (December 2026, commit b2a5d8b and the topbar follow-up)
+
+Live site, real data (97 students, 679 payments), 1 vCPU server.
+
+**Server time per page** (inside the container, median of 8, no network). The "before" column is browser time to
+first byte from India, about 40 ms of which is network.
+
+| Page | Before | After | Queries before → after |
+|---|---|---|---|
+| Dashboard | 712 ms | 215 ms | 2,597 → 106 |
+| Students | 472 ms | 175 ms | 1,262 → 36 |
+| Payments | 103 ms | 29 ms | 192 → 13 |
+| Collect fee | 48 ms | 8 ms | 102 → 13 |
+| Collection statement | 206 ms | 60 ms | 386 → 28 |
+| Accounts & reports | 186 ms | 34 ms | 756 → 65 |
+| Driver home | 204 ms | 45 ms | 498 → 25 |
+| Driver students | 199 ms | 43 ms | 495 → 22 |
+
+**Changing pages** (click on a sidebar link to page loaded, desktop, live). Before: 320 to 1,000 ms. After, with
+the hover prefetch: 87 to 144 ms (the page is already there when the click lands).
+
+**Frames** (desktop 1800 px at 2x on a GPU Mac; trace counts of frames the compositor dropped):
+
+| Interaction | Before | After |
+|---|---|---|
+| Collapse/expand sidebar (payments) | 24 dropped, 215 ms paint+raster | 2 dropped, 24 ms |
+| Collapse/expand sidebar (other pages) | 55 to 309 ms paint+raster | 7 to 22 ms |
+| Scroll whole page | 0 to 7 dropped | 0 to 3 dropped |
+| Open/close Assistant panel, account menu | 0 to 4 dropped | 0 to 2 dropped |
+
+With the GPU off (software raster, a stand-in for weak GPUs) opening the Assistant panel needed 192 to 232 ms of
+raster work before and 50 to 68 ms after; collapsing the sidebar 305 to 435 ms before and 50 to 93 ms after.
+
+**Look**: every view compared pixel by pixel differs by 0.2 to 0.8 (out of 255) on average (before/after pictures in
+`screenshots/performance/`, demo data). The only visible change: once content scrolls under the topbar, the bar
+turns near-opaque instead of frosted. The topbar now also sits 1 px above the viewport, which removes a
+one-pixel seam of scrolled content that showed above it on phones with a fractional device scale (2.625).

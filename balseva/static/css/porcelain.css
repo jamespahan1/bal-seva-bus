@@ -109,8 +109,10 @@ body.sidebar-mini .sidebar-foot { justify-content: center; padding: 6px; backgro
 
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .topbar {
-  position: sticky; top: 0; z-index: 1030; height: var(--topbar-h); display: flex; align-items: center; gap: 12px;
-  padding: 0 max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad)));
+  /* Stuck 1px above the viewport (and 1px taller, same layout): at fractional device scales such as 2.625 on many
+     Android phones, a bar stuck at top: 0 can snap one device pixel down and show a seam of the content under it. */
+  position: sticky; top: -1px; margin-top: -1px; z-index: 1030; height: calc(var(--topbar-h) + 1px); display: flex; align-items: center; gap: 12px;
+  padding: 1px max(var(--page-pad), calc((100% - var(--page-max)) / 2 + var(--page-pad))) 0;
   background: var(--topbar-bg);
   border-bottom: 1px solid var(--hairline);
   transition: background-color var(--dur-fast) linear;
@@ -408,7 +410,7 @@ body.scrolled .topbar { background: var(--topbar-bg-scrolled); }
   .sidebar-backdrop { display: none; position: fixed; inset: 0; background: var(--scrim); z-index: 1035; }
   body.sidebar-open .sidebar-backdrop { display: block; }
   .content { padding: 14px 16px calc(var(--tabbar-h) + 34px); gap: 14px; }
-  .topbar { padding: 0 16px; height: 54px; }
+  .topbar { padding: 1px 16px 0; height: 55px; }
   .topbar h1 { font-size: 17px; }
   .mobile-only { display: initial; }
   .desktop-only { display: none !important; }

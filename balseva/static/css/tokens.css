@@ -41,8 +41,8 @@
   /* Blur-free chrome (see porcelain.css "Performance"): tuned to match the old frosted look. */
   --surface-frost-solid: rgba(251, 254, 255, 0.60);  /* sidebar over the fixed mesh */
   --topbar-bg: rgba(242, 249, 255, 0.62);            /* topbar at the top of the page */
-  --topbar-bg-scrolled: rgba(246, 249, 253, 0.94);   /* topbar with content under it */
-  --tabbar-bg: rgba(250, 251, 254, 0.94);            /* driver bottom tab bar */
+  --topbar-bg-scrolled: rgba(246, 249, 253, 0.98);   /* topbar with content under it */
+  --tabbar-bg: rgba(250, 251, 254, 0.97);            /* driver bottom tab bar */
   --scrim-solid: rgba(30, 45, 70, 0.30);             /* modal scrim (was 0.22 + 4px blur) */
   --overlay-bg: #f5f6f8;                             /* sheets, phone menu: was 86% white over a blurred, dimmed page */
   --overlay-dim-bg: #ececee;                         /* AI side panel over the dark offcanvas backdrop */
