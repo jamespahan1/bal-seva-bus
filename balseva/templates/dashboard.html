@@ -8,22 +8,26 @@
   {% if pct is not none %}{% set up = pct >= 0 %}<span class="delta {{ 'flat' if pct == 0 else (('up' if up else 'down') if good_up else ('down' if up else 'up')) }}"><i class="bi {{ 'bi-arrow-up' if up else 'bi-arrow-down' }}"></i>{{ '%.1f'|format(pct|abs) }}%</span>{% endif %}
 {%- endmacro %}
 <div class="page-head">
-  <div><div class="eyebrow">{{ today|ldate('%A, %d %B %Y') }}</div>
-    <h2>{% set _first = (current_user.name or current_user.username).split()[0] %}{{ _('Good morning, %(name)s', name=_first) if hour < 12 else (_('Good afternoon, %(name)s', name=_first) if hour < 17 else _('Good evening, %(name)s', name=_first)) }}</h2>
-    <p>{{ _('Dues count months up to %(month)s; later months are shown as upcoming.', month=s.month|month) }}</p></div>
+  <div><h2>{% set _first = (current_user.name or current_user.username).split()[0] %}{{ _('Good morning, %(name)s', name=_first) if hour < 12 else (_('Good afternoon, %(name)s', name=_first) if hour < 17 else _('Good evening, %(name)s', name=_first)) }}</h2>
+    <p>{{ today|ldate('%A, %d %B') }} · {{ _('Dues count months up to %(month)s; later months are shown as upcoming.', month=s.month|month) }}</p></div>
   <div class="actions"><a class="btn btn-ghost" href="{{ url_for('reports.collection') }}"><i class="bi bi-file-earmark-text"></i> {{ _('Monthly statement') }}</a>
     {% if can('payments.collect') %}<a class="btn btn-brand" href="{{ url_for('payments.collect') }}"><i class="bi bi-plus-lg"></i> {{ _('Collect fee') }}</a>{% endif %}</div>
 </div>
 
-<div class="dash-grid">
-  <a class="card-x stat lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label"><span class="ico accent-green"><i class="bi bi-wallet2"></i></span>{{ _("This month's collections") }}</div>
-    <div class="value">{{ s.month_total|money }}</div><div class="sub">{{ _('%(change)s vs %(month)s', change=delta(s.collections_delta), month=s.prev_month|ldate('%B')) }}</div></a>
+{% set month_due = s.month_total + s.outstanding %}
+<div class="dash-grid dash-main">
+  <a class="card-x stat lead lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label"><span class="ico"><i class="bi bi-wallet2"></i></span>{{ _("This month's collections") }}<span class="ms-auto">{{ delta(s.collections_delta) }}</span></div>
+    <div class="value">{{ s.month_total|money }}</div>
+    <div class="meter mt-3" role="img" aria-label="{{ _('%(pct)s%% of what is due has come in', pct=((s.month_total / month_due * 100) if month_due else 0)|round|int) }}"><span style="width:{{ ((s.month_total / month_due * 100) if month_due else 0)|round(1) }}%"></span></div>
+    <div class="sub">{{ _('%(due)s still due today', due=s.outstanding|inr) }} · {{ _('vs %(month)s', month=s.prev_month|ldate('%B')) }}</div></a>
   <a class="card-x stat accent-red lift" href="{{ url_for('whatsapp.send', due=1) }}"><div class="label"><span class="ico"><i class="bi bi-exclamation-diamond"></i></span>{{ _('Outstanding as of today') }}</div>
-    <div class="value">{{ s.outstanding|money }}</div><div class="sub">{{ _('%(upcoming)s upcoming, not yet due', upcoming=s.upcoming|inr) }}</div></a>
-  <a class="card-x stat accent-amber lift" href="{{ url_for('approvals.index') }}"><div class="label"><span class="ico"><i class="bi bi-patch-check"></i></span>{{ _('Pending approvals') }}</div>
+    <div class="value neg">{{ s.outstanding|money }}</div><div class="sub">{{ _('%(upcoming)s upcoming, not yet due', upcoming=s.upcoming|inr) }}</div></a>
+  <a class="card-x stat accent-amber lift" href="{{ url_for('approvals.index') }}"><div class="label"><span class="ico"><i class="bi bi-patch-check"></i></span>{{ _('Pending approvals') }}{% if s.pending %}<span class="badge-x b-pending no-dot ms-auto">{{ s.pending }}</span>{% endif %}</div>
     <div class="value">{{ s.pending }}</div><div class="sub">{{ _('%(fee_pending)s fee · %(fuel_pending)s fuel · %(expense_pending)s bills', fee_pending=s.fee_pending, fuel_pending=s.fuel_pending, expense_pending=s.expense_pending) }}{% if s.oldest_pending %} · {{ _('oldest %(oldest_pending)s', oldest_pending=s.oldest_pending|d) }}{% endif %}</div></a>
   <a class="card-x stat accent-cyan lift" href="{{ url_for('students.index') }}"><div class="label"><span class="ico"><i class="bi bi-people"></i></span>{{ _('Active students') }}</div>
     <div class="value">{{ s.students }}</div><div class="sub">{% if s.joined %}<span class="delta up"><i class="bi bi-arrow-up"></i>{{ s.joined }}</span> {{ _('joined this month') }} · {% endif %}{{ _('%(no_phone)s without parent phone', no_phone=s.no_phone) }}</div></a>
+</div>
+<div class="dash-grid dash-small">
   <a class="card-x stat accent-violet lift" href="{{ url_for('masters.master_list', kind='buses') }}"><div class="label"><span class="ico"><i class="bi bi-bus-front"></i></span>{{ _('Buses') }}</div>
     <div class="value">{{ s.buses }}</div><div class="sub">{{ _('%(drivers)s active drivers', drivers=s.drivers) }}</div></a>
   <a class="card-x stat accent-violet lift" href="{{ url_for('accounts.report', name='expenses') }}"><div class="label"><span class="ico"><i class="bi bi-receipt"></i></span>{{ _('Monthly expenses') }}</div>
@@ -37,7 +41,7 @@
 <div class="row g-3">
   <div class="col-xl-8"><div class="card-x h-100">
     <div class="hd"><h2>{{ _('Collections by month') }}</h2><span class="sub">{{ s.session.label if s.session }}</span>
-      <div class="right legend"><span><i style="background:var(--chart-1)"></i>{{ _('Collected') }}</span><span><i style="background:var(--chart-muted)"></i>{{ _('Upcoming (expected)') }}</span><span><i style="background:var(--chart-3)"></i>{{ _('Expenses') }}</span></div></div>
+      <div class="right legend"><span><i style="background:var(--chart-1)"></i>{{ _('Collected') }}</span><span style="display:var(--now-legend)"><i style="background:var(--chart-now)"></i>{{ _('This month') }}</span><span><i style="background:var(--chart-muted)"></i>{{ _('Upcoming (expected)') }}</span><span><i style="background:var(--chart-3)"></i>{{ _('Expenses') }}</span></div></div>
     <div class="chart-box" style="height:260px"><canvas id="trendChart" aria-label="{{ _('Collections by month') }}"></canvas></div></div></div>
   <div class="col-xl-4"><div class="card-x h-100">
     <div class="hd"><h2>{{ _('Documents expiring') }}</h2><span class="sub">{{ _('next 30 days') }}</span><a class="right" href="{{ url_for('masters.master_list', kind='buses') }}">{{ _('All documents') }}</a></div>
@@ -74,16 +78,17 @@
 const T = window.BS_CHART, L = window.I18N;
 const trend = {{ s.trend|tojson }};
 const exps = {{ s.expense_trend|tojson }};
+const nowMonth = {{ s.month.strftime('%Y-%m')|tojson }};
 new Chart(document.getElementById('trendChart'), {type: 'bar', data: {labels: trend.map(t => t[0]), datasets: [
-    {label: L.collected, data: trend.map(t => t[1] || null), backgroundColor: T.series[0], stack: 'fees', maxBarThickness: 34},
-    {label: L.upcoming_expected, data: trend.map(t => t[3] || null), backgroundColor: T.muted, stack: 'fees', maxBarThickness: 34},
+    {label: L.collected, data: trend.map(t => t[1] || null), backgroundColor: T.bar(c => trend[c.dataIndex] && trend[c.dataIndex][2] === nowMonth ? T.now : T.series[0]), stack: 'fees', maxBarThickness: 34},
+    {label: L.upcoming_expected, data: trend.map(t => t[3] || null), backgroundColor: c => T.muted, meniscus: false, stack: 'fees', maxBarThickness: 34},
     {label: L.expenses, data: exps, type: 'line', borderColor: T.series[2], backgroundColor: T.series[2], pointRadius: 3}]},
   options: {onClick: (e, els) => { if (els.length) location.href = '{{ url_for('reports.collection') }}?month=' + trend[els[0].index][2]; },
     onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
     plugins: {tooltip: {callbacks: {label: c => c.dataset.label + ': ' + T.inr(c.parsed.y), footer: () => L.click_statement}}},
     scales: {y: {ticks: {callback: v => T.inrShort(v)}}, x: {grid: {display: false}, stacked: true}}}});
 const bus = {{ s.by_bus|tojson }};
-new Chart(document.getElementById('busChart'), {type: 'bar', data: {labels: bus.map(b => b[0]), datasets: [{label: L.outstanding, data: bus.map(b => b[1]), backgroundColor: T.danger, maxBarThickness: 20}]},
+new Chart(document.getElementById('busChart'), {type: 'bar', data: {labels: bus.map(b => b[0]), datasets: [{label: L.outstanding, data: bus.map(b => b[1]), backgroundColor: c => T.danger, maxBarThickness: 20}]},
   options: {indexAxis: 'y', onClick: (e, els) => { if (els.length && bus[els[0].index][2]) location.href = '{{ url_for('whatsapp.send') }}?due=1&bus=' + bus[els[0].index][2]; },
     onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
     plugins: {tooltip: {callbacks: {label: c => T.inr(c.parsed.x)}}}, scales: {x: {ticks: {callback: v => T.inrShort(v)}}, y: {grid: {display: false}}}}});

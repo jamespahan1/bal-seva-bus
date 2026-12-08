@@ -97,6 +97,8 @@ class User(UserMixin, db.Model):
     driver = relationship("Driver", foreign_keys=[driver_id])
     # Appearance: 'light' | 'dark' | 'system'; NULL = not chosen yet (the device's saved choice, else system).
     theme: Mapped[str | None] = mapped_column(String(6))
+    # Colour palette: 'bus' (School Bus, the default) | 'monsoon' | 'clear'; NULL = not chosen yet.
+    palette: Mapped[str | None] = mapped_column(String(8))
 
     __table_args__ = (CheckConstraint("role IS NULL OR role IN ('superadmin','admin','accountant','driver')",
                                       name="role_valid"),)

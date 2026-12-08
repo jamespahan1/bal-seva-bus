@@ -56,6 +56,13 @@ def register_filters(app):
     import json as _json
     app.jinja_env.filters["fromjson"] = lambda s: _json.loads(s) if s else {}
 
+    @app.template_global()
+    def nav_menu(counts, flags):
+        """The grouped sidebar menu for this user and page (balseva/nav.py)."""
+        from flask import request
+        from . import nav
+        return nav.build(current_user, request.endpoint, request.view_args, lambda perm: can(current_user, perm), counts, flags)
+
     @app.context_processor
     def inject():
         from .services.fees import current_session, today

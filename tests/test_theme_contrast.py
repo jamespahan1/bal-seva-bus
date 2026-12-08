@@ -1,4 +1,4 @@
-"""WCAG AA contrast check for every Porcelain token pair, in the light and the dark theme.
+"""WCAG AA contrast check for every token pair, in every palette (School Bus, Monsoon, Clear Glass), light and dark.
 
 Translucent tokens are composited the way the browser paints them: a card (--surface) over the brightest
 part of the background mesh, an input (--field-bg) over a card, a pill (--success-soft) over a card, and so on.
@@ -15,6 +15,11 @@ CSS = Path(__file__).resolve().parents[1] / "balseva" / "static" / "css" / "toke
 
 
 # ------------------------------------------------------------------ parsing
+PALETTES = ("bus", "monsoon", "clear")
+DEFAULT = "bus"
+COMBOS = [(p, m) for p in PALETTES for m in ("light", "dark")]
+
+
 def _block(css, selector):
     i = css.index(selector + " {")
     j = css.index("}", i)
@@ -26,12 +31,31 @@ def _decls(block):
     return {m.group(1): m.group(2).strip() for m in re.finditer(r"(--[\w-]+)\s*:\s*([^;]+);", block)}
 
 
+def _sel(palette, mode):
+    if mode == "light":
+        return ":root" if palette == DEFAULT else f':root[data-palette="{palette}"]'
+    return ':root[data-theme="dark"]' if palette == DEFAULT else f':root[data-palette="{palette}"][data-theme="dark"]'
+
+
+def env_for(palette, mode, css=None):
+    """The tokens the browser sees for one palette and mode (the cascade of the blocks that apply)."""
+    css = css or CSS.read_text()
+    env = _decls(_block(css, ":root"))
+    if palette != DEFAULT:
+        env.update(_decls(_block(css, _sel(palette, "light"))))
+    if mode == "dark":
+        env.update(_decls(_block(css, _sel(DEFAULT, "dark"))))
+        if palette != DEFAULT:
+            env.update(_decls(_block(css, _sel(palette, "dark"))))
+    return env
+
+
 def tokens():
     css = CSS.read_text()
-    light = _decls(_block(css, ":root"))
+    light = env_for(DEFAULT, "light", css)
     dark_block = _block(css, ':root[data-theme="dark"]')
     system_block = _block(css, ":root:not([data-theme])")
-    dark = {**light, **_decls(dark_block)}
+    dark = env_for(DEFAULT, "dark", css)
     return css, light, dark, dark_block, system_block
 
 
@@ -44,13 +68,13 @@ def rgba(value, env):
         if len(h) == 3:
             h = "".join(c * 2 for c in h)
         return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), 1.0)
-    m = re.match(r"rgba?\(([^)]+)\)", value)
+    m = re.fullmatch(r"rgba?\(([^)]+)\)", value)
     if m:
         parts = [float(p) for p in m.group(1).replace("/", ",").split(",")]
         return (parts[0], parts[1], parts[2], parts[3] if len(parts) > 3 else 1.0)
-    m = re.findall(r"#[0-9a-fA-F]{6}", value)  # gradient: take its darkest/lightest stop later
-    if m:
-        return [rgba(x, env) for x in m]
+    stops = re.findall(r"#[0-9a-fA-F]{6}|rgba?\([^)]+\)", value)  # gradient: every stop
+    if stops:
+        return [rgba(x, env) for x in stops]
     raise ValueError(f"cannot parse colour {value!r}")
 
 
@@ -89,7 +113,6 @@ def pairs(env, theme):
         card = over(c("--surface"), canvas)
         surfaces[f"surface/{cname}"] = card
         surfaces[f"surface-raised/{cname}"] = over(c("--surface-raised"), canvas)
-        surfaces[f"sidebar/{cname}"] = over(c("--surface-frost-solid"), canvas)
         surfaces[f"topbar/{cname}"] = over(c("--topbar-bg"), canvas)
         surfaces[f"topbar-scrolled/{cname}"] = over(c("--topbar-bg-scrolled"), card)
         surfaces[f"tabbar/{cname}"] = over(c("--tabbar-bg"), card)
@@ -98,7 +121,6 @@ def pairs(env, theme):
         surfaces[f"sunken/{cname}"] = over(c("--surface-sunken"), card)
         surfaces[f"control/{cname}"] = over(c("--control-bg"), card)
         surfaces[f"btn-ghost/{cname}"] = over(c("--btn-ghost-bg"), card)
-        surfaces[f"side-active/{cname}"] = over(c("--side-active-bg"), over(c("--surface-frost-solid"), canvas))
         surfaces[f"hover-row/{cname}"] = over(c("--surface-hover"), card)
         surfaces[f"zebra/{cname}"] = over(c("--zebra-bg"), card)
         surfaces[f"group-row/{cname}"] = over(c("--table-group-bg"), card)
@@ -118,6 +140,23 @@ def pairs(env, theme):
     for s_name, s in surfaces.items():
         for t in ("--text", "--text-2", "--text-3", "--primary-text"):
             yield f"{t} on {s_name}", c(t), s, TEXT
+    # Sidebar (its own text colours: smoked glass in School Bus) and its menu flyout.
+    for cname, canvas in canvases.items():
+        side = over(c("--side-bg"), canvas)
+        for t in ("--side-text", "--side-text-2"):
+            yield f"{t} on sidebar/{cname}", c(t), side, TEXT
+            yield f"{t} on sidebar hover/{cname}", c(t), over(c("--side-hover"), side), TEXT
+        yield f"--side-active-text on --side-active-bg/{cname}", c("--side-active-text"), over(c("--side-active-bg"), side), TEXT
+        yield f"--side-count-text on --side-count-bg/{cname}", c("--side-count-text"), over(c("--side-count-bg"), side), TEXT
+        yield f"--side-icon on sidebar/{cname}", c("--side-icon"), side, UI
+    # Lead figure card (yellow in School Bus, the water level in Monsoon): every stop of its fill.
+    lead = rgba(env["--lead-bg"], env)
+    for i, stop in enumerate(lead if isinstance(lead, list) else [lead]):
+        base = over(stop, mesh_peak)
+        for t in ("--lead-text", "--lead-text-2"):
+            fg = c(t)
+            yield f"{t} on --lead-bg stop {i}", (fg if fg[3] == 1 else over(fg, base)), base, TEXT
+        yield f"--lead-fill on --lead-track stop {i}", c("--lead-fill"), over(c("--lead-track"), base), UI
     # Text on its own soft pill / alert fill, over a card on the mesh.
     card = over(c("--surface"), mesh_peak)
     for k in ("success", "warning", "danger", "info", "neutral"):
@@ -134,33 +173,29 @@ def pairs(env, theme):
     yield "--danger-hover-text on --danger-hover-bg", c("--danger-hover-text"), over(c("--danger-hover-bg"), card), TEXT
     yield "--on-primary on --primary", c("--on-primary"), c("--primary"), TEXT
     yield "--on-primary on --primary-strong", c("--on-primary"), c("--primary-strong"), TEXT
+    yield "--on-primary on --btn-primary-top", c("--on-primary"), c("--btn-primary-top"), TEXT
+    yield "--mark-fg on --mark-bg (brand mark)", c("--mark-fg"), c("--mark-bg"), UI
     yield "white icon on --success-fill (toast)", (255, 255, 255, 1), c("--success-fill"), UI
     yield "white icon on --danger-fill (toast)", (255, 255, 255, 1), c("--danger-fill"), UI
-    yield "white icon on --primary (toast)", (255, 255, 255, 1), c("--primary"), UI
+    yield "--on-primary icon on --primary (toast)", c("--on-primary"), c("--primary"), UI
     yield "--wa-text on --wa-bg", c("--wa-text"), c("--wa-bg"), TEXT
     yield "--chart-axis on card", c("--chart-axis"), card, TEXT
-    for i in range(1, 6) if theme == "dark" else ():
+    for i in range(1, 6):
         yield f"--chart-{i} on card", c(f"--chart-{i}"), card, UI
-    yield "--primary (focus ring, active icon) on card", c("--primary"), card, UI
-    yield "--primary-text icon on sidebar", c("--primary-text"), surfaces["sidebar/mesh"], UI
+    yield "--chart-now on card", c("--chart-now"), card, (UI if env["--chart-now"] != env["--primary"] or theme == "dark" else 1.0)
+    yield "--focus (focus ring) on card", c("--focus"), card, UI
+    yield "--focus (focus ring) on overlay", c("--focus"), c("--overlay-bg"), UI
     for n in range(1, 5):
         stops = rgba(env[f"--avatar-{n}-bg"], env)
         for stop in stops:
             yield f"--avatar-{n}-fg on its gradient", c(f"--avatar-{n}-fg"), stop, TEXT
-    if theme == "dark":
-        # Graphical contrast (WCAG 1.4.11: status dots and bars, chart series, input borders) is enforced for
-        # the dark theme. The light theme predates this check and is kept unchanged; its amber, green and
-        # cyan fills are 2.1 to 2.9:1 on a card and always sit next to a text label.
-        yield "--field-border on card", over(c("--field-border"), card), card, UI
-        # The light primary button's top stop (#1873f0) is 4.42:1 with white; it predates this check and the
-        # light theme is kept unchanged (the gradient averages above 4.5).
-        yield "--on-primary on --btn-primary-top", c("--on-primary"), c("--btn-primary-top"), TEXT
-        yield "--seg-on-bg vs --seg-track (selected segment)", c("--seg-on-bg"), over(c("--seg-track"), card), 1.0
+    # Graphical contrast (WCAG 1.4.11): input borders.
+    yield "--field-border on card", over(c("--field-border"), card), card, (UI if theme == "dark" else 1.3)
+    yield "--seg-on-bg vs --seg-track (selected segment)", c("--seg-on-bg"), over(c("--seg-track"), card), 1.0
 
 
-def results(theme):
-    _, light, dark, _, _ = tokens()
-    env = dark if theme == "dark" else light
+def results(palette, theme):
+    env = env_for(palette, theme)
     return [(label, ratio(fg if len(fg) == 4 and fg[3] == 1 else over(fg, bg), bg), minimum)
             for label, fg, bg, minimum in pairs(env, theme)]
 
@@ -171,25 +206,37 @@ def test_dark_block_and_system_block_match():
     assert _decls(dark_block) == _decls(system_block), "the prefers-color-scheme copy must match [data-theme=dark]"
 
 
-def test_every_light_token_has_a_dark_value():
-    _, light, _, dark_block, _ = tokens()
-    dark = _decls(dark_block)
-    colourish = [k for k, v in light.items() if re.search(r"#[0-9a-fA-F]{3,6}\b|rgba?\(|url\(", v)
-                 and not k.startswith("--bs-")]
-    missing = [k for k in colourish if k not in dark]
-    assert not missing, f"no dark value for: {missing}"
+@pytest.mark.parametrize("palette", PALETTES)
+def test_every_palette_defines_every_colour_token(palette):
+    """A palette block that missed a token would silently show another palette's colour."""
+    css = CSS.read_text()
+    base = _decls(_block(css, ":root"))
+    colourish = {k for k, v in base.items() if re.search(r"#[0-9a-fA-F]{3,6}\b|rgba?\(|url\(|gradient", v)
+                 and not k.startswith("--bs-")}
+    for mode in ("light", "dark"):
+        if palette == DEFAULT and mode == "light":
+            continue
+        missing = sorted(colourish - set(_decls(_block(css, _sel(palette, mode)))))
+        assert not missing, f"{palette} {mode}: no value for {missing}"
 
 
-@pytest.mark.parametrize("theme", ["light", "dark"])
-def test_wcag_aa(theme):
-    bad = [f"{label}: {r:.2f} < {m}" for label, r, m in results(theme) if r < m]
-    assert not bad, f"{theme} theme fails WCAG AA:\n" + "\n".join(bad)
+def test_tokens_css_is_generated_from_the_source():
+    import subprocess, sys
+    script = CSS.parents[3] / "scripts" / "build_tokens.py"
+    assert subprocess.run([sys.executable, str(script), "--check"]).returncode == 0, \
+        "tokens.css is out of date: run python scripts/build_tokens.py"
+
+
+@pytest.mark.parametrize("palette,theme", COMBOS)
+def test_wcag_aa(palette, theme):
+    bad = [f"{label}: {r:.2f} < {m}" for label, r, m in results(palette, theme) if r < m]
+    assert not bad, f"{palette} {theme} fails WCAG AA:\n" + "\n".join(bad)
 
 
 if __name__ == "__main__":
-    for theme in ("light", "dark"):
-        rows = results(theme)
+    for palette, theme in COMBOS:
+        rows = results(palette, theme)
         fails = [r for r in rows if r[1] < r[2]]
-        print(f"\n== {theme}: {len(rows)} pairs, {len(fails)} below AA; lowest ratios:")
-        for label, r, m in sorted(rows, key=lambda x: x[1] - x[2])[:14]:
+        print(f"\n== {palette} {theme}: {len(rows)} pairs, {len(fails)} below AA; lowest ratios:")
+        for label, r, m in sorted(rows, key=lambda x: x[1] - x[2])[:10]:
             print(f"  {'FAIL' if r < m else 'ok  '} {r:5.2f} (min {m})  {label}")

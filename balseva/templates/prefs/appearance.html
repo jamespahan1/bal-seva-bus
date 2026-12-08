@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Appearance') }}{% endblock %}
+{% block lede %}<p>{{ _('Choose the colours and whether the app is light or dark. Saved for your login on every device.') }}</p>{% endblock %}
+{% block content %}
+<section class="card-x" aria-labelledby="palH">
+  <div class="hd"><h3 id="palH">{{ _('Colours') }}</h3><span class="sub">{{ _('Each comes in light and dark.') }}</span></div>
+  <div class="bd">
+    <form method="post" action="{{ url_for('prefs.set_palette') }}" class="pal-grid" role="radiogroup" aria-labelledby="palH" data-palette-url="{{ url_for('prefs.set_palette') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="back" value="1">
+      {% for key in palettes %}{% set name, about = info[key] %}
+      <button type="submit" name="palette" value="{{ key }}" class="pal-card {{ 'on' if key == palette }}" role="radio" aria-checked="{{ 'true' if key == palette else 'false' }}" data-palette-choice="{{ key }}">
+        <span class="pal-pair" aria-hidden="true">
+          <span class="swatch {{ key }}"><i class="s-side"></i><i class="s-main"><i class="s-top"></i><i class="s-body"></i></i></span>
+          <span class="swatch {{ key }} dark"><i class="s-side"></i><i class="s-main"><i class="s-top"></i><i class="s-body"></i></i></span>
+        </span>
+        <b>{{ name }}{% if key == 'bus' %} <span class="pal-default">{{ _('Default') }}</span>{% endif %}<span class="pal-check"><i class="bi bi-check-lg"></i></span></b>
+        <small>{{ about }}</small>
+      </button>
+      {% endfor %}
+    </form>
+  </div>
+</section>
+<section class="card-x" aria-labelledby="modeH">
+  <div class="hd"><h3 id="modeH">{{ _('Light or dark') }}</h3><span class="sub">{{ _('System follows your phone or computer setting.') }}</span></div>
+  <div class="bd" style="max-width:520px">
+    <form method="post" action="{{ url_for('prefs.set_theme') }}" data-theme-url="{{ url_for('prefs.set_theme') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="back" value="1">
+      <div class="seg block lg" role="group" aria-labelledby="modeH">
+        {% for key, icon, label in [('light', 'bi-sun', _('Light')), ('dark', 'bi-moon-stars', _('Dark')), ('system', 'bi-circle-half', _('System'))] %}
+        <button type="submit" name="theme" value="{{ key }}" data-theme-choice="{{ key }}" class="{{ 'on' if key == theme }}" aria-pressed="{{ 'true' if key == theme else 'false' }}"><i class="bi {{ icon }}"></i> {{ label }}</button>
+        {% endfor %}
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

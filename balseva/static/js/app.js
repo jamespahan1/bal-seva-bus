@@ -1,16 +1,109 @@
 (function () {
   var L = window.I18N || {};
-  // Sidebar: collapsible on desktop (remembered), off-canvas on mobile.
-  var body = document.body;
-  try { if (localStorage.getItem('sidebar-mini') === '1') body.classList.add('sidebar-mini'); } catch (e) {}
-  var t = document.getElementById('sidebarToggle');
-  if (t) t.addEventListener('click', function () {
-    if (window.matchMedia('(max-width: 991.98px)').matches) { body.classList.toggle('sidebar-open'); return; }
-    body.classList.toggle('sidebar-mini');
-    try { localStorage.setItem('sidebar-mini', body.classList.contains('sidebar-mini') ? '1' : '0'); } catch (e) {}
+  var root = document.documentElement, body = document.body;
+  var desktop = window.matchMedia('(min-width: 992px)');
+
+  // ---------------------------------------------------------------- Sidebar
+  // Desktop: full menu or icon rail (remembered; the head script applies it before first paint).
+  // Phone: an off-canvas drawer with the same grouped menu.
+  var sidebar = document.getElementById('sidebar'), toggle = document.getElementById('sidebarToggle');
+  var backdrop = document.getElementById('sidebarBackdrop'), fly = document.getElementById('navFly');
+  var mini = function () { return desktop.matches && root.classList.contains('sidebar-mini'); };
+  var setDrawer = function (open) {
+    body.classList.toggle('sidebar-open', open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { var a = sidebar.querySelector('.nav-link.active, .nav-top.active, .nav-sec-btn'); if (a) a.focus({ preventScroll: true }); }
+  };
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', desktop.matches ? String(!root.classList.contains('sidebar-mini')) : 'false');
+    toggle.addEventListener('click', function () {
+      if (!desktop.matches) { setDrawer(!body.classList.contains('sidebar-open')); return; }
+      var on = root.classList.toggle('sidebar-mini');
+      toggle.setAttribute('aria-expanded', on ? 'false' : 'true');
+      closeFly();
+      try { localStorage.setItem('sidebar-mini', on ? '1' : '0'); } catch (e) {}
+    });
+  }
+  if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (fly && !fly.hidden) { var b = flyFor; closeFly(); if (b) b.focus(); }
+    else if (body.classList.contains('sidebar-open')) { setDrawer(false); if (toggle) toggle.focus(); }
   });
-  // Topbar: near-opaque once content scrolls under it (replaces a costly backdrop blur).
-  // An IntersectionObserver on a marker at the top of the page: no scroll listener at all.
+
+  // Accordion: one section open at a time (the current page's section is opened by the server).
+  var secs = sidebar ? Array.prototype.slice.call(sidebar.querySelectorAll('.nav-sec')) : [];
+  var setOpen = function (sec, open) {
+    sec.classList.toggle('open', open);
+    sec.querySelector('.nav-sec-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  secs.forEach(function (sec) {
+    var btn = sec.querySelector('.nav-sec-btn');
+    btn.addEventListener('click', function () {
+      if (mini()) { flyFor === btn && !fly.hidden ? closeFly() : openFly(btn, true); return; }
+      var open = !sec.classList.contains('open');
+      secs.forEach(function (s) { if (s !== sec) setOpen(s, false); });
+      setOpen(sec, open);
+    });
+    // Collapsed rail: hover (with a short intent delay) or keyboard opens the section's flyout.
+    btn.addEventListener('mouseenter', function () { if (mini()) { clearTimeout(hideT); clearTimeout(showT); showT = setTimeout(function () { openFly(btn, false); }, fly.hidden ? 120 : 0); } });
+    btn.addEventListener('mouseleave', function () { clearTimeout(showT); if (mini()) hideSoon(); });
+    btn.addEventListener('keydown', function (e) {
+      if (mini() && (e.key === 'ArrowRight' || e.key === 'ArrowDown')) { e.preventDefault(); openFly(btn, true); }
+    });
+  });
+  // Keyboard: Up/Down move between the menu's section buttons and links.
+  if (sidebar) sidebar.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (mini()) return;
+    var items = Array.prototype.filter.call(sidebar.querySelectorAll('.nav-top, .nav-sec-btn, .nav-sec.open .nav-link'), function (el) { return el.offsetParent !== null; });
+    var i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    var n = items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length];
+    if (n) n.focus();
+  });
+
+  // The flyout (collapsed rail only): a copy of the section's links in a small fixed glass panel.
+  var flyFor = null, showT = 0, hideT = 0;
+  function openFly(btn, focusFirst) {
+    var sec = btn.closest('.nav-sec'), sub = sec.querySelector('.nav-sub');
+    if (flyFor && flyFor !== btn) flyFor.setAttribute('aria-expanded', 'false');
+    fly.innerHTML = '';
+    var h = document.createElement('div'); h.className = 'fly-h'; h.textContent = btn.getAttribute('data-label');
+    fly.appendChild(h);
+    Array.prototype.forEach.call(sub.querySelectorAll('.nav-link'), function (a) {
+      var c = a.cloneNode(true); c.setAttribute('role', 'menuitem'); fly.appendChild(c);
+    });
+    fly.setAttribute('aria-label', btn.getAttribute('data-label'));
+    var r = btn.getBoundingClientRect();
+    fly.hidden = false;
+    var top = Math.max(8, Math.min(r.top - 6, window.innerHeight - fly.offsetHeight - 8));
+    fly.style.left = (sidebar.getBoundingClientRect().right + 8) + 'px';
+    fly.style.top = top + 'px';
+    flyFor = btn; btn.setAttribute('aria-expanded', 'true');
+    if (focusFirst) { var f = fly.querySelector('.nav-link'); if (f) f.focus(); }
+  }
+  function closeFly() {
+    if (!fly || fly.hidden) return;
+    fly.hidden = true;
+    if (flyFor) flyFor.setAttribute('aria-expanded', flyFor.closest('.nav-sec').classList.contains('open') ? 'true' : 'false');
+    flyFor = null;
+  }
+  function hideSoon() { clearTimeout(hideT); hideT = setTimeout(closeFly, 160); }
+  if (fly) {
+    fly.addEventListener('mouseenter', function () { clearTimeout(hideT); });
+    fly.addEventListener('mouseleave', hideSoon);
+    fly.addEventListener('keydown', function (e) {
+      var links = Array.prototype.slice.call(fly.querySelectorAll('.nav-link')), i = links.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var n = links[(i + (e.key === 'ArrowDown' ? 1 : links.length - 1)) % links.length]; if (n) n.focus(); }
+      if (e.key === 'ArrowLeft' || e.key === 'Tab') { var b = flyFor; closeFly(); if (b && e.key === 'ArrowLeft') { e.preventDefault(); b.focus(); } }
+    });
+    document.addEventListener('click', function (e) { if (!fly.hidden && !fly.contains(e.target) && !(flyFor && flyFor.contains(e.target))) closeFly(); });
+  }
+  desktop.addEventListener && desktop.addEventListener('change', function () { closeFly(); body.classList.remove('sidebar-open'); });
+
+  // Topbar: near-opaque once content scrolls under it. An IntersectionObserver, no scroll listener.
   if ('IntersectionObserver' in window) {
     var mark = document.createElement('div');
     mark.setAttribute('aria-hidden', 'true');
@@ -18,38 +111,52 @@
     body.prepend(mark);
     new IntersectionObserver(function (e) { body.classList.toggle('scrolled', !e[e.length - 1].isIntersecting); }).observe(mark);
   }
-  // Theme switch (Light / Dark / System): applied at once by the head script's BalSevaTheme, kept on this
-  // device (localStorage) and, signed in, saved on the user so other devices follow.
-  var markTheme = function () {
-    var p = window.BalSevaTheme ? window.BalSevaTheme.pref : 'system';
+
+  // ---------------------------------------------------------------- Palette and theme
+  // Applied at once by the head script's BalSevaTheme (charts follow via `themechange`), kept on this device
+  // (localStorage) and, signed in, saved on the user so other devices follow.
+  var csrf = function () { var m = document.querySelector('meta[name="csrf-token"]'); return m ? m.content : ''; };
+  var save = function (url, field, value) {
+    if (!url || !window.fetch) return;
+    fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'X-CSRFToken': csrf(), 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: field + '=' + encodeURIComponent(value) }).catch(function () {});
+  };
+  var markSwitches = function () {
+    var T = window.BalSevaTheme || { pref: 'system', palette: 'bus' };
     document.querySelectorAll('[data-theme-choice]').forEach(function (b) {
-      var on = b.getAttribute('data-theme-choice') === p;
+      var on = b.getAttribute('data-theme-choice') === T.pref;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    document.querySelectorAll('[data-palette-choice]').forEach(function (b) {
+      var on = b.getAttribute('data-palette-choice') === T.palette;
+      b.classList.toggle('on', on); b.setAttribute(b.getAttribute('role') === 'radio' ? 'aria-checked' : 'aria-pressed', on ? 'true' : 'false');
+    });
   };
-  markTheme();
-  document.documentElement.addEventListener('themechange', markTheme);
+  markSwitches();
+  root.addEventListener('themechange', markSwitches);
+  var themeUrl = (document.querySelector('[data-theme-url]') || {}).getAttribute ? document.querySelector('[data-theme-url]').getAttribute('data-theme-url') : null;
+  var palUrl = (document.querySelector('[data-palette-url]') || {}).getAttribute ? document.querySelector('[data-palette-url]').getAttribute('data-palette-url') : null;
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-theme-choice]');
-    if (!b || !window.BalSevaTheme) return;
-    var p = b.getAttribute('data-theme-choice'), box = b.closest('[data-theme-url]');
-    window.BalSevaTheme.set(p);
-    var m = document.querySelector('meta[name="csrf-token"]');
-    if (box && m && window.fetch) fetch(box.getAttribute('data-theme-url'), {
-      method: 'POST', credentials: 'same-origin',
-      headers: { 'X-CSRFToken': m.content, 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: 'theme=' + encodeURIComponent(p)
-    }).catch(function () {});
+    if (!window.BalSevaTheme || !e.target.closest) return;
+    var b = e.target.closest('[data-theme-choice]');
+    if (b) { e.preventDefault(); var p = b.getAttribute('data-theme-choice'); window.BalSevaTheme.set(p); save(themeUrl, 'theme', p); return; }
+    b = e.target.closest('[data-palette-choice]');
+    if (b) { e.preventDefault(); var pl = b.getAttribute('data-palette-choice'); window.BalSevaTheme.set(null, pl); save(palUrl, 'palette', pl); return; }
+    if (e.target.closest('#themeQuick')) {
+      var next = window.BalSevaTheme.theme === 'dark' ? 'light' : 'dark';
+      window.BalSevaTheme.set(next); save(themeUrl, 'theme', next);
+    }
   });
+
+  // ---------------------------------------------------------------- Feedback
   // Flash toasts: success/info hide after 6 s; errors stay until dismissed.
-  document.querySelectorAll('.toast-x[data-autohide="yes"]').forEach(function (t) {
-    setTimeout(function () { t.classList.add('hide'); setTimeout(function () { t.remove(); }, 260); }, 6000);
+  document.querySelectorAll('.toast-x').forEach(function (t) {
+    var hide = function () { t.classList.add('hide'); setTimeout(function () { t.remove(); }, 260); };
+    var x = t.querySelector('.x'); if (x) x.addEventListener('click', hide);
+    if (t.getAttribute('data-autohide') === 'yes') setTimeout(hide, 6000);
   });
   // CSRF header for HTMX requests.
-  document.body.addEventListener('htmx:configRequest', function (evt) {
-    var m = document.querySelector('meta[name="csrf-token"]');
-    if (m) evt.detail.headers['X-CSRFToken'] = m.content;
-  });
+  body.addEventListener('htmx:configRequest', function (evt) { evt.detail.headers['X-CSRFToken'] = csrf(); });
   // Prevent double submits on forms marked data-once.
   document.addEventListener('submit', function (e) {
     var f = e.target;
@@ -61,7 +168,7 @@
   });
   // Confirm prompts.
   document.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-confirm]');
+    var el = e.target.closest && e.target.closest('[data-confirm]');
     if (el && !confirm(el.getAttribute('data-confirm'))) e.preventDefault();
   });
   // Bulk grid keyboard navigation: Enter/ArrowDown = next row, ArrowUp = previous row.

@@ -62,30 +62,61 @@ def test_every_kind_of_page_starts_in_the_right_theme(app, world, db, client):
     _head_ok(r.get_data(as_text=True))
 
 
+def _enclosing_block(text, pos):
+    """The header of the innermost block that contains `pos` ("" at top level)."""
+    depth, i = 0, pos
+    while i > 0:
+        i -= 1
+        if text[i] == "}":
+            depth += 1
+        elif text[i] == "{":
+            if depth == 0:
+                return re.sub(r"/\*.*?\*/", "", text[:i], flags=re.S).rstrip().splitlines()[-1].strip()
+            depth -= 1
+    return ""
+
+
 def test_theme_color_matches_tokens():
-    tokens = (STATIC / "css" / "tokens.css").read_text()
+    """The head script's browser-bar colours (per palette and theme) are the --theme-color tokens."""
+    import json
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from build_tokens import theme_colors
     head = (Path(__file__).resolve().parents[1] / "balseva" / "templates" / "_theme_head.html").read_text()
-    values = re.findall(r"--theme-color:\s*(#[0-9a-f]{6})", tokens)
-    assert len(values) == 3  # light, dark, dark (system copy)
-    assert f"t === 'dark' ? '{values[1]}' : '{values[0]}'" in head
+    tc = json.loads(re.search(r"TC = (\{.*?\}\});", head).group(1))
+    assert tc == theme_colors()
+    tokens = (STATIC / "css" / "tokens.css").read_text()
+    values = set(re.findall(r"--theme-color:\s*(#[0-9a-f]{6})", tokens))
+    assert values == {c for p in tc.values() for c in p.values()}
 
 
 def test_dark_tokens_are_screen_only_so_print_stays_light():
     tokens = (STATIC / "css" / "tokens.css").read_text()
-    for sel in (':root[data-theme="dark"] {', ":root:not([data-theme]) {"):
-        before = tokens[:tokens.index(sel)].rstrip()
-        assert before.splitlines()[-1].startswith("@media screen")
-    for css in ("porcelain.css", "app.css"):
+    sels = [m.start() for m in re.finditer(r':root[^{]*\[data-theme="dark"\] \{|:root:not\(\[data-theme\]\) \{', tokens)]
+    assert len(sels) == 4  # three palettes + the no-JS system copy
+    for pos in sels:
+        assert _enclosing_block(tokens, pos).startswith("@media screen"), tokens[pos:pos + 60]
+    for css in ("glass.css", "app.css"):
         text = (STATIC / "css" / css).read_text()
         for m in re.finditer(r'\[data-theme="dark"\]', text):
-            # the innermost open block around each dark rule is an @media screen block
-            depth, i = 0, m.start()
-            while i > 0:
-                i -= 1
-                if text[i] == "}":
-                    depth += 1
-                elif text[i] == "{":
-                    if depth == 0:
-                        break
-                    depth -= 1
-            assert text[:i].rstrip().splitlines()[-1].strip().startswith("@media screen"), css
+            assert _enclosing_block(text, m.start()).startswith("@media screen"), css
+
+
+def test_palette_saved_per_user(world, db, client):
+    login(client, "office")
+    assert client.post("/prefs/palette", data={"palette": "monsoon"}).status_code == 204
+    assert db.session.scalar(db.select(User).where(User.username == "office")).palette == "monsoon"
+    assert client.post("/prefs/palette", data={"palette": "purple"}).status_code == 400
+    html = client.get("/prefs/appearance").get_data(as_text=True)
+    for key in ("bus", "monsoon", "clear"):
+        assert f'data-palette-choice="{key}"' in html
+    assert '"monsoon"' in client.get("/dashboard").get_data(as_text=True)  # head script starts in the saved palette
+    r = client.post("/prefs/palette", data={"palette": "clear", "back": "1"})  # no-JS button on the Appearance page
+    assert r.status_code == 302 and r.headers["Location"].endswith("/prefs/appearance")
+
+
+def test_driver_can_switch_palette(world, db, client):
+    login(client, "driver1")
+    assert client.get("/prefs/appearance").status_code == 200
+    assert client.post("/prefs/palette", data={"palette": "clear"}).status_code == 204
+    assert 'data-palette-choice="bus"' in client.get("/driver/").get_data(as_text=True)

@@ -1,9 +1,9 @@
 /* Bal Seva service worker: cache-first static assets, network-first pages with an offline fallback,
    and Web Push notifications. Form POSTs are never cached; offline submissions are queued by offline.js. */
-const VERSION = 'balseva-v7';  // static URLs carry ?v=<asset version>, so updated files are new cache entries
+const VERSION = 'balseva-v8';  // static URLs carry ?v=<asset version>, so updated files are new cache entries
 const STATIC = VERSION + '-static';
 const PAGES = VERSION + '-pages';
-const PRECACHE = ['/offline', '/static/css/tokens.css', '/static/css/porcelain.css', '/static/css/app.css', '/static/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2', '/static/js/app.js', '/static/js/offline.js',
+const PRECACHE = ['/offline', '/static/css/tokens.css', '/static/css/glass.css', '/static/css/app.css', '/static/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2', '/static/js/app.js', '/static/js/offline.js',
   '/static/vendor/bootstrap/bootstrap.min.css', '/static/vendor/bootstrap/bootstrap.bundle.min.js',
   '/static/vendor/bootstrap-icons/bootstrap-icons.min.css', '/static/vendor/htmx/htmx.min.js',
   '/static/icons/icon-192.png', '/static/fonts/inter-latin-400-normal.woff2', '/static/fonts/inter-latin-600-normal.woff2', '/static/fonts/inter-latin-700-normal.woff2'];

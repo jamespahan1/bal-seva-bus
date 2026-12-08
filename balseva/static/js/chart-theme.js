@@ -1,7 +1,9 @@
-/* Porcelain — Chart.js 4 theme. Reads colours from the CSS tokens so every chart matches the page, in the light
-   and the dark theme. Include once, after chart.umd.min.js. When the theme changes (BalSevaTheme in
-   _theme_head.html fires `themechange` on <html>), the defaults are re-read and every chart on the page is
-   recoloured in place: any dataset colour that was a token in the old theme becomes the same token in the new. */
+/* Chart.js 4 theme. Reads colours from the CSS tokens so every chart matches the page, in every palette (School
+   Bus, Monsoon, Clear Glass), light and dark. Include once, after chart.umd.min.js. When the palette or theme
+   changes (BalSevaTheme in _theme_head.html fires `themechange` on <html>), the defaults are re-read and every
+   chart on the page is recoloured in place: a dataset colour that was a token becomes the same token in the new
+   palette, and scriptable colours (functions reading BS_CHART) are simply re-evaluated.
+   BS_CHART.bar(color) gives Monsoon's water-level bars (a glass tube gradient) and a flat colour elsewhere. */
 (function () {
   if (!window.Chart) return;
   var C = window.Chart;
@@ -13,12 +15,40 @@
       muted: v('--chart-muted'), grid: v('--chart-grid'), axis: v('--chart-axis'), text: v('--text'), text2: v('--text-2'),
       success: v('--success-fill'), warning: v('--warning-fill'), danger: v('--danger-fill'), info: v('--info-fill'),
       tooltipBg: v('--chart-tooltip-bg'), tooltipBorder: v('--chart-tooltip-border'), arcBorder: v('--chart-arc-border'),
-      font: v('--font-sans')
+      now: v('--chart-now'), style: v('--chart-style'), font: v('--font-sans')
     };
   };
   var T = window.BS_CHART = read();
   T.inr = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
   T.inrShort = function (n) { var L = window.I18N || {}; return n >= 100000 ? '₹' + (n / 100000).toFixed(1).replace(/\.0$/, '') + (L.lakh_short || 'L') : n >= 1000 ? '₹' + Math.round(n / 1000) + (L.thousand_short || 'k') : '₹' + n; };
+
+  // Bar fill: in Monsoon a vertical gradient (lighter at the meniscus), elsewhere the flat colour.
+  T.bar = function (color) {
+    return function (c) {
+      var col = typeof color === 'function' ? color(c) : color;
+      if (T.style !== 'tube' || !c.chart.chartArea) return col;
+      var a = c.chart.chartArea, g = c.chart.ctx.createLinearGradient(0, a.bottom, 0, a.top);
+      g.addColorStop(0, col); g.addColorStop(1, mixWhite(col, .28));
+      return g;
+    };
+  };
+  function mixWhite(hex, t) {
+    var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim());
+    if (!m) return hex;
+    var c = [1, 2, 3].map(function (i) { return Math.round(parseInt(m[i], 16) * (1 - t) + 255 * t); });
+    return 'rgb(' + c.join(',') + ')';
+  }
+  // Monsoon: a bright meniscus line on top of each vertical bar (the water level).
+  C.register({ id: 'bsMeniscus', afterDatasetsDraw: function (chart) {
+    if (T.style !== 'tube' || chart.config.type !== 'bar' || chart.options.indexAxis === 'y') return;
+    var ctx = chart.ctx; ctx.save(); ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    chart.data.datasets.forEach(function (ds, i) {
+      var meta = chart.getDatasetMeta(i);
+      if (meta.type !== 'bar' || meta.hidden || ds.meniscus === false) return;
+      meta.data.forEach(function (bar) { if (bar && bar.height > 6) ctx.fillRect(bar.x - bar.width / 2 + 3, bar.y + 2, bar.width - 6, 2); });
+    });
+    ctx.restore();
+  } });
 
   var applyDefaults = function () {
     C.defaults.color = T.axis;

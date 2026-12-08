@@ -9,109 +9,71 @@
   <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
   <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/porcelain.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/glass.css') }}">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-<link rel="stylesheet" href="{{ asset('css/i18n.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/i18n.css') }}">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='icons/favicon-32.png') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bal Seva">
+  <script>try { if (localStorage.getItem('sidebar-mini') === '1' && matchMedia('(min-width: 992px)').matches) document.documentElement.classList.add('sidebar-mini'); } catch (e) {}</script>
 </head>
-<body class="{% block body_class %}{% endblock %}{{ ' driver-ui' if current_user.is_authenticated and current_user.role == 'driver' }}">
-{% set ep = request.endpoint or '' %}
+{% set is_driver = current_user.is_authenticated and current_user.role == 'driver' %}
+<body class="{% block body_class %}{% endblock %}{{ ' driver-ui' if is_driver }}">
+<a class="visually-hidden-focusable btn btn-brand position-fixed m-2" style="z-index:2000" href="#main">{{ _('Skip to content') }}</a>
+{% set menu = nav_menu({'pending': pending_count, 'held': held_count, 'fuel': fuel_pending, 'expense': expense_pending}, {'slabs_on': slabs_on}) %}
+{% set cur = (menu|selectattr('active')|list or [none])[0] %}
 <div class="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="brand-mark"><i class="bi bi-bus-front-fill"></i></div>
-      <div class="brand-text"><strong>Bal Seva</strong><span>{{ _('Bus Management & Accounts') }}</span></div>
-    </div>
-    {% if current_user.role == 'driver' %}
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('My bus') }}</div>
-      <a class="side-link {{ 'active' if ep=='driver.home' }}" href="{{ url_for('driver.home') }}"><i class="bi bi-house"></i><span>{{ _('Home') }}</span></a>
-      <a class="side-link {{ 'active' if ep=='driver.students' }}" href="{{ url_for('driver.students') }}"><i class="bi bi-people"></i><span>{{ _('Students') }}</span></a>
-      <a class="side-link {{ 'active' if ep=='driver.collect' }}" href="{{ url_for('driver.collect') }}"><i class="bi bi-cash-coin"></i><span>{{ _('Record collection') }}</span></a>
-      <a class="side-link {{ 'active' if ep=='driver.submissions' }}" href="{{ url_for('driver.submissions') }}"><i class="bi bi-hourglass-split"></i><span>{{ _('My fee submissions') }}</span></a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('Bus running') }}</div>
-      <a class="side-link {{ 'active' if ep.startswith('driver_ops.fuel') }}" href="{{ url_for('driver_ops.fuel_list') }}"><i class="bi bi-fuel-pump"></i><span>{{ _('Fuel fills') }}</span></a>
-      <a class="side-link {{ 'active' if ep.startswith('driver_ops.expense') }}" href="{{ url_for('driver_ops.expense_list') }}"><i class="bi bi-wrench-adjustable"></i><span>{{ _('Maintenance bills') }}</span></a>
-      <a class="side-link {{ 'active' if ep == 'ai.page' }}" href="{{ url_for('ai.page') }}"><i class="bi bi-stars"></i><span>{{ _('Ask about my bus') }}</span></a>
-    </div>
-    {% else %}
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('Overview') }}</div>
-      <a class="side-link {{ 'active' if ep=='dashboard.index' }}" href="{{ url_for('dashboard.index') }}"><i class="bi bi-grid-1x2"></i><span>{{ _('Dashboard') }}</span></a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('Fees') }}</div>
-      {% if can('payments.collect') %}<a class="side-link {{ 'active' if ep=='payments.collect' }}" href="{{ url_for('payments.collect') }}"><i class="bi bi-cash-coin"></i><span>{{ _('Collect fee') }}</span></a>{% endif %}
-      <a class="side-link {{ 'active' if ep.startswith('approvals.') }}" href="{{ url_for('approvals.index') }}"><i class="bi bi-patch-check"></i><span>{{ _('Approvals') }}</span>{% if pending_count %}<span class="count">{{ pending_count }}</span>{% endif %}</a>
-      <a class="side-link {{ 'active' if ep in ('payments.index','payments.view') }}" href="{{ url_for('payments.index') }}"><i class="bi bi-receipt"></i><span>{{ _('Payments') }}</span></a>
-      <a class="side-link {{ 'active' if ep.startswith('reports.') }}" href="{{ url_for('reports.collection') }}"><i class="bi bi-bar-chart-line"></i><span>{{ _('Collection statement') }}</span></a>
-      <a class="side-link {{ 'active' if ep == 'payments.needs_mode' }}" href="{{ url_for('payments.needs_mode') }}"><i class="bi bi-question-diamond"></i><span>{{ _('Payments needing a mode') }}</span></a>
-      <a class="side-link {{ 'active' if ep.startswith('feeadmin.held') }}" href="{{ url_for('feeadmin.held_credit') }}"><i class="bi bi-hourglass"></i><span>{{ _('Held credit review') }}</span>{% if held_count %}<span class="count">{{ held_count }}</span>{% endif %}</a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('Parents & assistant') }}</div>
-      <a class="side-link {{ 'active' if ep in ('whatsapp.send', 'whatsapp.batch') }}" href="{{ url_for('whatsapp.send') }}"><i class="bi bi-whatsapp"></i><span>{{ _('Send WhatsApp') }}</span></a>
-      <a class="side-link {{ 'active' if ep in ('whatsapp.history', 'whatsapp.templates') }}" href="{{ url_for('whatsapp.history') }}"><i class="bi bi-chat-dots"></i><span>{{ _('Message history') }}</span></a>
-      {% if can('ai.use') %}<a class="side-link {{ 'active' if ep == 'ai.page' }}" href="{{ url_for('ai.page') }}"><i class="bi bi-stars"></i><span>{{ _('Assistant') }}</span></a>{% endif %}
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('Fleet costs & accounts') }}</div>
-      <a class="side-link {{ 'active' if ep in ('fuel.index', 'fuel.detail') }}" href="{{ url_for('fuel.index') }}"><i class="bi bi-fuel-pump"></i><span>{{ _('Fuel') }}</span>{% if fuel_pending %}<span class="count">{{ fuel_pending }}</span>{% endif %}</a>
-      <a class="side-link {{ 'active' if ep=='fuel.mileage' }}" href="{{ url_for('fuel.mileage') }}"><i class="bi bi-speedometer"></i><span>{{ _('Mileage') }}</span></a>
-      <a class="side-link {{ 'active' if ep.startswith('expenses.') }}" href="{{ url_for('expenses.index') }}"><i class="bi bi-wallet2"></i><span>{{ _('Expenses') }}</span>{% if expense_pending %}<span class="count">{{ expense_pending }}</span>{% endif %}</a>
-      <a class="side-link {{ 'active' if ep.startswith('accounts.') }}" href="{{ url_for('accounts.index') }}"><i class="bi bi-bank"></i><span>{{ _('Accounts & reports') }}</span></a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('Students') }}</div>
-      <a class="side-link {{ 'active' if ep.startswith('students.') }}" href="{{ url_for('students.index') }}"><i class="bi bi-people"></i><span>{{ _('Students') }}</span></a>
-      {% if can('bulk.edit') %}<a class="side-link {{ 'active' if ep.startswith('bulk.') }}" href="{{ url_for('bulk.index') }}"><i class="bi bi-table"></i><span>{{ _('Bulk details entry') }}</span></a>{% endif %}
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('Fleet & setup') }}</div>
-      <a class="side-link {{ 'active' if request.view_args and request.view_args.get('kind')=='buses' }}" href="{{ url_for('masters.master_list', kind='buses') }}"><i class="bi bi-bus-front"></i><span>{{ _('Buses') }}</span></a>
-      <a class="side-link {{ 'active' if request.view_args and request.view_args.get('kind')=='drivers' }}" href="{{ url_for('masters.master_list', kind='drivers') }}"><i class="bi bi-person-badge"></i><span>{{ _('Drivers') }}</span></a>
-      <a class="side-link {{ 'active' if request.view_args and request.view_args.get('kind')=='conductors' }}" href="{{ url_for('masters.master_list', kind='conductors') }}"><i class="bi bi-person-vcard"></i><span>{{ _('Conductors') }}</span></a>
-      <a class="side-link {{ 'active' if (request.view_args and request.view_args.get('kind')=='routes') or ep=='masters.route_stops' }}" href="{{ url_for('masters.master_list', kind='routes') }}"><i class="bi bi-signpost-split"></i><span>{{ _('Routes & stops') }}</span></a>
-      <a class="side-link {{ 'active' if ep in ('feeadmin.stop_fees', 'feeadmin.differs') }}" href="{{ url_for('feeadmin.stop_fees') }}"><i class="bi bi-geo-alt"></i><span>{{ _('Stop fees') }}</span></a>
-      {% if slabs_on %}<a class="side-link {{ 'active' if ep=='masters.fee_slabs' }}" href="{{ url_for('masters.fee_slabs') }}"><i class="bi bi-rulers"></i><span>{{ _('Fee slabs (km)') }}</span></a>{% endif %}
-      <a class="side-link {{ 'active' if ep=='masters.sessions' }}" href="{{ url_for('masters.sessions') }}"><i class="bi bi-calendar3"></i><span>{{ _('Sessions') }}</span></a>
-    </div>
-    <div class="nav-group">
-      <div class="nav-group-title">{{ _('Admin') }}</div>
-      {% if can('users.manage') %}<a class="side-link {{ 'active' if ep.startswith('admin.user') }}" href="{{ url_for('admin.users') }}"><i class="bi bi-shield-lock"></i><span>{{ _('Users & roles') }}</span></a>{% endif %}
-      {% if can('audit.view') %}<a class="side-link {{ 'active' if ep=='admin.audit_log' }}" href="{{ url_for('admin.audit_log') }}"><i class="bi bi-journal-text"></i><span>{{ _('Audit log') }}</span></a>
-      <a class="side-link {{ 'active' if ep=='ai.audit_log' }}" href="{{ url_for('ai.audit_log') }}"><i class="bi bi-robot"></i><span>{{ _('AI audit') }}</span></a>{% endif %}
-    </div>
-    {% endif %}
+  <aside class="sidebar" id="sidebar" aria-label="{{ _('Main menu') }}">
+    <a class="brand" href="{{ url_for('driver.home' if is_driver else 'dashboard.index') }}">
+      <span class="brand-mark"><i class="bi bi-bus-front-fill"></i></span>
+      <span class="brand-text"><strong>Bal Seva</strong><span>{{ _('Bus Management & Accounts') }}</span></span>
+    </a>
+    <nav class="side-scroll" aria-label="{{ _('Main menu') }}">
+      <ul class="nav" id="navTree">
+        {% for s in menu %}
+        {% if not s['items'] %}
+        <li><a class="nav-top {{ 'active' if s.active }}" href="{{ s.url }}" {{ 'aria-current=page' if s.active }} data-tip="{{ s.label }}"><i class="bi {{ s.icon }} nav-ic" aria-hidden="true"></i><span class="nav-label">{{ s.label }}</span></a></li>
+        {% else %}
+        <li class="nav-sec{{ ' open' if s.open }}{{ ' current' if s.active }}" data-sec="{{ s.key }}">
+          <button class="nav-sec-btn" type="button" aria-expanded="{{ 'true' if s.open else 'false' }}" aria-controls="sub-{{ s.key }}" data-label="{{ s.label }}">
+            <i class="bi {{ s.icon }} nav-ic" aria-hidden="true"></i><span class="nav-label">{{ s.label }}</span>
+            {% if s.count %}<span class="nav-count" aria-label="{{ ngettext('%(num)d waiting', '%(num)d waiting', s.count) }}">{{ s.count }}</span>{% endif %}
+            <i class="bi bi-chevron-down nav-chev" aria-hidden="true"></i>
+          </button>
+          <div class="nav-sub" id="sub-{{ s.key }}" role="group" aria-label="{{ s.label }}">
+            {% for it in s['items'] %}<a class="nav-link {{ 'active' if it.active }}" href="{{ it.url }}" {{ 'aria-current=page' if it.active }}><span>{{ it.label }}</span>{% if it.count %}<span class="count">{{ it.count }}</span>{% endif %}</a>{% endfor %}
+          </div>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
     {% set initials = (current_user.name or current_user.username)|initials %}
-    <div class="sidebar-foot desktop-only"><span class="avatar">{{ initials[:2] }}</span><div><b>{{ current_user.name }}</b><small>{{ ROLE_LABELS.get(current_user.role, '') }}</small></div></div>
+    <div class="sidebar-foot"><span class="avatar">{{ initials[:2] }}</span><div><b>{{ current_user.name }}</b><small>{{ ROLE_LABELS.get(current_user.role, '') }}</small></div></div>
   </aside>
-  <div class="sidebar-backdrop" onclick="document.body.classList.remove('sidebar-open')"></div>
+  <div class="nav-fly" id="navFly" role="menu" hidden></div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn" type="button" id="sidebarToggle" aria-label="{{ _('Toggle menu') }}"><i class="bi bi-layout-sidebar"></i></button>
-      {% set section = {'payments': _('Fees'), 'approvals': _('Fees'), 'reports': _('Fees'), 'feeadmin': _('Fees'), 'accounts': _('Accounts'),
-         'fuel': _('Fleet costs'), 'expenses': _('Fleet costs'), 'masters': _('Setup'), 'students': _('Students'), 'bulk': _('Students'),
-         'whatsapp': _('Parents'), 'ai': _('Assistant'), 'admin': _('Admin')}.get(ep.split('.')[0]) %}
-      {% if section and current_user.role != 'driver' and section != self.title()|trim %}<span class="crumb desktop-only">{{ section }}</span>{% endif %}
+      <button class="icon-btn" type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="{{ _('Toggle menu') }}"><i class="bi bi-layout-sidebar"></i></button>
+      {% if cur and cur['items'] and cur.label|string != self.title()|trim %}<span class="crumb desktop-only">{{ cur.label }}</span>{% endif %}
       <h1>{% block heading %}{{ self.title() }}{% endblock %}</h1>
       <div class="ms-auto d-flex align-items-center gap-2">
         <button class="btn btn-ghost btn-sm d-none" id="installBtn" type="button"><i class="bi bi-download"></i> <span class="desktop-only">{{ _('Install app') }}</span></button>
-        {% if can('ai.use') or can('ai.driver') %}<button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="{{ _('Ask the assistant') }}" aria-label="{{ _('Ask the assistant') }}"><i class="bi bi-stars"></i></button>{% endif %}
         {% if active_session %}<span class="chip desktop-only"><span class="dot"></span>{{ _('Session %(label)s', label=active_session.label|replace('-20', '–')) }}</span>{% endif %}
+        {% if can('ai.use') or can('ai.driver') %}<button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="{{ _('Ask the assistant') }}" aria-label="{{ _('Ask the assistant') }}"><i class="bi bi-stars"></i></button>{% endif %}
+        <button class="icon-btn" type="button" id="themeQuick" title="{{ _('Light or dark') }}" aria-label="{{ _('Light or dark') }}"><i class="bi bi-circle-half"></i></button>
         <div class="dropdown">
-          <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-label="{{ _('Account menu') }}"><span class="avatar sm">{{ initials[:2] }}</span><span class="desktop-only">{{ (current_user.name or current_user.username).split()[0] }}</span><i class="bi bi-chevron-down small text-muted desktop-only"></i></button>
+          <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="{{ _('Account menu') }}"><span class="avatar sm">{{ initials[:2] }}</span><span class="desktop-only">{{ (current_user.name or current_user.username).split()[0] }}</span><i class="bi bi-chevron-down small text-muted desktop-only"></i></button>
           <ul class="dropdown-menu dropdown-menu-end">
-            <li><span class="dropdown-item-text small text-muted">{{ ROLE_LABELS.get(current_user.role, '') }}</span></li>
-            <li class="lang-item"><span class="dropdown-item-text small text-muted"><i class="bi bi-translate"></i> {{ _('Language') }}</span>{% include "_lang_switch.html" %}</li>
+            <li><span class="dropdown-item-text small">{{ current_user.name }} · {{ ROLE_LABELS.get(current_user.role, '') }}</span></li>
+            <li>{% include "_palette_switch.html" %}</li>
             <li>{% include "_theme_switch.html" %}</li>
+            <li class="lang-item"><span class="dropdown-item-text small"><i class="bi bi-translate"></i> {{ _('Language') }}</span>{% include "_lang_switch.html" %}</li>
             <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{{ url_for('prefs.appearance') }}"><i class="bi bi-palette"></i> {{ _('Appearance') }}</a></li>
             <li><a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><i class="bi bi-key"></i> {{ _('Change password') }}</a></li>
             <li><button class="dropdown-item" type="button" id="pushBtn"><i class="bi bi-bell"></i> {{ _('Enable notifications') }}</button></li>
             <li><form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="dropdown-item"><i class="bi bi-box-arrow-right"></i> {{ _('Sign out') }}</button></form></li>
@@ -119,10 +81,9 @@
         </div>
       </div>
     </header>
-    <main class="content">
+    <main class="content" id="main" tabindex="-1">
       {% block page_head %}<div class="page-head"><div>{% block eyebrow %}{% endblock %}<h2>{{ self.title() }}</h2>{% block lede %}{% endblock %}</div>{% block head_actions %}{% endblock %}</div>{% endblock %}
       {% block content %}{% endblock %}
-      {% if ep == 'driver.home' %}<div class="card-x d-lg-none"><div class="bd pt-3">{% include "_theme_switch.html" %}</div></div>{% endif %}
     </main>
   </div>
 </div>
@@ -130,22 +91,23 @@
 <div class="toast-stack" role="status" aria-live="polite">
   {% for cat, msg in messages %}{% set kind = {'success': 'ok', 'danger': 'err', 'warning': 'warn'}.get(cat, 'info') %}
   <div class="toast-x {{ kind }}" data-autohide="{{ 'no' if kind == 'err' else 'yes' }}"><span class="ti"><i class="bi {{ {'ok': 'bi-check-lg', 'err': 'bi-exclamation-lg', 'warn': 'bi-exclamation-lg'}.get(kind, 'bi-info-lg') }}"></i></span>
-    <div class="flex-grow-1">{{ msg }}</div><button type="button" class="x" aria-label="{{ _('Dismiss') }}" onclick="this.closest('.toast-x').remove()">&times;</button></div>
+    <div class="flex-grow-1">{{ msg }}</div><button type="button" class="x" aria-label="{{ _('Dismiss') }}">&times;</button></div>
   {% endfor %}
 </div>{% endif %}{% endwith %}
-{% if current_user.role == 'driver' %}
-<nav class="bottom-nav mobile-only">
-  <a class="{{ 'active' if ep=='driver.home' }}" href="{{ url_for('driver.home') }}"><i class="bi bi-house"></i>{{ _('Home') }}</a>
-  <a class="{{ 'active' if ep=='driver.students' }}" href="{{ url_for('driver.students') }}"><i class="bi bi-people"></i>{{ _('Students') }}</a>
-  <a class="{{ 'active' if ep=='driver.collect' }}" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle-fill"></i>{{ _('Collect') }}</a>
+{% if is_driver %}
+<nav class="bottom-nav" aria-label="{{ _('Driver menu') }}">
+  {% set ep = request.endpoint or '' %}
+  <a class="{{ 'active' if ep=='driver.home' }}" href="{{ url_for('driver.home') }}" {{ 'aria-current=page' if ep=='driver.home' }}><i class="bi bi-house"></i>{{ _('Home') }}</a>
+  <a class="{{ 'active' if ep=='driver.students' }}" href="{{ url_for('driver.students') }}" {{ 'aria-current=page' if ep=='driver.students' }}><i class="bi bi-people"></i>{{ _('Students') }}</a>
+  <a class="{{ 'active' if ep=='driver.collect' }}" href="{{ url_for('driver.collect') }}" {{ 'aria-current=page' if ep=='driver.collect' }}><i class="bi bi-plus-circle-fill"></i>{{ _('Collect') }}</a>
   <a class="{{ 'active' if ep.startswith('driver_ops.fuel') }}" href="{{ url_for('driver_ops.fuel_list') }}"><i class="bi bi-fuel-pump"></i>{{ _('Fuel') }}</a>
   <a class="{{ 'active' if ep.startswith('driver_ops.expense') }}" href="{{ url_for('driver_ops.expense_list') }}"><i class="bi bi-wrench"></i>{{ _('Bills') }}</a>
 </nav>
 {% endif %}
 <div class="offline-banner"><i class="bi bi-wifi-off"></i> {{ _("Offline: entries are saved on this phone and sent when you're back online") }}</div>
 {% if can('ai.use') or can('ai.driver') %}
-<div class="offcanvas offcanvas-end ai-panel" tabindex="-1" id="aiPanel" style="width:min(520px,100vw)">
-  <div class="offcanvas-header"><h5 class="offcanvas-title"><i class="bi bi-stars text-primary"></i> {{ _('Assistant') }}</h5>
+<div class="offcanvas offcanvas-end ai-panel" tabindex="-1" id="aiPanel" style="width:min(520px,100vw)" aria-labelledby="aiPanelTitle">
+  <div class="offcanvas-header"><h5 class="offcanvas-title" id="aiPanelTitle"><i class="bi bi-stars text-primary"></i> {{ _('Assistant') }}</h5>
     <div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('ai.page') }}">{{ _('Full page') }}</a><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ _('Close') }}"></button></div></div>
   <div class="offcanvas-body d-flex flex-column">{% include "ai/_chat.html" %}</div></div>
 {% endif %}
