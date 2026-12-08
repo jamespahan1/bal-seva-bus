@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:06+0530\n"
+"POT-Creation-Date: 2026-12-08 13:09+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -17,6 +17,11 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "%(amount)s collected this month"
+msgstr "इस महीने %(amount)s वसूले गए"
 
 #: balseva/templates/payments/view.html
 #, python-format
@@ -47,11 +52,6 @@ msgstr "%(drivers)s सक्रिय ड्राइवर"
 #, python-format
 msgid "%(due)s still due today"
 msgstr "आज तक %(due)s बाकी"
-
-#: balseva/templates/driver/home.html
-#, python-format
-msgid "%(dues_count)s students"
-msgstr "%(dues_count)s छात्र"
 
 #: balseva/blueprints/approvals.py
 #, python-format
@@ -128,6 +128,13 @@ msgstr "%(net_due)s बकाया"
 #, python-format
 msgid "%(no_phone)s without parent phone"
 msgstr "%(no_phone)s बिना अभिभावक फ़ोन के"
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "%(num)d student"
+msgid_plural "%(num)d students"
+msgstr[0] "%(num)d छात्र"
+msgstr[1] "%(num)d छात्र"
 
 #: balseva/templates/base.html
 #, python-format
@@ -216,7 +223,7 @@ msgstr "%(number)s, %(date)s तक मान्य"
 msgid "%(ok)s can receive WhatsApp · %(skipped)s will be skipped (no valid phone / opted out)"
 msgstr "%(ok)s को WhatsApp जा सकता है · %(skipped)s छोड़े जाएँगे (सही फ़ोन नहीं / मना किया)"
 
-#: balseva/templates/dashboard.html
+#: balseva/templates/dashboard.html balseva/templates/driver/home.html
 #, python-format
 msgid "%(pct)s%% of what is due has come in"
 msgstr "बकाया का %(pct)s%% आ गया है"
@@ -531,7 +538,7 @@ msgstr "एडवांस जमा"
 msgid "Advance credit now"
 msgstr "अब एडवांस जमा"
 
-#: balseva/templates/accounts/report.html
+#: balseva/templates/accounts/report.html balseva/templates/dashboard.html
 #: balseva/templates/driver/students.html balseva/templates/fuel/index.html
 #: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
 msgid "All"
@@ -827,7 +834,7 @@ msgstr "बैच %(batch)s"
 msgid "Batteries"
 msgstr "बैटरी"
 
-#: balseva/templates/driver/fuel_review.html
+#: balseva/templates/dashboard.html balseva/templates/driver/fuel_review.html
 #: balseva/templates/expenses/detail.html balseva/templates/fuel/index.html
 msgid "Bill"
 msgstr "बिल"
@@ -1861,7 +1868,7 @@ msgstr "असफल"
 msgid "Fee cannot be negative"
 msgstr "फ़ीस माइनस में नहीं हो सकती"
 
-#: balseva/templates/driver/collect.html
+#: balseva/templates/dashboard.html balseva/templates/driver/collect.html
 msgid "Fee collection"
 msgstr "फ़ीस वसूली"
 
@@ -2035,8 +2042,8 @@ msgstr "फ़्यूल एंट्री अस्वीकार"
 msgid "Fuel entry sent for office approval."
 msgstr "फ़्यूल एंट्री ऑफ़िस की मंज़ूरी के लिए भेजी गई।"
 
-#: balseva/blueprints/push_pwa.py balseva/templates/driver/fuel_new.html
-#: balseva/templates/driver/home.html
+#: balseva/blueprints/push_pwa.py balseva/templates/dashboard.html
+#: balseva/templates/driver/fuel_new.html balseva/templates/driver/home.html
 msgid "Fuel fill"
 msgstr "फ़्यूल भराई"
 
@@ -2885,6 +2892,10 @@ msgstr "इस अवधि में कुछ नहीं"
 msgid "Nothing is changed automatically. To move a student to the stop fee, add new fee terms on the student page with the override left blank."
 msgstr "अपने-आप कुछ नहीं बदलता। किसी छात्र को स्टॉप फ़ीस पर लाने के लिए छात्र पेज पर अलग फ़ीस ख़ाली छोड़कर नई फ़ीस शर्तें जोड़ें।"
 
+#: balseva/templates/dashboard.html
+msgid "Nothing is waiting for you"
+msgstr "आपके लिए कुछ भी बाकी नहीं है"
+
 #: balseva/templates/payments/collect.html
 msgid "Nothing open"
 msgstr "कुछ खुला नहीं"
@@ -3306,10 +3317,6 @@ msgstr "बाकी"
 #: balseva/templates/ai/_chat.html balseva/templates/dashboard.html
 msgid "Pending approvals"
 msgstr "बाकी मंज़ूरियाँ"
-
-#: balseva/templates/driver/home.html
-msgid "Pending fees"
-msgstr "बाकी फ़ीस"
 
 #: balseva/templates/ai/_chat.html
 msgid "Pending fees on Bus 1"
@@ -3808,7 +3815,8 @@ msgstr "रिवर्स हुआ"
 msgid "Reversed expenses are listed for the record but not counted."
 msgstr "रिवर्स हुए ख़र्च रिकॉर्ड के लिए दिखाए गए हैं, पर गिने नहीं गए।"
 
-#: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
+#: balseva/templates/dashboard.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/index.html
 msgid "Review"
 msgstr "जाँचें"
 
@@ -3956,6 +3964,14 @@ msgstr "खुले महीने देखने के लिए नाम,
 #: balseva/templates/students/index.html
 msgid "Search students"
 msgstr "छात्र खोजें"
+
+#: balseva/templates/base.html
+msgid "Search students and receipts"
+msgstr "छात्र और रसीदें खोजें"
+
+#: balseva/templates/base.html
+msgid "Search students, receipts…"
+msgstr "छात्र, रसीद खोजें…"
 
 #: balseva/blueprints/masters.py
 msgid "Seats"
@@ -4195,8 +4211,8 @@ msgid "Student saved."
 msgstr "छात्र सेव हुआ।"
 
 #: balseva/nav.py balseva/services/bulk.py balseva/templates/base.html
-#: balseva/templates/driver/home.html balseva/templates/driver/students.html
-#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+#: balseva/templates/driver/students.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
 msgid "Students"
 msgstr "छात्र"
 
@@ -4727,6 +4743,10 @@ msgstr "PDF बिल देखें"
 msgid "Void"
 msgstr "रद्द"
 
+#: balseva/templates/dashboard.html
+msgid "Waiting for approval"
+msgstr "मंज़ूरी की प्रतीक्षा में"
+
 #: balseva/i18n.py
 #, python-format
 msgid "Waiting to send (%(n)s)"
@@ -5140,10 +5160,6 @@ msgstr "ऑफ़िस ने सुधारकर %(approved_amount)s कि�
 msgid "oldest %(oldest_pending)s"
 msgstr "सबसे पुराना %(oldest_pending)s"
 
-#: balseva/templates/driver/home.html
-msgid "on your bus"
-msgstr "आपकी बस में"
-
 #: balseva/templates/accounts/index.html
 #, python-format
 msgid "opening %(ob)s"
@@ -5157,6 +5173,11 @@ msgstr "मना किया"
 #: balseva/templates/payments/collect.html
 msgid "payments settle the oldest first"
 msgstr "भुगतान सबसे पुराने महीने से चुकता होता है"
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "pending from %(dues_count)s students"
+msgstr "%(dues_count)s छात्रों से बाकी"
 
 #: balseva/templates/driver/_conf.html
 #, python-format

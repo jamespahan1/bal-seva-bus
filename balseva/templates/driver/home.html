@@ -2,13 +2,16 @@
 {% from "_macros.html" import badge %}
 {% block title %}{{ _('My bus') }}{% endblock %}
 {% block page_head %}{% set hour = now_local.hour %}
-<div class="page-head"><div><div class="eyebrow">{% for b in buses %}{{ b.label }}{{ ' · ' if not loop.last }}{% else %}{{ _('No bus assigned yet') }}{% endfor %}</div>
-  <h2 class="large-title">{% set _first = (current_user.name or current_user.username).split()[0] %}{{ _('Good morning, %(name)s', name=_first) if hour < 12 else (_('Good afternoon, %(name)s', name=_first) if hour < 17 else _('Good evening, %(name)s', name=_first)) }}</h2></div></div>{% endblock %}
+<div class="page-head"><div><h2 class="large-title">{% set _first = (current_user.name or current_user.username).split()[0] %}{{ _('Good morning, %(name)s', name=_first) if hour < 12 else (_('Good afternoon, %(name)s', name=_first) if hour < 17 else _('Good evening, %(name)s', name=_first)) }}</h2></div></div>{% endblock %}
 {% block content %}
-<div class="row g-2">
-  <div class="col-6"><div class="card-x stat accent-cyan"><div class="label"><span class="ico"><i class="bi bi-people"></i></span>{{ _('Students') }}</div><div class="value">{{ students|length }}</div><div class="sub">{{ _('on your bus') }}</div></div></div>
-  <div class="col-6"><div class="card-x stat accent-red"><div class="label"><span class="ico"><i class="bi bi-exclamation-diamond"></i></span>{{ _('Pending fees') }}</div><div class="value">{{ pending_total|money }}</div><div class="sub">{{ _('%(dues_count)s students', dues_count=dues_count) }}</div></div></div>
-</div>
+{% set due_all = collected + pending_total %}
+<a class="card-x stat lead" href="{{ url_for('driver.students', due=1) }}">
+  <div class="label">{% for b in buses %}{{ b.label }}{{ ' · ' if not loop.last }}{% else %}{{ _('No bus assigned yet') }}{% endfor %} · {{ ngettext('%(num)d student', '%(num)d students', students|length) }}</div>
+  <div class="value">{{ pending_total|money }}</div>
+  <div class="sub">{{ _('pending from %(dues_count)s students', dues_count=dues_count) }}</div>
+  <div class="meter mt-3" role="img" aria-label="{{ _('%(pct)s%% of what is due has come in', pct=((collected / due_all * 100) if due_all else 0)|round|int) }}"><span style="width:{{ ((collected / due_all * 100) if due_all else 0)|round(1) }}%"></span></div>
+  <div class="sub">{{ _('%(amount)s collected this month', amount=collected|inr) }}</div>
+</a>
 <a class="btn btn-brand btn-lg w-100" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i> {{ _('Record a fee collection') }}</a>
 <div class="row g-2"><div class="col-6"><a class="btn btn-ghost btn-lg w-100" href="{{ url_for('driver_ops.fuel_new') }}"><i class="bi bi-fuel-pump"></i> {{ _('Fuel fill') }}</a></div>
   <div class="col-6"><a class="btn btn-ghost btn-lg w-100" href="{{ url_for('driver_ops.expense_new') }}"><i class="bi bi-wrench-adjustable"></i> {{ _('Repair bill') }}</a></div></div>

@@ -132,7 +132,8 @@ def summary() -> dict:
         "expense_trend": expense_trend,
         "recent_fuel": db.session.scalars(select(FuelEntry).where(FuelEntry.status != "draft")
                                           .order_by(FuelEntry.created_at.desc()).limit(6)).all(),
-        "recent": db.session.scalars(select(Payment).order_by(Payment.created_at.desc(), Payment.id.desc()).limit(8)).all(),
+        # Newest payments by payment date (an imported or late-entered old payment does not jump to the top).
+        "recent": db.session.scalars(select(Payment).order_by(Payment.paid_on.desc(), Payment.id.desc()).limit(8)).all(),
         "trend": trend, "by_bus": sorted(((k[0], float(v), k[1]) for k, v in by_bus.items()), key=lambda x: -x[1]),
         "expiring": sorted(expiring, key=lambda x: x[2]),
         "prev_month": prev, "collections_delta": _delta(month_total, prev_total),
@@ -145,4 +146,27 @@ def summary() -> dict:
             PaymentSubmission.status == "pending")),
     }
     out["pending"] = out["fee_pending"] + fuel_pending + expense_pending
+    out["waiting"] = _waiting()
     return out
+
+
+def _waiting(limit=4):
+    """The oldest entries waiting for the office: driver fee collections, fuel fills and bills (dashboard list)."""
+    from ..models import Expense, FuelEntry
+    rows = []
+    for sub in db.session.scalars(select(PaymentSubmission).where(PaymentSubmission.status == "pending")
+                                  .options(selectinload(PaymentSubmission.student), selectinload(PaymentSubmission.driver_user))
+                                  .order_by(PaymentSubmission.created_at).limit(limit)):
+        rows.append({"kind": "fee", "when": sub.created_at, "amount": sub.amount, "title": sub.student.name,
+                     "sub": f"{sub.driver_user.name if sub.driver_user else ''} · {sub.mode_label}",
+                     "endpoint": "approvals.index", "args": {}})
+    for f in db.session.scalars(select(FuelEntry).where(FuelEntry.status == "pending")
+                                .options(selectinload(FuelEntry.bus)).order_by(FuelEntry.created_at).limit(limit)):
+        rows.append({"kind": "fuel", "when": f.created_at, "amount": f.amount, "title": f.bus.name if f.bus else "",
+                     "sub": f"{f.litres or ''} L" if f.litres else "", "endpoint": "fuel.detail", "args": {"entry_id": f.id}})
+    for e in db.session.scalars(select(Expense).where(Expense.status == "pending")
+                                .options(selectinload(Expense.bus), selectinload(Expense.category)).order_by(Expense.created_at).limit(limit)):
+        rows.append({"kind": "bill", "when": e.created_at, "amount": e.amount,
+                     "title": e.category.name if e.category else "", "sub": e.bus.name if e.bus else (e.vendor or ""),
+                     "endpoint": "expenses.detail", "args": {"expense_id": e.id}})
+    return sorted(rows, key=lambda r: r["when"])[:limit]

@@ -60,7 +60,10 @@
       <button class="icon-btn" type="button" id="sidebarToggle" aria-controls="sidebar" aria-expanded="true" aria-label="{{ _('Toggle menu') }}"><i class="bi bi-layout-sidebar"></i></button>
       {% if cur and cur['items'] and cur.label|string != self.title()|trim %}<span class="crumb desktop-only">{{ cur.label }}</span>{% endif %}
       <h1>{% block heading %}{{ self.title() }}{% endblock %}</h1>
+      {% if can('dashboard.view') %}<form class="searchbox desktop-only" role="search" action="{{ url_for('dashboard.search') }}" method="get">
+        <i class="bi bi-search" aria-hidden="true"></i><input name="q" id="topSearch" type="search" autocomplete="off" placeholder="{{ _('Search students, receipts…') }}" aria-label="{{ _('Search students and receipts') }}"><kbd aria-hidden="true">/</kbd></form>{% endif %}
       <div class="ms-auto d-flex align-items-center gap-2">
+        {% if can('dashboard.view') %}<a class="icon-btn mobile-only" href="{{ url_for('students.index') }}" aria-label="{{ _('Search students and receipts') }}"><i class="bi bi-search"></i></a>{% endif %}
         <button class="btn btn-ghost btn-sm d-none" id="installBtn" type="button"><i class="bi bi-download"></i> <span class="desktop-only">{{ _('Install app') }}</span></button>
         {% if active_session %}<span class="chip desktop-only"><span class="dot"></span>{{ _('Session %(label)s', label=active_session.label|replace('-20', '–')) }}</span>{% endif %}
         {% if can('ai.use') or can('ai.driver') %}<button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="{{ _('Ask the assistant') }}" aria-label="{{ _('Ask the assistant') }}"><i class="bi bi-stars"></i></button>{% endif %}

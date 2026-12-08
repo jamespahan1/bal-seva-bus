@@ -16,54 +16,59 @@
 
 {% set month_due = s.month_total + s.outstanding %}
 <div class="dash-grid dash-main">
-  <a class="card-x stat lead lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label"><span class="ico"><i class="bi bi-wallet2"></i></span>{{ _("This month's collections") }}<span class="ms-auto">{{ delta(s.collections_delta) }}</span></div>
+  <a class="card-x stat lead lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label">{{ _("This month's collections") }}<span class="ms-auto">{{ delta(s.collections_delta) }}</span></div>
     <div class="value">{{ s.month_total|money }}</div>
     <div class="meter mt-3" role="img" aria-label="{{ _('%(pct)s%% of what is due has come in', pct=((s.month_total / month_due * 100) if month_due else 0)|round|int) }}"><span style="width:{{ ((s.month_total / month_due * 100) if month_due else 0)|round(1) }}%"></span></div>
-    <div class="sub">{{ _('%(due)s still due today', due=s.outstanding|inr) }} · {{ _('vs %(month)s', month=s.prev_month|ldate('%B')) }}</div></a>
-  <a class="card-x stat accent-red lift" href="{{ url_for('whatsapp.send', due=1) }}"><div class="label"><span class="ico"><i class="bi bi-exclamation-diamond"></i></span>{{ _('Outstanding as of today') }}</div>
+    <div class="sub">{{ _('%(due)s still due today', due=s.outstanding|inr) }}</div></a>
+  <a class="card-x stat lift" href="{{ url_for('whatsapp.send', due=1) }}"><div class="label">{{ _('Outstanding as of today') }}</div>
     <div class="value neg">{{ s.outstanding|money }}</div><div class="sub">{{ _('%(upcoming)s upcoming, not yet due', upcoming=s.upcoming|inr) }}</div></a>
-  <a class="card-x stat accent-amber lift" href="{{ url_for('approvals.index') }}"><div class="label"><span class="ico"><i class="bi bi-patch-check"></i></span>{{ _('Pending approvals') }}{% if s.pending %}<span class="badge-x b-pending no-dot ms-auto">{{ s.pending }}</span>{% endif %}</div>
+  <a class="card-x stat lift" href="{{ url_for('approvals.index') }}"><div class="label">{{ _('Pending approvals') }}{% if s.pending %}<span class="badge-x b-pending ms-auto">{{ s.pending }}</span>{% endif %}</div>
     <div class="value">{{ s.pending }}</div><div class="sub">{{ _('%(fee_pending)s fee · %(fuel_pending)s fuel · %(expense_pending)s bills', fee_pending=s.fee_pending, fuel_pending=s.fuel_pending, expense_pending=s.expense_pending) }}{% if s.oldest_pending %} · {{ _('oldest %(oldest_pending)s', oldest_pending=s.oldest_pending|d) }}{% endif %}</div></a>
-  <a class="card-x stat accent-cyan lift" href="{{ url_for('students.index') }}"><div class="label"><span class="ico"><i class="bi bi-people"></i></span>{{ _('Active students') }}</div>
-    <div class="value">{{ s.students }}</div><div class="sub">{% if s.joined %}<span class="delta up"><i class="bi bi-arrow-up"></i>{{ s.joined }}</span> {{ _('joined this month') }} · {% endif %}{{ _('%(no_phone)s without parent phone', no_phone=s.no_phone) }}</div></a>
-</div>
-<div class="dash-grid dash-small">
-  <a class="card-x stat accent-violet lift" href="{{ url_for('masters.master_list', kind='buses') }}"><div class="label"><span class="ico"><i class="bi bi-bus-front"></i></span>{{ _('Buses') }}</div>
-    <div class="value">{{ s.buses }}</div><div class="sub">{{ _('%(drivers)s active drivers', drivers=s.drivers) }}</div></a>
-  <a class="card-x stat accent-violet lift" href="{{ url_for('accounts.report', name='expenses') }}"><div class="label"><span class="ico"><i class="bi bi-receipt"></i></span>{{ _('Monthly expenses') }}</div>
-    <div class="value">{{ s.month_expenses|money }}</div><div class="sub">{{ _('%(change)s vs %(month)s', change=delta(s.expenses_delta, good_up=False), month=s.prev_month|ldate('%B')) }}</div></a>
-  <a class="card-x stat accent-amber lift" href="{{ url_for('fuel.mileage') }}"><div class="label"><span class="ico"><i class="bi bi-fuel-pump"></i></span>{{ _('Fuel spend') }}</div>
-    <div class="value">{{ s.fuel_spend|money }}</div><div class="sub">{{ s.month|month }}</div></a>
-  <a class="card-x stat accent-green lift" href="{{ url_for('accounts.report', name='monthly') }}"><div class="label"><span class="ico"><i class="bi bi-graph-up-arrow"></i></span>{{ _('Net surplus') }}</div>
+  <a class="card-x stat lift" href="{{ url_for('accounts.report', name='monthly') }}"><div class="label">{{ _('Net surplus') }}</div>
     <div class="value {{ 'neg' if s.month_net < 0 else 'pos' }}">{{ s.month_net|money }}</div><div class="sub">{{ _('Collections − expenses · session %(session_net)s', session_net=s.session_net|inr) }}</div></a>
+</div>
+<div class="card-x dash-strip">
+  <a href="{{ url_for('students.index') }}"><span>{{ _('Active students') }}</span><b>{{ s.students }}</b><small>{% if s.joined %}{{ s.joined }} {{ _('joined this month') }} · {% endif %}{{ _('%(no_phone)s without parent phone', no_phone=s.no_phone) }}</small></a>
+  <a href="{{ url_for('masters.master_list', kind='buses') }}"><span>{{ _('Buses') }}</span><b>{{ s.buses }}</b><small>{{ _('%(drivers)s active drivers', drivers=s.drivers) }}</small></a>
+  <a href="{{ url_for('accounts.report', name='expenses') }}"><span>{{ _('Monthly expenses') }}</span><b>{{ s.month_expenses|money }}</b><small>{{ _('%(change)s vs %(month)s', change=delta(s.expenses_delta, good_up=False), month=s.prev_month|ldate('%B')) }}</small></a>
+  <a href="{{ url_for('fuel.mileage') }}"><span>{{ _('Fuel spend') }}</span><b>{{ s.fuel_spend|money }}</b><small>{{ s.month|month }}</small></a>
 </div>
 
 <div class="row g-3">
   <div class="col-xl-8"><div class="card-x h-100">
     <div class="hd"><h2>{{ _('Collections by month') }}</h2><span class="sub">{{ s.session.label if s.session }}</span>
-      <div class="right legend"><span><i style="background:var(--chart-1)"></i>{{ _('Collected') }}</span><span style="display:var(--now-legend)"><i style="background:var(--chart-now)"></i>{{ _('This month') }}</span><span><i style="background:var(--chart-muted)"></i>{{ _('Upcoming (expected)') }}</span><span><i style="background:var(--chart-3)"></i>{{ _('Expenses') }}</span></div></div>
-    <div class="chart-box" style="height:260px"><canvas id="trendChart" aria-label="{{ _('Collections by month') }}"></canvas></div></div></div>
+      <div class="right legend"><span><i style="background:var(--chart-1)"></i>{{ _('Collected') }}</span><span style="display:var(--now-legend)"><i style="background:var(--chart-now)"></i>{{ _('This month') }}</span><span><i style="background:transparent;outline:1px solid var(--chart-axis);outline-offset:-1px"></i>{{ _('Upcoming (expected)') }}</span><span><i style="background:var(--chart-3);border-radius:50%"></i>{{ _('Expenses') }}</span></div></div>
+    <div class="chart-box" style="height:270px"><canvas id="trendChart" aria-label="{{ _('Collections by month') }}"></canvas></div></div></div>
   <div class="col-xl-4"><div class="card-x h-100">
-    <div class="hd"><h2>{{ _('Documents expiring') }}</h2><span class="sub">{{ _('next 30 days') }}</span><a class="right" href="{{ url_for('masters.master_list', kind='buses') }}">{{ _('All documents') }}</a></div>
-    <ul class="list-x">{% for title, subtitle, d, state, icon in s.expiring[:6] %}
-      <li><span class="doc-ico"><i class="bi {{ icon }}"></i></span><div><div class="t">{{ title }}</div><div class="s">{{ subtitle }}</div></div>
-        <span class="end badge-x {{ {'expired': 'b-due', 'soon': 'b-pending', 'later': 'b-upcoming'}[state] }}">{{ _('Expired %(date)s', date=d|ldate('%d %b')) if state == 'expired' else d|ldate('%d %b') }}</span></li>
-    {% else %}<li class="justify-content-center text-muted small py-4">{{ _('Nothing expires in the next 30 days') }}</li>{% endfor %}</ul></div></div>
+    <div class="hd"><h2>{{ _('Waiting for approval') }}</h2><a class="right" href="{{ url_for('approvals.index') }}">{{ _('All') }} <i class="bi bi-arrow-right"></i></a></div>
+    <ul class="list-x">{% for w in s.waiting %}
+      <li><span class="lic"><i class="bi {{ {'fee': 'bi-cash', 'fuel': 'bi-fuel-pump', 'bill': 'bi-receipt'}[w.kind] }}"></i></span>
+        <div class="min-w-0 flex-grow-1"><div class="t text-truncate">{{ w.title|tr if w.kind == 'bill' else w.title }}{% if w.amount %} · {{ w.amount|inr }}{% endif %}</div><div class="s text-truncate">{{ {'fee': _('Fee collection'), 'fuel': _('Fuel fill'), 'bill': _('Bill')}[w.kind] }}{% if w.sub %} · {{ w.sub }}{% endif %}</div></div>
+        <a class="end btn btn-ghost btn-sm" href="{{ url_for(w.endpoint, **w.args) }}">{{ _('Review') }}</a></li>
+    {% else %}<li class="justify-content-center text-muted small py-4"><i class="bi bi-check2-circle me-1"></i>{{ _('Nothing is waiting for you') }}</li>{% endfor %}</ul></div></div>
 </div>
 
 <div class="row g-3">
   <div class="col-xl-8"><div class="card-x h-100">
-    <div class="hd"><h2>{{ _('Recent payments') }}</h2><a class="right" href="{{ url_for('payments.index') }}">{{ _('All payments') }} <i class="bi bi-arrow-right"></i></a></div>
+    <div class="hd"><h2>{{ _('Recent payments') }}</h2>
+      <div class="seg" role="group" aria-label="{{ _('Mode') }}" id="recentFilter"><button type="button" class="on" data-mode="">{{ _('All') }}</button>{% for code in ('cash', 'upi', 'bank_transfer') %}<button type="button" data-mode="{{ code }}">{{ code|mode }}</button>{% endfor %}</div>
+      <a class="right" href="{{ url_for('payments.index') }}">{{ _('All payments') }} <i class="bi bi-arrow-right"></i></a></div>
     <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Receipt') }}</th><th>{{ _('Student') }}</th><th>{{ _('Bus') }}</th><th>{{ _('Date') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Status') }}</th><th class="num">{{ _('Amount') }}</th></tr></thead><tbody>
-    {% for p in s.recent %}<tr><td class="rcpt text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.student.name }}<span class="sub">{{ p.student.class_division }}</span></td><td>{{ p.student.bus.name if p.student.bus else '-' }}</td><td class="text-nowrap">{{ p.paid_on|ldate('%d %b') }}</td><td>{{ p.mode_label }}</td><td>{{ badge('paid' if p.status == 'active' else p.status) }}</td><td class="num">{{ p.amount|inr }}</td></tr>
+    {% for p in s.recent %}<tr data-mode="{{ p.mode }}"><td class="rcpt text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.student.name }}<span class="sub">{{ p.student.class_division }}</span></td><td>{{ p.student.bus.name if p.student.bus else '-' }}</td><td class="text-nowrap">{{ p.paid_on|ldate('%d %b') }}</td><td>{{ p.mode_label }}</td><td>{{ badge('paid' if p.status == 'active' else p.status) }}</td><td class="num">{{ p.amount|inr }}</td></tr>
     {% else %}<tr><td colspan="7"><div class="empty"><i class="bi bi-receipt"></i>{{ _('No payments yet') }}</div></td></tr>{% endfor %}
     </tbody></table></div></div></div>
   <div class="col-xl-4 d-flex flex-column gap-3">
     <div class="card-x"><div class="hd"><h2>{{ _('%(month)s by mode', month=s.month|ldate('%B')) }}</h2><span class="right text-2 fw-semibold">{{ s.month_total|inr }}</span></div>
-      <div class="bd">{% set palette = ['var(--chart-4)', 'var(--chart-3)', 'var(--chart-2)', 'var(--chart-5)', 'var(--chart-1)'] %}
+      <div class="bd">{% set palette = ['var(--chart-1)', 'var(--chart-3)', 'var(--chart-2)', 'var(--chart-5)', 'var(--chart-4)'] %}
         {% if s.mode_rows %}<div class="meter mb-3">{% for code, label, amt in s.mode_rows %}<span style="width:{{ (amt / s.month_total * 100) if s.month_total else 0 }}%;background:{{ palette[loop.index0 % 5] }}"></span>{% endfor %}</div>
-        {% for code, label, amt in s.mode_rows %}<div class="d-flex justify-content-between small py-1 border-bottom"><span><i class="d-inline-block rounded-1 me-2" style="width:10px;height:10px;background:{{ palette[loop.index0 % 5] }}"></i>{{ label }}</span><span class="text-muted">{{ s.mode_counts.get(code, 0) }}</span><span class="fw-semibold tabular">{{ amt|inr }}</span></div>{% endfor %}
+        {% for code, label, amt in s.mode_rows %}<div class="mode-row"><span><i style="background:{{ palette[loop.index0 % 5] }}"></i>{{ label }}</span><span class="text-muted">{{ s.mode_counts.get(code, 0) }}</span><span class="fw-semibold">{{ amt|inr }}</span></div>{% endfor %}
         {% else %}<div class="empty py-3"><i class="bi bi-pie-chart"></i>{{ _('No collections yet this month') }}</div>{% endif %}</div></div>
+    <div class="card-x">
+      <div class="hd"><h2>{{ _('Documents expiring') }}</h2><span class="sub">{{ _('next 30 days') }}</span><a class="right" href="{{ url_for('masters.master_list', kind='buses') }}">{{ _('All documents') }}</a></div>
+      <ul class="list-x">{% for title, subtitle, d, state, icon in s.expiring[:6] %}
+        <li><span class="doc-ico"><i class="bi {{ icon }}"></i></span><div><div class="t">{{ title }}</div><div class="s">{{ subtitle }}</div></div>
+          <span class="end badge-x {{ {'expired': 'b-due', 'soon': 'b-pending', 'later': 'b-upcoming'}[state] }}">{{ _('Expired %(date)s', date=d|ldate('%d %b')) if state == 'expired' else d|ldate('%d %b') }}</span></li>
+      {% else %}<li class="justify-content-center text-muted small py-4">{{ _('Nothing expires in the next 30 days') }}</li>{% endfor %}</ul></div>
     <div class="card-x"><div class="hd"><h2>{{ _('Recent fuel submissions') }}</h2><a class="right" href="{{ url_for('fuel.index') }}">{{ _('Fuel') }} <i class="bi bi-arrow-right"></i></a></div>
       <ul class="list-x">{% for f in s.recent_fuel[:4] %}<li><span class="lic"><i class="bi bi-fuel-pump"></i></span><a class="text-reset" href="{{ url_for('fuel.detail', entry_id=f.id) }}"><div class="t">{{ f.bus.name }} · {{ f.fill_date|ldate('%d %b') if f.fill_date else '' }}</div><div class="s">{{ f.litres|qty or '-' }} L{% if f.full_tank %} · {{ _('full tank') }}{% endif %}</div></a>
         <div class="end"><div class="fw-semibold tabular">{{ f.amount|inr if f.amount else '' }}</div>{{ badge(f.status) }}</div></li>{% else %}<li class="text-muted small justify-content-center py-3">{{ _('No fuel submissions yet') }}</li>{% endfor %}</ul></div>
@@ -81,8 +86,8 @@ const exps = {{ s.expense_trend|tojson }};
 const nowMonth = {{ s.month.strftime('%Y-%m')|tojson }};
 new Chart(document.getElementById('trendChart'), {type: 'bar', data: {labels: trend.map(t => t[0]), datasets: [
     {label: L.collected, data: trend.map(t => t[1] || null), backgroundColor: T.bar(c => trend[c.dataIndex] && trend[c.dataIndex][2] === nowMonth ? T.now : T.series[0]), stack: 'fees', maxBarThickness: 34},
-    {label: L.upcoming_expected, data: trend.map(t => t[3] || null), backgroundColor: c => T.muted, meniscus: false, stack: 'fees', maxBarThickness: 34},
-    {label: L.expenses, data: exps, type: 'line', borderColor: T.series[2], backgroundColor: T.series[2], pointRadius: 3}]},
+    {label: L.upcoming_expected, data: trend.map(t => t[3] || null), backgroundColor: c => 'transparent', borderColor: c => T.axis, borderWidth: 1, meniscus: false, stack: 'fees', maxBarThickness: 34},
+    {label: L.expenses, data: exps, type: 'line', tension: 0, borderWidth: 1.5, borderColor: T.series[2], backgroundColor: T.series[2], pointRadius: 3.5}]},
   options: {onClick: (e, els) => { if (els.length) location.href = '{{ url_for('reports.collection') }}?month=' + trend[els[0].index][2]; },
     onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
     plugins: {tooltip: {callbacks: {label: c => c.dataset.label + ': ' + T.inr(c.parsed.y), footer: () => L.click_statement}}},
@@ -92,5 +97,11 @@ new Chart(document.getElementById('busChart'), {type: 'bar', data: {labels: bus.
   options: {indexAxis: 'y', onClick: (e, els) => { if (els.length && bus[els[0].index][2]) location.href = '{{ url_for('whatsapp.send') }}?due=1&bus=' + bus[els[0].index][2]; },
     onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
     plugins: {tooltip: {callbacks: {label: c => T.inr(c.parsed.x)}}}, scales: {x: {ticks: {callback: v => T.inrShort(v)}}, y: {grid: {display: false}}}}});
+// Recent payments: filter the rows by mode in place.
+document.getElementById('recentFilter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#recentFilter button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('tr[data-mode]').forEach(r => { r.hidden = b.dataset.mode && r.dataset.mode !== b.dataset.mode; });
+});
 </script>
 {% endblock %}

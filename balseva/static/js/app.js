@@ -148,6 +148,14 @@
     }
   });
 
+  // "/" focuses the top bar search (unless typing in a field already).
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target, s = document.getElementById('topSearch');
+    if (!s || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+    e.preventDefault(); s.focus();
+  });
+
   // ---------------------------------------------------------------- Feedback
   // Flash toasts: success/info hide after 6 s; errors stay until dismissed.
   document.querySelectorAll('.toast-x').forEach(function (t) {

@@ -44,6 +44,8 @@
 
   /* ---------- Colour: School Bus, light ---------- */
   --font-ui: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --display-stretch: 92%;
+  --figure-stretch: 88%;
   --bg: #eceef1;
   --mesh-1: rgba(255, 205, 40, 0.5);
   --mesh-2: rgba(246, 227, 166, 0.42);
@@ -170,8 +172,8 @@
   --alert-warning-bg: rgba(234, 106, 26, 0.1);
   --alert-info-bg: rgba(14, 154, 184, 0.1);
   --empty-ic-bg: linear-gradient(160deg, #ffffff, #fef5db);
-  --avatar-1-bg: linear-gradient(160deg, #e3edff, #c9dafc);
-  --avatar-1-fg: #1d4fa8;
+  --avatar-1-bg: linear-gradient(160deg, #fdeeb8, #fdeeb8);
+  --avatar-1-fg: #6b4200;
   --avatar-2-bg: linear-gradient(160deg, #e1f6ea, #c5ecd6);
   --avatar-2-fg: #0f6b3e;
   --avatar-3-bg: linear-gradient(160deg, #fff0d9, #fde0b0);
@@ -208,6 +210,8 @@
 /* Monsoon, light */
 :root[data-palette="monsoon"] {
   --font-ui: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --display-stretch: 100%;
+  --figure-stretch: 100%;
   --bg: #e4eced;
   --mesh-1: rgba(159, 201, 198, 0.6);
   --mesh-2: rgba(189, 214, 228, 0.55);
@@ -372,6 +376,8 @@
 /* Clear Glass, light */
 :root[data-palette="clear"] {
   --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --display-stretch: 100%;
+  --figure-stretch: 100%;
   --bg: #eceef4;
   --mesh-1: rgba(180, 200, 245, 0.6);
   --mesh-2: rgba(215, 205, 240, 0.5);
@@ -591,6 +597,8 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
     --font-ui: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --display-stretch: 92%;
+    --figure-stretch: 88%;
     --bg: #0e0d0a;
     --mesh-1: rgba(110, 82, 0, 0.4);
     --mesh-2: rgba(61, 49, 16, 0.35);
@@ -717,8 +725,8 @@
     --alert-warning-bg: rgba(240, 122, 51, 0.1);
     --alert-info-bg: rgba(31, 169, 199, 0.1);
     --empty-ic-bg: linear-gradient(160deg, #34312c, #1d1a14);
-    --avatar-1-bg: linear-gradient(160deg, #27406e, #1d335c);
-    --avatar-1-fg: #b5d0ff;
+    --avatar-1-bg: linear-gradient(160deg, #3d3112, #3d3112);
+    --avatar-1-fg: #ffd257;
     --avatar-2-bg: linear-gradient(160deg, #1e4a37, #17392b);
     --avatar-2-fg: #a6ecc4;
     --avatar-3-bg: linear-gradient(160deg, #54401c, #423115);
@@ -755,6 +763,8 @@
   :root[data-palette="monsoon"][data-theme="dark"] {
     color-scheme: dark;
     --font-ui: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --display-stretch: 100%;
+    --figure-stretch: 100%;
     --bg: #061214;
     --mesh-1: rgba(15, 79, 80, 0.55);
     --mesh-2: rgba(12, 44, 64, 0.5);
@@ -919,6 +929,8 @@
   :root[data-palette="clear"][data-theme="dark"] {
     color-scheme: dark;
     --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    --display-stretch: 100%;
+    --figure-stretch: 100%;
     --bg: #121419;
     --mesh-1: rgba(40, 74, 140, 0.4);
     --mesh-2: rgba(58, 45, 110, 0.32);
@@ -1085,6 +1097,8 @@
   :root:not([data-theme]) {
     color-scheme: dark;
     --font-ui: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --display-stretch: 92%;
+    --figure-stretch: 88%;
     --bg: #0e0d0a;
     --mesh-1: rgba(110, 82, 0, 0.4);
     --mesh-2: rgba(61, 49, 16, 0.35);
@@ -1211,8 +1225,8 @@
     --alert-warning-bg: rgba(240, 122, 51, 0.1);
     --alert-info-bg: rgba(31, 169, 199, 0.1);
     --empty-ic-bg: linear-gradient(160deg, #34312c, #1d1a14);
-    --avatar-1-bg: linear-gradient(160deg, #27406e, #1d335c);
-    --avatar-1-fg: #b5d0ff;
+    --avatar-1-bg: linear-gradient(160deg, #3d3112, #3d3112);
+    --avatar-1-fg: #ffd257;
     --avatar-2-bg: linear-gradient(160deg, #1e4a37, #17392b);
     --avatar-2-fg: #a6ecc4;
     --avatar-3-bg: linear-gradient(160deg, #54401c, #423115);

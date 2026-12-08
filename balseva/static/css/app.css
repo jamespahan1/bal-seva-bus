@@ -113,10 +113,21 @@ body.is-offline .offline-banner { display: block; }
 /* Phones: the account menu's palette switch is text only (less to lay out when the menu opens). */
 @media (max-width: 991.98px) { .dropdown-menu .pal-mini .swatch { display: none; } .dropdown-menu .pal-mini button { padding: 8px 4px; } }
 
-/* Dashboard: four primary figures (the first is the palette's lead card), then four smaller ones. */
-.dash-small .stat { padding: 13px 18px 12px; }
-.dash-small .stat .value { font-size: 21px; margin-top: 6px; }
-.dash-small .stat .ico { width: 24px; height: 24px; font-size: 12.5px; }
+/* Dashboard: four primary figures (the first is the palette's lead card). */
 .dash-main .stat .value { font-size: 30px; }
 @media (max-width: 1199.98px) { .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 991.98px) { .dash-main .stat .value { font-size: 24px; } .dash-small .stat .value { font-size: 19px; } }
+@media (max-width: 991.98px) { .dash-main .stat .value { font-size: 24px; } }
+
+/* Dashboard: the four secondary figures in one strip (not four more cards). */
+.dash-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dash-strip a { display: grid; gap: 2px; padding: 13px 20px; color: var(--text); border-left: 1px solid var(--hairline); min-width: 0; transition: background-color var(--dur-fast); }
+.dash-strip a:first-child { border-left: 0; }
+.dash-strip a:hover { background: var(--surface-hover); color: var(--text); }
+.dash-strip span { font-size: 13px; color: var(--text-2); font-weight: 550; }
+.dash-strip b { font-size: 20px; font-weight: 700; letter-spacing: var(--tracking-tight); }
+.dash-strip small { font-size: 12.5px; color: var(--text-3); }
+@media (max-width: 1199.98px) { .dash-strip { grid-template-columns: 1fr 1fr; } .dash-strip a:nth-child(3) { border-left: 0; } .dash-strip a:nth-child(n+3) { border-top: 1px solid var(--hairline); } }
+.mode-row { display: grid; grid-template-columns: 1fr 3ch auto; gap: 12px; align-items: center; font-size: 13.5px; padding: 6px 0; border-bottom: 1px solid var(--hairline); }
+.mode-row:last-child { border-bottom: 0; }
+.mode-row > :nth-child(2), .mode-row > :nth-child(3) { text-align: right; }
+.mode-row i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }

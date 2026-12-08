@@ -166,15 +166,21 @@ body.scrolled .topbar { background: var(--topbar-bg-scrolled); }
 .icon-btn:active { transform: scale(.94); }
 .icon-btn .pip { position: absolute; top: 6px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--danger-fill); box-shadow: 0 0 0 2px var(--pip-ring); }
 .searchbox {
-  display: flex; align-items: center; gap: 8px; width: 320px; height: 36px; padding: 0 12px; border-radius: 10px;
+  display: flex; align-items: center; gap: 8px; width: min(340px, 30vw); height: 36px; padding: 0 8px 0 12px; border-radius: 10px; margin-left: 20px;
   background: var(--control-bg); border: 1px solid var(--hairline); color: var(--text-3); font-size: 13.5px;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
 }
+.searchbox:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px var(--primary-ring); }
+.searchbox input { all: unset; flex: 1; min-width: 0; color: var(--text); font-size: 13.5px; }
+.searchbox input::placeholder { color: var(--text-3); }
+.searchbox input::-webkit-search-cancel-button { display: none; }
+.searchbox kbd { font: 600 11px/1 var(--font-sans); padding: 4px 7px; border-radius: 6px; border: 1px solid var(--hairline); background: var(--kbd-bg); color: var(--text-3); }
 .chip { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 550; color: var(--text-2); background: var(--control-bg); border: 1px solid var(--hairline); white-space: nowrap; }
 .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success-fill); }
 .user-btn { display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border-radius: 999px; background: var(--control-bg); border: 1px solid var(--hairline); font-size: 13.5px; font-weight: 600; color: var(--text); transition: background-color var(--dur-fast); }
 .user-btn:hover { background: var(--control-bg-hover); }
 .avatar {
-  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px;
   background: var(--avatar-1-bg); color: var(--avatar-1-fg); box-shadow: inset 0 0 0 1px var(--avatar-ring);
 }
 .avatar.sm { width: 30px; height: 30px; flex-basis: 30px; border-radius: 50%; font-size: 11.5px; }
@@ -605,3 +611,7 @@ tr.row-error td { background: var(--danger-soft); }
 /* Bootstrap's solid green / red buttons: AA text on every palette. */
 .btn-success { --bs-btn-bg: var(--success-btn); --bs-btn-border-color: var(--success-btn); --bs-btn-hover-bg: var(--success-btn); --bs-btn-hover-border-color: var(--success-btn); --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }
 .btn-danger { --bs-btn-bg: #b3261e; --bs-btn-border-color: #b3261e; --bs-btn-hover-bg: #9c1f18; --bs-btn-hover-border-color: #9c1f18; --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }
+
+/* Display and figures: narrowed in School Bus (Archivo's width axis), normal width in the others. */
+.page-head h2, .large-title, .auth-card h1 { font-stretch: var(--display-stretch); }
+.stat .value, .dash-strip b, .amount-hero .v, .big-input, .kv-figure { font-stretch: var(--figure-stretch); }

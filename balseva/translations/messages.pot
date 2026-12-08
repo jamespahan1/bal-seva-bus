@@ -1,3 +1,8 @@
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "%(amount)s collected this month"
+msgstr ""
+
 #: balseva/templates/payments/view.html
 #, python-format
 msgid ""
@@ -28,11 +33,6 @@ msgstr ""
 #: balseva/templates/dashboard.html
 #, python-format
 msgid "%(due)s still due today"
-msgstr ""
-
-#: balseva/templates/driver/home.html
-#, python-format
-msgid "%(dues_count)s students"
 msgstr ""
 
 #: balseva/blueprints/approvals.py
@@ -110,6 +110,13 @@ msgstr ""
 #, python-format
 msgid "%(no_phone)s without parent phone"
 msgstr ""
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "%(num)d student"
+msgid_plural "%(num)d students"
+msgstr[0] ""
+msgstr[1] ""
 
 #: balseva/templates/base.html
 #, python-format
@@ -204,7 +211,7 @@ msgid ""
 " / opted out)"
 msgstr ""
 
-#: balseva/templates/dashboard.html
+#: balseva/templates/dashboard.html balseva/templates/driver/home.html
 #, python-format
 msgid "%(pct)s%% of what is due has come in"
 msgstr ""
@@ -535,7 +542,7 @@ msgstr ""
 msgid "Advance credit now"
 msgstr ""
 
-#: balseva/templates/accounts/report.html
+#: balseva/templates/accounts/report.html balseva/templates/dashboard.html
 #: balseva/templates/driver/students.html balseva/templates/fuel/index.html
 #: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
 msgid "All"
@@ -833,7 +840,7 @@ msgstr ""
 msgid "Batteries"
 msgstr ""
 
-#: balseva/templates/driver/fuel_review.html
+#: balseva/templates/dashboard.html balseva/templates/driver/fuel_review.html
 #: balseva/templates/expenses/detail.html balseva/templates/fuel/index.html
 msgid "Bill"
 msgstr ""
@@ -1887,7 +1894,7 @@ msgstr ""
 msgid "Fee cannot be negative"
 msgstr ""
 
-#: balseva/templates/driver/collect.html
+#: balseva/templates/dashboard.html balseva/templates/driver/collect.html
 msgid "Fee collection"
 msgstr ""
 
@@ -2065,8 +2072,8 @@ msgstr ""
 msgid "Fuel entry sent for office approval."
 msgstr ""
 
-#: balseva/blueprints/push_pwa.py balseva/templates/driver/fuel_new.html
-#: balseva/templates/driver/home.html
+#: balseva/blueprints/push_pwa.py balseva/templates/dashboard.html
+#: balseva/templates/driver/fuel_new.html balseva/templates/driver/home.html
 msgid "Fuel fill"
 msgstr ""
 
@@ -2943,6 +2950,10 @@ msgid ""
 "new fee terms on the student page with the override left blank."
 msgstr ""
 
+#: balseva/templates/dashboard.html
+msgid "Nothing is waiting for you"
+msgstr ""
+
 #: balseva/templates/payments/collect.html
 msgid "Nothing open"
 msgstr ""
@@ -3374,10 +3385,6 @@ msgstr ""
 
 #: balseva/templates/ai/_chat.html balseva/templates/dashboard.html
 msgid "Pending approvals"
-msgstr ""
-
-#: balseva/templates/driver/home.html
-msgid "Pending fees"
 msgstr ""
 
 #: balseva/templates/ai/_chat.html
@@ -3885,7 +3892,8 @@ msgstr ""
 msgid "Reversed expenses are listed for the record but not counted."
 msgstr ""
 
-#: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
+#: balseva/templates/dashboard.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/index.html
 msgid "Review"
 msgstr ""
 
@@ -4034,6 +4042,14 @@ msgstr ""
 
 #: balseva/templates/students/index.html
 msgid "Search students"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Search students and receipts"
+msgstr ""
+
+#: balseva/templates/base.html
+msgid "Search students, receipts…"
 msgstr ""
 
 #: balseva/blueprints/masters.py
@@ -4274,8 +4290,8 @@ msgid "Student saved."
 msgstr ""
 
 #: balseva/nav.py balseva/services/bulk.py balseva/templates/base.html
-#: balseva/templates/driver/home.html balseva/templates/driver/students.html
-#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+#: balseva/templates/driver/students.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
 msgid "Students"
 msgstr ""
 
@@ -4828,6 +4844,10 @@ msgstr ""
 msgid "Void"
 msgstr ""
 
+#: balseva/templates/dashboard.html
+msgid "Waiting for approval"
+msgstr ""
+
 #: balseva/i18n.py
 #, python-format
 msgid "Waiting to send (%(n)s)"
@@ -5247,10 +5267,6 @@ msgstr ""
 msgid "oldest %(oldest_pending)s"
 msgstr ""
 
-#: balseva/templates/driver/home.html
-msgid "on your bus"
-msgstr ""
-
 #: balseva/templates/accounts/index.html
 #, python-format
 msgid "opening %(ob)s"
@@ -5263,6 +5279,11 @@ msgstr ""
 
 #: balseva/templates/payments/collect.html
 msgid "payments settle the oldest first"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "pending from %(dues_count)s students"
 msgstr ""
 
 #: balseva/templates/driver/_conf.html

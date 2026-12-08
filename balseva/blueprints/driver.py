@@ -37,8 +37,12 @@ def home():
     pending_total = sum((b.net_due for b in balances.values()), ZERO)
     subs = db.session.scalars(driver_submissions_query(current_user).order_by(
         PaymentSubmission.created_at.desc()).limit(5)).all()
+    # What this driver collected this month (sent to the office, not rejected): the meter on the home card.
+    first = today().replace(day=1)
+    collected = sum((x.amount for x in db.session.scalars(driver_submissions_query(current_user).where(
+        PaymentSubmission.paid_on >= first, PaymentSubmission.status != "rejected"))), ZERO)
     return render_template("driver/home.html", buses=buses, students=students, balances=balances,
-                           pending_total=pending_total, subs=subs,
+                           pending_total=pending_total, subs=subs, collected=collected,
                            dues_count=sum(1 for b in balances.values() if b.net_due > 0))
 
 

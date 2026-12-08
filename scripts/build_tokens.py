@@ -67,7 +67,7 @@ P = {
     violet="#5a3fd0",
     chart=("#2b2112", "#1e9e5a", "#d85a0c", "#7a5af5", "#0e9ab8"), chart_muted="#dcd8cc", chart_now="#f7b500", chart_style="flat",
     lead_bg="#f7b500", lead_text="#1a1300", lead_text2=a("#1a1300", .78), lead_track=a("#1a1300", .14), lead_fill="#1a1300",
-    livery="inset 0 -3px 0 #f7b500", mark_bg="#f7b500", mark_fg="#1a1300",
+    livery="inset 0 -3px 0 #f7b500", mark_bg="#f7b500", mark_fg="#1a1300", avatar1=("#fdeeb8", "#fdeeb8", "#6b4200"),
     meter_fill="var(--chart-1)", bar_gloss="none",
     auth_blobs=("#ffd84d", "#f7b500", "#c9ccd2"), blob_opacity=.5, theme_color="#eef0f2",
   ),
@@ -86,7 +86,7 @@ P = {
     violet="#b9a8ff",
     chart=("#c9981c", "#34bf78", "#f07a33", "#9a84ff", "#2fb6d3"), chart_muted="#3b362b", chart_now="#ffc21a", chart_style="flat",
     lead_bg="#ffc21a", lead_text="#1a1300", lead_text2=a("#1a1300", .78), lead_track=a("#1a1300", .16), lead_fill="#1a1300",
-    livery="inset 0 -3px 0 #ffc21a", mark_bg="#ffc21a", mark_fg="#1a1300",
+    livery="inset 0 -3px 0 #ffc21a", mark_bg="#ffc21a", mark_fg="#1a1300", avatar1=("#3d3112", "#3d3112", "#ffd257"),
     meter_fill="var(--chart-1)", bar_gloss="none",
     auth_blobs=("#8a6700", "#5c4500", "#2e2a22"), blob_opacity=.28, theme_color="#100f0b",
   ),
@@ -184,6 +184,9 @@ def derive(c, mode):
     L = mode == "light"
     t = {}
     t["--font-ui"] = c["font"]
+    # School Bus sets headings and figures in narrowed Archivo, like the lettering on a bus; the others do not.
+    t["--display-stretch"] = "92%" if c["font"].startswith('"Archivo"') else "100%"
+    t["--figure-stretch"] = "88%" if c["font"].startswith('"Archivo"') else "100%"
     t["--bg"] = c["bg"]
     for i, m in enumerate(c["mesh"], 1):
         t[f"--mesh-{i}"] = m
@@ -286,6 +289,8 @@ def derive(c, mode):
                           else f"linear-gradient(160deg, {mix('#ffffff', c['solid'], .10)}, {c['solid']})")
     av = [("#e3edff", "#c9dafc", "#1d4fa8"), ("#e1f6ea", "#c5ecd6", "#0f6b3e"), ("#fff0d9", "#fde0b0", "#7f4600"), ("#ece6ff", "#d9cffd", "#4b33b5")] if L else \
          [("#27406e", "#1d335c", "#b5d0ff"), ("#1e4a37", "#17392b", "#a6ecc4"), ("#54401c", "#423115", "#fbd79b"), ("#3b3170", "#2f2759", "#d4c9ff")]
+    if c.get("avatar1"):  # the palette's own flat tint for the default avatar (School Bus: warm yellow, no blue)
+        av[0] = c["avatar1"]
     for i, (s1, s2, fg) in enumerate(av, 1):
         t[f"--avatar-{i}-bg"] = f"linear-gradient(160deg, {s1}, {s2})"
         t[f"--avatar-{i}-fg"] = fg
