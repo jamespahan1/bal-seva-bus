@@ -40,7 +40,7 @@ def test_current_section_opens_and_page_is_marked(world, client):
     html = client.get("/payments/").get_data(as_text=True)
     sec = re.search(r'<li class="nav-sec open current" data-sec="(\w+)">', html)
     assert sec and sec.group(1) == "fees"
-    assert html.count('class="nav-sec open') == 1  # one section open at a time
+    assert html.count('class="nav-sec open') == 1  # server: only the current one (the browser restores others)
     assert re.search(r'class="nav-link active" href="/payments/" aria-current=page', html)
     assert 'aria-expanded="true" aria-controls="sub-fees"' in html
     # A bus edit page highlights Buses (not Routes or Drivers) under Drivers & buses.

@@ -31,19 +31,23 @@
     else if (body.classList.contains('sidebar-open')) { setDrawer(false); if (toggle) toggle.focus(); }
   });
 
-  // Accordion: one section open at a time (the current page's section is opened by the server).
+  // Sections open and close independently, each only by its own header, and stay as left in this browser
+  // ('nav-open' in localStorage; base.html applies it before first paint). Only a click animates the opening.
   var secs = sidebar ? Array.prototype.slice.call(sidebar.querySelectorAll('.nav-sec')) : [];
   var setOpen = function (sec, open) {
     sec.classList.toggle('open', open);
+    sec.classList.toggle('anim', open);
     sec.querySelector('.nav-sec-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    var st = {};
+    try { st = JSON.parse(localStorage.getItem('nav-open') || '{}') || {}; } catch (e) {}
+    st[sec.getAttribute('data-sec')] = open;
+    try { localStorage.setItem('nav-open', JSON.stringify(st)); } catch (e) {}
   };
   secs.forEach(function (sec) {
     var btn = sec.querySelector('.nav-sec-btn');
     btn.addEventListener('click', function () {
       if (mini()) { flyFor === btn && !fly.hidden ? closeFly() : openFly(btn, true); return; }
-      var open = !sec.classList.contains('open');
-      secs.forEach(function (s) { if (s !== sec) setOpen(s, false); });
-      setOpen(sec, open);
+      setOpen(sec, !sec.classList.contains('open'));
     });
     // Collapsed rail: hover (with a short intent delay) or keyboard opens the section's flyout.
     btn.addEventListener('mouseenter', function () { if (mini()) { clearTimeout(hideT); clearTimeout(showT); showT = setTimeout(function () { openFly(btn, false); }, fly.hidden ? 120 : 0); } });

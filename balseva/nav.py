@@ -1,6 +1,6 @@
-"""The sidebar menu: a few main sections, each opening its sub-menu in place (base.html renders it, app.js runs the
-accordion and the collapsed-rail flyout). One structure serves the desktop sidebar, the collapsed rail and the
-phone drawer.
+"""The sidebar menu: a few main sections, each opening its sub-menu in place (base.html renders it and
+restores each section as the user left it; app.js opens and closes sections independently and runs the collapsed-rail
+flyout). One structure serves the desktop sidebar, the collapsed rail and the phone drawer.
 
 Each item: key, label, endpoint (+ url kwargs), the endpoints it stays highlighted on, an optional permission and
 an optional count. tests/test_nav.py checks every page reachable from the old menu is still here.

@@ -49,6 +49,20 @@
         {% endfor %}
       </ul>
     </nav>
+    {# Each section stays as the user left it (this browser), applied before first paint so nothing flickers or animates.
+       The current page's section opens if it was closed; other sections are never closed. #}
+    <script>(function () {
+      var st = {}; try { st = JSON.parse(localStorage.getItem('nav-open') || '{}') || {}; } catch (e) {}
+      var secs = document.querySelectorAll('#navTree .nav-sec'), changed = false;
+      for (var i = 0; i < secs.length; i++) {
+        var s = secs[i], k = s.getAttribute('data-sec'), cur = s.classList.contains('current');
+        var open = cur || (k in st ? !!st[k] : s.classList.contains('open'));
+        if (cur && st[k] === false) { st[k] = true; changed = true; }
+        s.classList.toggle('open', open);
+        s.querySelector('.nav-sec-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      if (changed) try { localStorage.setItem('nav-open', JSON.stringify(st)); } catch (e) {}
+    })();</script>
     {% set initials = (current_user.name or current_user.username)|initials %}
     <div class="sidebar-foot"><span class="avatar">{{ initials[:2] }}</span><div><b>{{ current_user.name }}</b><small>{{ ROLE_LABELS.get(current_user.role, '') }}</small></div></div>
   </aside>

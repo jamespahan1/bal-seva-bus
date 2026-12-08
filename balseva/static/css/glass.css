@@ -94,7 +94,8 @@ html { scrollbar-color: var(--border-strong) transparent; accent-color: var(--pr
 .nav-sec.open > .nav-sec-btn .nav-count { opacity: 0; }
 .nav-sub { display: none; position: relative; padding: 2px 0 8px 32px; }
 .nav-sub::before { content: ""; position: absolute; left: 19px; top: 4px; bottom: 12px; width: 1px; background: var(--side-line); }
-.nav-sec.open > .nav-sub { display: block; animation: navOpen var(--dur) var(--ease) both; }
+.nav-sec.open > .nav-sub { display: block; }
+.nav-sec.open.anim > .nav-sub { animation: navOpen var(--dur) var(--ease) both; }  /* clicked open only, never on page load */
 @keyframes navOpen { from { opacity: 0; transform: translateY(-4px); } }
 .nav-link {
   display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 10px; margin: 1px 0; border-radius: 8px;
