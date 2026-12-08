@@ -5,7 +5,7 @@
 <div class="page-head"><div><h2 class="large-title">{% set _first = (current_user.name or current_user.username).split()[0] %}{{ _('Good morning, %(name)s', name=_first) if hour < 12 else (_('Good afternoon, %(name)s', name=_first) if hour < 17 else _('Good evening, %(name)s', name=_first)) }}</h2></div></div>{% endblock %}
 {% block content %}
 {% set due_all = collected + pending_total %}
-<a class="card-x stat lead" href="{{ url_for('driver.students', due=1) }}">
+<a class="card-x stat lead-card" href="{{ url_for('driver.students', due=1) }}">
   <div class="label">{% for b in buses %}{{ b.label }}{{ ' · ' if not loop.last }}{% else %}{{ _('No bus assigned yet') }}{% endfor %} · {{ ngettext('%(num)d student', '%(num)d students', students|length) }}</div>
   <div class="value">{{ pending_total|money }}</div>
   <div class="sub">{{ _('pending from %(dues_count)s students', dues_count=dues_count) }}</div>

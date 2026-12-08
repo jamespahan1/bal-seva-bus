@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T07:45:57+00:00",
+  "title": "Design System: Bal Seva",
+  "extensions": {
+    "colorMeta": {
+      "bus-chrome-yellow": {
+        "role": "primary",
+        "displayName": "Chrome Yellow",
+        "tonalRamp": [
+          "#160700",
+          "#3d1e00",
+          "#693800",
+          "#945700",
+          "#ba7b00",
+          "#e1a100",
+          "#f9c96d",
+          "#ffe9a8"
+        ]
+      },
+      "bus-chrome-yellow-night": {
+        "role": "primary",
+        "displayName": "Chrome Yellow (night)",
+        "tonalRamp": [
+          "#150800",
+          "#3c1f00",
+          "#673a00",
+          "#915900",
+          "#b77d00",
+          "#dda300",
+          "#f7ca6b",
+          "#ffeaa7"
+        ]
+      },
+      "bus-on-yellow": {
+        "role": "neutral",
+        "displayName": "On-Yellow Black",
+        "tonalRamp": [
+          "#0d0b06",
+          "#2a261a",
+          "#4b4531",
+          "#6e664d",
+          "#91896f",
+          "#b6ae93",
+          "#d7d1bc",
+          "#f3eedf"
+        ]
+      },
+      "bus-amber-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "tonalRamp": [
+          "#140800",
+          "#392001",
+          "#633a03",
+          "#8c591b",
+          "#b27c42",
+          "#d8a169",
+          "#f3c89e",
+          "#ffe8c9"
+        ]
+      },
+      "bus-road-ink": {
+        "role": "neutral",
+        "displayName": "Road Ink",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282622",
+          "#48453e",
+          "#69665d",
+          "#8d8980",
+          "#b2aea4",
+          "#d4d1c9",
+          "#f1eee9"
+        ]
+      },
+      "bus-cool-ground": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#262628",
+          "#444547",
+          "#646669",
+          "#87898c",
+          "#acaeb1",
+          "#cfd1d3",
+          "#edeef0"
+        ]
+      },
+      "bus-smoked-glass": {
+        "role": "secondary",
+        "displayName": "Smoked Glass",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282622",
+          "#48453e",
+          "#69665d",
+          "#8d8980",
+          "#b2aea4",
+          "#d4d1c9",
+          "#f1eee9"
+        ]
+      },
+      "bus-night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground (School Bus)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272624",
+          "#464542",
+          "#676662",
+          "#8a8985",
+          "#afaeaa",
+          "#d2d1cd",
+          "#efeeec"
+        ]
+      },
+      "monsoon-deep-teal": {
+        "role": "primary",
+        "displayName": "Deep Teal",
+        "tonalRamp": [
+          "#000f0e",
+          "#002e2c",
+          "#00504d",
+          "#1c7570",
+          "#479994",
+          "#70beb9",
+          "#a5deda",
+          "#cef8f5"
+        ]
+      },
+      "monsoon-lagoon": {
+        "role": "primary",
+        "displayName": "Lagoon (Monsoon dark)",
+        "tonalRamp": [
+          "#00100d",
+          "#00302b",
+          "#00544d",
+          "#007a70",
+          "#009e93",
+          "#4bc4b8",
+          "#90e3d9",
+          "#c1fcf5"
+        ]
+      },
+      "monsoon-ink": {
+        "role": "neutral",
+        "displayName": "Monsoon Ink",
+        "tonalRamp": [
+          "#060d0e",
+          "#1a292c",
+          "#314a4e",
+          "#4e6c72",
+          "#709095",
+          "#95b5ba",
+          "#bed6db",
+          "#e0f2f6"
+        ]
+      },
+      "monsoon-rain-ground": {
+        "role": "neutral",
+        "displayName": "Rain Ground",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242728",
+          "#414647",
+          "#616868",
+          "#838b8c",
+          "#a8afb0",
+          "#ccd2d3",
+          "#ebeff0"
+        ]
+      },
+      "monsoon-night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground (Monsoon)",
+        "tonalRamp": [
+          "#080c0c",
+          "#212829",
+          "#3c4749",
+          "#5a696c",
+          "#7d8c8f",
+          "#a2b1b4",
+          "#c7d4d6",
+          "#e7f0f2"
+        ]
+      },
+      "clear-system-blue": {
+        "role": "primary",
+        "displayName": "System Blue",
+        "tonalRamp": [
+          "#000924",
+          "#00225a",
+          "#003f97",
+          "#0460cd",
+          "#3686f7",
+          "#5fadff",
+          "#98d3ff",
+          "#c5f1ff"
+        ]
+      },
+      "clear-night-blue": {
+        "role": "primary",
+        "displayName": "Night Blue (Clear Glass dark)",
+        "tonalRamp": [
+          "#000a21",
+          "#002454",
+          "#00428e",
+          "#0b63c2",
+          "#3a89eb",
+          "#63afff",
+          "#9bd4ff",
+          "#c7f2ff"
+        ]
+      },
+      "clear-ink": {
+        "role": "neutral",
+        "displayName": "Clear Ink",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#23262e",
+          "#404551",
+          "#5f6675",
+          "#828999",
+          "#a7aebe",
+          "#cbd1de",
+          "#eaeef8"
+        ]
+      },
+      "clear-ground": {
+        "role": "neutral",
+        "displayName": "Clear Ground",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252629",
+          "#434549",
+          "#64666b",
+          "#87898e",
+          "#acaeb3",
+          "#cfd1d5",
+          "#edeef2"
+        ]
+      },
+      "clear-night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground (Clear Glass)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#25262a",
+          "#43454a",
+          "#63666c",
+          "#868990",
+          "#abaeb5",
+          "#cfd1d6",
+          "#edeef2"
+        ]
+      },
+      "pane-white": {
+        "role": "neutral",
+        "displayName": "Pane White",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "paid-green": {
+        "role": "tertiary",
+        "displayName": "Paid Green",
+        "tonalRamp": [
+          "#000f05",
+          "#012f16",
+          "#04532b",
+          "#207946",
+          "#4a9d68",
+          "#72c38d",
+          "#a6e2b8",
+          "#cffbdc"
+        ]
+      },
+      "paid-green-fill": {
+        "role": "tertiary",
+        "displayName": "Paid Green Fill",
+        "tonalRamp": [
+          "#001003",
+          "#003210",
+          "#005722",
+          "#007d3b",
+          "#25a25e",
+          "#58c883",
+          "#97e6b0",
+          "#c6ffd6"
+        ]
+      },
+      "pending-orange": {
+        "role": "tertiary",
+        "displayName": "Pending Orange (School Bus)",
+        "tonalRamp": [
+          "#1c0300",
+          "#490f00",
+          "#7c2000",
+          "#ad3a00",
+          "#d76134",
+          "#ff885d",
+          "#ffb696",
+          "#ffdcc3"
+        ]
+      },
+      "pending-orange-fill": {
+        "role": "tertiary",
+        "displayName": "Pending Orange Fill",
+        "tonalRamp": [
+          "#1d0200",
+          "#4c0b00",
+          "#801a00",
+          "#b23500",
+          "#dc5d00",
+          "#ff8541",
+          "#ffb585",
+          "#ffdbb8"
+        ]
+      },
+      "pending-amber": {
+        "role": "tertiary",
+        "displayName": "Pending Amber (Monsoon, Clear Glass)",
+        "tonalRamp": [
+          "#160700",
+          "#3c1e00",
+          "#683700",
+          "#925507",
+          "#b97938",
+          "#df9e60",
+          "#f9c698",
+          "#ffe6c5"
+        ]
+      },
+      "due-red": {
+        "role": "tertiary",
+        "displayName": "Due Red",
+        "tonalRamp": [
+          "#1e0101",
+          "#4e0403",
+          "#830d0a",
+          "#b62921",
+          "#e05446",
+          "#ff7c6c",
+          "#ffaf9f",
+          "#ffd6ca"
+        ]
+      },
+      "due-red-fill": {
+        "role": "tertiary",
+        "displayName": "Due Red Fill",
+        "tonalRamp": [
+          "#200000",
+          "#520000",
+          "#890000",
+          "#be1312",
+          "#e9483c",
+          "#ff7363",
+          "#ffa999",
+          "#ffd3c5"
+        ]
+      },
+      "info-teal": {
+        "role": "tertiary",
+        "displayName": "Info Teal",
+        "tonalRamp": [
+          "#000e13",
+          "#002c37",
+          "#004e5f",
+          "#197187",
+          "#4595ac",
+          "#6ebbd2",
+          "#a3dbed",
+          "#cdf7ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles; 24px on phones. Narrowed to 92% width in School Bus."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "KPI values, amount heroes, money input. Tabular; narrowed to 88% in School Bus."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sheet and dialog titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headers."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running UI text, tabular figures on."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table headers, form labels, chart axes. Sentence case."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Receipt numbers only."
+      }
+    },
+    "palettes": [
+      {
+        "id": "bus",
+        "name": "School Bus",
+        "default": true,
+        "font": "Archivo",
+        "displayStretch": "92%",
+        "figureStretch": "88%",
+        "signature": "Smoked-glass sidebar in both modes, 3px yellow livery stripe under the top bar, solid yellow lead card, current month's bar in yellow, orange pending."
+      },
+      {
+        "id": "monsoon",
+        "name": "Monsoon",
+        "default": false,
+        "font": "Figtree",
+        "signature": "Light frost sidebar; lead card and bars fill like a water level (tube gradient plus a white meniscus line); amber pending."
+      },
+      {
+        "id": "clear",
+        "name": "Clear Glass",
+        "default": false,
+        "font": "Inter",
+        "signature": "Neutral glass with system blue; the plain Mac and iPhone look; amber pending."
+      }
+    ],
+    "tokenSource": {
+      "generator": "scripts/build_tokens.py",
+      "output": "balseva/static/css/tokens.css",
+      "check": "scripts/build_tokens.py --check; tests/test_theme_contrast.py",
+      "selectors": "<html data-palette=\"bus|monsoon|clear\" data-theme=\"light|dark\">, set before first paint by templates/_theme_head.html"
+    },
+    "shadows": [
+      {
+        "name": "shadow-1 (rest)",
+        "value": "0 1px 2px rgba(23,20,13,.05), 0 6px 20px -10px rgba(23,20,13,.16)",
+        "purpose": "Cards, empty-state icons, thumbnails. Ink-tinted in light; black (0.30 / 0.55) in dark."
+      },
+      {
+        "name": "shadow-2 (float)",
+        "value": "0 2px 6px rgba(23,20,13,.06), 0 18px 40px -14px rgba(23,20,13,.24)",
+        "purpose": "Toasts, the phone tab bar, the offline banner."
+      },
+      {
+        "name": "shadow-3 (overlay)",
+        "value": "0 4px 12px rgba(23,20,13,.08), 0 36px 80px -20px rgba(23,20,13,.36)",
+        "purpose": "Menus, the flyout, sheets, the login card, the phone drawer."
+      },
+      {
+        "name": "pane-highlight",
+        "value": "inset 0 1px 0 var(--highlight)",
+        "purpose": "The bright top edge on every glass pane."
+      },
+      {
+        "name": "livery",
+        "value": "inset 0 -3px 0 #f7b500",
+        "purpose": "School Bus top bar stripe (#ffc21a in dark); transparent in other palettes."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--focus); outline-offset: 2px; fields add 0 0 0 3px var(--primary-ring)",
+        "purpose": "Keyboard focus everywhere."
+      },
+      {
+        "name": "backdrop",
+        "value": "blur(20px) saturate(160%)",
+        "purpose": "Small fixed layers only: sidebar, top bar, flyout, menus, toasts, login card (desktop); top bar and tab bar (phone)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Default ease-out (quint) for every transition."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(.77, 0, .175, 1)",
+        "purpose": "Reserved for symmetric moves."
+      },
+      {
+        "name": "dur-fast",
+        "value": "140ms",
+        "purpose": "Hover, press, colour changes."
+      },
+      {
+        "name": "dur",
+        "value": "200ms",
+        "purpose": "Menus, the accordion, the flyout, the chevron."
+      },
+      {
+        "name": "dur-slow",
+        "value": "320ms",
+        "purpose": "Sheets, toasts, the phone drawer, page fade-up."
+      },
+      {
+        "name": "press",
+        "value": "scale(.97) buttons, scale(.94) icon buttons",
+        "purpose": "Press feedback, transform only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg (drawer, phone layout)",
+        "value": "992px"
+      },
+      {
+        "name": "xl (4-up KPI row)",
+        "value": "1200px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view. Chrome yellow with near-black text in School Bus; teal or blue with white text in the others.",
+      "html": "<button class=\"ds-btn-primary\">+ Collect fee</button>",
+      "css": ":host{--primary:#f7b500;--primary-strong:#e6a600;--btn-primary-top:#ffc629;--on-primary:#1a1300;--primary-text:#7a4800;--primary-soft:rgba(247,181,0,.16);--primary-ring:rgba(154,92,0,.30);--focus:#9a5c00;--text:#17140d;--text-2:#4a4436;--text-3:#5e5747;--surface:rgba(255,255,255,.70);--border-glass:rgba(255,255,255,.80);--border-strong:rgba(23,20,13,.16);--hairline:rgba(23,20,13,.09);--highlight:rgba(255,255,255,.92);--btn-ghost-bg:rgba(255,255,255,.80);--field-bg:rgba(255,255,255,.86);--field-border:rgba(23,20,13,.20);--success:#13703e;--success-soft:rgba(30,158,90,.12);--success-line:rgba(30,158,90,.32);--warning:#b23f08;--warning-soft:rgba(234,106,26,.12);--warning-line:rgba(234,106,26,.32);--danger:#b3261e;--danger-soft:rgba(220,58,48,.12);--danger-line:rgba(220,58,48,.32);--side-bg:rgba(23,20,13,.92);--side-text:#f6f0e0;--side-text-2:#cdc2a4;--side-hover:rgba(255,255,255,.07);--side-active-bg:#f7b500;--side-active-text:#1a1300;--side-count-bg:rgba(234,106,26,.22);--side-count-text:#ffb98c;--lead-bg:#f7b500;--lead-text:#1a1300;--lead-text-2:rgba(26,19,0,.78);--lead-track:rgba(26,19,0,.14);--lead-fill:#1a1300;--shadow-1:0 1px 2px rgba(23,20,13,.05),0 6px 20px -10px rgba(23,20,13,.16);--ease:cubic-bezier(.23,1,.32,1);--font:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-family:var(--font);color:var(--text)} .ds-btn-primary{font:600 14px/1.2 var(--font);min-height:38px;padding:8px 15px;border-radius:11px;color:var(--on-primary);background:linear-gradient(180deg,var(--btn-primary-top),var(--primary));border:1px solid var(--primary-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 2px rgba(0,0,0,.12);cursor:pointer;transition:transform 140ms var(--ease),filter 140ms}.ds-btn-primary:hover{filter:brightness(1.05)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-btn-primary:active{transform:scale(.97);background:var(--primary-strong)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Every secondary action: a light glass button with a strong edge.",
+      "html": "<button class=\"ds-btn-ghost\">Monthly statement</button>",
+      "css": ":host{--primary:#f7b500;--primary-strong:#e6a600;--btn-primary-top:#ffc629;--on-primary:#1a1300;--primary-text:#7a4800;--primary-soft:rgba(247,181,0,.16);--primary-ring:rgba(154,92,0,.30);--focus:#9a5c00;--text:#17140d;--text-2:#4a4436;--text-3:#5e5747;--surface:rgba(255,255,255,.70);--border-glass:rgba(255,255,255,.80);--border-strong:rgba(23,20,13,.16);--hairline:rgba(23,20,13,.09);--highlight:rgba(255,255,255,.92);--btn-ghost-bg:rgba(255,255,255,.80);--field-bg:rgba(255,255,255,.86);--field-border:rgba(23,20,13,.20);--success:#13703e;--success-soft:rgba(30,158,90,.12);--success-line:rgba(30,158,90,.32);--warning:#b23f08;--warning-soft:rgba(234,106,26,.12);--warning-line:rgba(234,106,26,.32);--danger:#b3261e;--danger-soft:rgba(220,58,48,.12);--danger-line:rgba(220,58,48,.32);--side-bg:rgba(23,20,13,.92);--side-text:#f6f0e0;--side-text-2:#cdc2a4;--side-hover:rgba(255,255,255,.07);--side-active-bg:#f7b500;--side-active-text:#1a1300;--side-count-bg:rgba(234,106,26,.22);--side-count-text:#ffb98c;--lead-bg:#f7b500;--lead-text:#1a1300;--lead-text-2:rgba(26,19,0,.78);--lead-track:rgba(26,19,0,.14);--lead-fill:#1a1300;--shadow-1:0 1px 2px rgba(23,20,13,.05),0 6px 20px -10px rgba(23,20,13,.16);--ease:cubic-bezier(.23,1,.32,1);--font:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-family:var(--font);color:var(--text)} .ds-btn-ghost{font:600 14px/1.2 var(--font);min-height:38px;padding:8px 15px;border-radius:11px;color:var(--text);background:var(--btn-ghost-bg);border:1px solid var(--border-strong);box-shadow:inset 0 1px 0 var(--highlight);cursor:pointer;transition:transform 140ms var(--ease),background-color 140ms}.ds-btn-ghost:hover{background:#fff;border-color:rgba(23,20,13,.26)}.ds-btn-ghost:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.ds-btn-ghost:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field: translucent white, 11px corners, focus border plus a 3px ring.",
+      "html": "<label class=\"ds-field\"><span>Amount</span><input class=\"ds-input\" placeholder=\"1,200\"></label>",
+      "css": ":host{--primary:#f7b500;--primary-strong:#e6a600;--btn-primary-top:#ffc629;--on-primary:#1a1300;--primary-text:#7a4800;--primary-soft:rgba(247,181,0,.16);--primary-ring:rgba(154,92,0,.30);--focus:#9a5c00;--text:#17140d;--text-2:#4a4436;--text-3:#5e5747;--surface:rgba(255,255,255,.70);--border-glass:rgba(255,255,255,.80);--border-strong:rgba(23,20,13,.16);--hairline:rgba(23,20,13,.09);--highlight:rgba(255,255,255,.92);--btn-ghost-bg:rgba(255,255,255,.80);--field-bg:rgba(255,255,255,.86);--field-border:rgba(23,20,13,.20);--success:#13703e;--success-soft:rgba(30,158,90,.12);--success-line:rgba(30,158,90,.32);--warning:#b23f08;--warning-soft:rgba(234,106,26,.12);--warning-line:rgba(234,106,26,.32);--danger:#b3261e;--danger-soft:rgba(220,58,48,.12);--danger-line:rgba(220,58,48,.32);--side-bg:rgba(23,20,13,.92);--side-text:#f6f0e0;--side-text-2:#cdc2a4;--side-hover:rgba(255,255,255,.07);--side-active-bg:#f7b500;--side-active-text:#1a1300;--side-count-bg:rgba(234,106,26,.22);--side-count-text:#ffb98c;--lead-bg:#f7b500;--lead-text:#1a1300;--lead-text-2:rgba(26,19,0,.78);--lead-track:rgba(26,19,0,.14);--lead-fill:#1a1300;--shadow-1:0 1px 2px rgba(23,20,13,.05),0 6px 20px -10px rgba(23,20,13,.16);--ease:cubic-bezier(.23,1,.32,1);--font:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-family:var(--font);color:var(--text)} .ds-field{display:grid;gap:6px;font:600 13px var(--font);color:var(--text-2)}.ds-input{font:400 14px var(--font);min-height:40px;padding:0 12px;border-radius:11px;background:var(--field-bg);border:1px solid var(--field-border);color:var(--text);transition:border-color 140ms,box-shadow 140ms}.ds-input::placeholder{color:var(--text-3)}.ds-input:focus{outline:none;background:#fff;border-color:var(--focus);box-shadow:0 0 0 3px var(--primary-ring)}"
+    },
+    {
+      "name": "Sidebar Section",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Grouped sidebar on smoked glass (School Bus): one open section, the current page in a yellow pill, counts in warning pills.",
+      "html": "<nav class=\"ds-side\"><a class=\"ds-nav ds-on\">Dashboard</a><button class=\"ds-nav\">Students &amp; routes<span class=\"ds-chev\">&#8964;</span></button><button class=\"ds-nav\">Fees &amp; payments<span class=\"ds-count\">2</span></button><div class=\"ds-sub\"><a class=\"ds-link\">Collect fee</a><a class=\"ds-link\">Approvals</a></div></nav>",
+      "css": ":host{--primary:#f7b500;--primary-strong:#e6a600;--btn-primary-top:#ffc629;--on-primary:#1a1300;--primary-text:#7a4800;--primary-soft:rgba(247,181,0,.16);--primary-ring:rgba(154,92,0,.30);--focus:#9a5c00;--text:#17140d;--text-2:#4a4436;--text-3:#5e5747;--surface:rgba(255,255,255,.70);--border-glass:rgba(255,255,255,.80);--border-strong:rgba(23,20,13,.16);--hairline:rgba(23,20,13,.09);--highlight:rgba(255,255,255,.92);--btn-ghost-bg:rgba(255,255,255,.80);--field-bg:rgba(255,255,255,.86);--field-border:rgba(23,20,13,.20);--success:#13703e;--success-soft:rgba(30,158,90,.12);--success-line:rgba(30,158,90,.32);--warning:#b23f08;--warning-soft:rgba(234,106,26,.12);--warning-line:rgba(234,106,26,.32);--danger:#b3261e;--danger-soft:rgba(220,58,48,.12);--danger-line:rgba(220,58,48,.32);--side-bg:rgba(23,20,13,.92);--side-text:#f6f0e0;--side-text-2:#cdc2a4;--side-hover:rgba(255,255,255,.07);--side-active-bg:#f7b500;--side-active-text:#1a1300;--side-count-bg:rgba(234,106,26,.22);--side-count-text:#ffb98c;--lead-bg:#f7b500;--lead-text:#1a1300;--lead-text-2:rgba(26,19,0,.78);--lead-track:rgba(26,19,0,.14);--lead-fill:#1a1300;--shadow-1:0 1px 2px rgba(23,20,13,.05),0 6px 20px -10px rgba(23,20,13,.16);--ease:cubic-bezier(.23,1,.32,1);--font:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-family:var(--font);color:var(--text)} .ds-side{width:260px;padding:12px;border-radius:16px;background:var(--side-bg);display:grid;gap:2px;font-family:var(--font)}.ds-nav{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:40px;padding:8px 10px;border-radius:10px;color:var(--side-text);font-weight:550;font-size:14px;cursor:pointer;transition:background-color 140ms var(--ease)}.ds-nav:hover{background:var(--side-hover)}.ds-nav:focus-visible{outline:2px solid #ffc21a;outline-offset:-2px}.ds-on{background:var(--side-active-bg);color:var(--side-active-text);font-weight:650}.ds-chev{margin-left:auto;font-size:11px;color:var(--side-text-2)}.ds-count{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:inline-grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--side-count-bg);color:var(--side-count-text)}.ds-sub{position:relative;padding:2px 0 8px 32px;display:grid}.ds-sub::before{content:'';position:absolute;left:19px;top:4px;bottom:12px;width:1px;background:rgba(255,255,255,.12)}.ds-link{display:flex;min-height:34px;align-items:center;padding:6px 10px;border-radius:8px;color:var(--side-text-2);font-size:13.5px;cursor:pointer}.ds-link:hover{background:var(--side-hover);color:var(--side-text)}"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge-paid",
+      "description": "Status pills. Green paid, orange pending (never yellow), red due.",
+      "html": "<span class=\"ds-badge ds-paid\">Paid</span> <span class=\"ds-badge ds-pending\">Pending</span> <span class=\"ds-badge ds-due\">Due</span>",
+      "css": ":host{--primary:#f7b500;--primary-strong:#e6a600;--btn-primary-top:#ffc629;--on-primary:#1a1300;--primary-text:#7a4800;--primary-soft:rgba(247,181,0,.16);--primary-ring:rgba(154,92,0,.30);--focus:#9a5c00;--text:#17140d;--text-2:#4a4436;--text-3:#5e5747;--surface:rgba(255,255,255,.70);--border-glass:rgba(255,255,255,.80);--border-strong:rgba(23,20,13,.16);--hairline:rgba(23,20,13,.09);--highlight:rgba(255,255,255,.92);--btn-ghost-bg:rgba(255,255,255,.80);--field-bg:rgba(255,255,255,.86);--field-border:rgba(23,20,13,.20);--success:#13703e;--success-soft:rgba(30,158,90,.12);--success-line:rgba(30,158,90,.32);--warning:#b23f08;--warning-soft:rgba(234,106,26,.12);--warning-line:rgba(234,106,26,.32);--danger:#b3261e;--danger-soft:rgba(220,58,48,.12);--danger-line:rgba(220,58,48,.32);--side-bg:rgba(23,20,13,.92);--side-text:#f6f0e0;--side-text-2:#cdc2a4;--side-hover:rgba(255,255,255,.07);--side-active-bg:#f7b500;--side-active-text:#1a1300;--side-count-bg:rgba(234,106,26,.22);--side-count-text:#ffb98c;--lead-bg:#f7b500;--lead-text:#1a1300;--lead-text-2:rgba(26,19,0,.78);--lead-track:rgba(26,19,0,.14);--lead-fill:#1a1300;--shadow-1:0 1px 2px rgba(23,20,13,.05),0 6px 20px -10px rgba(23,20,13,.16);--ease:cubic-bezier(.23,1,.32,1);--font:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-family:var(--font);color:var(--text)} .ds-badge{display:inline-flex;align-items:center;gap:5px;height:23px;padding:0 9px;border-radius:999px;font:650 12px var(--font);border:1px solid transparent}.ds-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.ds-paid{color:var(--success);background:var(--success-soft);border-color:var(--success-line)}.ds-pending{color:var(--warning);background:var(--warning-soft);border-color:var(--warning-line)}.ds-due{color:var(--danger);background:var(--danger-soft);border-color:var(--danger-line)}"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Translucent pane, bright top edge, rest shadow, no blur.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-hd\">Waiting for approval</div><div class=\"ds-bd\">Aarav Demo 1 &middot; &#8377;1,300<br><small>Fee collection &middot; Cash</small></div></div>",
+      "css": ":host{--primary:#f7b500;--primary-strong:#e6a600;--btn-primary-top:#ffc629;--on-primary:#1a1300;--primary-text:#7a4800;--primary-soft:rgba(247,181,0,.16);--primary-ring:rgba(154,92,0,.30);--focus:#9a5c00;--text:#17140d;--text-2:#4a4436;--text-3:#5e5747;--surface:rgba(255,255,255,.70);--border-glass:rgba(255,255,255,.80);--border-strong:rgba(23,20,13,.16);--hairline:rgba(23,20,13,.09);--highlight:rgba(255,255,255,.92);--btn-ghost-bg:rgba(255,255,255,.80);--field-bg:rgba(255,255,255,.86);--field-border:rgba(23,20,13,.20);--success:#13703e;--success-soft:rgba(30,158,90,.12);--success-line:rgba(30,158,90,.32);--warning:#b23f08;--warning-soft:rgba(234,106,26,.12);--warning-line:rgba(234,106,26,.32);--danger:#b3261e;--danger-soft:rgba(220,58,48,.12);--danger-line:rgba(220,58,48,.32);--side-bg:rgba(23,20,13,.92);--side-text:#f6f0e0;--side-text-2:#cdc2a4;--side-hover:rgba(255,255,255,.07);--side-active-bg:#f7b500;--side-active-text:#1a1300;--side-count-bg:rgba(234,106,26,.22);--side-count-text:#ffb98c;--lead-bg:#f7b500;--lead-text:#1a1300;--lead-text-2:rgba(26,19,0,.78);--lead-track:rgba(26,19,0,.14);--lead-fill:#1a1300;--shadow-1:0 1px 2px rgba(23,20,13,.05),0 6px 20px -10px rgba(23,20,13,.16);--ease:cubic-bezier(.23,1,.32,1);--font:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-family:var(--font);color:var(--text)} .ds-card{width:320px;background:var(--surface);border:1px solid var(--border-glass);border-radius:16px;box-shadow:inset 0 1px 0 var(--highlight),var(--shadow-1);overflow:hidden;transition:transform 200ms var(--ease)}.ds-card:hover{transform:translateY(-2px)}.ds-hd{padding:16px 20px 12px;font-size:15.5px;font-weight:650;letter-spacing:-.012em}.ds-bd{padding:4px 20px 20px;font-size:14px;line-height:1.45}.ds-bd small{color:var(--text-3);font-size:12.5px}"
+    },
+    {
+      "name": "Lead Stat Card",
+      "kind": "custom",
+      "refersTo": "stat-lead",
+      "description": "The signature lead figure: solid yellow in School Bus, a water level in Monsoon, a plain pane in Clear Glass.",
+      "html": "<div class=\"ds-lead\"><div class=\"ds-l\">This month's collections</div><div class=\"ds-v\"><span>&#8377;</span>9,800</div><div class=\"ds-m\"><i style=\"width:14%\"></i></div><div class=\"ds-l\">&#8377;62,400 still due today</div></div>",
+      "css": ":host{--primary:#f7b500;--primary-strong:#e6a600;--btn-primary-top:#ffc629;--on-primary:#1a1300;--primary-text:#7a4800;--primary-soft:rgba(247,181,0,.16);--primary-ring:rgba(154,92,0,.30);--focus:#9a5c00;--text:#17140d;--text-2:#4a4436;--text-3:#5e5747;--surface:rgba(255,255,255,.70);--border-glass:rgba(255,255,255,.80);--border-strong:rgba(23,20,13,.16);--hairline:rgba(23,20,13,.09);--highlight:rgba(255,255,255,.92);--btn-ghost-bg:rgba(255,255,255,.80);--field-bg:rgba(255,255,255,.86);--field-border:rgba(23,20,13,.20);--success:#13703e;--success-soft:rgba(30,158,90,.12);--success-line:rgba(30,158,90,.32);--warning:#b23f08;--warning-soft:rgba(234,106,26,.12);--warning-line:rgba(234,106,26,.32);--danger:#b3261e;--danger-soft:rgba(220,58,48,.12);--danger-line:rgba(220,58,48,.32);--side-bg:rgba(23,20,13,.92);--side-text:#f6f0e0;--side-text-2:#cdc2a4;--side-hover:rgba(255,255,255,.07);--side-active-bg:#f7b500;--side-active-text:#1a1300;--side-count-bg:rgba(234,106,26,.22);--side-count-text:#ffb98c;--lead-bg:#f7b500;--lead-text:#1a1300;--lead-text-2:rgba(26,19,0,.78);--lead-track:rgba(26,19,0,.14);--lead-fill:#1a1300;--shadow-1:0 1px 2px rgba(23,20,13,.05),0 6px 20px -10px rgba(23,20,13,.16);--ease:cubic-bezier(.23,1,.32,1);--font:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-family:var(--font);color:var(--text)} .ds-lead{width:340px;padding:17px 20px 16px;border-radius:16px;background:var(--lead-bg);color:var(--lead-text);border:1px solid var(--border-glass);box-shadow:inset 0 1px 0 var(--highlight),var(--shadow-1)}.ds-l{font-size:13.5px;font-weight:550;color:var(--lead-text-2)}.ds-v{font-size:28px;font-weight:700;letter-spacing:-.025em;font-stretch:88%;font-variant-numeric:tabular-nums;margin:10px 0 12px;line-height:1.1}.ds-v span{font-size:.62em;font-weight:600;color:var(--lead-text-2);margin-right:2px}.ds-m{height:8px;border-radius:5px;background:var(--lead-track);overflow:hidden;margin-bottom:10px}.ds-m i{display:block;height:100%;border-radius:5px;background:var(--lead-fill)}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Filters and the Light / Dark / System switch: a sunken track with a raised selected pill.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-on\">All</button><button>Cash</button><button>UPI</button><button>Bank Transfer</button></div>",
+      "css": ":host{--primary:#f7b500;--primary-strong:#e6a600;--btn-primary-top:#ffc629;--on-primary:#1a1300;--primary-text:#7a4800;--primary-soft:rgba(247,181,0,.16);--primary-ring:rgba(154,92,0,.30);--focus:#9a5c00;--text:#17140d;--text-2:#4a4436;--text-3:#5e5747;--surface:rgba(255,255,255,.70);--border-glass:rgba(255,255,255,.80);--border-strong:rgba(23,20,13,.16);--hairline:rgba(23,20,13,.09);--highlight:rgba(255,255,255,.92);--btn-ghost-bg:rgba(255,255,255,.80);--field-bg:rgba(255,255,255,.86);--field-border:rgba(23,20,13,.20);--success:#13703e;--success-soft:rgba(30,158,90,.12);--success-line:rgba(30,158,90,.32);--warning:#b23f08;--warning-soft:rgba(234,106,26,.12);--warning-line:rgba(234,106,26,.32);--danger:#b3261e;--danger-soft:rgba(220,58,48,.12);--danger-line:rgba(220,58,48,.32);--side-bg:rgba(23,20,13,.92);--side-text:#f6f0e0;--side-text-2:#cdc2a4;--side-hover:rgba(255,255,255,.07);--side-active-bg:#f7b500;--side-active-text:#1a1300;--side-count-bg:rgba(234,106,26,.22);--side-count-text:#ffb98c;--lead-bg:#f7b500;--lead-text:#1a1300;--lead-text-2:rgba(26,19,0,.78);--lead-track:rgba(26,19,0,.14);--lead-fill:#1a1300;--shadow-1:0 1px 2px rgba(23,20,13,.05),0 6px 20px -10px rgba(23,20,13,.16);--ease:cubic-bezier(.23,1,.32,1);--font:Archivo,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;font-family:var(--font);color:var(--text)} .ds-seg{display:inline-flex;padding:3px;gap:2px;border-radius:11px;background:rgba(23,20,13,.06);border:1px solid var(--hairline)}.ds-seg button{border:0;background:transparent;padding:5px 12px;border-radius:8px;font:550 13px var(--font);color:var(--text-2);cursor:pointer;transition:background-color 140ms,color 140ms}.ds-seg button:hover{color:var(--text)}.ds-seg button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}.ds-seg .ds-on{background:#fff;color:var(--text);font-weight:650;box-shadow:0 1px 3px rgba(23,20,13,.14),0 0 0 .5px rgba(23,20,13,.06)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The School Bus Livery",
+    "overview": "Bal Seva wears the bus. The default palette, School Bus, paints the app in chrome yellow and smoked window glass. Yellow marks what you act on. The sidebar is a dark tinted window in both modes. A thin yellow stripe runs under the top bar, like the band on the side of a bus.\n\nTwo more palettes share the same layout and the same parts. Monsoon is cool rain-grey glass with a deep teal; money fills like a water level. Clear Glass is neutral glass with a system blue, the familiar Mac and iPhone look. A user picks a palette and a mode (light, dark or system). Only colour tokens, the UI face and a few signature tokens change. Type scale, spacing, radii, motion and component anatomy never change.\n\nThe glass is calm and cheap to draw. Cards are translucent panes with a bright top edge and no blur. Real blur sits only on small fixed layers. Density is office-grade: 14px body, tabular figures, tables you can scan. The system rejects the category default of a white SaaS shell with a blue accent and a pastel mesh; Clear Glass is that look on purpose, as the plain option, never the default.",
+    "keyCharacteristics": [
+      "One layout, three palettes, each light and dark. Six token sets, one component sheet.",
+      "Chrome yellow with black text for primary action in School Bus.",
+      "Translucent panes over a painted mesh ground; blur only on small fixed layers.",
+      "Figures first: large, tabular, narrowed in School Bus.",
+      "Status colours mean one thing in every palette: green paid, orange or amber pending, red due.",
+      "WCAG AA in every palette and mode, checked by a test."
+    ],
+    "rules": [
+      {
+        "name": "The Livery Rule",
+        "body": "In School Bus, yellow marks only what you act on or what matters now: primary actions, the current page, the lead figure, the current month. Text on yellow is near-black. Pending is orange, never yellow, so status never reads as brand.",
+        "section": "colors"
+      },
+      {
+        "name": "The Palette-Blind Component Rule",
+        "body": "Components read tokens only. Each palette's signature is a token too (`--livery`, `--side-bg`, `--lead-bg`, `--meter-fill`, `--bar-gloss`, `--chart-style`, `--chart-now`). No CSS rule checks which palette is on.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Meaning Rule",
+        "body": "Green is paid, orange or amber is pending, red is due, in every palette and mode. Brand colour never stands in for a status.",
+        "section": "colors"
+      },
+      {
+        "name": "The AA Per Palette Rule",
+        "body": "Every text and background pair passes WCAG AA in all six palette and mode sets: 4.5:1 for text, 3:1 for status dots, chart series, icons, the focus ring and field borders. Pairs are measured over the brightest part of the mesh. `tests/test_theme_contrast.py` enforces it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figures First Rule",
+        "body": "Money is the largest thing in its card. Every number is tabular. Amounts align right in tables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Matra Room Rule",
+        "body": "Hindi and Bangla get line-height 1.6 for body and 1.4 for headings. Letter-spacing and uppercase are off for them. Pills, chips and buttons grow with the text instead of a fixed height (`i18n.css`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Small Fixed Layer Rule",
+        "body": "Backdrop blur (20px, saturate 160%) goes only on small fixed layers that nothing large scrolls through. On desktop: the sidebar, the top bar, the collapsed-rail flyout, dropdown menus, toasts and the login card. On phones: the top bar and the tab bar. Never on cards, tables or anything that scrolls.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Solid Slider Rule",
+        "body": "Large sliding layers are solid. The phone drawer uses `--side-solid`, the phone account menu uses `--overlay-bg`, the Assistant panel uses `--overlay-dim-bg`. A blur under the phone drawer doubled its raster time on a throttled phone.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Solid Fallback Rule",
+        "body": "Every blurred layer has a solid token behind it. It is used when `backdrop-filter` is missing and under `prefers-reduced-transparency`. Under reduced transparency, cards turn solid too.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Scrolled Bar Rule",
+        "body": "The top bar is frosted at rest and turns near-opaque (`--topbar-bg-scrolled`) once content scrolls under it. An IntersectionObserver sets this, never a scroll listener.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** take every colour from a token. To add one, edit `scripts/build_tokens.py`: add a derived value in `derive()`, or a base colour to all six palette and mode entries in `P`. Then run `.venv/bin/python scripts/build_tokens.py`. Never edit `tokens.css` by hand; `tests/test_theme_contrast.py` fails when it is stale.",
+      "**Do** run `tests/test_theme_contrast.py` after any colour change. It must pass in all six sets.",
+      "**Do** make a new palette signature a token, so `glass.css` stays palette-blind.",
+      "**Do** put dark-only CSS inside `@media screen { :root[data-theme=\"dark\"] ... }`, so print stays light.",
+      "**Do** keep blur on small fixed layers, with a solid token behind each one.",
+      "**Do** animate only transform and opacity, 140 to 320ms, ease-out.",
+      "**Do** use `--primary-text` for links and text accents; `--primary` is for fills.",
+      "**Do** test long Hindi and Bangla labels in pills, buttons and nav rows."
+    ],
+    "donts": [
+      "**Don't** put a backdrop blur on cards, tables, scrolling content, the phone drawer, the phone account menu or the Assistant panel.",
+      "**Don't** use `background-attachment: fixed` or animate the background.",
+      "**Don't** transition width, height, margin, top/left or box-shadow.",
+      "**Don't** use yellow for pending or warnings in School Bus. Pending is orange.",
+      "**Don't** set text in chrome yellow on a light ground, or white text on yellow.",
+      "**Don't** check the palette in component CSS (no `[data-palette]` selectors outside tokens.css).",
+      "**Don't** hard-code a colour in templates or inline styles.",
+      "**Don't** add letter-spacing or uppercase to text that may be Hindi or Bangla."
+    ]
+  }
+}

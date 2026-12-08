@@ -8,7 +8,7 @@
 %(due)s still due today,,आज तक %(due)s बाकी,,আজ পর্যন্ত %(due)s বাকি,,templates/dashboard.html
 %(dup)s Tick 'not a duplicate' to approve anyway.,,%(dup)s फिर भी मंज़ूर करना हो तो 'डुप्लिकेट नहीं है' पर टिक करें।,,%(dup)s তবুও অনুমোদন করতে চাইলে 'ডুপ্লিকেট নয়' টিক দিন।,,blueprints/approvals.py
 %(entered)s / %(total)s entered,,%(total)s में से %(entered)s भरे गए,,%(total)s-এর মধ্যে %(entered)s টি ভরা হয়েছে,,templates/bulk/index.html
-%(fee_pending)s fee · %(fuel_pending)s fuel · %(expense_pending)s bills,,%(fee_pending)s फ़ीस · %(fuel_pending)s फ़्यूल · %(expense_pending)s बिल,,%(fee_pending)s ফি · %(fuel_pending)s ফুয়েল · %(expense_pending)s বিল,,templates/dashboard.html
+%(fee_pending)s fee · %(fuel_pending)s fuel,,%(fee_pending)s फ़ीस · %(fuel_pending)s फ़्यूल,,%(fee_pending)s ফি · %(fuel_pending)s জ্বালানি,,templates/dashboard.html
 %(field)s is too long,,%(field)s बहुत लंबा है,,%(field)s খুব লম্বা,,services/bulk.py
 %(from_session)s is already closed,,%(from_session)s पहले ही बंद है,,%(from_session)s আগেই বন্ধ হয়ে গেছে,,services/sessions.py
 %(label)s cannot be negative,,%(label)s माइनस में नहीं हो सकता,,%(label)s মাইনাস হতে পারে না,,blueprints/_forms.py
@@ -21,6 +21,7 @@
 %(net_due)s due,,%(net_due)s बाकी,,%(net_due)s বাকি,,templates/driver/collect.html templates/payments/collect.html
 %(net_due)s pending,,%(net_due)s बकाया,,%(net_due)s বকেয়া,,templates/driver/students.html
 %(no_phone)s without parent phone,,%(no_phone)s बिना अभिभावक फ़ोन के,,%(no_phone)s জনের অভিভাবকের ফোন নেই,,templates/dashboard.html
+%(num)d bill,%(num)d bills,%(num)d बिल,%(num)d बिल,%(num)dটি বিল,%(num)dটি বিল,templates/dashboard.html
 %(num)d student,%(num)d students,%(num)d छात्र,%(num)d छात्र,%(num)d জন ছাত্রছাত্রী,%(num)d জন ছাত্রছাত্রী,templates/driver/home.html
 %(num)d waiting,%(num)d waiting,%(num)d प्रतीक्षा में,%(num)d प्रतीक्षा में,%(num)dটি অপেক্ষায়,%(num)dটি অপেক্ষায়,templates/base.html
 %(num)s active,,%(num)s सक्रिय,,%(num)s জন সক্রিয়,,templates/students/index.html
@@ -1165,7 +1166,6 @@ Vendor,,दुकानदार,,দোকান / বিক্রেতা,,se
 Vendor / details,,दुकानदार / विवरण,,দোকান / বিস্তারিত,,templates/expenses/index.html
 View PDF bill,,PDF बिल देखें,,PDF বিল দেখুন,,templates/fuel/detail.html
 Void,,रद्द,,বাতিল,,i18n.py
-vs %(month)s,,%(month)s की तुलना में,,%(month)s-এর তুলনায়,,templates/dashboard.html
 Waiting for approval,,मंज़ूरी की प्रतीक्षा में,,অনুমোদনের অপেক্ষায়,,templates/dashboard.html
 Waiting to send (%(n)s),,भेजना बाकी (%(n)s),,পাঠানো বাকি (%(n)s),,i18n.py
 We read the bill and odometer for you. You check the numbers on the next screen.,,हम बिल और ओडोमीटर आपके लिए पढ़ लेते हैं। अगली स्क्रीन पर आप नंबर जाँच लें।,,আমরা বিল আর ওডোমিটার আপনার হয়ে পড়ে নিই। পরের পাতায় সংখ্যাগুলো মিলিয়ে নিন।,,templates/driver/fuel_new.html

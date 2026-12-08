@@ -47,7 +47,7 @@ msgstr ""
 
 #: balseva/templates/dashboard.html
 #, python-format
-msgid "%(fee_pending)s fee · %(fuel_pending)s fuel · %(expense_pending)s bills"
+msgid "%(fee_pending)s fee · %(fuel_pending)s fuel"
 msgstr ""
 
 #: balseva/services/bulk.py
@@ -110,6 +110,13 @@ msgstr ""
 #, python-format
 msgid "%(no_phone)s without parent phone"
 msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "%(num)d bill"
+msgid_plural "%(num)d bills"
+msgstr[0] ""
+msgstr[1] ""
 
 #: balseva/templates/driver/home.html
 #, python-format
@@ -5348,11 +5355,6 @@ msgstr ""
 
 #: balseva/templates/admin/audit.html
 msgid "values"
-msgstr ""
-
-#: balseva/templates/dashboard.html
-#, python-format
-msgid "vs %(month)s"
 msgstr ""
 
 #: balseva/templates/fees/held_credit.html

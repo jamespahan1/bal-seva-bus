@@ -222,6 +222,7 @@ def derive(c, mode):
         t[f"--{k}-soft"] = a(f, .12 if L else .15)
         t[f"--{k}-line"] = a(f, .32 if L else .38)
     t["--success-btn"] = "#13703e" if L else "#1a7a45"   # solid green button with white text (approve)
+    t["--danger-btn"] = "#b3261e"                         # solid red button with white text (reverse, delete)
     t["--neutral"] = c["neutral"]
     t["--neutral-soft"] = a(c["text"], .06 if L else .09)
     t["--neutral-line"] = a(c["text"], .13 if L else .18)

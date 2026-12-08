@@ -38,8 +38,8 @@ def summary() -> dict:
         select(Payment.mode, func.sum(Payment.amount)).where(Payment.status == "active", Payment.paid_on >= month,
                                                              Payment.paid_on < _next_month(month))
         .group_by(Payment.mode))}
-    # Collections by month: received for months up to now; for later months of the session the fee
-    # expected from current students (shown as "upcoming", never as collected or due).
+    # Collections by month: received for months up to now; for this month and later months of the session the
+    # fee expected from current students (an outline: "upcoming", never counted as collected or due).
     from .fees import chargeable_months, rate_for
     expected = {}
     if sess:
@@ -48,7 +48,7 @@ def summary() -> dict:
                 if enr.session_id != sess.id:
                     continue
                 for cm in chargeable_months(enr):
-                    if cm > month:
+                    if cm >= month:
                         r = rate_for(st, cm)
                         if r is not None:
                             expected[cm] = expected.get(cm, ZERO) + r.net
@@ -60,7 +60,8 @@ def summary() -> dict:
                 continue
             total = db.session.scalar(select(func.coalesce(func.sum(Payment.amount), 0)).where(
                 Payment.status == "active", Payment.paid_on >= m, Payment.paid_on < _next_month(m)))
-            trend.append((ldate(m, "%b"), float(D(total)), m.strftime("%Y-%m"), 0.0))
+            # This month also carries what is expected, drawn as an outline behind what has come in.
+            trend.append((ldate(m, "%b"), float(D(total)), m.strftime("%Y-%m"), float(expected.get(m, ZERO)) if m == month else 0.0))
     from ..models import Expense, ExpenseCategory, FuelEntry, JournalEntry, JournalLine
     from . import accounts as acc, ledger
     month_end = _next_month(month) - timedelta(days=1)

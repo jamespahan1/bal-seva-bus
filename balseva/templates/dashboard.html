@@ -16,14 +16,14 @@
 
 {% set month_due = s.month_total + s.outstanding %}
 <div class="dash-grid dash-main">
-  <a class="card-x stat lead lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label">{{ _("This month's collections") }}<span class="ms-auto">{{ delta(s.collections_delta) }}</span></div>
+  <a class="card-x stat lead-card lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label">{{ _("This month's collections") }}<span class="ms-auto">{{ delta(s.collections_delta) }}</span></div>
     <div class="value">{{ s.month_total|money }}</div>
     <div class="meter mt-3" role="img" aria-label="{{ _('%(pct)s%% of what is due has come in', pct=((s.month_total / month_due * 100) if month_due else 0)|round|int) }}"><span style="width:{{ ((s.month_total / month_due * 100) if month_due else 0)|round(1) }}%"></span></div>
     <div class="sub">{{ _('%(due)s still due today', due=s.outstanding|inr) }}</div></a>
   <a class="card-x stat lift" href="{{ url_for('whatsapp.send', due=1) }}"><div class="label">{{ _('Outstanding as of today') }}</div>
     <div class="value neg">{{ s.outstanding|money }}</div><div class="sub">{{ _('%(upcoming)s upcoming, not yet due', upcoming=s.upcoming|inr) }}</div></a>
   <a class="card-x stat lift" href="{{ url_for('approvals.index') }}"><div class="label">{{ _('Pending approvals') }}{% if s.pending %}<span class="badge-x b-pending ms-auto">{{ s.pending }}</span>{% endif %}</div>
-    <div class="value">{{ s.pending }}</div><div class="sub">{{ _('%(fee_pending)s fee · %(fuel_pending)s fuel · %(expense_pending)s bills', fee_pending=s.fee_pending, fuel_pending=s.fuel_pending, expense_pending=s.expense_pending) }}{% if s.oldest_pending %} · {{ _('oldest %(oldest_pending)s', oldest_pending=s.oldest_pending|d) }}{% endif %}</div></a>
+    <div class="value">{{ s.pending }}</div><div class="sub">{{ _('%(fee_pending)s fee · %(fuel_pending)s fuel', fee_pending=s.fee_pending, fuel_pending=s.fuel_pending) }} · {{ ngettext('%(num)d bill', '%(num)d bills', s.expense_pending) }}{% if s.oldest_pending %} · {{ _('oldest %(oldest_pending)s', oldest_pending=s.oldest_pending|d) }}{% endif %}</div></a>
   <a class="card-x stat lift" href="{{ url_for('accounts.report', name='monthly') }}"><div class="label">{{ _('Net surplus') }}</div>
     <div class="value {{ 'neg' if s.month_net < 0 else 'pos' }}">{{ s.month_net|money }}</div><div class="sub">{{ _('Collections − expenses · session %(session_net)s', session_net=s.session_net|inr) }}</div></a>
 </div>
@@ -54,7 +54,7 @@
       <div class="seg" role="group" aria-label="{{ _('Mode') }}" id="recentFilter"><button type="button" class="on" data-mode="">{{ _('All') }}</button>{% for code in ('cash', 'upi', 'bank_transfer') %}<button type="button" data-mode="{{ code }}">{{ code|mode }}</button>{% endfor %}</div>
       <a class="right" href="{{ url_for('payments.index') }}">{{ _('All payments') }} <i class="bi bi-arrow-right"></i></a></div>
     <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Receipt') }}</th><th>{{ _('Student') }}</th><th>{{ _('Bus') }}</th><th>{{ _('Date') }}</th><th>{{ _('Mode') }}</th><th>{{ _('Status') }}</th><th class="num">{{ _('Amount') }}</th></tr></thead><tbody>
-    {% for p in s.recent %}<tr data-mode="{{ p.mode }}"><td class="rcpt text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.student.name }}<span class="sub">{{ p.student.class_division }}</span></td><td>{{ p.student.bus.name if p.student.bus else '-' }}</td><td class="text-nowrap">{{ p.paid_on|ldate('%d %b') }}</td><td>{{ p.mode_label }}</td><td>{{ badge('paid' if p.status == 'active' else p.status) }}</td><td class="num">{{ p.amount|inr }}</td></tr>
+    {% for p in s.recent %}<tr data-mode="{{ p.mode }}"><td class="rcpt text-nowrap"><a href="{{ url_for('payments.view', payment_id=p.id) }}">{{ p.receipt_no }}</a></td><td>{{ p.student.name }}{% if p.student.class_division and p.student.class_division != '-' %}<span class="sub">{{ p.student.class_division }}</span>{% endif %}</td><td>{{ p.student.bus.name if p.student.bus else '-' }}</td><td class="text-nowrap">{{ p.paid_on|ldate('%d %b') }}</td><td>{{ p.mode_label }}</td><td>{{ badge('paid' if p.status == 'active' else p.status) }}</td><td class="num">{{ p.amount|inr }}</td></tr>
     {% else %}<tr><td colspan="7"><div class="empty"><i class="bi bi-receipt"></i>{{ _('No payments yet') }}</div></td></tr>{% endfor %}
     </tbody></table></div></div></div>
   <div class="col-xl-4 d-flex flex-column gap-3">
@@ -85,13 +85,13 @@ const trend = {{ s.trend|tojson }};
 const exps = {{ s.expense_trend|tojson }};
 const nowMonth = {{ s.month.strftime('%Y-%m')|tojson }};
 new Chart(document.getElementById('trendChart'), {type: 'bar', data: {labels: trend.map(t => t[0]), datasets: [
-    {label: L.collected, data: trend.map(t => t[1] || null), backgroundColor: T.bar(c => trend[c.dataIndex] && trend[c.dataIndex][2] === nowMonth ? T.now : T.series[0]), stack: 'fees', maxBarThickness: 34},
-    {label: L.upcoming_expected, data: trend.map(t => t[3] || null), backgroundColor: c => 'transparent', borderColor: c => T.axis, borderWidth: 1, meniscus: false, stack: 'fees', maxBarThickness: 34},
-    {label: L.expenses, data: exps, type: 'line', tension: 0, borderWidth: 1.5, borderColor: T.series[2], backgroundColor: T.series[2], pointRadius: 3.5}]},
+    {label: L.collected, order: 2, data: trend.map(t => t[1] || null), backgroundColor: T.bar(c => trend[c.dataIndex] && trend[c.dataIndex][2] === nowMonth ? T.now : T.series[0]), maxBarThickness: 34},
+    {label: L.upcoming_expected, data: trend.map(t => t[3] || null), backgroundColor: c => 'transparent', borderColor: c => T.axis, borderWidth: 1, meniscus: false, grouped: false, order: 3, maxBarThickness: 34},
+    {label: L.expenses, order: 1, data: exps, type: 'line', tension: 0, borderWidth: 1.5, borderColor: T.series[2], backgroundColor: T.series[2], pointRadius: 3.5}]},
   options: {onClick: (e, els) => { if (els.length) location.href = '{{ url_for('reports.collection') }}?month=' + trend[els[0].index][2]; },
     onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
     plugins: {tooltip: {callbacks: {label: c => c.dataset.label + ': ' + T.inr(c.parsed.y), footer: () => L.click_statement}}},
-    scales: {y: {ticks: {callback: v => T.inrShort(v)}}, x: {grid: {display: false}, stacked: true}}}});
+    scales: {y: {ticks: {callback: v => T.inrShort(v)}}, x: {grid: {display: false}}}}});
 const bus = {{ s.by_bus|tojson }};
 new Chart(document.getElementById('busChart'), {type: 'bar', data: {labels: bus.map(b => b[0]), datasets: [{label: L.outstanding, data: bus.map(b => b[1]), backgroundColor: c => T.danger, maxBarThickness: 20}]},
   options: {indexAxis: 'y', onClick: (e, els) => { if (els.length && bus[els[0].index][2]) location.href = '{{ url_for('whatsapp.send') }}?due=1&bus=' + bus[els[0].index][2]; },

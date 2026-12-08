@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ _('Record collection') }}{% endblock %}
-{% block eyebrow %}<div class="eyebrow">{% for b in buses %}{{ b.name }}{{ ' · ' if not loop.last }}{% endfor %}</div>{% endblock %}
+{% block lede %}<p>{% for b in buses %}{{ b.name }}{{ ' · ' if not loop.last }}{% endfor %}</p>{% endblock %}
 {% block content %}
 <form method="post" class="d-grid gap-3" data-once data-offline-queue data-offline-label="{{ _('Fee collection') }}" style="max-width:560px">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="idempotency_key" value="{{ key }}">

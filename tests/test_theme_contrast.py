@@ -176,6 +176,7 @@ def pairs(env, theme):
     yield "--on-primary on --btn-primary-top", c("--on-primary"), c("--btn-primary-top"), TEXT
     yield "--mark-fg on --mark-bg (brand mark)", c("--mark-fg"), c("--mark-bg"), UI
     yield "white text on --success-btn (approve button)", (255, 255, 255, 1), c("--success-btn"), TEXT
+    yield "white text on --danger-btn (reverse button)", (255, 255, 255, 1), c("--danger-btn"), TEXT
     yield "white icon on --success-fill (toast)", (255, 255, 255, 1), c("--success-fill"), UI
     yield "white icon on --danger-fill (toast)", (255, 255, 255, 1), c("--danger-fill"), UI
     yield "--on-primary icon on --primary (toast)", c("--on-primary"), c("--primary"), UI

@@ -26,7 +26,7 @@ How the app is kept smooth (60 fps) and fast, what was measured, and the rules t
 - No scroll or resize listeners: use an IntersectionObserver (see the topbar `.scrolled` marker in app.js) or a
   ResizeObserver.
 - Charts: `chart-theme.js` turns Chart.js animation off; do not turn it back on per chart.
-- `prefers-reduced-motion` is honoured globally in porcelain.css.
+- `prefers-reduced-motion` and `prefers-reduced-transparency` are honoured globally in glass.css.
 
 **Navigation**
 - Static files referenced with `asset('...')` get `?v=<version>` and are cached for a year (`immutable`).

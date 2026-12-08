@@ -1,3 +1,7 @@
+> **Superseded (December 2026).** The app now uses the glass redesign: one layout, three palettes (School Bus,
+> Monsoon, Clear Glass), light and dark. See `DESIGN.md` and `docs/THEMES.md`. This folder is the old Porcelain
+> reference and is not used by the app.
+
 # Bal Seva: Porcelain Light design system
 
 The owner chose this direction: Apple-like light mode with white frosted glass over a soft blue-grey mesh, deep navy text, a blue primary, and green, amber and red semantic colours.
