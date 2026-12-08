@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ _('Daily summary') }}{% endblock %}
+{% block lede %}<p>{{ _("Every evening a short message to the owner's mobile: the day's collections, approvals waiting, what is outstanding, and fuel and mileage for each bus. Totals only, no children's names.") }}</p>{% endblock %}
+{% block content %}
+<form method="post" class="card-x" style="max-width:720px" data-once>{{ csrf() }}
+  <div class="hd"><h2>{{ _('Message to the owner') }}</h2></div>
+  <div class="bd"><div class="row g-3">
+    <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="enabled" id="ds-on" {{ 'checked' if cfg.enabled }}><label class="form-check-label" for="ds-on">{{ _('Send the daily summary') }}</label></div>
+      <div class="form-text small">{{ _('How the message is sent (WhatsApp or Telegram) is not set up yet. Until then nothing is sent.') }}</div></div>
+    <div class="col-md-6"><label class="form-label" for="ds-phone">{{ _("Owner's mobile number") }}</label><input class="form-control" id="ds-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" value="{{ cfg.phone }}"></div>
+    <div class="col-md-6"><label class="form-label" for="ds-time">{{ _('Send at (India time)') }}</label><input class="form-control" id="ds-time" name="time" type="time" value="{{ cfg.time }}"></div>
+  </div></div>
+  <div class="hd border-0"><span></span><button class="btn btn-brand">{{ _('Save') }}</button></div>
+</form>
+<section class="card-x" style="max-width:720px" aria-labelledby="dsPrev">
+  <div class="hd"><h2 id="dsPrev">{{ _('Preview') }}</h2><span class="sub">{{ _('Today, %(date)s. The message stays in English for now.', date=day|ldate) }}</span></div>
+  <div class="bd"><div class="wa-bubble" id="ds-preview">{{ preview }}</div></div>
+</section>
+{% endblock %}

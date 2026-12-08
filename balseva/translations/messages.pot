@@ -514,6 +514,10 @@ msgstr ""
 msgid "Add student"
 msgstr ""
 
+#: balseva/services/daily_summary.py
+msgid "Add the mobile number before turning the daily summary on"
+msgstr ""
+
 #: balseva/templates/admin/users.html
 msgid "Add user"
 msgstr ""
@@ -1469,6 +1473,10 @@ msgstr ""
 msgid "Current password is incorrect."
 msgstr ""
 
+#: balseva/nav.py balseva/templates/admin/daily_summary.html
+msgid "Daily summary"
+msgstr ""
+
 #: balseva/templates/_theme_switch.html balseva/templates/prefs/appearance.html
 msgid "Dark"
 msgstr ""
@@ -1790,6 +1798,10 @@ msgstr ""
 msgid "Engine repairs"
 msgstr ""
 
+#: balseva/services/daily_summary.py
+msgid "Enter a 10-digit Indian mobile number"
+msgstr ""
+
 #: balseva/services/bulk.py
 msgid "Enter a 10-digit mobile number"
 msgstr ""
@@ -1834,8 +1846,19 @@ msgstr ""
 msgid "Enter the starting year, e.g. 2027."
 msgstr ""
 
+#: balseva/services/daily_summary.py
+msgid "Enter the time as HH:MM, for example 20:00"
+msgstr ""
+
 #: balseva/i18n.py
 msgid "Error"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid ""
+"Every evening a short message to the owner's mobile: the day's "
+"collections, approvals waiting, what is outstanding, and fuel and mileage"
+" for each bus. Totals only, no children's names."
 msgstr ""
 
 #: balseva/templates/admin/backups.html
@@ -2265,6 +2288,12 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
+msgid ""
+"How the message is sent (WhatsApp or Telegram) is not set up yet. Until "
+"then nothing is sent."
+msgstr ""
+
 #: balseva/services/ai.py
 msgid ""
 "I couldn't match every amount in my answer to the data, so I'm not "
@@ -2503,6 +2532,10 @@ msgstr ""
 
 #: balseva/nav.py balseva/templates/whatsapp/batch.html
 msgid "Message history"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Message to the owner"
 msgstr ""
 
 #: balseva/nav.py
@@ -3304,6 +3337,10 @@ msgstr ""
 msgid "Owner drawings"
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Owner's mobile number"
+msgstr ""
+
 #: balseva/i18n.py
 msgid "PDF bill"
 msgstr ""
@@ -3552,6 +3589,7 @@ msgstr ""
 msgid "Prev. balance"
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
 #: balseva/templates/whatsapp/templates.html
 msgid "Preview"
 msgstr ""
@@ -4051,8 +4089,10 @@ msgstr ""
 msgid "Running"
 msgstr ""
 
-#: balseva/templates/accounts/modes.html balseva/templates/admin/user_form.html
-#: balseva/templates/masters/form.html balseva/templates/masters/stops.html
+#: balseva/templates/accounts/modes.html
+#: balseva/templates/admin/daily_summary.html
+#: balseva/templates/admin/user_form.html balseva/templates/masters/form.html
+#: balseva/templates/masters/stops.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/students/form.html
 msgid "Save"
@@ -4150,6 +4190,10 @@ msgstr ""
 msgid "Send WhatsApp"
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Send at (India time)"
+msgstr ""
+
 #: balseva/templates/driver/collect.html
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_review.html
@@ -4158,6 +4202,10 @@ msgstr ""
 
 #: balseva/templates/whatsapp/history.html
 msgid "Send messages"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Send the daily summary"
 msgstr ""
 
 #: balseva/i18n.py
@@ -4202,7 +4250,7 @@ msgstr ""
 msgid "Sessions (June – April)"
 msgstr ""
 
-#: balseva/blueprints/feeadmin.py
+#: balseva/blueprints/admin.py balseva/blueprints/feeadmin.py
 msgid "Setting saved."
 msgstr ""
 
@@ -4651,6 +4699,11 @@ msgstr ""
 
 #: balseva/blueprints/masters.py
 msgid "To km (exclusive, blank = no limit)"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+#, python-format
+msgid "Today, %(date)s. The message stays in English for now."
 msgstr ""
 
 #: balseva/templates/masters/stops.html

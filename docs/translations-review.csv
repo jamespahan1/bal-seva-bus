@@ -99,6 +99,7 @@ Add slab,,स्लैब जोड़ें,,স্ল্যাব যোগ �
 Add slab / new version,,स्लैब / नया संस्करण जोड़ें,,স্ল্যাব / নতুন সংস্করণ যোগ করুন,,templates/masters/fee_slabs.html
 Add stop,,स्टॉप जोड़ें,,স্টপ যোগ করুন,,templates/masters/stops.html
 Add student,,छात्र जोड़ें,,ছাত্রছাত্রী যোগ করুন,,templates/students/form.html templates/students/index.html
+Add the mobile number before turning the daily summary on,,दैनिक सारांश चालू करने से पहले मोबाइल नंबर जोड़ें,,দৈনিক সারাংশ চালু করার আগে মোবাইল নম্বর যোগ করুন,,services/daily_summary.py
 Add user,,यूज़र जोड़ें,,ইউজার যোগ করুন,,templates/admin/users.html
 Add version,,संस्करण जोड़ें,,সংস্করণ যোগ করুন,,templates/students/detail.html
 Admin,,एडमिन,,অ্যাডমিন,,permissions.py
@@ -333,6 +334,7 @@ Current fee (%(month)s),,मौजूदा फ़ीस (%(month)s),,বর্�
 Current password,,मौजूदा पासवर्ड,,বর্তমান পাসওয়ার্ড,,templates/auth/change_password.html
 Current password is incorrect.,,मौजूदा पासवर्ड गलत है।,,বর্তমান পাসওয়ার্ড ভুল।,,blueprints/auth.py
 custom,,अपना,,নিজস্ব,,templates/accounts/modes.html
+Daily summary,,दैनिक सारांश,,দৈনিক সারাংশ,,nav.py templates/admin/daily_summary.html
 Dark,,डार्क,,ডার্ক,,templates/_theme_switch.html templates/prefs/appearance.html
 Dashboard,,डैशबोर्ड,,ড্যাশবোর্ড,,nav.py templates/dashboard.html
 Data used: %(title)s (%(rows)s rows),,इस्तेमाल हुआ डेटा: %(title)s (%(rows)s पंक्तियाँ),,ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি),,templates/ai/_answer.html
@@ -411,6 +413,7 @@ Effective from,,कब से लागू,,কবে থেকে চালু,
 Effective from (month),,कब से लागू (महीना),,কবে থেকে চালু (মাস),,blueprints/masters.py
 Enable notifications,,नोटिफ़िकेशन चालू करें,,নোটিফিকেশন চালু করুন,,templates/base.html
 Engine repairs,,इंजन मरम्मत,,ইঞ্জিন মেরামত,,services/expenses.py
+Enter a 10-digit Indian mobile number,,10 अंकों का भारतीय मोबाइल नंबर डालें,,১০ সংখ্যার ভারতীয় মোবাইল নম্বর লিখুন,,services/daily_summary.py
 Enter a 10-digit mobile number,,10 अंकों का मोबाइल नंबर डालें,,10 সংখ্যার মোবাইল নম্বর দিন,,services/bulk.py
 Enter a valid date,,सही तारीख डालें,,সঠিক তারিখ দিন,,services/fuel.py
 Enter an amount,,रकम डालें,,টাকার পরিমাণ দিন,,services/payments.py
@@ -422,7 +425,9 @@ Enter the expense date,,ख़र्च की तारीख डालें,,
 Enter the litres filled,,भरे गए लीटर डालें,,কত লিটার ভরা হয়েছে দিন,,services/fuel.py
 Enter the odometer reading,,ओडोमीटर रीडिंग डालें,,ওডোমিটার রিডিং দিন,,services/fuel.py
 "Enter the starting year, e.g. 2027.",,"शुरुआती साल डालें, जैसे 2027।",,"শুরুর বছর দিন, যেমন 2027।",,blueprints/masters.py
+"Enter the time as HH:MM, for example 20:00",,"समय HH:MM में डालें, जैसे 20:00",,"সময় HH:MM আকারে লিখুন, যেমন 20:00",,services/daily_summary.py
 Error,,गड़बड़ी,,সমস্যা,,i18n.py
+"Every evening a short message to the owner's mobile: the day's collections, approvals waiting, what is outstanding, and fuel and mileage for each bus. Totals only, no children's names.",,"हर शाम मालिक के मोबाइल पर एक छोटा संदेश: दिन की वसूली, मंज़ूरी के लिए रुकी प्रविष्टियाँ, कुल बकाया, और हर बस का ईंधन और माइलेज। केवल कुल राशि, बच्चों के नाम नहीं।",,"প্রতি সন্ধ্যায় মালিকের মোবাইলে একটি ছোট বার্তা: দিনের আদায়, অনুমোদনের অপেক্ষায় থাকা এন্ট্রি, মোট বকেয়া, এবং প্রতিটি বাসের জ্বালানি ও মাইলেজ। শুধু মোট অঙ্ক, বাচ্চাদের নাম নয়।",,templates/admin/daily_summary.html
 "Every night the server saves the database and uploaded photos, then sends a locked (encrypted) copy to Google Drive. Times are India time.",,"हर रात सर्वर डेटाबेस और अपलोड की गई फ़ोटो सहेजता है, फिर उसकी एक लॉक (एन्क्रिप्ट) की हुई कॉपी गूगल ड्राइव पर भेजता है। समय भारतीय समय है।",,"প্রতি রাতে সার্ভার ডেটাবেস আর আপলোড করা ছবি সংরক্ষণ করে, তারপর তার একটি লক করা (এনক্রিপ্ট করা) কপি গুগল ড্রাইভে পাঠায়। সময় ভারতীয় সময়ে।",,templates/admin/backups.html
 Every receipt has a mode,,हर रसीद का मोड तय है,,প্রতিটি রসিদের মোড ঠিক আছে,,templates/payments/needs_mode.html
 Excel fee list,,Excel फ़ीस सूची,,Excel ফি তালিকা,,templates/fees/stop_fees.html
@@ -526,6 +531,7 @@ Held credit review,,रोकी गई जमा की जाँच,,আটক
 Held credit written off (kept as income).,,रोकी गई जमा बट्टे खाते में डाली गई (आय में रखी गई)।,,আটকে রাখা জমা রাইট-অফ করা হয়েছে (আয় হিসেবে রাখা হয়েছে)।,,blueprints/feeadmin.py
 Hide inactive,,बंद वाले छिपाएँ,,নিষ্ক্রিয়গুলো লুকান,,templates/masters/list.html
 Home,,होम,,হোম,,nav.py templates/base.html
+How the message is sent (WhatsApp or Telegram) is not set up yet. Until then nothing is sent.,,"संदेश किस तरह भेजा जाएगा (WhatsApp या Telegram), यह अभी तय नहीं है। तब तक कुछ नहीं भेजा जाएगा।",,বার্তা কীভাবে পাঠানো হবে (WhatsApp বা Telegram) তা এখনও ঠিক হয়নি। ততদিন কিছু পাঠানো হবে না।,,templates/admin/daily_summary.html
 "I couldn't match every amount in my answer to the data, so I'm not showing it. The data I looked up is below.",,"मेरे जवाब की हर रकम डेटा से मेल नहीं खाई, इसलिए जवाब नहीं दिखा रहा। जो डेटा देखा, वह नीचे है।",,"আমার উত্তরের সব টাকার অঙ্ক ডেটার সঙ্গে মেলেনি, তাই উত্তরটা দেখাচ্ছি না। যে ডেটা দেখেছি তা নিচে আছে।",,services/ai.py
 I don't have that data.,,मेरे पास यह डेटा नहीं है।,,আমার কাছে এই ডেটা নেই।,,services/ai.py
 imported,,इम्पोर्ट किया,,ইমপোর্ট করা,,templates/admin/users.html
@@ -593,6 +599,7 @@ mapped,,मैप किया,,ম্যাপ করা,,templates/whatsapp/te
 Matched,,मेल खाया,,মিলেছে,,i18n.py
 Message,,मैसेज,,মেসেজ,,templates/whatsapp/batch.html templates/whatsapp/history.html templates/whatsapp/send.html
 Message history,,मैसेज इतिहास,,মেসেজের ইতিহাস,,nav.py templates/whatsapp/batch.html
+Message to the owner,,मालिक को संदेश,,মালিককে বার্তা,,templates/admin/daily_summary.html
 Messages,,संदेश,,বার্তা,,nav.py
 "Messages are queued and sent in the background (%(rate)s per second, with retries). Students without a valid Indian mobile are skipped and listed as “not sent: no phone”.",,"मैसेज कतार में लगकर पीछे से भेजे जाते हैं (%(rate)s प्रति सेकंड, दोबारा कोशिश के साथ)। जिन छात्रों के पास सही भारतीय मोबाइल नहीं है, वे छोड़ दिए जाते हैं और “नहीं भेजा: फ़ोन नहीं” में दिखते हैं।",,"মেসেজ লাইনে রেখে পেছনে পাঠানো হয় (সেকেন্ডে %(rate)s টি, আবার চেষ্টা সহ)। যাদের সঠিক ভারতীয় মোবাইল নেই তারা বাদ যায় এবং “পাঠানো হয়নি: ফোন নেই” হিসেবে দেখায়।",,templates/whatsapp/send.html
 Meta template name,,Meta टेम्पलेट का नाम,,Meta টেমপ্লেটের নাম,,templates/whatsapp/templates.html
@@ -799,6 +806,7 @@ Outstanding fee notification,,बकाया फ़ीस की सूचन�
 Outstanding notice,,बकाया की सूचना,,বকেয়ার নোটিস,,templates/students/detail.html
 Override since,,अलग फ़ीस कब से,,আলাদা ফি কবে থেকে,,services/stopfees.py
 Owner drawings,,मालिक को दिए पैसे,,মালিকের তোলা টাকা,,services/ledger.py
+Owner's mobile number,,मालिक का मोबाइल नंबर,,মালিকের মোবাইল নম্বর,,templates/admin/daily_summary.html
 Page %(page)s,,पेज %(page)s,,পাতা %(page)s,,templates/admin/audit.html
 Page not found,,पेज नहीं मिला,,পাতা পাওয়া যায়নি,,templates/errors/404.html
 Paid,,जमा,,জমা,,i18n.py services/reports.py templates/reports/collection.html templates/students/detail.html
@@ -855,7 +863,7 @@ Possible duplicate of fuel entry %(entries)s,Possible duplicate of fuel entries 
 Possible duplicate.,,संभावित डुप्लिकेट।,,সম্ভাব্য ডুপ্লিকেট।,,templates/payments/collect.html
 Posts to account,,किस खाते में जाता है,,কোন অ্যাকাউন্টে যায়,,templates/accounts/modes.html
 Prev. balance,,पिछला बैलेंस,,আগের ব্যালান্স,,services/reports.py templates/reports/collection.html
-Preview,,पूर्वावलोकन,,প্রিভিউ,,templates/whatsapp/templates.html
+Preview,,पूर्वावलोकन,,প্রিভিউ,,templates/admin/daily_summary.html templates/whatsapp/templates.html
 Preview (first recipient),,पूर्वावलोकन (पहला पाने वाला),,প্রিভিউ (প্রথম প্রাপক),,templates/whatsapp/send.html
 Previous balance,,पिछला बकाया,,আগের বকেয়া,,services/fees.py services/heldcredit.py services/payments.py services/receipts.py …
 Print,,प्रिंट,,প্রিন্ট,,templates/accounts/report.html
@@ -977,7 +985,7 @@ Row %(n)s: unknown stop ID %(id)s,,पंक्ति %(n)s: अनजान स
 Row %(n)s: unknown student ID %(id)s,,पंक्ति %(n)s: अनजान छात्र ID %(id)s,,সারি %(n)s: অজানা ছাত্র ID %(id)s,,services/bulk.py
 Rs / km,,Rs / km,,Rs / km,,templates/fuel/mileage.html
 Running,,चल रहा है,,চলছে,,i18n.py
-Save,,सेव करें,,সেভ করুন,,templates/accounts/modes.html templates/admin/user_form.html templates/masters/form.html templates/masters/stops.html …
+Save,,सेव करें,,সেভ করুন,,templates/accounts/modes.html templates/admin/daily_summary.html templates/admin/user_form.html templates/masters/form.html …
 Save & issue receipt,,सेव करें और रसीद दें,,সেভ করে রসিদ দিন,,templates/payments/collect.html
 Save anyway,,फिर भी सेव करें,,তবুও সেভ করুন,,templates/payments/collect.html
 Save billing settings,,बिलिंग सेटिंग सेव करें,,বিলিং সেটিং সেভ করুন,,templates/students/detail.html
@@ -999,8 +1007,10 @@ Search students and receipts,,छात्र और रसीदें खो�
 "Search students, receipts…",,"छात्र, रसीद खोजें…",,"ছাত্রছাত্রী, রসিদ খুঁজুন…",,templates/base.html
 Seats,,सीटें,,আসন,,blueprints/masters.py
 Select all,,सभी चुनें,,সব বেছে নিন,,templates/whatsapp/send.html
+Send at (India time),,भेजने का समय (भारतीय समय),,পাঠানোর সময় (ভারতীয় সময়),,templates/admin/daily_summary.html
 Send for approval,,मंज़ूरी के लिए भेजें,,অনুমোদনের জন্য পাঠান,,templates/driver/collect.html templates/driver/expense_new.html templates/driver/fuel_review.html
 Send messages,,मैसेज भेजें,,মেসেজ পাঠান,,templates/whatsapp/history.html
+Send the daily summary,,दैनिक सारांश भेजें,,দৈনিক সারাংশ পাঠান,,templates/admin/daily_summary.html
 Send WhatsApp,,WhatsApp भेजें,,WhatsApp পাঠান,,nav.py templates/whatsapp/send.html
 Sending,,भेजा जा रहा है,,পাঠানো হচ্ছে,,i18n.py
 Sent,,भेजा गया,,পাঠানো হয়েছে,,i18n.py templates/whatsapp/history.html
@@ -1013,7 +1023,7 @@ Session %(label)s,,सत्र %(label)s,,সেশন %(label)s,,templates/bas
 Session created.,,सत्र बन गया।,,সেশন তৈরি হয়েছে।,,blueprints/masters.py
 Sessions,,सत्र,,সেশন,,nav.py
 Sessions (June – April),,सत्र (जून – अप्रैल),,সেশন (জুন – এপ্রিল),,templates/masters/sessions.html
-Setting saved.,,सेटिंग सेव हुई।,,সেটিং সেভ হয়েছে।,,blueprints/feeadmin.py
+Setting saved.,,सेटिंग सेव हुई।,,সেটিং সেভ হয়েছে।,,blueprints/admin.py blueprints/feeadmin.py
 Settings,,सेटिंग्स,,সেটিংস,,nav.py
 Settled,,चुकता,,মেটানো,,i18n.py templates/reports/collection.html
 Share via WhatsApp (manual),,WhatsApp से भेजें (हाथ से),,WhatsApp-এ শেয়ার (হাতে),,templates/payments/view.html templates/students/detail.html
@@ -1116,6 +1126,7 @@ This student is not on your bus,,यह छात्र आपकी बस म�
 This submission has already been resolved,,इस एंट्री का फ़ैसला पहले ही हो चुका है,,এই এন্ট্রির নিষ্পত্তি আগেই হয়ে গেছে,,services/payments.py
 To,,तक,,পর্যন্ত,,templates/accounts/index.html templates/accounts/report.html templates/fuel/mileage.html templates/payments/index.html
 "To km (exclusive, blank = no limit)",,"km तक (शामिल नहीं, ख़ाली = कोई सीमा नहीं)",,"km পর্যন্ত (বাদে, খালি = কোনো সীমা নেই)",,blueprints/masters.py
+"Today, %(date)s. The message stays in English for now.",,"आज, %(date)s। संदेश अभी अंग्रेज़ी में ही रहेगा।",,"আজ, %(date)s। বার্তাটি আপাতত ইংরেজিতেই থাকবে।",,templates/admin/daily_summary.html
 Toggle,,चालू/बंद,,চালু/বন্ধ,,templates/masters/stops.html
 Toggle menu,,मेनू खोलें/बंद करें,,মেনু খুলুন/বন্ধ করুন,,templates/base.html
 Too many failed attempts from this connection. Wait a few minutes and try again.,,इस कनेक्शन से बहुत सारी गलत कोशिशें हुईं। कुछ मिनट रुककर फिर कोशिश करें।,,এই কানেকশন থেকে অনেকবার ভুল চেষ্টা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।,,blueprints/auth.py

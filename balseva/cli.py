@@ -116,6 +116,26 @@ def register_cli(app):
         click.echo("Worker running. Ctrl+C to stop.")
         jobs.work_forever()
 
+    @app.cli.command("daily-summary")
+    @click.option("--date", "day", default=None, help="YYYY-MM-DD (default today)")
+    @click.option("--print", "print_", is_flag=True, help="Print the message instead of sending it.")
+    @click.option("--sender", default=None, help="Registered sender to use (none is set up yet).")
+    def daily_summary_cmd(day, print_, sender):
+        """The owner's daily summary: collections, approvals, outstanding, and fuel and mileage per bus."""
+        from .services import daily_summary
+        from .services.fees import today
+        d = date.fromisoformat(day) if day else today()
+        if print_ or not sender:
+            if not print_:
+                click.echo("(no sender chosen yet: printing)", err=True)
+            click.echo(daily_summary.text_for(d))
+            return
+        try:
+            daily_summary.send(d, sender)
+        except LookupError as exc:
+            raise click.ClickException(str(exc))
+        click.echo("Sent.")
+
     @app.cli.command("seed-defaults")
     def seed_defaults_cmd():
         """Create the built-in accounts, payment modes, expense categories and message templates.

@@ -118,3 +118,29 @@ def backups():
     local.sort(key=lambda r: r["at"], reverse=True)
     return render_template("admin/backups.html", off=offsite.status(), local=local, ist=offsite.india_time,
                            folder=offsite.DRIVE_FOLDER, keep_daily=offsite.KEEP_DAILY, keep_monthly=offsite.KEEP_MONTHLY)
+
+
+@bp.route("/daily-summary", methods=["GET", "POST"])
+@require("users.manage")
+def daily_summary():
+    """Settings > Daily summary: the owner's evening message (on/off, mobile number, time) and today's preview."""
+    from ..services import daily_summary as ds
+    from ..services.fees import today
+    cfg = ds.settings()
+    if request.method == "POST":
+        before = dict(cfg)
+        try:
+            cfg = ds.save_settings(bool(request.form.get("enabled")), request.form.get("phone", ""),
+                                   request.form.get("time", ""))
+        except ds.SettingsError as exc:
+            flash(str(exc), "danger")
+            cfg = {"enabled": bool(request.form.get("enabled")), "phone": request.form.get("phone", ""),
+                   "time": request.form.get("time", "")}
+        else:
+            audit.record("update", None, f"Daily summary {'on' if cfg['enabled'] else 'off'} at {cfg['time']}",
+                         entity_type="app_settings", entity_id=ds.KEY, before=before, after=cfg)
+            db.session.commit()
+            flash(_('Setting saved.'), "success")
+            return redirect(url_for("admin.daily_summary"))
+    day = today()
+    return render_template("admin/daily_summary.html", cfg=cfg, day=day, preview=ds.text_for(day))

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 14:21+0530\n"
+"POT-Creation-Date: 2026-12-08 18:47+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -509,6 +509,10 @@ msgstr "स्टॉप जोड़ें"
 #: balseva/templates/students/form.html balseva/templates/students/index.html
 msgid "Add student"
 msgstr "छात्र जोड़ें"
+
+#: balseva/services/daily_summary.py
+msgid "Add the mobile number before turning the daily summary on"
+msgstr "दैनिक सारांश चालू करने से पहले मोबाइल नंबर जोड़ें"
 
 #: balseva/templates/admin/users.html
 msgid "Add user"
@@ -1453,6 +1457,10 @@ msgstr "मौजूदा पासवर्ड"
 msgid "Current password is incorrect."
 msgstr "मौजूदा पासवर्ड गलत है।"
 
+#: balseva/nav.py balseva/templates/admin/daily_summary.html
+msgid "Daily summary"
+msgstr "दैनिक सारांश"
+
 #: balseva/templates/_theme_switch.html balseva/templates/prefs/appearance.html
 msgid "Dark"
 msgstr "डार्क"
@@ -1764,6 +1772,10 @@ msgstr "नोटिफ़िकेशन चालू करें"
 msgid "Engine repairs"
 msgstr "इंजन मरम्मत"
 
+#: balseva/services/daily_summary.py
+msgid "Enter a 10-digit Indian mobile number"
+msgstr "10 अंकों का भारतीय मोबाइल नंबर डालें"
+
 #: balseva/services/bulk.py
 msgid "Enter a 10-digit mobile number"
 msgstr "10 अंकों का मोबाइल नंबर डालें"
@@ -1808,9 +1820,17 @@ msgstr "ओडोमीटर रीडिंग डालें"
 msgid "Enter the starting year, e.g. 2027."
 msgstr "शुरुआती साल डालें, जैसे 2027।"
 
+#: balseva/services/daily_summary.py
+msgid "Enter the time as HH:MM, for example 20:00"
+msgstr "समय HH:MM में डालें, जैसे 20:00"
+
 #: balseva/i18n.py
 msgid "Error"
 msgstr "गड़बड़ी"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Every evening a short message to the owner's mobile: the day's collections, approvals waiting, what is outstanding, and fuel and mileage for each bus. Totals only, no children's names."
+msgstr "हर शाम मालिक के मोबाइल पर एक छोटा संदेश: दिन की वसूली, मंज़ूरी के लिए रुकी प्रविष्टियाँ, कुल बकाया, और हर बस का ईंधन और माइलेज। केवल कुल राशि, बच्चों के नाम नहीं।"
 
 #: balseva/templates/admin/backups.html
 msgid "Every night the server saves the database and uploaded photos, then sends a locked (encrypted) copy to Google Drive. Times are India time."
@@ -2231,6 +2251,10 @@ msgstr "बंद वाले छिपाएँ"
 msgid "Home"
 msgstr "होम"
 
+#: balseva/templates/admin/daily_summary.html
+msgid "How the message is sent (WhatsApp or Telegram) is not set up yet. Until then nothing is sent."
+msgstr "संदेश किस तरह भेजा जाएगा (WhatsApp या Telegram), यह अभी तय नहीं है। तब तक कुछ नहीं भेजा जाएगा।"
+
 #: balseva/services/ai.py
 msgid "I couldn't match every amount in my answer to the data, so I'm not showing it. The data I looked up is below."
 msgstr "मेरे जवाब की हर रकम डेटा से मेल नहीं खाई, इसलिए जवाब नहीं दिखा रहा। जो डेटा देखा, वह नीचे है।"
@@ -2457,6 +2481,10 @@ msgstr "मैसेज"
 #: balseva/nav.py balseva/templates/whatsapp/batch.html
 msgid "Message history"
 msgstr "मैसेज इतिहास"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Message to the owner"
+msgstr "मालिक को संदेश"
 
 #: balseva/nav.py
 msgid "Messages"
@@ -3227,6 +3255,10 @@ msgstr "अलग फ़ीस कब से"
 msgid "Owner drawings"
 msgstr "मालिक को दिए पैसे"
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Owner's mobile number"
+msgstr "मालिक का मोबाइल नंबर"
+
 #: balseva/i18n.py
 msgid "PDF bill"
 msgstr "PDF बिल"
@@ -3475,6 +3507,7 @@ msgstr "किस खाते में जाता है"
 msgid "Prev. balance"
 msgstr "पिछला बैलेंस"
 
+#: balseva/templates/admin/daily_summary.html
 #: balseva/templates/whatsapp/templates.html
 msgid "Preview"
 msgstr "पूर्वावलोकन"
@@ -3966,8 +3999,10 @@ msgstr "Rs / km"
 msgid "Running"
 msgstr "चल रहा है"
 
-#: balseva/templates/accounts/modes.html balseva/templates/admin/user_form.html
-#: balseva/templates/masters/form.html balseva/templates/masters/stops.html
+#: balseva/templates/accounts/modes.html
+#: balseva/templates/admin/daily_summary.html
+#: balseva/templates/admin/user_form.html balseva/templates/masters/form.html
+#: balseva/templates/masters/stops.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/students/form.html
 msgid "Save"
@@ -4063,6 +4098,10 @@ msgstr "सभी चुनें"
 msgid "Send WhatsApp"
 msgstr "WhatsApp भेजें"
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Send at (India time)"
+msgstr "भेजने का समय (भारतीय समय)"
+
 #: balseva/templates/driver/collect.html
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_review.html
@@ -4072,6 +4111,10 @@ msgstr "मंज़ूरी के लिए भेजें"
 #: balseva/templates/whatsapp/history.html
 msgid "Send messages"
 msgstr "मैसेज भेजें"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Send the daily summary"
+msgstr "दैनिक सारांश भेजें"
 
 #: balseva/i18n.py
 msgid "Sending"
@@ -4115,7 +4158,7 @@ msgstr "सत्र"
 msgid "Sessions (June – April)"
 msgstr "सत्र (जून – अप्रैल)"
 
-#: balseva/blueprints/feeadmin.py
+#: balseva/blueprints/admin.py balseva/blueprints/feeadmin.py
 msgid "Setting saved."
 msgstr "सेटिंग सेव हुई।"
 
@@ -4547,6 +4590,11 @@ msgstr "तक"
 #: balseva/blueprints/masters.py
 msgid "To km (exclusive, blank = no limit)"
 msgstr "km तक (शामिल नहीं, ख़ाली = कोई सीमा नहीं)"
+
+#: balseva/templates/admin/daily_summary.html
+#, python-format
+msgid "Today, %(date)s. The message stays in English for now."
+msgstr "आज, %(date)s। संदेश अभी अंग्रेज़ी में ही रहेगा।"
 
 #: balseva/templates/masters/stops.html
 msgid "Toggle"
