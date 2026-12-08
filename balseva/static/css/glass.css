@@ -65,13 +65,9 @@ html { scrollbar-color: var(--border-strong) transparent; accent-color: var(--pr
   box-shadow: inset -1px 0 0 var(--side-line);
 }
 .side-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--side-line) transparent; padding: 0 12px 10px; }
-.brand { display: flex; align-items: center; gap: 11px; padding: 18px 20px 18px; color: var(--side-text); }
+/* Wordmark only (no logo tile); text starts on the menu icons' left edge (12px rail + 10px item padding). */
+.brand { display: flex; align-items: center; min-height: 72px; padding: 16px 20px 16px 22px; color: var(--side-text); }
 .brand:hover { color: var(--side-text); }
-.brand-mark {
-  width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px; display: grid; place-items: center; font-size: 18px;
-  background: var(--mark-bg); color: var(--mark-fg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 6px -2px rgba(0, 0, 0, .35);
-}
 .brand-text { line-height: 1.2; white-space: nowrap; overflow: hidden; }
 .brand-text strong { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: var(--tracking-tight); }
 .brand-text span { font-size: 12px; color: var(--side-text-2); }
@@ -121,7 +117,8 @@ html { scrollbar-color: var(--border-strong) transparent; accent-color: var(--pr
 /* Collapsed rail (desktop): icons only; a section's sub-menu opens in the flyout (app.js). */
 .sidebar-mini .sidebar { width: var(--sidebar-mini); flex-basis: var(--sidebar-mini); }
 .sidebar-mini .side-scroll { padding: 0 12px 10px; scrollbar-width: none; }
-.sidebar-mini .brand { justify-content: center; padding-inline: 0; }
+/* Collapsed rail: the wordmark hides and its row stays as empty space, so the menu does not jump. */
+.sidebar-mini .brand { visibility: hidden; pointer-events: none; }
 .sidebar-mini :is(.brand-text, .nav-label, .nav-chev, .nav-sub, .sidebar-foot > div) { display: none !important; }
 .sidebar-mini :is(.nav-sec-btn, .nav-top) { justify-content: center; padding: 10px 0; position: relative; }
 .sidebar-mini .nav-ic { font-size: 18px; }
@@ -471,7 +468,12 @@ a.card-x.stat:hover { color: var(--text); }
   width: 100%; max-width: 410px; padding: 32px 30px 26px; border-radius: var(--radius-xl); background: var(--auth-card-bg);
   border: 1px solid var(--border-glass); box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-3); position: relative; z-index: 1;
 }
-.auth-card .brand-mark { width: 56px; height: 56px; border-radius: 16px; font-size: 28px; margin: 0 auto 14px; }
+/* Status tile on the offline and error pages (not a logo). */
+.auth-card .status-mark {
+  width: 56px; height: 56px; border-radius: 16px; font-size: 28px; margin: 0 auto 14px; display: grid; place-items: center;
+  background: var(--mark-bg); color: var(--mark-fg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 6px -2px rgba(0, 0, 0, .35);
+}
 .auth-card h1 { text-align: center; font-size: 25px; font-weight: 700; letter-spacing: var(--tracking-display); margin: 0; }
 .auth-card .lede { text-align: center; color: var(--text-2); font-size: 14px; margin: 5px 0 22px; }
 .auth-blob { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
@@ -500,6 +502,7 @@ a.card-x.stat:hover { color: var(--text); }
   .dropdown-menu { contain: layout paint; }
   .sidebar-mini .sidebar { width: min(300px, 86vw) !important; }
   .sidebar-mini :is(.brand-text, .nav-label, .nav-chev, .sidebar-foot > div) { display: revert !important; }
+  .sidebar-mini .brand { visibility: inherit; pointer-events: auto; }
   .sidebar-mini .nav-sec.open > .nav-sub { display: block !important; }
   .sidebar-mini :is(.nav-sec-btn, .nav-top) { justify-content: flex-start; padding: 8px 10px; }
   .sidebar-backdrop { display: block; position: fixed; inset: 0; background: var(--scrim); z-index: 1035; opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease); }

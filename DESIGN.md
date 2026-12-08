@@ -149,7 +149,7 @@ The glass is calm and cheap to draw. Cards are translucent panes with a bright t
 Each palette sets a few base colours per mode in `scripts/build_tokens.py`. Everything else (soft fills, lines, fields, wells, chart and Bootstrap values) is derived the same way for every palette. `balseva/static/css/tokens.css` is the generated, normative output. The hex values above are the base colours.
 
 ### Primary
-- **Chrome Yellow** (bus-chrome-yellow; bus-chrome-yellow-night in dark): School Bus primary. Primary buttons, the selected sidebar item, the lead dashboard card, the current month's chart bar, the livery stripe, the brand mark. Always with near-black text (bus-on-yellow).
+- **Chrome Yellow** (bus-chrome-yellow; bus-chrome-yellow-night in dark): School Bus primary. Primary buttons, the selected sidebar item, the lead dashboard card, the current month's chart bar, the livery stripe, the avatars and the status tile on the offline and error pages. Always with near-black text (bus-on-yellow).
 - **Amber Ink** (bus-amber-ink): School Bus link and receipt-number colour on light. Yellow itself is never text on a light ground. In dark, links use a pale yellow (`--primary-text`).
 - **Deep Teal** (monsoon-deep-teal; monsoon-lagoon in dark): Monsoon primary, with white text on light. Fills the lead card's water level, meters and chart bars.
 - **System Blue** (clear-system-blue; clear-night-blue as focus and accent in dark): Clear Glass primary, with white text.
