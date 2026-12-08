@@ -8,6 +8,30 @@
         "value": "inter",
         "createdAt": "2026-12-08T06:42:15.982Z",
         "reason": "agent decision: Inter is the deliberate face of the Clear Glass palette, the Apple-like standard option the owner asked to keep; School Bus uses Archivo and Monsoon uses Figtree"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "figtree",
+        "createdAt": "2026-12-08T08:33:45.474Z",
+        "reason": "agent decision: per-palette UI face (Figtree = Monsoon, Inter = Clear Glass), documented in DESIGN.md Typography; the owner asked for all three palettes"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "createdAt": "2026-12-08T08:33:45.491Z",
+        "reason": "agent decision: per-palette UI face (Figtree = Monsoon, Inter = Clear Glass), documented in DESIGN.md Typography; the owner asked for all three palettes"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bs deva",
+        "createdAt": "2026-12-08T08:33:45.508Z",
+        "reason": "agent decision: self-hosted Noto Devanagari/Bengali faces for Hindi and Bangla text (docs/I18N.md), scoped by unicode-range"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bs beng",
+        "createdAt": "2026-12-08T08:33:45.524Z",
+        "reason": "agent decision: self-hosted Noto Devanagari/Bengali faces for Hindi and Bangla text (docs/I18N.md), scoped by unicode-range"
       }
     ]
   }
