@@ -27,6 +27,10 @@
     if (m) m.setAttribute('content', TC[pl][t]);
     return t;
   }
+  // Fetch this palette's UI font now, before the stylesheets ask for it (no late swap, no layout shift).
+  var FONT = {"bus": "archivo-latin.woff2", "monsoon": "figtree-latin.woff2", "clear": "inter-latin-400-normal.woff2"};
+  try { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = '';
+        l.href = '/static/fonts/' + FONT[pal]; document.head.appendChild(l); } catch (e) {}
   var api = window.BalSevaTheme = {
     pref: pref, palette: pal, theme: apply(pref, pal),
     // set(theme) or set(null, palette): switch in one repaint, then tell charts and switches.

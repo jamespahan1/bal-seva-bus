@@ -260,7 +260,7 @@ a.card-x.stat:hover { color: var(--text); }
 .btn-ghost:hover, .btn-secondary:hover, .btn-outline-secondary:hover { background: var(--control-bg-hover); border-color: var(--btn-ghost-hover-border); color: var(--text); }
 .btn-plain { background: transparent; border: 1px solid transparent; color: var(--primary-text); }
 .btn-plain:hover { background: var(--primary-soft); color: var(--text); }
-.btn-success-x { background: var(--success-fill); border: 1px solid var(--success-fill); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+.btn-success-x { background: var(--success-btn); border: 1px solid var(--success-btn); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
 .btn-success-x:hover { color: #fff; filter: brightness(1.06); }
 .btn-success, .btn-danger { color: #fff; }
 .btn-danger-ghost, .btn-outline-danger { background: var(--danger-soft); border: 1px solid var(--danger-line); color: var(--danger); }
@@ -468,7 +468,6 @@ a.card-x.stat:hover { color: var(--text); }
 .auth-card .brand-mark { width: 56px; height: 56px; border-radius: 16px; font-size: 28px; margin: 0 auto 14px; }
 .auth-card h1 { text-align: center; font-size: 25px; font-weight: 700; letter-spacing: var(--tracking-display); margin: 0; }
 .auth-card .lede { text-align: center; color: var(--text-2); font-size: 14px; margin: 5px 0 22px; }
-.auth-card::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: -1px; height: 3px; border-radius: 3px; box-shadow: var(--livery); pointer-events: none; }
 .auth-blob { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
 .auth-blob.b1 { width: 380px; height: 380px; left: calc(50% - 400px); top: calc(50% - 340px); background: var(--auth-blob-1); opacity: var(--auth-blob-opacity); }
 .auth-blob.b2 { width: 150px; height: 150px; left: calc(50% + 160px); top: calc(50% - 360px); background: var(--auth-blob-2); opacity: var(--auth-blob-opacity); }
@@ -486,6 +485,13 @@ a.card-x.stat:hover { color: var(--text); }
     transition: transform var(--dur-slow) var(--ease); box-shadow: var(--shadow-3); visibility: hidden;
   }
   body.sidebar-open .sidebar { transform: none; visibility: visible; }
+  /* Phones: the drawer is a large layer that slides; a live blur under it costs raster time on mid-range
+     Android (measured). Solid smoked glass instead; the account menu likewise. */
+  .sidebar, .dropdown-menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sidebar { background: var(--side-solid); }
+  .dropdown-menu { background: var(--overlay-bg); }
+  .dropdown-menu.show { animation: none; }
+  .dropdown-menu { contain: layout paint; }
   .sidebar-mini .sidebar { width: min(300px, 86vw) !important; }
   .sidebar-mini :is(.brand-text, .nav-label, .nav-chev, .sidebar-foot > div) { display: revert !important; }
   .sidebar-mini .nav-sec.open > .nav-sub { display: block !important; }
@@ -596,3 +602,6 @@ tr.row-error td { background: var(--danger-soft); }
   a { color: #000; }
 }
 .print-only { display: none; }
+/* Bootstrap's solid green / red buttons: AA text on every palette. */
+.btn-success { --bs-btn-bg: var(--success-btn); --bs-btn-border-color: var(--success-btn); --bs-btn-hover-bg: var(--success-btn); --bs-btn-hover-border-color: var(--success-btn); --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }
+.btn-danger { --bs-btn-bg: #b3261e; --bs-btn-border-color: #b3261e; --bs-btn-hover-bg: #9c1f18; --bs-btn-hover-border-color: #9c1f18; --bs-btn-color: #fff; --bs-btn-hover-color: #fff; }

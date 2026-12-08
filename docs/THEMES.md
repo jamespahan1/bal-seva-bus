@@ -1,31 +1,49 @@
-# Light and dark themes
+# Palettes and light / dark
 
-The app has a light theme (Porcelain Light) and a dark one (Porcelain Dark): the same design on deep navy-graphite,
-with a lighter surface for each elevation step (canvas, card, menu, sheet), the blue accent tuned for dark, and
-green / amber / red still meaning paid / pending / due.
+The app has one layout and one set of components (`static/css/glass.css`) and three colour palettes, each with a
+light and a dark mode. Each user picks both in **Settings → Appearance** (also in the user menu, and on the driver
+home screen on phones):
+
+| Palette | Look | Signature |
+|---|---|---|
+| **School Bus** (default) | Chrome yellow and smoked glass, Archivo type | Dark smoked-glass sidebar in both modes, a yellow livery stripe under the top bar, yellow primary buttons with black text, the lead dashboard figure on a yellow card, the current month's bar in yellow |
+| **Monsoon** | Cool rain-grey glass with a deep teal, Figtree type | Money fills like a water level: the lead card and the chart bars have a glass-tube gradient with a bright meniscus line |
+| **Clear Glass** | Neutral glass with a blue accent, Inter type | The familiar Mac / iPhone look |
+
+Status colours mean the same everywhere: green paid, orange (School Bus) or amber (the others) pending, red due.
+In School Bus, pending is orange so it is never confused with the brand yellow.
 
 ## How it works
 
-- **Choice:** Light / Dark / System (the default) in the user menu, and on the driver home screen on phones.
-  It is saved on the user (`users.theme`, `POST /prefs/theme`) and in `localStorage`, so it follows the user to
-  other devices and the login and offline pages match too.
+- **Choice:** palette (`users.palette`: bus / monsoon / clear, `POST /prefs/palette`) and theme (`users.theme`:
+  light / dark / system, `POST /prefs/theme`) are saved on the user and in `localStorage`, so they follow the user
+  to other devices and the login and offline pages match. Defaults: School Bus and System.
 - **No flash:** `templates/_theme_head.html` is included at the top of `<head>` on every page (base, login, offline,
-  404, 500). Its inline script sets `<html data-theme data-bs-theme>`, `color-scheme` and `<meta name="theme-color">`
-  (browser and PWA title bar) before any stylesheet loads. With "System" it follows the OS setting live.
-- **Tokens only:** every colour in `porcelain.css` and `app.css` is a token from `tokens.css`. The dark theme only
-  redefines tokens, in `:root[data-theme="dark"]` and in an identical `prefers-color-scheme` copy for pages without
-  JS. Both are inside `@media screen`, so printing is always light. Receipt and report PDFs are drawn by ReportLab
-  and never follow the theme.
-- **Charts:** `chart-theme.js` reads the chart tokens and, when the theme changes, recolours the charts already on
-  the page (any dataset colour that was a token becomes the same token in the new theme).
+  404, 500). Its inline script sets `<html data-palette data-theme data-bs-theme>`, `color-scheme` and
+  `<meta name="theme-color">` (browser and PWA title bar, one colour per palette and mode) before any stylesheet
+  loads. With "System" it follows the OS setting live. Switching applies at once, without a page reload.
+- **One token source:** `scripts/build_tokens.py` holds every palette's base colours and derives the rest (soft
+  fills, lines, fields, wells, chart, sidebar and Bootstrap values) the same way for each palette. It writes
+  `static/css/tokens.css`; never edit that file by hand. Run `python scripts/build_tokens.py` after a change
+  (`tests/test_theme_contrast.py` fails if tokens.css is out of date).
+- **Signatures are tokens too** (`--livery`, `--side-bg`, `--lead-bg`, `--meter-fill`, `--bar-gloss`,
+  `--chart-style`, `--chart-now`), so `glass.css` never checks which palette is on.
+- **Dark values** live inside `@media screen`, so printing is always light. Receipt and report PDFs are drawn by
+  ReportLab and never follow the palette or theme.
+- **Charts:** `chart-theme.js` reads the chart tokens and, when the palette or theme changes, recolours the charts
+  already on the page. `BS_CHART.bar(color)` gives Monsoon's tube gradient and a flat colour elsewhere; colours given
+  as functions (e.g. the current month's bar) are re-evaluated.
 
 ## Rules for new code
 
-- Never hard-code a colour (`#fff`, `white`, `rgba(255, …)`) in CSS, templates or inline styles: use a token, or add
-  one to both the light `:root` block and the two dark blocks in `tokens.css`.
+- Never hard-code a colour in CSS, templates or inline styles: use a token, or add one to `build_tokens.py`
+  (`derive()` for a derived value, or the palette table for a base colour in all six palette × mode entries).
 - Dark-only CSS rules go inside `@media screen { :root[data-theme="dark"] … }`.
-- `tests/test_theme_contrast.py` checks every text/background pair in both themes against WCAG AA (4.5:1 text,
-  3:1 graphics in dark), composited over the brightest part of the background. `python tests/test_theme_contrast.py`
-  prints the table. `tests/test_theme.py` checks the head script is on every kind of page and that print stays light.
-- The performance rules in `PERFORMANCE.md` apply to both themes: no large blurs, no fixed or animated backgrounds.
-  Switching theme turns transitions off for one frame (`.theme-switching`), so it is a single repaint.
+- `tests/test_theme_contrast.py` checks every text/background pair in every palette and mode against WCAG AA
+  (4.5:1 text, 3:1 graphics), composited over the brightest part of the background, including the sidebar, the
+  lead card and the focus ring. `python tests/test_theme_contrast.py` prints the table. `tests/test_theme.py` checks
+  the head script is on every kind of page, the browser-bar colours match the tokens and print stays light.
+- `scripts/ui_crawl.py` opens every admin and driver page in Chrome and reports 5xx, horizontal scroll, low contrast
+  and clipped text (demo data only).
+- The performance rules in `PERFORMANCE.md` apply to every palette: blur only on small fixed layers, no fixed or
+  animated backgrounds. Switching palette or theme turns transitions off for one frame (`.theme-switching`).

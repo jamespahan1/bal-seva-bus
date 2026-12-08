@@ -69,7 +69,7 @@ P = {
     lead_bg="#f7b500", lead_text="#1a1300", lead_text2=a("#1a1300", .78), lead_track=a("#1a1300", .14), lead_fill="#1a1300",
     livery="inset 0 -3px 0 #f7b500", mark_bg="#f7b500", mark_fg="#1a1300",
     meter_fill="var(--chart-1)", bar_gloss="none",
-    auth_blobs=("#ffd84d", "#f7b500", "#c9ccd2"), blob_opacity=.75, theme_color="#eef0f2",
+    auth_blobs=("#ffd84d", "#f7b500", "#c9ccd2"), blob_opacity=.5, theme_color="#eef0f2",
   ),
   ("bus", "dark"): dict(
     bg="#0e0d0a", mesh=(a("#6e5200", .40), a("#3d3110", .35), a("#26231c", .45), a("#0e0d0a", .95)),
@@ -88,7 +88,7 @@ P = {
     lead_bg="#ffc21a", lead_text="#1a1300", lead_text2=a("#1a1300", .78), lead_track=a("#1a1300", .16), lead_fill="#1a1300",
     livery="inset 0 -3px 0 #ffc21a", mark_bg="#ffc21a", mark_fg="#1a1300",
     meter_fill="var(--chart-1)", bar_gloss="none",
-    auth_blobs=("#8a6700", "#5c4500", "#2e2a22"), blob_opacity=.55, theme_color="#100f0b",
+    auth_blobs=("#8a6700", "#5c4500", "#2e2a22"), blob_opacity=.28, theme_color="#100f0b",
   ),
   ("monsoon", "light"): dict(
     name="Monsoon", font='"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
@@ -107,7 +107,7 @@ P = {
     chart=("#0a6b67", "#18904f", "#c46a1b", "#7a5af5", "#2b8fd0"), chart_muted="#c3d8d7", chart_now="#0a6b67", chart_style="tube",
     lead_bg="linear-gradient(to top, rgba(10, 107, 103, 0.12) 0 34%, rgba(255, 255, 255, 0.62) 34%)",
     lead_text="#0c2a2f", lead_text2="#2f4d52", lead_track=a("#0a6b67", .12), lead_fill="#0a6b67",
-    livery="none", mark_bg="#0a6b67", mark_fg="#ffffff",
+    livery="0 0 0 0 transparent", mark_bg="#0a6b67", mark_fg="#ffffff",
     meter_fill="linear-gradient(to top, var(--chart-1), color-mix(in srgb, var(--chart-1) 78%, white))",
     bar_gloss="inset 0 2px 0 rgba(255, 255, 255, 0.55)",
     auth_blobs=("#8cc4c0", "#b4d3e6", "#d7e6e3"), blob_opacity=.8, theme_color="#e8f0f0",
@@ -128,7 +128,7 @@ P = {
     chart=("#43c2b6", "#34bf78", "#f0a35e", "#9a84ff", "#4fb0e8"), chart_muted="#1f4145", chart_now="#43c2b6", chart_style="tube",
     lead_bg="linear-gradient(to top, rgba(67, 194, 182, 0.14) 0 34%, rgba(17, 41, 45, 0.74) 34%)",
     lead_text="#e2eeef", lead_text2="#a9c0c3", lead_track=a("#43c2b6", .18), lead_fill="#43c2b6",
-    livery="none", mark_bg="#43c2b6", mark_fg="#03201d",
+    livery="0 0 0 0 transparent", mark_bg="#43c2b6", mark_fg="#03201d",
     meter_fill="linear-gradient(to top, var(--chart-1), color-mix(in srgb, var(--chart-1) 70%, white))",
     bar_gloss="inset 0 2px 0 rgba(255, 255, 255, 0.35)",
     auth_blobs=("#0f5a57", "#123c55", "#0c2a2e"), blob_opacity=.6, theme_color="#071517",
@@ -149,7 +149,7 @@ P = {
     violet="#5a3fd0",
     chart=("#0a63d1", "#13924f", "#c96a04", "#7a5af5", "#0e9ab8"), chart_muted="#cdd9ee", chart_now="#0a63d1", chart_style="flat",
     lead_bg=a("#ffffff", .72), lead_text="#101521", lead_text2="#465064", lead_track=a("#0a63d1", .14), lead_fill="#0a63d1",
-    livery="none", mark_bg="#0a63d1", mark_fg="#ffffff",
+    livery="0 0 0 0 transparent", mark_bg="#0a63d1", mark_fg="#ffffff",
     meter_fill="var(--chart-1)", bar_gloss="none",
     auth_blobs=("#b9d0ff", "#d9cdf8", "#cfe8f2"), blob_opacity=.8, theme_color="#eef0f5",
   ),
@@ -168,7 +168,7 @@ P = {
     violet="#b9a8ff",
     chart=("#4d8ff7", "#34bf78", "#f0a83c", "#9a84ff", "#2fb6d3"), chart_muted="#323a4c", chart_now="#4d9bff", chart_style="flat",
     lead_bg=a("#1e2129", .78), lead_text="#ebeef5", lead_text2="#b4bbc9", lead_track=a("#4d9bff", .18), lead_fill="#4d9bff",
-    livery="none", mark_bg="#2a6ddf", mark_fg="#ffffff",
+    livery="0 0 0 0 transparent", mark_bg="#2a6ddf", mark_fg="#ffffff",
     meter_fill="var(--chart-1)", bar_gloss="none",
     auth_blobs=("#2c5bb8", "#4a3c96", "#1b3f55"), blob_opacity=.45, theme_color="#121419",
   ),
@@ -218,6 +218,7 @@ def derive(c, mode):
         t[f"--{k}"] = c[k]
         t[f"--{k}-soft"] = a(f, .12 if L else .15)
         t[f"--{k}-line"] = a(f, .32 if L else .38)
+    t["--success-btn"] = "#13703e" if L else "#1a7a45"   # solid green button with white text (approve)
     t["--neutral"] = c["neutral"]
     t["--neutral-soft"] = a(c["text"], .06 if L else .09)
     t["--neutral-line"] = a(c["text"], .13 if L else .18)
@@ -332,7 +333,6 @@ SHARED = """\
   --saturate: 160%;
   --ease: cubic-bezier(.23, 1, .32, 1);          /* ease-out (quint) */
   --ease-in-out: cubic-bezier(.77, 0, .175, 1);
-  --ease-spring: cubic-bezier(.32, 1.2, .5, 1);
   --dur-fast: 140ms; --dur: 200ms; --dur-slow: 320ms;
 
   /* ---------- Layout ---------- */

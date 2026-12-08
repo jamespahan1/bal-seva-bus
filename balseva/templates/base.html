@@ -107,7 +107,7 @@
 <div class="offline-banner"><i class="bi bi-wifi-off"></i> {{ _("Offline: entries are saved on this phone and sent when you're back online") }}</div>
 {% if can('ai.use') or can('ai.driver') %}
 <div class="offcanvas offcanvas-end ai-panel" tabindex="-1" id="aiPanel" style="width:min(520px,100vw)" aria-labelledby="aiPanelTitle">
-  <div class="offcanvas-header"><h5 class="offcanvas-title" id="aiPanelTitle"><i class="bi bi-stars text-primary"></i> {{ _('Assistant') }}</h5>
+  <div class="offcanvas-header"><h2 class="offcanvas-title fs-5" id="aiPanelTitle"><i class="bi bi-stars text-primary"></i> {{ _('Assistant') }}</h2>
     <div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('ai.page') }}">{{ _('Full page') }}</a><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ _('Close') }}"></button></div></div>
   <div class="offcanvas-body d-flex flex-column">{% include "ai/_chat.html" %}</div></div>
 {% endif %}

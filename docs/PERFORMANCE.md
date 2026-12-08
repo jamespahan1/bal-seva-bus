@@ -13,10 +13,12 @@ How the app is kept smooth (60 fps) and fast, what was measured, and the rules t
 - `base.html` runs on every page (sidebar counts): keep its context processor to a few cheap queries.
 
 **Browser**
-- No `backdrop-filter` on large or long-lived layers (sidebar, topbar, tab bar, sheets, side panels). At Retina
-  resolution a blur is re-rendered on every scroll frame. Use the blur-free tokens in tokens.css instead
-  (`--surface-frost-solid`, `--topbar-bg`, `--topbar-bg-scrolled`, `--tabbar-bg`, `--overlay-bg`, `--overlay-dim-bg`).
-  Small, short-lived layers (dropdown menus, toasts, photo captions, the login card) may keep a blur.
+- `backdrop-filter` only on small fixed layers that nothing large scrolls through: on desktop the sidebar (it sits
+  over the fixed background only), the top bar, the collapsed-menu flyout, dropdown menus, toasts and the login card;
+  on phones only the top bar and the tab bar. Never on cards, tables or anything that scrolls, and never on large
+  sliding layers: the phone drawer, the phone account menu and the Assistant side panel are solid (measured: a blur
+  under the 300 px drawer doubled its raster time on a 4x-throttled phone). Every blurred layer has a solid fallback
+  (`--side-solid`, `--surface-solid`) for browsers without backdrop-filter and for `prefers-reduced-transparency`.
 - Never use `background-attachment: fixed`: it repaints the page on every scroll frame. The mesh background is
   painted once on the fixed `body::before` layer.
 - Animate only `transform` and `opacity`. Do not transition `width`, `height`, `margin`, `box-shadow` or
@@ -100,3 +102,26 @@ measurement as above, local demo data, desktop 1800 x 1050 at 2x and phone at 2.
 
 Switching theme is one repaint: `.theme-switching` turns transitions off for a frame, and charts are recoloured with
 `chart.update('none')`.
+
+## Glass redesign (December 2026)
+
+The redesign (three palettes, docs/THEMES.md; grouped sidebar) measured with `scripts/perf_frames.py`: the same
+profiles as above (desktop 1800 x 1050 at 2x; phone 412 x 915 at 2.625 with the CPU throttled 4x), local demo data,
+the same machine. Before: commit 447ee29 (Porcelain). After: this branch, School Bus light (the default) unless noted.
+Dropped frames are rAF gaps over 25 ms during the interaction.
+
+| Interaction | Before | After, School Bus light | After, other palettes (bus dark, monsoon light, clear dark) |
+|---|---|---|---|
+| Scroll whole page, desktop (dashboard, students, payments, collection statement) | 0 to 3 dropped | 0 to 1 dropped | 0 to 2 dropped |
+| Collapse/expand sidebar, desktop | 0 dropped, 75 ms paint+raster | 0 dropped, 86 ms | 0 dropped, 84 to 98 ms |
+| Open a menu section (accordion), desktop | (new) | 0 dropped, 24 ms | 0 dropped, 23 to 25 ms |
+| Account menu / Assistant panel, desktop | 0 dropped | 0 to 1 dropped | 0 to 2 dropped |
+| Page change, desktop (click to load, with hover prefetch) | 21 to 59 ms | 40 to 53 ms | 27 to 60 ms |
+| Scroll whole page, phone (4 pages) | 0 dropped | 0 dropped | 0 to 1 dropped |
+| Drawer open/close, phone | 0 dropped, 131 ms paint+raster | 0 dropped, 177 ms | 0 to 1 dropped, 162 to 170 ms |
+| Account menu, phone (3 runs each) | 3 to 4 dropped, worst 83 to 117 ms | 2 dropped, worst 117 to 133 ms | 2 to 3 dropped |
+| Assistant panel, phone | 0 dropped | 0 dropped | 0 dropped |
+
+Server time per page (local, median of 5, demo data) is unchanged: dashboard 41 → 40 ms, students 22 → 19 ms,
+payments 14 → 14 ms, collect fee 4 → 4 ms, collection statement 11 → 12 ms, accounts 14 → 14 ms. The menu is built
+from `balseva/nav.py` with no extra queries.

@@ -110,6 +110,8 @@ body.is-offline .offline-banner { display: block; }
 .pal-card.on .pal-check { background: var(--primary); border-color: var(--primary-strong); color: var(--on-primary); }
 .pal-card .pal-default { font-size: 11.5px; font-weight: 650; color: var(--text-3); }
 @media (max-width: 767.98px) { .pal-grid { grid-template-columns: 1fr; } }
+/* Phones: the account menu's palette switch is text only (less to lay out when the menu opens). */
+@media (max-width: 991.98px) { .dropdown-menu .pal-mini .swatch { display: none; } .dropdown-menu .pal-mini button { padding: 8px 4px; } }
 
 /* Dashboard: four primary figures (the first is the palette's lead card), then four smaller ones. */
 .dash-small .stat { padding: 13px 18px 12px; }

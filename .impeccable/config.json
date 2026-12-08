@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-08T06:42:15.982Z",
+        "reason": "agent decision: Inter is the deliberate face of the Clear Glass palette, the Apple-like standard option the owner asked to keep; School Bus uses Archivo and Monsoon uses Figtree"
+      }
+    ]
+  }
+}

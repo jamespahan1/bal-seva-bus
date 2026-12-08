@@ -37,7 +37,6 @@
   --saturate: 160%;
   --ease: cubic-bezier(.23, 1, .32, 1);          /* ease-out (quint) */
   --ease-in-out: cubic-bezier(.77, 0, .175, 1);
-  --ease-spring: cubic-bezier(.32, 1.2, .5, 1);
   --dur-fast: 140ms; --dur: 200ms; --dur-slow: 320ms;
 
   /* ---------- Layout ---------- */
@@ -96,6 +95,7 @@
   --info: #0b6a80;
   --info-soft: rgba(14, 154, 184, 0.12);
   --info-line: rgba(14, 154, 184, 0.32);
+  --success-btn: #13703e;
   --neutral: #55503f;
   --neutral-soft: rgba(23, 20, 13, 0.06);
   --neutral-line: rgba(23, 20, 13, 0.13);
@@ -187,7 +187,7 @@
   --auth-blob-1: radial-gradient(circle at 35% 35%, #ffe27a, #ffd84d);
   --auth-blob-2: radial-gradient(circle at 35% 35%, #f9c840, #f7b500);
   --auth-blob-3: radial-gradient(circle at 35% 35%, #d6d9dd, #c9ccd2);
-  --auth-blob-opacity: 0.75;
+  --auth-blob-opacity: 0.5;
   --lead-bg: #f7b500;
   --lead-text: #1a1300;
   --lead-text-2: rgba(26, 19, 0, 0.78);
@@ -259,6 +259,7 @@
   --info: #0b6385;
   --info-soft: rgba(43, 143, 208, 0.12);
   --info-line: rgba(43, 143, 208, 0.32);
+  --success-btn: #13703e;
   --neutral: #4b6266;
   --neutral-soft: rgba(12, 42, 47, 0.06);
   --neutral-line: rgba(12, 42, 47, 0.13);
@@ -356,7 +357,7 @@
   --lead-text-2: #2f4d52;
   --lead-track: rgba(10, 107, 103, 0.12);
   --lead-fill: #0a6b67;
-  --livery: none;
+  --livery: 0 0 0 0 transparent;
   --mark-bg: #0a6b67;
   --mark-fg: #ffffff;
   --meter-fill: linear-gradient(to top, var(--chart-1), color-mix(in srgb, var(--chart-1) 78%, white));
@@ -422,6 +423,7 @@
   --info: #076a82;
   --info-soft: rgba(14, 154, 184, 0.12);
   --info-line: rgba(14, 154, 184, 0.32);
+  --success-btn: #13703e;
   --neutral: #4a566d;
   --neutral-soft: rgba(16, 21, 33, 0.06);
   --neutral-line: rgba(16, 21, 33, 0.13);
@@ -519,7 +521,7 @@
   --lead-text-2: #465064;
   --lead-track: rgba(10, 99, 209, 0.14);
   --lead-fill: #0a63d1;
-  --livery: none;
+  --livery: 0 0 0 0 transparent;
   --mark-bg: #0a63d1;
   --mark-fg: #ffffff;
   --meter-fill: var(--chart-1);
@@ -640,6 +642,7 @@
     --info: #5ccde6;
     --info-soft: rgba(31, 169, 199, 0.15);
     --info-line: rgba(31, 169, 199, 0.38);
+    --success-btn: #1a7a45;
     --neutral: #b8af99;
     --neutral-soft: rgba(244, 239, 226, 0.09);
     --neutral-line: rgba(244, 239, 226, 0.18);
@@ -731,7 +734,7 @@
     --auth-blob-1: radial-gradient(circle at 35% 35%, #a78d40, #8a6700);
     --auth-blob-2: radial-gradient(circle at 35% 35%, #857440, #5c4500);
     --auth-blob-3: radial-gradient(circle at 35% 35%, #625f59, #2e2a22);
-    --auth-blob-opacity: 0.55;
+    --auth-blob-opacity: 0.28;
     --lead-bg: #ffc21a;
     --lead-text: #1a1300;
     --lead-text-2: rgba(26, 19, 0, 0.78);
@@ -803,6 +806,7 @@
     --info: #6cc4f0;
     --info-soft: rgba(58, 160, 221, 0.15);
     --info-line: rgba(58, 160, 221, 0.38);
+    --success-btn: #1a7a45;
     --neutral: #a7bbbe;
     --neutral-soft: rgba(226, 238, 239, 0.09);
     --neutral-line: rgba(226, 238, 239, 0.18);
@@ -900,7 +904,7 @@
     --lead-text-2: #a9c0c3;
     --lead-track: rgba(67, 194, 182, 0.18);
     --lead-fill: #43c2b6;
-    --livery: none;
+    --livery: 0 0 0 0 transparent;
     --mark-bg: #43c2b6;
     --mark-fg: #03201d;
     --meter-fill: linear-gradient(to top, var(--chart-1), color-mix(in srgb, var(--chart-1) 70%, white));
@@ -966,6 +970,7 @@
     --info: #5ccde6;
     --info-soft: rgba(31, 169, 199, 0.15);
     --info-line: rgba(31, 169, 199, 0.38);
+    --success-btn: #1a7a45;
     --neutral: #a9b2c4;
     --neutral-soft: rgba(235, 238, 245, 0.09);
     --neutral-line: rgba(235, 238, 245, 0.18);
@@ -1063,7 +1068,7 @@
     --lead-text-2: #b4bbc9;
     --lead-track: rgba(77, 155, 255, 0.18);
     --lead-fill: #4d9bff;
-    --livery: none;
+    --livery: 0 0 0 0 transparent;
     --mark-bg: #2a6ddf;
     --mark-fg: #ffffff;
     --meter-fill: var(--chart-1);
@@ -1131,6 +1136,7 @@
     --info: #5ccde6;
     --info-soft: rgba(31, 169, 199, 0.15);
     --info-line: rgba(31, 169, 199, 0.38);
+    --success-btn: #1a7a45;
     --neutral: #b8af99;
     --neutral-soft: rgba(244, 239, 226, 0.09);
     --neutral-line: rgba(244, 239, 226, 0.18);
@@ -1222,7 +1228,7 @@
     --auth-blob-1: radial-gradient(circle at 35% 35%, #a78d40, #8a6700);
     --auth-blob-2: radial-gradient(circle at 35% 35%, #857440, #5c4500);
     --auth-blob-3: radial-gradient(circle at 35% 35%, #625f59, #2e2a22);
-    --auth-blob-opacity: 0.55;
+    --auth-blob-opacity: 0.28;
     --lead-bg: #ffc21a;
     --lead-text: #1a1300;
     --lead-text-2: rgba(26, 19, 0, 0.78);
