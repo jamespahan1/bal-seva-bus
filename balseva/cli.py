@@ -88,6 +88,23 @@ def register_cli(app):
         result = restore_backup(archive, cfg["SQLALCHEMY_DATABASE_URI"], cfg["UPLOAD_DIR"])
         click.echo(f"Restored backup from {result['manifest']['created_at']} (uploads restored: {result['uploads']}).")
 
+    @app.cli.command("offsite-record")
+    @click.option("--ok/--failed", "ok", required=True, help="Did the off-site copy succeed?")
+    @click.option("--file", "file_", default=None, help="Name of the uploaded file.")
+    @click.option("--detail", default=None, help="Short reason when it failed.")
+    def offsite_record_cmd(ok, file_, detail):
+        """Record one off-site backup run (called by deploy/offsite.sh) for Settings > Backups."""
+        from .services import offsite
+        offsite.record(ok, file_, detail)
+        click.echo(f"Off-site backup recorded: {'OK' if ok else 'failed'}")
+
+    @app.cli.command("offsite-expired")
+    def offsite_expired_cmd():
+        """Read Drive file names on stdin; print the ones the retention rule says to delete."""
+        from .services import offsite
+        for name in offsite.expired(line.strip() for line in sys.stdin if line.strip()):
+            click.echo(name)
+
     @app.cli.command("run-worker")
     @click.option("--once", is_flag=True, help="Process due jobs once and exit (for cron).")
     def run_worker(once):

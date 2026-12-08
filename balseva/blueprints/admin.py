@@ -95,3 +95,26 @@ def audit_log():
     entities = [e for (e,) in db.session.execute(select(AuditLog.entity_type).distinct().order_by(AuditLog.entity_type))]
     return render_template("admin/audit.html", rows=rows, entities=entities, entity=entity, action=action, page=page,
                            loads=lambda s: json.loads(s) if s else None)
+
+
+@bp.route("/backups")
+@require("audit.view")
+def backups():
+    """Settings > Backups: the nightly backup kept on the server and the encrypted copy on Google Drive."""
+    import os
+    from datetime import datetime, timezone
+
+    from flask import current_app
+
+    from ..services import offsite
+    folder = current_app.config["BACKUP_DIR"]
+    local = []
+    if os.path.isdir(folder):
+        for name in os.listdir(folder):
+            if name.startswith("balseva-backup-") and name.endswith(".tar.gz"):
+                st = os.stat(os.path.join(folder, name))
+                local.append({"name": name, "size": st.st_size,
+                              "at": datetime.fromtimestamp(st.st_mtime, timezone.utc).replace(tzinfo=None)})
+    local.sort(key=lambda r: r["at"], reverse=True)
+    return render_template("admin/backups.html", off=offsite.status(), local=local, ist=offsite.india_time,
+                           folder=offsite.DRIVE_FOLDER, keep_daily=offsite.KEEP_DAILY, keep_monthly=offsite.KEEP_MONTHLY)

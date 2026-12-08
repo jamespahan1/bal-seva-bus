@@ -53,23 +53,78 @@ backups and `.env` are not touched.
 
 ## Backups
 
-`balseva-backup.timer` runs `deploy/backup.sh` every night at 02:30 India time: `flask backup` (database +
-uploads into the `backups` volume) and then deletes archives older than 14 days.
+Every night, on the server:
+
+1. **02:30 India time** (21:00 UTC, plus up to 10 minutes): `balseva-backup.timer` runs `deploy/backup.sh`:
+   `flask backup` (database + uploads into the `backups` volume), then deletes archives older than 14 days.
+2. **Straight after**, if that worked, systemd starts `balseva-offsite.service` (`deploy/offsite.sh`): it
+   encrypts the new archive with [age](https://age-encryption.org), checks the encrypted file opens and matches,
+   uploads it to the owner's Google Drive in the folder **BalSeva-Backups** as
+   `balseva-backup-YYYYMMDD-HHMMSS.tar.gz.age`, and deletes old copies there: it keeps the last 30 nightly copies
+   plus the newest copy of each of the last 12 months. It uploads at most 2 MB/s, one file at a time, with retries.
+3. Each off-site run is recorded in the app: **Settings > Backups** shows "Last off-site backup: <time>, OK /
+   Failed", and the dashboard shows a warning if no copy has reached Drive for more than 36 hours.
 
 ```bash
 systemctl list-timers balseva-backup.timer           # next run
-systemctl start balseva-backup.service               # back up now
-docker compose exec app ls -l /app/backups           # list archives
+systemctl start balseva-backup.service               # back up now (the Drive copy follows by itself)
+systemctl start balseva-offsite.service              # only re-send the newest backup to Drive
+journalctl -u balseva-backup -u balseva-offsite -n 50   # what the last runs did
+docker compose exec app ls -l /app/backups           # list archives on the server
 docker compose cp app:/app/backups/<file> .          # copy one out of the container
 ```
 
-Off-site copies are not set up yet. Until they are, a server loss loses the data: copy an archive off now and then.
-
-Restore (writes a safety backup of the current state first):
+Restore on the server from a local archive (writes a safety backup of the current state first):
 
 ```bash
 docker compose exec app flask restore /app/backups/<file>.tar.gz --yes
 ```
+
+### Off-site setup (done once, December 2026)
+
+- `rclone` and `age` from Ubuntu's packages.
+- `/root/.config/balseva-backup/` (mode 700, root only, never in git) holds `age-key.txt` (the private key),
+  `age-recipient.txt` (its public half, used to encrypt) and `rclone.conf` (remote `gdrive`, scope `drive.file`:
+  rclone sees only the files it created, not the rest of the Drive). All mode 600.
+- The owner has a copy of the key, with these instructions, in `balseva-backup-key.txt`. Without that key the
+  Drive copies cannot be opened by anyone, so keep a second copy (password manager or a printout).
+- If Google ever stops accepting the sign-in (the run fails with `invalid_grant`, for example after the Google
+  password changes), sign in again on a Mac: `rclone authorize "drive" "$(printf '{"scope":"drive.file"}' | base64 | tr '+/' '-_' | tr -d '=')"`,
+  then replace the `token = ...` line in the server's `rclone.conf` with the new one.
+
+### Restoring from Google Drive
+
+Use this when the server is lost or broken. You need the key file (`balseva-backup-key.txt`) and a Mac.
+
+1. **Install the tool once.** Open Terminal and type `brew install age` (if `brew` is missing, install Homebrew
+   from https://brew.sh first).
+2. **Download the backup.** Open https://drive.google.com, open the folder **BalSeva-Backups**, right-click the
+   newest file (the name holds the date: `balseva-backup-20261208-...`) and choose Download. It lands in Downloads.
+3. **Unlock it.** In Terminal (put the real file name in place of `balseva-backup-XXXX`):
+
+   ```bash
+   cd ~/Downloads
+   age -d -i ~/Desktop/balseva-backup-key.txt -o backup.tar.gz balseva-backup-XXXX.tar.gz.age
+   ```
+
+   No message means it worked: `backup.tar.gz` is a normal app backup (database + uploaded photos). "no identity
+   matched" means the wrong key file.
+4. **Put it back into the app.** On a working server (the old one, or a new one set up with this document and
+   `scripts/deploy.sh`):
+
+   ```bash
+   scp ~/Downloads/backup.tar.gz root@<server>:/tmp/
+   ssh root@<server>
+   cd /opt/balseva
+   docker compose cp /tmp/backup.tar.gz app:/app/backups/restore.tar.gz
+   docker compose exec app flask restore /app/backups/restore.tar.gz --yes
+   rm /tmp/backup.tar.gz
+   ```
+
+   It takes a safety backup of whatever is there first, then replaces the database and uploads. Sign in and check
+   the students and the last payments.
+5. Delete `backup.tar.gz` and the downloaded file from Downloads when done: unlike the Drive copy, they are not
+   locked.
 
 ## HTTPS
 

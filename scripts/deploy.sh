@@ -19,7 +19,8 @@ git archive --format=tar HEAD | ssh "$HOST" "set -e
   rsync -a --delete --exclude /.env --exclude /.incoming /opt/balseva/.incoming/ /opt/balseva/
   rm -rf /opt/balseva/.incoming
   echo $REV > /opt/balseva/REVISION
-  install -m 0644 /opt/balseva/deploy/balseva-backup.service /opt/balseva/deploy/balseva-backup.timer /etc/systemd/system/
+  install -m 0644 /opt/balseva/deploy/balseva-backup.service /opt/balseva/deploy/balseva-backup.timer \
+    /opt/balseva/deploy/balseva-offsite.service /etc/systemd/system/
   systemctl daemon-reload && systemctl enable --now balseva-backup.timer >/dev/null
   cd /opt/balseva && docker compose up -d --build --remove-orphans
   docker image prune -f >/dev/null

@@ -9,7 +9,12 @@ bp = Blueprint("dashboard", __name__)
 @bp.route("/dashboard")
 @require("dashboard.view")
 def index():
-    return render_template("dashboard.html", s=summary())
+    from flask_login import current_user
+
+    from ..permissions import can
+    from ..services import offsite
+    off = offsite.status() if can(current_user, "audit.view") else None
+    return render_template("dashboard.html", s=summary(), offsite=off, ist=offsite.india_time)
 
 
 @bp.route("/search")

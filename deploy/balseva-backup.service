@@ -1,7 +1,9 @@
 [Unit]
-Description=Bal Seva nightly backup (flask backup, keep 14 days)
+Description=Bal Seva nightly backup (flask backup, keep 14 days, then the Google Drive copy)
 Requires=docker.service
 After=docker.service
+# Then send an encrypted copy to Google Drive (deploy/offsite.sh).
+OnSuccess=balseva-offsite.service
 
 [Service]
 Type=oneshot

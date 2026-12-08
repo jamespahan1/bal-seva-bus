@@ -1,6 +1,7 @@
 #!/bin/sh
 # Nightly backup (run by balseva-backup.timer): database + uploads into the `backups` volume,
-# then delete archives older than 14 days. Copy them off the server separately.
+# then delete archives older than 14 days. On success systemd starts balseva-offsite.service (deploy/offsite.sh),
+# which sends an encrypted copy to Google Drive.
 set -eu
 cd /opt/balseva
 docker compose exec -T app flask backup

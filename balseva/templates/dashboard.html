@@ -14,6 +14,7 @@
     {% if can('payments.collect') %}<a class="btn btn-brand" href="{{ url_for('payments.collect') }}"><i class="bi bi-plus-lg"></i> {{ _('Collect fee') }}</a>{% endif %}</div>
 </div>
 
+{% if offsite and offsite.stale %}<div class="alert alert-warning" role="status" id="offsite-warning"><i class="bi bi-cloud-slash"></i><div><strong>{{ _('The Google Drive backup is out of date.') }}</strong> {{ _('Last successful off-site backup: %(when)s.', when=ist(offsite.last_ok_at)|dt if offsite.last_ok_at else _('never')) }} <a href="{{ url_for('admin.backups') }}">{{ _('Backups') }}</a></div></div>{% endif %}
 {% set month_due = s.month_total + s.outstanding %}
 <div class="dash-grid dash-main">
   <a class="card-x stat lead-card lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label">{{ _("This month's collections") }}<span class="ms-auto">{{ delta(s.collections_delta) }}</span></div>

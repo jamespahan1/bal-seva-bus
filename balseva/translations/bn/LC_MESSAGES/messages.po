@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 13:53+0530\n"
+"POT-Creation-Date: 2026-12-08 14:21+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -97,6 +97,11 @@ msgstr "%(label)s: 10 সংখ্যার মোবাইল নম্বর �
 #, python-format
 msgid "%(label)s: invalid value"
 msgstr "%(label)s: ভুল মান"
+
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "%(mb)s MB"
+msgstr "%(mb)s MB"
 
 #: balseva/templates/approvals/index.html
 #, python-format
@@ -798,6 +803,15 @@ msgstr "অনুমোদনের অপেক্ষায়"
 #: balseva/templates/bulk/import_errors.html
 msgid "Back"
 msgstr "ফিরে যান"
+
+#: balseva/templates/admin/backups.html
+msgid "Backup"
+msgstr "ব্যাকআপ"
+
+#: balseva/nav.py balseva/templates/admin/backups.html
+#: balseva/templates/dashboard.html
+msgid "Backups"
+msgstr "ব্যাকআপ"
 
 #: balseva/blueprints/push_pwa.py
 msgid "Bal Seva Bus"
@@ -1616,6 +1630,11 @@ msgstr "এই বাস ডাউনলোড করুন"
 msgid "Draft"
 msgstr "খসড়া"
 
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "Drive keeps the last %(daily)s nightly copies and one copy a month for %(monthly)s months. Only the backup key file can open them: keep it safe."
+msgstr "ড্রাইভে শেষ %(daily)sটি রাতের কপি আর %(monthly)s মাস ধরে প্রতি মাসের একটি কপি রাখা হয়। শুধু ব্যাকআপ কী-ফাইল দিয়েই এগুলো খোলা যায়: সেটি নিরাপদে রাখুন।"
+
 #: balseva/blueprints/masters.py balseva/i18n.py balseva/permissions.py
 #: balseva/services/dashboard.py balseva/templates/approvals/index.html
 #: balseva/templates/expenses/_fields.html
@@ -1793,6 +1812,10 @@ msgstr "শুরুর বছর দিন, যেমন 2027।"
 msgid "Error"
 msgstr "সমস্যা"
 
+#: balseva/templates/admin/backups.html
+msgid "Every night the server saves the database and uploaded photos, then sends a locked (encrypted) copy to Google Drive. Times are India time."
+msgstr "প্রতি রাতে সার্ভার ডেটাবেস আর আপলোড করা ছবি সংরক্ষণ করে, তারপর তার একটি লক করা (এনক্রিপ্ট করা) কপি গুগল ড্রাইভে পাঠায়। সময় ভারতীয় সময়ে।"
+
 #: balseva/templates/payments/needs_mode.html
 msgid "Every receipt has a mode"
 msgstr "প্রতিটি রসিদের মোড ঠিক আছে"
@@ -1867,7 +1890,7 @@ msgstr "মেয়াদ শেষ"
 msgid "Expired %(date)s"
 msgstr "মেয়াদ শেষ %(date)s"
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/admin/backups.html
 msgid "Failed"
 msgstr "ব্যর্থ"
 
@@ -1980,6 +2003,11 @@ msgstr "ফিটনেসের মেয়াদ শেষ"
 #: balseva/templates/bulk/import_errors.html
 msgid "Fix these rows in the sheet and upload it again:"
 msgstr "শিটে এই সারিগুলো ঠিক করে আবার আপলোড করুন:"
+
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "Folder %(folder)s"
+msgstr "ফোল্ডার %(folder)s"
 
 #: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
 #: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
@@ -2161,6 +2189,10 @@ msgstr "শুভ সন্ধ্যা, %(name)s"
 msgid "Good morning, %(name)s"
 msgstr "সুপ্রভাত, %(name)s"
 
+#: balseva/templates/admin/backups.html
+msgid "Google Drive copy"
+msgstr "গুগল ড্রাইভ কপি"
+
 #: balseva/i18n.py balseva/templates/fees/held_credit.html
 msgid "Held"
 msgstr "আটকে রাখা"
@@ -2280,6 +2312,10 @@ msgstr "যোগ দেওয়ার মাস"
 msgid "KB"
 msgstr "KB"
 
+#: balseva/templates/admin/backups.html
+msgid "Kept for 14 days"
+msgstr "14 দিন রাখা হয়"
+
 #: balseva/i18n.py
 msgid "L"
 msgstr "L"
@@ -2304,6 +2340,25 @@ msgstr "শেষ পরিবর্তন"
 #: balseva/templates/admin/users.html
 msgid "Last login"
 msgstr "শেষ লগইন"
+
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "Last off-site backup: %(when)s"
+msgstr "শেষ অফ-সাইট ব্যাকআপ: %(when)s"
+
+#: balseva/templates/admin/backups.html
+msgid "Last off-site backup: none yet. The off-site copy is not set up on this server."
+msgstr "শেষ অফ-সাইট ব্যাকআপ: এখনও নেই। এই সার্ভারে অফ-সাইট কপি চালু করা নেই।"
+
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "Last successful copy: %(when)s"
+msgstr "শেষ সফল কপি: %(when)s"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Last successful off-site backup: %(when)s."
+msgstr "শেষ সফল অফ-সাইট ব্যাকআপ: %(when)s।"
 
 #: balseva/templates/students/detail.html
 msgid "Ledger"
@@ -2361,6 +2416,10 @@ msgstr "লগইন"
 #, python-format
 msgid "Looks like receipt %(receipt)s already records this."
 msgstr "মনে হচ্ছে রসিদ %(receipt)s-এ এটা আগেই লেখা আছে।"
+
+#: balseva/templates/admin/backups.html
+msgid "Made at"
+msgstr "কখন তৈরি"
 
 #: balseva/templates/base.html
 msgid "Main menu"
@@ -2647,6 +2706,10 @@ msgstr "না"
 msgid "No approved fuel entries in this period"
 msgstr "এই সময়ে কোনো অনুমোদিত ফুয়েল এন্ট্রি নেই"
 
+#: balseva/templates/admin/backups.html
+msgid "No backups on the server yet"
+msgstr "সার্ভারে এখনও কোনো ব্যাকআপ নেই"
+
 #: balseva/templates/fuel/detail.html
 msgid "No bill file (legacy record)"
 msgstr "বিলের ফাইল নেই (পুরনো রেকর্ড)"
@@ -2678,6 +2741,10 @@ msgstr "এখনও কোনো চার্জ নেই"
 #: balseva/templates/dashboard.html
 msgid "No collections yet this month"
 msgstr "এই মাসে এখনও কোনো আদায় নেই"
+
+#: balseva/templates/admin/backups.html
+msgid "No copy has reached Google Drive for more than 36 hours. Ask whoever looks after the server to check the balseva-offsite job."
+msgstr "36 ঘণ্টার বেশি সময় ধরে কোনো কপি গুগল ড্রাইভে পৌঁছায়নি। যিনি সার্ভার দেখাশোনা করেন তাঁকে balseva-offsite জব পরীক্ষা করতে বলুন।"
 
 #: balseva/templates/fees/differs.html
 msgid "No differences (or no stop fees entered yet)"
@@ -2940,7 +3007,7 @@ msgstr "OCR"
 msgid "OCR read the photos; badges show its confidence. The driver confirmed the values below."
 msgstr "OCR ছবিগুলো পড়েছে; ব্যাজে তার ভরসা দেখানো আছে। নিচের মানগুলো ড্রাইভার মিলিয়ে দিয়েছেন।"
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/admin/backups.html
 msgid "OK"
 msgstr "ঠিক আছে"
 
@@ -3010,6 +3077,10 @@ msgstr "পুরনো →"
 #: balseva/templates/whatsapp/templates.html
 msgid "On"
 msgstr "চালু"
+
+#: balseva/templates/admin/backups.html
+msgid "On the server"
+msgstr "সার্ভারে"
 
 #: balseva/templates/payments/collect.html
 msgid "One-off, at most the amount due."
@@ -4085,6 +4156,10 @@ msgstr "লগইন করুন"
 msgid "Sign out"
 msgstr "লগআউট"
 
+#: balseva/templates/admin/backups.html
+msgid "Size"
+msgstr "আকার"
+
 #: balseva/templates/base.html
 msgid "Skip to content"
 msgstr "মূল অংশে যান"
@@ -4343,6 +4418,10 @@ msgstr "AI সার্ভিস ব্যস্ত। এক মিনিট �
 #, python-format
 msgid "The AI service returned an error (%(code)s)."
 msgstr "AI সার্ভিসে সমস্যা হয়েছে (%(code)s)।"
+
+#: balseva/templates/dashboard.html
+msgid "The Google Drive backup is out of date."
+msgstr "গুগল ড্রাইভের ব্যাকআপ পুরনো হয়ে গেছে।"
 
 #: balseva/templates/ai/page.html
 msgid "The assistant is not set up."
@@ -5089,6 +5168,10 @@ msgstr "নিচে নামে।"
 #: balseva/templates/admin/users.html
 msgid "must change password"
 msgstr "পাসওয়ার্ড বদলাতে হবে"
+
+#: balseva/templates/admin/backups.html balseva/templates/dashboard.html
+msgid "never"
+msgstr "কখনও না"
 
 #: balseva/templates/dashboard.html
 msgid "next 30 days"

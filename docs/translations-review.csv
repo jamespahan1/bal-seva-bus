@@ -15,6 +15,7 @@
 %(label)s is required,,%(label)s ज़रूरी है,,%(label)s দিতে হবে,,blueprints/_forms.py
 %(label)s: enter a 10-digit mobile number,,%(label)s: 10 अंकों का मोबाइल नंबर डालें,,%(label)s: 10 সংখ্যার মোবাইল নম্বর দিন,,blueprints/_forms.py
 %(label)s: invalid value,,%(label)s: गलत मान,,%(label)s: ভুল মান,,blueprints/_forms.py
+%(mb)s MB,,%(mb)s MB,,%(mb)s MB,,templates/admin/backups.html
 %(mode)s received,,%(mode)s से मिला,,%(mode)s-এ পাওয়া গেছে,,templates/approvals/index.html
 %(month)s by mode,,%(month)s — मोड के हिसाब से,,%(month)s — মোড অনুযায়ী,,templates/dashboard.html
 %(name)s balance,,%(name)s बैलेंस,,%(name)s ব্যালান্স,,templates/accounts/index.html
@@ -170,6 +171,8 @@ Audit log,,ऑडिट लॉग,,অডিট লগ,,nav.py templates/admin/a
 Authorised Signature,,अधिकृत हस्ताक्षर,,অনুমোদিত স্বাক্ষর,,services/receipts.py
 Awaiting approval,,मंज़ूरी बाकी,,অনুমোদনের অপেক্ষায়,,templates/approvals/index.html
 Back,,वापस,,ফিরে যান,,templates/bulk/import_errors.html
+Backup,,बैकअप,,ব্যাকআপ,,templates/admin/backups.html
+Backups,,बैकअप,,ব্যাকআপ,,nav.py templates/admin/backups.html templates/dashboard.html
 Bal Seva Bus,,बाल सेवा बस,,বাল সেবা বাস,,blueprints/push_pwa.py
 Balance after,,बाद का बैलेंस,,পরের ব্যালান্স,,templates/approvals/index.html templates/payments/view.html
 Balance before,,पहले का बैलेंस,,আগের ব্যালান্স,,templates/payments/view.html
@@ -371,6 +374,7 @@ Download all buses,,सभी बसें डाउनलोड करें,,�
 Download stop list,,स्टॉप सूची डाउनलोड करें,,স্টপ তালিকা ডাউনলোড করুন,,templates/fees/stop_fees.html
 Download this bus,,यह बस डाउनलोड करें,,এই বাস ডাউনলোড করুন,,templates/bulk/index.html
 Draft,,ड्राफ़्ट,,খসড়া,,i18n.py templates/payments/collect.html
+Drive keeps the last %(daily)s nightly copies and one copy a month for %(monthly)s months. Only the backup key file can open them: keep it safe.,,ड्राइव पर आख़िरी %(daily)s रातों की कॉपी और %(monthly)s महीनों तक हर महीने की एक कॉपी रखी जाती है। इन्हें सिर्फ़ बैकअप की-फ़ाइल से खोला जा सकता है: उसे सुरक्षित रखें।,,ড্রাইভে শেষ %(daily)sটি রাতের কপি আর %(monthly)s মাস ধরে প্রতি মাসের একটি কপি রাখা হয়। শুধু ব্যাকআপ কী-ফাইল দিয়েই এগুলো খোলা যায়: সেটি নিরাপদে রাখুন।,,templates/admin/backups.html
 Driver,,ड्राइवर,,ড্রাইভার,,blueprints/masters.py i18n.py permissions.py services/dashboard.py …
 Driver collections waiting for the office. Receipts are issued on approval.,,ड्राइवरों की वसूली ऑफ़िस की मंज़ूरी का इंतज़ार कर रही है। मंज़ूरी पर रसीद बनती है।,,ড্রাইভারদের আদায় অফিসের অনুমোদনের অপেক্ষায়। অনুমোদন হলে রসিদ কাটা হয়।,,templates/approvals/index.html
 Driver menu,,ड्राइवर मेन्यू,,ড্রাইভার মেনু,,templates/base.html
@@ -419,6 +423,7 @@ Enter the litres filled,,भरे गए लीटर डालें,,কত �
 Enter the odometer reading,,ओडोमीटर रीडिंग डालें,,ওডোমিটার রিডিং দিন,,services/fuel.py
 "Enter the starting year, e.g. 2027.",,"शुरुआती साल डालें, जैसे 2027।",,"শুরুর বছর দিন, যেমন 2027।",,blueprints/masters.py
 Error,,गड़बड़ी,,সমস্যা,,i18n.py
+"Every night the server saves the database and uploaded photos, then sends a locked (encrypted) copy to Google Drive. Times are India time.",,"हर रात सर्वर डेटाबेस और अपलोड की गई फ़ोटो सहेजता है, फिर उसकी एक लॉक (एन्क्रिप्ट) की हुई कॉपी गूगल ड्राइव पर भेजता है। समय भारतीय समय है।",,"প্রতি রাতে সার্ভার ডেটাবেস আর আপলোড করা ছবি সংরক্ষণ করে, তারপর তার একটি লক করা (এনক্রিপ্ট করা) কপি গুগল ড্রাইভে পাঠায়। সময় ভারতীয় সময়ে।",,templates/admin/backups.html
 Every receipt has a mode,,हर रसीद का मोड तय है,,প্রতিটি রসিদের মোড ঠিক আছে,,templates/payments/needs_mode.html
 Excel fee list,,Excel फ़ीस सूची,,Excel ফি তালিকা,,templates/fees/stop_fees.html
 Excel round trip,,Excel से भरें और वापस अपलोड करें,,Excel-এ ভরে আবার আপলোড করুন,,templates/bulk/index.html
@@ -436,7 +441,7 @@ Expenses entered here are approved and posted at once. Never deleted; reverse wi
 Expenses paid,,दिए गए ख़र्च,,দেওয়া খরচ,,templates/accounts/report.html
 Expired,,समाप्त,,মেয়াদ শেষ,,i18n.py
 Expired %(date)s,,समाप्त %(date)s,,মেয়াদ শেষ %(date)s,,templates/dashboard.html
-Failed,,असफल,,ব্যর্থ,,i18n.py
+Failed,,असफल,,ব্যর্থ,,i18n.py templates/admin/backups.html
 Fee cannot be negative,,फ़ीस माइनस में नहीं हो सकती,,ফি মাইনাস হতে পারে না,,services/fees.py
 Fee collection,,फ़ीस वसूली,,ফি আদায়,,templates/dashboard.html templates/driver/collect.html
 Fee differs from stop fee,,फ़ीस स्टॉप फ़ीस से अलग है,,ফি স্টপ ফি থেকে আলাদা,,templates/fees/differs.html
@@ -465,6 +470,7 @@ Fitness certificate no,,फ़िटनेस सर्टिफ़िकेट 
 Fitness certificates,,फ़िटनेस सर्टिफ़िकेट,,ফিটনেস সার্টিফিকেট,,services/expenses.py
 Fitness expiry,,फ़िटनेस समाप्ति,,ফিটনেসের মেয়াদ শেষ,,blueprints/masters.py
 Fix these rows in the sheet and upload it again:,,शीट में ये पंक्तियाँ ठीक करके फिर से अपलोड करें:,,শিটে এই সারিগুলো ঠিক করে আবার আপলোড করুন:,,templates/bulk/import_errors.html
+Folder %(folder)s,,फ़ोल्डर %(folder)s,,ফোল্ডার %(folder)s,,templates/admin/backups.html
 From,,से,,থেকে,,templates/accounts/index.html templates/accounts/report.html templates/fuel/mileage.html templates/payments/index.html
 From km (inclusive),,km से (शामिल),,km থেকে (সহ),,blueprints/masters.py
 From month,,किस महीने से,,কোন মাস থেকে,,templates/students/detail.html
@@ -508,6 +514,7 @@ Goes to the office for approval. The receipt is issued after approval.,,मं�
 "Good afternoon, %(name)s",,"नमस्ते, %(name)s",,"শুভ বিকেল, %(name)s",,templates/dashboard.html templates/driver/home.html
 "Good evening, %(name)s",,"शुभ संध्या, %(name)s",,"শুভ সন্ধ্যা, %(name)s",,templates/dashboard.html templates/driver/home.html
 "Good morning, %(name)s",,"सुप्रभात, %(name)s",,"সুপ্রভাত, %(name)s",,templates/dashboard.html templates/driver/home.html
+Google Drive copy,,गूगल ड्राइव कॉपी,,গুগল ড্রাইভ কপি,,templates/admin/backups.html
 Held,,रोकी गई,,আটকে রাখা,,i18n.py templates/fees/held_credit.html
 held %(amount)s,,रोकी गई %(amount)s,,আটকে রাখা %(amount)s,,templates/students/detail.html
 Held %(held)s,,रोकी गई %(held)s,,আটকে রাখা %(held)s,,templates/fees/held_credit.html
@@ -543,6 +550,7 @@ joined this month,,इस महीने जुड़े,,এই মাসে �
 Joining month,,जुड़ने का महीना,,যোগ দেওয়ার মাস,,templates/students/detail.html templates/students/form.html
 k,,k,,k,,i18n.py
 KB,,KB,,KB,,i18n.py
+Kept for 14 days,,14 दिन तक रखे जाते हैं,,14 দিন রাখা হয়,,templates/admin/backups.html
 km / L,,km / L,,km / L,,templates/fuel/mileage.html
 km/litre,,km/लीटर,,km/লিটার,,blueprints/fuel.py
 L,,L,,L,,i18n.py
@@ -551,6 +559,10 @@ Label,,नाम,,নাম,,templates/accounts/modes.html
 Language,,भाषा,,ভাষা,,templates/_lang_switch.html templates/base.html templates/whatsapp/templates.html
 Last change,,पिछला बदलाव,,শেষ পরিবর্তন,,templates/fees/stop_fees.html
 Last login,,पिछला लॉगिन,,শেষ লগইন,,templates/admin/users.html
+Last off-site backup: %(when)s,,आख़िरी ऑफ़-साइट बैकअप: %(when)s,,শেষ অফ-সাইট ব্যাকআপ: %(when)s,,templates/admin/backups.html
+Last off-site backup: none yet. The off-site copy is not set up on this server.,,आख़िरी ऑफ़-साइट बैकअप: अभी तक कोई नहीं। इस सर्वर पर ऑफ़-साइट कॉपी सेट नहीं है।,,শেষ অফ-সাইট ব্যাকআপ: এখনও নেই। এই সার্ভারে অফ-সাইট কপি চালু করা নেই।,,templates/admin/backups.html
+Last successful copy: %(when)s,,आख़िरी सफल कॉपी: %(when)s,,শেষ সফল কপি: %(when)s,,templates/admin/backups.html
+Last successful off-site backup: %(when)s.,,आख़िरी सफल ऑफ़-साइट बैकअप: %(when)s।,,শেষ সফল অফ-সাইট ব্যাকআপ: %(when)s।,,templates/dashboard.html
 Ledger,,खाता-बही,,লেজার,,templates/students/detail.html
 Left,,छोड़ दिया,,ছেড়ে দিয়েছে,,i18n.py templates/students/_rows.html templates/students/detail.html templates/students/index.html …
 left,,छोड़ दिया,,ছেড়ে দিয়েছে,,templates/payments/_search_results.html
@@ -570,6 +582,7 @@ Litres,,लीटर,,লিটার,,blueprints/fuel.py templates/driver/fuel_
 locked,,लॉक,,লক,,templates/admin/users.html
 Logins,,लॉगिन,,লগইন,,templates/admin/users.html
 Looks like receipt %(receipt)s already records this.,,लगता है रसीद %(receipt)s में यह पहले से दर्ज है।,,মনে হচ্ছে রসিদ %(receipt)s-এ এটা আগেই লেখা আছে।,,templates/approvals/index.html
+Made at,,कब बना,,কখন তৈরি,,templates/admin/backups.html
 Main menu,,मुख्य मेन्यू,,প্রধান মেনু,,templates/base.html
 Maintenance,,रखरखाव,,রক্ষণাবেক্ষণ,,services/expenses.py
 Maintenance bill,,रखरखाव का बिल,,মেরামতের বিল,,templates/driver/expense_new.html
@@ -620,6 +633,7 @@ Net payable now,,अभी देय कुल रकम,,এখন মোট �
 Net surplus,,कुल बचत,,নিট উদ্বৃত্ত,,templates/dashboard.html
 Net surplus / (deficit),,कुल बचत / (घाटा),,নিট উদ্বৃত্ত / (ঘাটতি),,services/accounts.py
 "Neutral glass with a blue accent, like a Mac or iPhone.",,"नीले रंग के साथ सादा शीशा, Mac या iPhone जैसा।",,"নীল রঙের সাথে সাধারণ কাচ, Mac বা iPhone-এর মতো।",,blueprints/prefs.py
+never,,कभी नहीं,,কখনও না,,templates/admin/backups.html templates/dashboard.html
 New %(thing)s,,नया %(thing)s,,নতুন %(thing)s,,templates/masters/form.html
 New bill to approve,,मंज़ूरी के लिए नया बिल,,অনুমোদনের জন্য নতুন বিল,,services/expenses.py
 New expense,,नया ख़र्च,,নতুন খরচ,,templates/expenses/new.html
@@ -643,6 +657,7 @@ next field,,अगला ख़ाना,,পরের ঘর,,templates/bulk/in
 next student · saves automatically,,अगला छात्र · अपने-आप सेव होता है,,পরের ছাত্রছাত্রী · নিজে থেকে সেভ হয়,,templates/bulk/index.html
 No,,नहीं,,না,,blueprints/fuel.py templates/fuel/detail.html templates/fuel/index.html templates/fuel/mileage.html
 No approved fuel entries in this period,,इस अवधि में कोई मंज़ूर फ़्यूल एंट्री नहीं,,এই সময়ে কোনো অনুমোদিত ফুয়েল এন্ট্রি নেই,,templates/fuel/mileage.html
+No backups on the server yet,,सर्वर पर अभी कोई बैकअप नहीं है,,সার্ভারে এখনও কোনো ব্যাকআপ নেই,,templates/admin/backups.html
 No bill file (legacy record),,बिल की फ़ाइल नहीं (पुराना रिकॉर्ड),,বিলের ফাইল নেই (পুরনো রেকর্ড),,templates/fuel/detail.html
 No bills yet,,अभी कोई बिल नहीं,,এখনও কোনো বিল নেই,,templates/driver/expense_list.html
 No bus,,कोई बस नहीं,,বাস নেই,,services/dashboard.py services/reports.py
@@ -652,6 +667,7 @@ No bus is assigned to you. Ask the office.,,आपको कोई बस नह
 No buses,,कोई बस नहीं,,কোনো বাস নেই,,templates/fuel/mileage.html
 No charges yet,,अभी कोई चार्ज नहीं,,এখনও কোনো চার্জ নেই,,templates/students/detail.html
 No collections yet this month,,इस महीने अभी कोई वसूली नहीं,,এই মাসে এখনও কোনো আদায় নেই,,templates/dashboard.html
+No copy has reached Google Drive for more than 36 hours. Ask whoever looks after the server to check the balseva-offsite job.,,36 घंटे से ज़्यादा समय से कोई कॉपी गूगल ड्राइव तक नहीं पहुँची है। सर्वर सँभालने वाले से balseva-offsite जॉब जाँचने को कहें।,,36 ঘণ্টার বেশি সময় ধরে কোনো কপি গুগল ড্রাইভে পৌঁছায়নি। যিনি সার্ভার দেখাশোনা করেন তাঁকে balseva-offsite জব পরীক্ষা করতে বলুন।,,templates/admin/backups.html
 no default bus,,कोई डिफ़ॉल्ट बस नहीं,,ডিফল্ট বাস নেই,,templates/masters/stops.html
 No differences (or no stop fees entered yet),,कोई अंतर नहीं (या अभी स्टॉप फ़ीस नहीं भरी गई),,কোনো পার্থক্য নেই (বা এখনও স্টপ ফি দেওয়া হয়নি),,templates/fees/differs.html
 No driver collections are waiting for approval.,,कोई ड्राइवर वसूली मंज़ूरी के लिए बाकी नहीं है।,,কোনো ড্রাইভারের আদায় অনুমোদনের অপেক্ষায় নেই।,,templates/approvals/index.html
@@ -740,11 +756,12 @@ office corrected to %(approved_amount)s,,ऑफ़िस ने सुधार�
 "Office counter receipt: issued immediately, no approval needed.",,"ऑफ़िस काउंटर रसीद: तुरंत बनती है, मंज़ूरी की ज़रूरत नहीं।",,"অফিস কাউন্টারের রসিদ: সঙ্গে সঙ্গে কাটা হয়, অনুমোদন লাগে না।",,templates/payments/collect.html
 Offline · Bal Seva,,ऑफ़लाइन · बाल सेवा,,অফলাইন · বাল সেবা,,blueprints/push_pwa.py
 Offline: entries are saved on this phone and sent when you're back online,,ऑफ़लाइन: एंट्री इसी फ़ोन में सेव होती हैं और नेटवर्क आने पर भेज दी जाती हैं,,"অফলাইন: এন্ট্রি এই ফোনেই সেভ হচ্ছে, নেট ফিরলে পাঠানো হবে",,templates/base.html
-OK,,ठीक,,ঠিক আছে,,i18n.py
+OK,,ठीक,,ঠিক আছে,,i18n.py templates/admin/backups.html
 Old app,,पुराना ऐप,,পুরনো অ্যাপ,,i18n.py
 Older →,,पुराने →,,পুরনো →,,templates/admin/audit.html
 oldest %(oldest_pending)s,,सबसे पुराना %(oldest_pending)s,,সবচেয়ে পুরনো %(oldest_pending)s,,templates/dashboard.html
 On,,चालू,,চালু,,templates/whatsapp/templates.html
+On the server,,सर्वर पर,,সার্ভারে,,templates/admin/backups.html
 "One-off, at most the amount due.",,"एक बार की, ज़्यादा से ज़्यादा बकाया रकम तक।",,"একবারের জন্য, বড়জোর বকেয়ার সমান।",,templates/payments/collect.html
 Only a payment that is entirely held credit can be reversed as a duplicate; use refund or write-off for part of a payment,,सिर्फ़ वही भुगतान डुप्लिकेट मानकर रिवर्स हो सकता है जो पूरा रोकी गई जमा है; भुगतान के एक हिस्से के लिए रिफ़ंड या बट्टे खाते का इस्तेमाल करें,,"শুধু যে পেমেন্ট পুরোটাই আটকে রাখা জমা, সেটাই ডুপ্লিকেট হিসেবে রিভার্স করা যায়; পেমেন্টের একটা অংশের জন্য রিফান্ড বা রাইট-অফ ব্যবহার করুন",,services/heldcredit.py
 Only an active payment can be corrected,,सिर्फ़ सक्रिय भुगतान ही सुधारा जा सकता है,,শুধু সক্রিয় পেমেন্টই ঠিক করা যায়,,services/payments.py
@@ -1007,6 +1024,7 @@ Show password,,पासवर्ड दिखाएँ,,পাসওয়া�
 Show the full km reading clearly,,पूरी km रीडिंग साफ़ दिखनी चाहिए,,পুরো km রিডিং পরিষ্কার দেখা যেতে হবে,,templates/driver/fuel_new.html
 Sign in,,लॉग इन करें,,লগইন করুন,,templates/auth/_auth_base.html templates/auth/login.html
 Sign out,,लॉग आउट,,লগআউট,,templates/auth/change_password.html templates/base.html
+Size,,आकार,,আকার,,templates/admin/backups.html
 Skip to content,,सामग्री पर जाएँ,,মূল অংশে যান,,templates/base.html
 Skipped,,छोड़ा गया,,বাদ পড়েছে,,i18n.py
 slab fee,,स्लैब फ़ीस,,স্ল্যাব ফি,,templates/students/detail.html
@@ -1073,6 +1091,7 @@ The expense date cannot be in the future,,ख़र्च की तारीख
 The expense stays in the register; a reversal posting undoes it.,,ख़र्च रजिस्टर में बना रहता है; एक रिवर्सल पोस्टिंग उसे उलट देती है।,,খরচ খাতায় থেকে যায়; একটা রিভার্সাল পোস্টিং সেটা উল্টে দেয়।,,templates/expenses/detail.html
 The file is empty,,फ़ाइल ख़ाली है,,ফাইল খালি,,services/uploads.py
 The file is larger than 10 MB,,फ़ाइल 10 MB से बड़ी है,,ফাইল 10 MB-র চেয়ে বড়,,services/uploads.py
+The Google Drive backup is out of date.,,गूगल ड्राइव का बैकअप पुराना हो गया है।,,গুগল ড্রাইভের ব্যাকআপ পুরনো হয়ে গেছে।,,templates/dashboard.html
 The new passwords do not match.,,दोनों नए पासवर्ड मेल नहीं खाते।,,দুটো নতুন পাসওয়ার্ড মিলছে না।,,blueprints/auth.py
 "The page could not be shown. Please try again in a moment; if it keeps happening, tell the office.",,"पेज नहीं दिखाया जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें; अगर ऐसा बार-बार हो, तो ऑफ़िस को बताएँ।",,পেজটি দেখানো যায়নি। একটু পরে আবার চেষ্টা করুন; বারবার এমন হলে অফিসকে জানান।,,templates/errors/500.html
 The parent replied STOP; no messages are sent.,,अभिभावक ने STOP लिखा है; कोई मैसेज नहीं भेजा जाता।,,অভিভাবক STOP লিখেছেন; কোনো মেসেজ পাঠানো হয় না।,,templates/students/detail.html

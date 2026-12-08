@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Backups') }}{% endblock %}
+{% block lede %}<p>{{ _('Every night the server saves the database and uploaded photos, then sends a locked (encrypted) copy to Google Drive. Times are India time.') }}</p>{% endblock %}
+{% block content %}
+<section class="card-x" aria-labelledby="offH">
+  <div class="hd"><h2 id="offH">{{ _('Google Drive copy') }}</h2><span class="sub">{{ _('Folder %(folder)s', folder=folder) }}</span></div>
+  <div class="bd">
+  {% if off is none %}
+    <p class="mb-0 text-muted">{{ _('Last off-site backup: none yet. The off-site copy is not set up on this server.') }}</p>
+  {% else %}
+    <p class="mb-2" id="offsite-status"><strong>{{ _('Last off-site backup: %(when)s', when=ist(off.at)|dt) }}</strong>
+      {% if off.ok %}<span class="badge-x b-paid"><i class="bi bi-check-lg"></i> {{ _('OK') }}</span>{% else %}<span class="badge-x b-due"><i class="bi bi-x-lg"></i> {{ _('Failed') }}</span>{% endif %}</p>
+    {% if not off.ok %}
+      <p class="small mb-2">{{ _('Last successful copy: %(when)s', when=ist(off.last_ok_at)|dt if off.last_ok_at else _('never')) }}</p>
+      {% if off.detail %}<p class="small text-muted mb-2">{{ off.detail }}</p>{% endif %}
+    {% endif %}
+    {% if off.stale %}<div class="alert alert-warning small mb-2"><i class="bi bi-exclamation-triangle"></i><div>{{ _('No copy has reached Google Drive for more than 36 hours. Ask whoever looks after the server to check the balseva-offsite job.') }}</div></div>{% endif %}
+    {% if off.ok and off.file %}<p class="small text-muted mb-0">{{ off.file }}</p>{% endif %}
+  {% endif %}
+    <p class="small text-muted mt-2 mb-0">{{ _('Drive keeps the last %(daily)s nightly copies and one copy a month for %(monthly)s months. Only the backup key file can open them: keep it safe.', daily=keep_daily, monthly=keep_monthly) }}</p>
+  </div>
+</section>
+<section class="card-x" aria-labelledby="locH">
+  <div class="hd"><h2 id="locH">{{ _('On the server') }}</h2><span class="sub">{{ _('Kept for 14 days') }}</span></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Backup') }}</th><th>{{ _('Made at') }}</th><th class="num">{{ _('Size') }}</th></tr></thead><tbody>
+  {% for b in local %}<tr><td class="small text-break">{{ b.name }}</td><td class="text-nowrap">{{ ist(b.at)|dt }}</td><td class="num text-nowrap">{{ _('%(mb)s MB', mb='%.1f'|format(b.size / 1048576)) }}</td></tr>
+  {% else %}<tr><td colspan="3"><div class="empty"><i class="bi bi-archive"></i>{{ _('No backups on the server yet') }}</div></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}

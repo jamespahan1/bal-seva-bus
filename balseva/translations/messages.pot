@@ -80,6 +80,11 @@ msgstr ""
 msgid "%(label)s: invalid value"
 msgstr ""
 
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "%(mb)s MB"
+msgstr ""
+
 #: balseva/templates/approvals/index.html
 #, python-format
 msgid "%(mode)s received"
@@ -803,6 +808,15 @@ msgstr ""
 
 #: balseva/templates/bulk/import_errors.html
 msgid "Back"
+msgstr ""
+
+#: balseva/templates/admin/backups.html
+msgid "Backup"
+msgstr ""
+
+#: balseva/nav.py balseva/templates/admin/backups.html
+#: balseva/templates/dashboard.html
+msgid "Backups"
 msgstr ""
 
 #: balseva/blueprints/push_pwa.py
@@ -1632,6 +1646,13 @@ msgstr ""
 msgid "Draft"
 msgstr ""
 
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid ""
+"Drive keeps the last %(daily)s nightly copies and one copy a month for "
+"%(monthly)s months. Only the backup key file can open them: keep it safe."
+msgstr ""
+
 #: balseva/blueprints/masters.py balseva/i18n.py balseva/permissions.py
 #: balseva/services/dashboard.py balseva/templates/approvals/index.html
 #: balseva/templates/expenses/_fields.html
@@ -1817,6 +1838,12 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
+#: balseva/templates/admin/backups.html
+msgid ""
+"Every night the server saves the database and uploaded photos, then sends"
+" a locked (encrypted) copy to Google Drive. Times are India time."
+msgstr ""
+
 #: balseva/templates/payments/needs_mode.html
 msgid "Every receipt has a mode"
 msgstr ""
@@ -1893,7 +1920,7 @@ msgstr ""
 msgid "Expired %(date)s"
 msgstr ""
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/admin/backups.html
 msgid "Failed"
 msgstr ""
 
@@ -2009,6 +2036,11 @@ msgstr ""
 
 #: balseva/templates/bulk/import_errors.html
 msgid "Fix these rows in the sheet and upload it again:"
+msgstr ""
+
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "Folder %(folder)s"
 msgstr ""
 
 #: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
@@ -2191,6 +2223,10 @@ msgstr ""
 msgid "Good morning, %(name)s"
 msgstr ""
 
+#: balseva/templates/admin/backups.html
+msgid "Google Drive copy"
+msgstr ""
+
 #: balseva/i18n.py balseva/templates/fees/held_credit.html
 msgid "Held"
 msgstr ""
@@ -2317,6 +2353,10 @@ msgstr ""
 msgid "KB"
 msgstr ""
 
+#: balseva/templates/admin/backups.html
+msgid "Kept for 14 days"
+msgstr ""
+
 #: balseva/i18n.py
 msgid "L"
 msgstr ""
@@ -2340,6 +2380,27 @@ msgstr ""
 
 #: balseva/templates/admin/users.html
 msgid "Last login"
+msgstr ""
+
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "Last off-site backup: %(when)s"
+msgstr ""
+
+#: balseva/templates/admin/backups.html
+msgid ""
+"Last off-site backup: none yet. The off-site copy is not set up on this "
+"server."
+msgstr ""
+
+#: balseva/templates/admin/backups.html
+#, python-format
+msgid "Last successful copy: %(when)s"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Last successful off-site backup: %(when)s."
 msgstr ""
 
 #: balseva/templates/students/detail.html
@@ -2401,6 +2462,10 @@ msgstr ""
 #: balseva/templates/approvals/index.html
 #, python-format
 msgid "Looks like receipt %(receipt)s already records this."
+msgstr ""
+
+#: balseva/templates/admin/backups.html
+msgid "Made at"
 msgstr ""
 
 #: balseva/templates/base.html
@@ -2701,6 +2766,10 @@ msgstr ""
 msgid "No approved fuel entries in this period"
 msgstr ""
 
+#: balseva/templates/admin/backups.html
+msgid "No backups on the server yet"
+msgstr ""
+
 #: balseva/templates/fuel/detail.html
 msgid "No bill file (legacy record)"
 msgstr ""
@@ -2731,6 +2800,12 @@ msgstr ""
 
 #: balseva/templates/dashboard.html
 msgid "No collections yet this month"
+msgstr ""
+
+#: balseva/templates/admin/backups.html
+msgid ""
+"No copy has reached Google Drive for more than 36 hours. Ask whoever "
+"looks after the server to check the balseva-offsite job."
 msgstr ""
 
 #: balseva/templates/fees/differs.html
@@ -3000,7 +3075,7 @@ msgid ""
 " values below."
 msgstr ""
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/admin/backups.html
 msgid "OK"
 msgstr ""
 
@@ -3071,6 +3146,10 @@ msgstr ""
 
 #: balseva/templates/whatsapp/templates.html
 msgid "On"
+msgstr ""
+
+#: balseva/templates/admin/backups.html
+msgid "On the server"
 msgstr ""
 
 #: balseva/templates/payments/collect.html
@@ -4164,6 +4243,10 @@ msgstr ""
 msgid "Sign out"
 msgstr ""
 
+#: balseva/templates/admin/backups.html
+msgid "Size"
+msgstr ""
+
 #: balseva/templates/base.html
 msgid "Skip to content"
 msgstr ""
@@ -4421,6 +4504,10 @@ msgstr ""
 #: balseva/services/ai.py
 #, python-format
 msgid "The AI service returned an error (%(code)s)."
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "The Google Drive backup is out of date."
 msgstr ""
 
 #: balseva/templates/ai/page.html
@@ -5195,6 +5282,10 @@ msgstr ""
 
 #: balseva/templates/admin/users.html
 msgid "must change password"
+msgstr ""
+
+#: balseva/templates/admin/backups.html balseva/templates/dashboard.html
+msgid "never"
 msgstr ""
 
 #: balseva/templates/dashboard.html
