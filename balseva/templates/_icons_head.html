@@ -1,0 +1,5 @@
+{# Tab and home-screen icons (scripts/make_icons.py). asset() adds ?v=<asset version>, so a new icon is a new URL. #}
+<link rel="manifest" href="/manifest.webmanifest?v={{ config['ASSET_VERSION'] }}">
+<link rel="icon" href="{{ asset('icons/favicon.ico') }}" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{{ asset('icons/favicon.svg') }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ asset('icons/apple-touch-icon.png') }}">

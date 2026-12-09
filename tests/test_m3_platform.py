@@ -81,8 +81,33 @@ def test_manifest_service_worker_offline(client):
     sw = client.get("/sw.js")
     assert sw.headers["Service-Worker-Allowed"] == "/" and b"showNotification" in sw.data and b"/offline" in sw.data
     assert b"offline" in client.get("/offline").data
-    for icon in ("icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png"):
+    for icon in ("icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "favicon.ico", "favicon.svg"):
         assert client.get(f"/static/icons/{icon}").status_code == 200
+
+
+def test_bus_icons_versioned_and_sized(app, client):
+    """Item 15: yellow school-bus icons; every reference carries the asset version so browsers refetch."""
+    v = app.config["ASSET_VERSION"]
+    for i in client.get("/manifest.webmanifest").get_json()["icons"]:
+        assert i["src"].endswith(f"?v={v}")
+    html = client.get("/login").get_data(as_text=True)
+    for ref in (f"icons/favicon.ico?v={v}", f"icons/favicon.svg?v={v}", f"icons/apple-touch-icon.png?v={v}",
+                f"/manifest.webmanifest?v={v}"):
+        assert ref in html
+    assert "favicon-32.png" not in html
+    ico = client.get("/favicon.ico")
+    assert ico.status_code == 200 and ico.data[:4] == b"\x00\x00\x01\x00"
+    assert sorted(Image.open(io.BytesIO(ico.data)).ico.sizes()) == [(16, 16), (32, 32), (48, 48)]
+    for name, size in (("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512),
+                       ("maskable-512.png", 512)):
+        im = Image.open(io.BytesIO(client.get(f"/static/icons/{name}").data)).convert("RGBA")
+        assert im.size == (size, size)
+    # apple-touch and maskable are opaque full-bleed squares; the favicon SVG has no background
+    for name in ("apple-touch-icon.png", "maskable-512.png"):
+        im = Image.open(io.BytesIO(client.get(f"/static/icons/{name}").data)).convert("RGBA")
+        assert im.getpixel((0, 0))[3] == 255
+    svg = client.get("/static/icons/favicon.svg").get_data(as_text=True)
+    assert "#F7B500" in svg and "#17140D" in svg
 
 
 # ---------------------------------------------------------------- offline replay idempotency
