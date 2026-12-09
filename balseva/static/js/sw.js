@@ -1,6 +1,6 @@
 /* Bal Seva service worker: cache-first static assets, network-first pages with an offline fallback,
    and Web Push notifications. Form POSTs are never cached; offline submissions are queued by offline.js. */
-const VERSION = 'balseva-v10';  // static URLs carry ?v=<asset version>, so updated files are new cache entries
+const VERSION = 'balseva-v11';  // static URLs carry ?v=<asset version>, so updated files are new cache entries
 const STATIC = VERSION + '-static';
 const PAGES = VERSION + '-pages';
 const PRECACHE = ['/offline', '/static/css/tokens.css', '/static/css/glass.css', '/static/css/app.css', '/static/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2', '/static/js/app.js', '/static/js/offline.js',
@@ -38,14 +38,22 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let data = {title: 'Bal Seva', body: '', url: '/'};
   try { data = Object.assign(data, e.data.json()); } catch (err) {}
-  e.waitUntil(self.registration.showNotification(data.title, {body: data.body, icon: '/static/icons/icon-192.png',
-    badge: '/static/icons/badge-72.png', data: {url: data.url}}));
+  const opts = {body: data.body, icon: '/static/icons/icon-192.png', badge: '/static/icons/badge-72.png',
+    data: {url: data.url}, timestamp: Date.now()};
+  if (data.tag) { opts.tag = data.tag; opts.renotify = true; }  // a bundle replaces the previous bundle
+  e.waitUntil(Promise.all([
+    self.registration.showNotification(data.title, opts),
+    // Open pages update their bell and the Notifications page at once (notify.js) instead of at the next poll.
+    self.clients.matchAll({type: 'window'}).then(cs => cs.forEach(c => c.postMessage({type: 'notify'})))]));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const target = (e.notification.data && e.notification.data.url) || '/';
   e.waitUntil(clients.matchAll({type: 'window'}).then(list => {
     for (const c of list) { if (c.url.includes(target) && 'focus' in c) return c.focus(); }
+    // Reuse an open app window: open the record there (the tap marks the notification read).
+    const w = list.find(c => 'navigate' in c && 'focus' in c);
+    if (w) return w.focus().then(c => (c || w).navigate(target)).catch(() => clients.openWindow(target));
     return clients.openWindow(target);
   }));
 });

@@ -41,6 +41,8 @@ def _m(*eps):
 
 ADMIN = [
     Section("dashboard", _l("Dashboard"), "bi-grid-1x2", [], endpoint="dashboard.index", match=_m("dashboard.index")),
+    Section("notifications", _l("Notifications"), "bi-bell", [], endpoint="notifications.index",
+            match=_m("notifications.index")),
     Section("students", _l("Students & routes"), "bi-people", [
         Item("students", _l("Students"), "students.index", match=_m("students.")),
         Item("bulk", _l("Bulk details entry"), "bulk.index", match=_m("bulk."), perm="bulk.edit"),
@@ -92,6 +94,7 @@ ADMIN = [
     ]),
     Section("settings", _l("Settings"), "bi-gear", [
         Item("appearance", _l("Appearance"), "prefs.appearance", match=_m("prefs.appearance")),
+        Item("notify_settings", _l("Notifications"), "notifications.settings", match=_m("notifications.settings")),
         Item("sessions", _l("Sessions"), "sessions.index", match=_m("sessions.index", "sessions.new")),
         Item("users", _l("Users & roles"), "admin.users", match=_m("admin.user"), perm="users.manage"),
         Item("audit", _l("Audit log"), "admin.audit_log", match=_m("admin.audit_log"), perm="audit.view"),

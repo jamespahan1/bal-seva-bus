@@ -74,6 +74,9 @@ def login():
                 user.language = cookie_lang  # chosen on the login page before signing in
             if needs_rehash(user.password_hash):
                 user.password_hash = hash_password(password)
+            if user.role == "driver":
+                from ..services.users import announce_driver_login
+                announce_driver_login(user)
             db.session.commit()
             _record_attempt(username, True)
             session.permanent = True

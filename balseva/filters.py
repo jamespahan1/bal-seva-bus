@@ -29,6 +29,24 @@ def register_filters(app):
         words = [w for w in str(name or "").split() if w[:1].isalpha()]
         return "".join(w[0] for w in words[:2]).upper() or "?"
     app.jinja_env.filters["initials"] = initials
+
+    def device_name(ua):
+        """'iPhone · Safari', 'Android · Chrome', 'Mac · Firefox' from a browser's User-Agent."""
+        ua = ua or ""
+        os_ = next((name for key, name in (("iPhone", "iPhone"), ("iPad", "iPad"), ("Android", "Android"),
+                                           ("Windows", "Windows"), ("Macintosh", "Mac"), ("Linux", "Linux"))
+                    if key in ua), None)
+        br = next((name for key, name in (("EdgA", "Edge"), ("Edg/", "Edge"), ("SamsungBrowser", "Samsung Internet"),
+                                          ("Firefox", "Firefox"), ("FxiOS", "Firefox"), ("CriOS", "Chrome"),
+                                          ("Chrome", "Chrome"), ("Safari", "Safari")) if key in ua), None)
+        return " · ".join(x for x in (os_, br) if x) or "Browser"
+    app.jinja_env.filters["device_name"] = device_name
+
+    def ist(utc_naive):
+        """A stored (naive UTC) time as India time."""
+        from .services.offsite import india_time
+        return india_time(utc_naive)
+    app.jinja_env.filters["ist"] = ist
     app.jinja_env.filters["mode"] = mode_label
     def qty(v):
         if v is None or v == "":
@@ -67,6 +85,7 @@ def register_filters(app):
     def inject():
         from .services.fees import current_session, today
         pending = fuel_pending = expense_pending = held_count = 0
+        bell = None  # the top-bar bell: staff who turned notifications on (the owner by default)
         slabs_on = False
         if current_user.is_authenticated and current_user.role not in (None, "driver"):
             from sqlalchemy import func, select
@@ -84,9 +103,12 @@ def register_filters(app):
                 Payment.credit_hold.is_(True), Payment.status == "active").options(
                 selectinload(Payment.allocations), selectinload(Payment.settlements))) if p.unallocated > 0})
             slabs_on = slabs_enabled()
+            from .services import notifications as notify
+            if notify.prefs(current_user)["on"]:
+                bell = {"unread": notify.unread_count(current_user), "latest": notify.latest_id(current_user)}
         from datetime import datetime as _dt
         return {"now_local": _dt.now(), "can": lambda perm: can(current_user, perm), "ROLE_LABELS": ROLE_LABELS, "pending_count": pending, "fuel_pending": fuel_pending,
-                "expense_pending": expense_pending, "held_count": held_count, "slabs_on": slabs_on,
+                "expense_pending": expense_pending, "held_count": held_count, "slabs_on": slabs_on, "bell": bell,
                 "school_name": app.config["SCHOOL_NAME"], "today": today(),
                 **_session_ctx()}
 

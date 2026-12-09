@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ _('Notifications') }}{% endblock %}
+{% block lede %}<p>{{ _('Choose what reaches your phone. The Notifications page always keeps everything for 90 days.') }}</p>{% endblock %}
+{% block content %}
+<div class="nset">
+<form method="post" id="notifSettings" class="d-grid gap-3" data-once>{{ csrf() }}
+  <section class="card-x" aria-labelledby="ns-me">
+    <div class="hd"><h2 id="ns-me">{{ _('Notifications for me') }}</h2></div>
+    <div class="bd">
+      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="on" value="1" id="ns-on" {{ 'checked' if p.on }}><label class="form-check-label" for="ns-on">{{ _('Get notifications (the bell in the top bar and on my phone)') }}</label></div>
+      <div class="form-text small">{% if current_user.role == 'superadmin' %}{{ _('On for the owner unless turned off here.') }}{% else %}{{ _('Off until you turn it on. You only get notifications about records you can open.') }}{% endif %}</div>
+    </div>
+  </section>
+
+  <section class="card-x" aria-labelledby="ns-what">
+    <div class="hd"><h2 id="ns-what">{{ _('What to send to my phone') }}</h2></div>
+    <div class="bd ns-cats">
+      {% for c in cats %}
+      <fieldset class="ns-cat" data-cat="{{ c }}">
+        <legend class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="cat_{{ c }}" value="1" id="cat-{{ c }}" {{ 'checked' if p.cats[c] }}><label class="form-check-label fw-semibold" for="cat-{{ c }}"><i class="bi {{ cat_icons[c] }}" aria-hidden="true"></i> {{ _(cat_labels[c]) }}</label></legend>
+        <div class="ns-events">{% for k, e in events[c] %}
+          <div class="form-check"><input class="form-check-input" type="checkbox" name="ev_{{ k }}" value="1" id="ev-{{ k }}" {{ 'checked' if k not in p.off }}><label class="form-check-label" for="ev-{{ k }}">{{ _(e.label) }}</label></div>
+        {% endfor %}</div>
+      </fieldset>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card-x" aria-labelledby="ns-calm">
+    <div class="hd"><h2 id="ns-calm">{{ _('Fewer interruptions') }}</h2></div>
+    <div class="bd d-grid gap-3">
+      <div>
+        <div class="form-label">{{ _('Quiet hours (India time)') }}</div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <label class="visually-hidden" for="ns-qf">{{ _('From') }}</label><input class="form-control ns-time" type="time" id="ns-qf" name="quiet_from" value="{{ p.quiet_from }}">
+          <span class="text-muted">{{ _('to') }}</span>
+          <label class="visually-hidden" for="ns-qt">{{ _('To') }}</label><input class="form-control ns-time" type="time" id="ns-qt" name="quiet_to" value="{{ p.quiet_to }}">
+        </div>
+        <div class="form-text small">{{ _('No phone notifications in these hours; they still appear on the Notifications page. Leave empty for none.') }}</div>
+      </div>
+      <div>
+        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="bundle_fees" value="1" id="ns-bundle" {{ 'checked' if p.bundle_fees }}><label class="form-check-label" for="ns-bundle">{{ _('Bundle fee payments: one notification every %(n)s minutes', n=bundle_minutes) }}</label></div>
+        <div class="form-text small">{{ _('For a busy collection day: "3 payments, ₹4,500" instead of one notification per receipt.') }}</div>
+      </div>
+    </div>
+    <div class="hd border-0"><span></span><button class="btn btn-brand">{{ _('Save') }}</button></div>
+  </section>
+</form>
+
+<aside class="d-grid gap-3 align-content-start">
+  <section class="card-x" aria-labelledby="ns-phone">
+    <div class="hd"><h2 id="ns-phone">{{ _('This phone') }}</h2></div>
+    <div class="bd d-grid gap-2">
+      <div class="alert alert-warning small mb-0 ios-hint" hidden><i class="bi bi-phone" aria-hidden="true"></i><div>{{ _('On iPhone and iPad, notifications only work from the app on the Home Screen: tap Share, then "Add to Home Screen", open Bal Seva from there and turn notifications on.') }}</div></div>
+      {% if not push_ready %}<div class="alert alert-warning small mb-0"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div>{{ _('Notifications are not set up on the server yet.') }}</div></div>{% endif %}
+      <div class="d-flex align-items-center gap-3 push-card"><i class="bi bi-bell fs-4 text-primary" aria-hidden="true"></i><div class="flex-grow-1 small text-muted" id="pushStatus">{{ _('Turn on notifications on each phone you use, while signed in.') }}</div><button class="btn btn-brand btn-sm push-enable text-nowrap" type="button">{{ _('Turn on') }}</button></div>
+      {% if subs %}<ul class="ns-phones">{% for s in subs %}<li><i class="bi {{ 'bi-phone' if s.user_agent and ('Mobile' in s.user_agent or 'Android' in s.user_agent) else 'bi-laptop' }}" aria-hidden="true"></i><span class="flex-grow-1">{{ s.user_agent|device_name }}<small>{{ _('Added %(date)s', date=s.created_at|d) }}{% if s.last_push_at %} · {{ _('last sent %(when)s', when=s.last_push_at|ist|dt) }} {% if s.last_push_status in (200, 201, 202) %}<span class="badge-x b-paid">{{ _('delivered to the push service') }}</span>{% elif s.last_push_status %}<span class="badge-x b-due">{{ s.last_push_status }}</span>{% endif %}{% endif %}</small></span></li>{% endfor %}</ul>
+      {% else %}<p class="small text-muted mb-0">{{ _('No phone has notifications turned on for you yet.') }}</p>{% endif %}
+    </div>
+    {% if subs %}<form method="post" class="hd border-0">{{ csrf() }}<input type="hidden" name="action" value="test"><span class="small text-muted">{{ _('Sends one notification marked "Test" to your own phones only.') }}</span><button class="btn btn-ghost btn-sm">{{ _('Send a test') }}</button></form>{% endif %}
+  </section>
+</aside>
+</div>
+{% endblock %}

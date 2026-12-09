@@ -10,6 +10,11 @@ msgid ""
 " the fee in the old app). Release it to auto-apply to open months."
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(amount)s paid for %(student)s"
+msgstr ""
+
 #: balseva/templates/approvals/index.html
 #, python-format
 msgid "%(amount)s still due"
@@ -20,11 +25,36 @@ msgstr ""
 msgid "%(args)s → %(rows)s rows"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(bus)s: %(doc)s expired"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(bus)s: %(doc)s expires in %(days)s days"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(bus)s: service due soon"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(bus)s: service overdue"
+msgstr ""
+
 #: balseva/templates/ai/audit.html
 #, python-format
 msgid ""
 "%(calls)s calls · input %(i)s · output %(o)s · cache read %(cr)s · cache "
 "write %(cw)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(category)s · %(amount)s · waiting for approval"
 msgstr ""
 
 #: balseva/templates/dashboard.html
@@ -45,6 +75,41 @@ msgstr ""
 #: balseva/templates/maintenance/_due.html
 #, python-format
 msgid "%(date)s (today)"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(driver)s changed the %(kind)s odometer reading for %(bus)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(driver)s collected %(amount)s from %(student)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(driver)s deleted the %(kind)s odometer reading for %(bus)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(driver)s sent a bill for %(bus)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(driver)s sent a fuel fill for %(bus)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(driver)s sent the %(kind)s odometer reading for %(bus)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(driver)s signed in"
 msgstr ""
 
 #: balseva/templates/dashboard.html
@@ -82,6 +147,11 @@ msgstr ""
 msgid "%(field)s is too long"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(km)s km"
+msgstr ""
+
 #: balseva/templates/_macros.html
 #, python-format
 msgid "%(km)s km below the reading of %(date)s: check"
@@ -102,7 +172,7 @@ msgstr ""
 msgid "%(km)s km to go"
 msgstr ""
 
-#: balseva/templates/driver/home.html
+#: balseva/services/notifications.py balseva/templates/driver/home.html
 #, python-format
 msgid "%(km)s km today"
 msgstr ""
@@ -178,6 +248,11 @@ msgstr ""
 msgid "%(label)s: invalid value"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(litres)s L · %(amount)s · waiting for approval"
+msgstr ""
+
 #: balseva/templates/admin/backups.html balseva/templates/admin/data_reset.html
 #, python-format
 msgid "%(mb)s MB"
@@ -201,6 +276,11 @@ msgstr ""
 #: balseva/templates/sessions/index.html
 #, python-format
 msgid "%(n)s months"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(n)s payments, %(amount)s"
 msgstr ""
 
 #: balseva/models.py
@@ -241,6 +321,20 @@ msgid_plural "%(num)d bills"
 msgstr[0] ""
 msgstr[1] ""
 
+#: balseva/templates/notifications/_today.html
+#, python-format
+msgid "%(num)d bus still missing a reading"
+msgid_plural "%(num)d buses still missing a reading"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/notifications/_today.html
+#, python-format
+msgid "%(num)d receipt"
+msgid_plural "%(num)d receipts"
+msgstr[0] ""
+msgstr[1] ""
+
 #: balseva/templates/driver/home.html
 #, python-format
 msgid "%(num)d student"
@@ -248,10 +342,24 @@ msgid_plural "%(num)d students"
 msgstr[0] ""
 msgstr[1] ""
 
+#: balseva/templates/notifications/_panel.html
+#, python-format
+msgid "%(num)d unread"
+msgid_plural "%(num)d unread"
+msgstr[0] ""
+msgstr[1] ""
+
 #: balseva/templates/base.html
 #, python-format
 msgid "%(num)d waiting"
 msgid_plural "%(num)d waiting"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/notifications/_panel.html
+#, python-format
+msgid "%(num)d waiting for approval"
+msgid_plural "%(num)d waiting for approval"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -538,6 +646,11 @@ msgstr ""
 msgid ""
 "%(ok)s can receive WhatsApp · %(skipped)s will be skipped (no valid phone"
 " / opted out)"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(old)s → %(new)s km"
 msgstr ""
 
 #: balseva/templates/dashboard.html balseva/templates/driver/home.html
@@ -910,6 +1023,11 @@ msgstr ""
 msgid "Added"
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+#, python-format
+msgid "Added %(date)s"
+msgstr ""
+
 #: balseva/permissions.py
 msgid "Admin"
 msgstr ""
@@ -944,8 +1062,14 @@ msgstr ""
 
 #: balseva/templates/accounts/report.html balseva/templates/dashboard.html
 #: balseva/templates/driver/students.html balseva/templates/fuel/index.html
+#: balseva/templates/notifications/index.html
 #: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
 msgid "All"
+msgstr ""
+
+#: balseva/templates/notifications/_today.html
+#, python-format
+msgid "All %(n)s"
 msgstr ""
 
 #: balseva/templates/admin/audit.html
@@ -960,11 +1084,16 @@ msgstr ""
 #: balseva/templates/expenses/index.html balseva/templates/fuel/mileage.html
 #: balseva/templates/fuel/odometer.html
 #: balseva/templates/maintenance/index.html
+#: balseva/templates/notifications/index.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/students/index.html
 #: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
 msgid "All buses"
+msgstr ""
+
+#: balseva/templates/notifications/_today.html
+msgid "All buses sent both readings"
 msgstr ""
 
 #: balseva/templates/expenses/index.html
@@ -987,8 +1116,16 @@ msgstr ""
 msgid "All modes"
 msgstr ""
 
+#: balseva/blueprints/notifications.py
+msgid "All notifications marked read."
+msgstr ""
+
 #: balseva/templates/dashboard.html
 msgid "All payments"
+msgstr ""
+
+#: balseva/templates/notifications/_panel.html
+msgid "All read"
 msgstr ""
 
 #: balseva/templates/admin/audit.html
@@ -1261,6 +1398,10 @@ msgstr ""
 msgid "Backup"
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Backup failed"
+msgstr ""
+
 #: balseva/nav.py balseva/templates/admin/backups.html
 #: balseva/templates/admin/data_reset.html balseva/templates/dashboard.html
 msgid "Backups"
@@ -1268,6 +1409,10 @@ msgstr ""
 
 #: balseva/blueprints/push_pwa.py
 msgid "Bal Seva Bus"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Bal Seva notifications work"
 msgstr ""
 
 #: balseva/templates/approvals/index.html balseva/templates/payments/view.html
@@ -1385,6 +1530,10 @@ msgstr ""
 msgid "Bill rejected"
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Bill sent for approval"
+msgstr ""
+
 #: balseva/blueprints/driver_ops.py
 msgid "Bill sent for office approval."
 msgstr ""
@@ -1432,6 +1581,11 @@ msgstr ""
 msgid "Bills"
 msgstr ""
 
+#: balseva/templates/notifications/_panel.html
+#, python-format
+msgid "Bills %(n)s"
+msgstr ""
+
 #: balseva/templates/maintenance/form.html
 msgid "Bills already saved"
 msgstr ""
@@ -1467,6 +1621,11 @@ msgstr ""
 msgid "Bulk entry"
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+#, python-format
+msgid "Bundle fee payments: one notification every %(n)s minutes"
+msgstr ""
+
 #: balseva/blueprints/fuel.py balseva/blueprints/masters.py
 #: balseva/blueprints/students.py balseva/services/accounts.py
 #: balseva/services/bulk.py balseva/services/receipts.py
@@ -1484,6 +1643,8 @@ msgstr ""
 #: balseva/templates/maintenance/detail.html
 #: balseva/templates/maintenance/form.html
 #: balseva/templates/maintenance/index.html
+#: balseva/templates/notifications/_today.html
+#: balseva/templates/notifications/index.html
 #: balseva/templates/payments/index.html balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/reports/daily_summary.html
@@ -1538,6 +1699,11 @@ msgstr ""
 
 #: balseva/templates/accounts/index.html balseva/templates/payments/view.html
 msgid "By"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "By %(by)s: %(reason)s"
 msgstr ""
 
 #: balseva/templates/accounts/_nav.html
@@ -1621,6 +1787,7 @@ msgstr ""
 #: balseva/templates/expenses/_fields.html
 #: balseva/templates/expenses/categories.html
 #: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
+#: balseva/templates/notifications/index.html
 msgid "Category"
 msgstr ""
 
@@ -1839,6 +2006,12 @@ msgstr ""
 msgid "Choose valid joining / fee-till months for this session."
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+msgid ""
+"Choose what reaches your phone. The Notifications page always keeps "
+"everything for 90 days."
+msgstr ""
+
 #: balseva/services/daily_summary.py
 msgid "Choose who gets the notification"
 msgstr ""
@@ -1878,6 +2051,10 @@ msgstr ""
 #: balseva/templates/sessions/new.html
 #, python-format
 msgid "Class of %(name)s in %(next)s"
+msgstr ""
+
+#: balseva/templates/notifications/index.html
+msgid "Clear"
 msgstr ""
 
 #: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
@@ -1936,8 +2113,23 @@ msgstr ""
 msgid "Collected"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "Collected %(amount)s from %(n)s receipts"
+msgstr ""
+
 #: balseva/templates/fees/held_credit.html balseva/templates/payments/view.html
 msgid "Collected by"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "Collected by %(driver)s · receipt %(no)s · approved by %(by)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "Collected by %(driver)s · rejected by %(by)s: %(reason)s"
 msgstr ""
 
 #: balseva/services/receipts.py
@@ -1954,12 +2146,26 @@ msgstr ""
 msgid "Collected on %(date)s"
 msgstr ""
 
+#: balseva/templates/notifications/_today.html
+msgid "Collected today"
+msgstr ""
+
 #: balseva/services/payments.py
 msgid "Collection approved"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "Collection approved: %(amount)s for %(student)s"
+msgstr ""
+
 #: balseva/services/payments.py
 msgid "Collection rejected"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "Collection rejected: %(amount)s for %(student)s"
 msgstr ""
 
 #: balseva/nav.py balseva/services/reports.py
@@ -2138,6 +2344,24 @@ msgstr ""
 #: balseva/templates/admin/daily_summary.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Daily summary"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Daily summary failed"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "Daily summary not sent for %(day)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Daily summary sent"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "Daily summary sent for %(day)s"
 msgstr ""
 
 #: balseva/services/whatsapp.py
@@ -2388,6 +2612,14 @@ msgstr ""
 msgid "Document deleted."
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Document expired"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Document expiring"
+msgstr ""
+
 #: balseva/blueprints/documents.py
 msgid "Document saved."
 msgstr ""
@@ -2454,6 +2686,18 @@ msgstr ""
 msgid "Driver"
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Driver collection approved"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Driver collection rejected"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Driver collection sent for approval"
+msgstr ""
+
 #: balseva/services/users.py
 msgid "Driver collections and approvals"
 msgstr ""
@@ -2481,17 +2725,26 @@ msgstr ""
 msgid "Driver record (for driver logins)"
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Driver signed in"
+msgstr ""
+
 #: balseva/templates/approvals/index.html
 #, python-format
 msgid "Driver's note: “%(notes)s”"
 msgstr ""
 
 #: balseva/blueprints/masters.py balseva/nav.py
+#: balseva/services/notifications.py
 msgid "Drivers"
 msgstr ""
 
 #: balseva/nav.py
 msgid "Drivers & buses"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Drivers do not get the owner's notifications"
 msgstr ""
 
 #: balseva/templates/fuel/odometer.html
@@ -2652,6 +2905,10 @@ msgstr ""
 msgid "Enable notifications"
 msgstr ""
 
+#: balseva/templates/notifications/_today.html
+msgid "End"
+msgstr ""
+
 #: balseva/templates/driver/home.html balseva/templates/fuel/odometer.html
 msgid "End of day"
 msgstr ""
@@ -2740,7 +2997,7 @@ msgstr ""
 msgid "Enter the odometer reading in km"
 msgstr ""
 
-#: balseva/services/daily_summary.py
+#: balseva/services/daily_summary.py balseva/services/notifications.py
 msgid "Enter the time as HH:MM, for example 20:00"
 msgstr ""
 
@@ -2871,6 +3128,11 @@ msgstr ""
 msgid "Expiry date"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "Expiry date %(date)s"
+msgstr ""
+
 #: balseva/i18n.py balseva/templates/admin/backups.html
 #: balseva/templates/admin/daily_summary.html
 msgid "Failed"
@@ -2908,6 +3170,12 @@ msgstr ""
 msgid "Fee override"
 msgstr ""
 
+#: balseva/templates/notifications/index.html
+msgid ""
+"Fee payments, driver updates, vehicle reminders and system messages as "
+"they happen. Kept for 90 days."
+msgstr ""
+
 #: balseva/templates/students/detail.html
 msgid "Fee reminder"
 msgstr ""
@@ -2938,6 +3206,20 @@ msgid ""
 "are sent automatically when the connection is back."
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Fees"
+msgstr ""
+
+#: balseva/templates/notifications/_today.html
+#, python-format
+msgid "Fees %(a)s · Fuel %(b)s · Bills %(c)s"
+msgstr ""
+
+#: balseva/templates/notifications/_panel.html
+#, python-format
+msgid "Fees %(n)s"
+msgstr ""
+
 #: balseva/nav.py
 msgid "Fees & payments"
 msgstr ""
@@ -2948,6 +3230,10 @@ msgstr ""
 
 #: balseva/templates/driver/home.html balseva/templates/driver/students.html
 msgid "Fees pending"
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid "Fewer interruptions"
 msgstr ""
 
 #: balseva/templates/fees/stop_fees.html
@@ -2963,6 +3249,7 @@ msgstr ""
 #: balseva/templates/admin/audit.html balseva/templates/documents/index.html
 #: balseva/templates/expenses/index.html
 #: balseva/templates/maintenance/index.html
+#: balseva/templates/notifications/index.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
 msgid "Filter"
@@ -3005,8 +3292,17 @@ msgstr ""
 msgid "Folder %(folder)s"
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+msgid ""
+"For a busy collection day: \"3 payments, ₹4,500\" instead of one "
+"notification per receipt."
+msgstr ""
+
 #: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
-#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+#: balseva/templates/fuel/mileage.html
+#: balseva/templates/notifications/index.html
+#: balseva/templates/notifications/settings.html
+#: balseva/templates/payments/index.html
 msgid "From"
 msgstr ""
 
@@ -3034,6 +3330,11 @@ msgstr ""
 #: balseva/templates/expenses/categories.html
 #: balseva/templates/fuel/detail.html
 msgid "Fuel"
+msgstr ""
+
+#: balseva/templates/notifications/_panel.html
+#, python-format
+msgid "Fuel %(n)s"
 msgstr ""
 
 #: balseva/templates/fuel/mileage.html
@@ -3103,6 +3404,10 @@ msgstr ""
 
 #: balseva/templates/driver/fuel_new.html
 msgid "Fuel fill photos"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Fuel fill sent for approval"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/driver/fuel_list.html
@@ -3188,12 +3493,20 @@ msgstr ""
 msgid "Get it on this phone"
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+msgid "Get notifications (the bell in the top bar and on my phone)"
+msgstr ""
+
 #: balseva/blueprints/sessions.py
 msgid "Give a reason (for the audit log)."
 msgstr ""
 
 #: balseva/services/odometer.py
 msgid "Give a reason for the correction"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Give both times for quiet hours, or leave both empty"
 msgstr ""
 
 #: balseva/blueprints/accounts.py
@@ -3437,6 +3750,10 @@ msgstr ""
 msgid "Kept for 14 days"
 msgstr ""
 
+#: balseva/templates/notifications/_today.html
+msgid "Km"
+msgstr ""
+
 #: balseva/templates/reports/daily_summary.html
 msgid "Km per litre"
 msgstr ""
@@ -3619,6 +3936,15 @@ msgstr ""
 msgid "Manage sessions"
 msgstr ""
 
+#: balseva/templates/notifications/_panel.html
+#: balseva/templates/notifications/index.html
+msgid "Mark all read"
+msgstr ""
+
+#: balseva/templates/notifications/_item.html
+msgid "Mark read"
+msgstr ""
+
 #: balseva/i18n.py
 msgid "Matched"
 msgstr ""
@@ -3676,6 +4002,10 @@ msgstr ""
 
 #: balseva/services/expenses.py
 msgid "Miscellaneous"
+msgstr ""
+
+#: balseva/templates/notifications/_today.html
+msgid "Missing"
 msgstr ""
 
 #: balseva/templates/whatsapp/_notset.html
@@ -3820,10 +4150,6 @@ msgstr ""
 msgid "New %(thing)s"
 msgstr ""
 
-#: balseva/services/expenses.py
-msgid "New bill to approve"
-msgstr ""
-
 #: balseva/templates/expenses/new.html
 msgid "New expense"
 msgstr ""
@@ -3836,20 +4162,12 @@ msgstr ""
 msgid "New fee"
 msgstr ""
 
-#: balseva/services/payments.py
-msgid "New fee collection to verify"
-msgstr ""
-
 #: balseva/templates/students/detail.html
 msgid "New fee terms"
 msgstr ""
 
 #: balseva/templates/fees/stop_fees.html
 msgid "New fees apply from"
-msgstr ""
-
-#: balseva/services/fuel.py
-msgid "New fuel entry to approve"
 msgstr ""
 
 #: balseva/templates/driver/fuel_list.html
@@ -3867,6 +4185,10 @@ msgstr ""
 
 #: balseva/templates/accounts/modes.html
 msgid "New name"
+msgstr ""
+
+#: balseva/templates/notifications/index.html
+msgid "New notifications"
 msgstr ""
 
 #: balseva/templates/auth/change_password.html
@@ -3919,6 +4241,10 @@ msgstr ""
 #: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 msgid "No"
+msgstr ""
+
+#: balseva/templates/notifications/_today.html
+msgid "No active buses"
 msgstr ""
 
 #: balseva/templates/sessions/new.html
@@ -4042,6 +4368,10 @@ msgstr ""
 msgid "No new payments or edits."
 msgstr ""
 
+#: balseva/templates/notifications/_panel.html
+msgid "No notifications yet"
+msgstr ""
+
 #: balseva/templates/documents/bus.html balseva/templates/documents/detail.html
 msgid "No number"
 msgstr ""
@@ -4058,12 +4388,26 @@ msgstr ""
 msgid "No payments yet"
 msgstr ""
 
+#: balseva/templates/notifications/_today.html
+msgid "No payments yet today"
+msgstr ""
+
 #: balseva/templates/driver/home.html
 msgid "No pending fees"
 msgstr ""
 
 #: balseva/templates/driver/students.html
 msgid "No phone"
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid "No phone has notifications turned on for you yet."
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid ""
+"No phone notifications in these hours; they still appear on the "
+"Notifications page. Leave empty for none."
 msgstr ""
 
 #: balseva/templates/fuel/detail.html balseva/templates/fuel/odometer.html
@@ -4266,6 +4610,12 @@ msgstr ""
 msgid "Nothing here yet"
 msgstr ""
 
+#: balseva/templates/notifications/_list.html
+msgid ""
+"Nothing here yet. New fee payments, odometer readings and other events "
+"appear here as they happen."
+msgstr ""
+
 #: balseva/templates/accounts/report.html
 msgid "Nothing in this period"
 msgstr ""
@@ -4292,12 +4642,28 @@ msgstr ""
 msgid "Nothing was saved"
 msgstr ""
 
+#: balseva/blueprints/notifications.py
+msgid "Notification settings saved."
+msgstr ""
+
+#: balseva/nav.py balseva/services/users.py balseva/templates/base.html
+#: balseva/templates/notifications/_panel.html
+#: balseva/templates/notifications/index.html
+#: balseva/templates/notifications/settings.html
+msgid "Notifications"
+msgstr ""
+
 #: balseva/i18n.py balseva/templates/admin/daily_summary.html
+#: balseva/templates/notifications/settings.html
 msgid "Notifications are not set up on the server yet."
 msgstr ""
 
 #: balseva/i18n.py
 msgid "Notifications are on for this device."
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid "Notifications for me"
 msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
@@ -4310,6 +4676,18 @@ msgstr[1] ""
 #: balseva/i18n.py
 msgid "Notifications were not allowed."
 msgstr ""
+
+#: balseva/templates/base.html
+#, python-format
+msgid "Notifications, %(n)s unread"
+msgstr ""
+
+#: balseva/templates/base.html
+#, python-format
+msgid "Notifications, %(num)d unread"
+msgid_plural "Notifications, %(num)d unread"
+msgstr[0] ""
+msgstr[1] ""
 
 #: balseva/templates/documents/detail.html
 #: balseva/templates/documents/form.html balseva/templates/documents/index.html
@@ -4346,6 +4724,10 @@ msgid ""
 "km on %(date)s"
 msgstr ""
 
+#: balseva/templates/notifications/_today.html
+msgid "Odometer by bus"
+msgstr ""
+
 #: balseva/blueprints/fuel.py balseva/templates/driver/fuel_review.html
 #: balseva/templates/fuel/detail.html
 msgid "Odometer km"
@@ -4371,10 +4753,26 @@ msgstr ""
 msgid "Odometer reading (km)"
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Odometer reading added"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Odometer reading changed"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Odometer reading deleted"
+msgstr ""
+
 #: balseva/nav.py balseva/services/users.py
 #: balseva/templates/fuel/odometer.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Odometer readings"
+msgstr ""
+
+#: balseva/templates/notifications/_today.html
+msgid "Odometer readings today"
 msgstr ""
 
 #: balseva/templates/driver/home.html
@@ -4383,6 +4781,16 @@ msgstr ""
 
 #: balseva/templates/fees/stop_fees.html
 msgid "Off by default. When on, the “Fee slabs” screen appears in the menu."
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid ""
+"Off until you turn it on. You only get notifications about records you "
+"can open."
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Off-site copy failed"
 msgstr ""
 
 #: balseva/templates/accounts/modes.html
@@ -4418,6 +4826,7 @@ msgid "Old app"
 msgstr ""
 
 #: balseva/templates/admin/audit.html
+#: balseva/templates/notifications/_list.html
 msgid "Older →"
 msgstr ""
 
@@ -4427,6 +4836,17 @@ msgstr ""
 
 #: balseva/templates/admin/data_reset.html
 msgid "On Google Drive"
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid "On for the owner unless turned off here."
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid ""
+"On iPhone and iPad, notifications only work from the app on the Home "
+"Screen: tap Share, then \"Add to Home Screen\", open Bal Seva from there "
+"and turn notifications on."
 msgstr ""
 
 #: balseva/templates/admin/backups.html
@@ -4803,6 +5223,14 @@ msgstr ""
 msgid "Payment modes & which account each posts to"
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Payment recorded"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Payment reversed"
+msgstr ""
+
 #: balseva/blueprints/payments.py
 #, python-format
 msgid "Payment saved. Receipt %(receipt_no)s."
@@ -4985,6 +5413,14 @@ msgstr ""
 msgid "Queued"
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+msgid "Quiet hours (India time)"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Quiet hours must start and end at different times"
+msgstr ""
+
 #: balseva/models.py
 msgid "RC (registration)"
 msgstr ""
@@ -5064,6 +5500,11 @@ msgstr ""
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/students/detail.html
 msgid "Receipt"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "Receipt %(no)s reversed (%(amount)s, %(student)s)"
 msgstr ""
 
 #: balseva/services/receipts.py
@@ -5545,6 +5986,7 @@ msgstr ""
 #: balseva/templates/admin/user_form.html balseva/templates/documents/form.html
 #: balseva/templates/fuel/odometer.html balseva/templates/maintenance/form.html
 #: balseva/templates/masters/form.html balseva/templates/masters/stops.html
+#: balseva/templates/notifications/settings.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/students/form.html
 msgid "Save"
@@ -5655,12 +6097,20 @@ msgstr ""
 msgid "Seats"
 msgstr ""
 
+#: balseva/templates/notifications/_panel.html
+msgid "See all"
+msgstr ""
+
 #: balseva/templates/whatsapp/send.html
 msgid "Select all"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/whatsapp/send.html
 msgid "Send WhatsApp"
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid "Send a test"
 msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
@@ -5689,6 +6139,10 @@ msgstr ""
 msgid "Sending"
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+msgid "Sends one notification marked \"Test\" to your own phones only."
+msgstr ""
+
 #: balseva/i18n.py balseva/templates/admin/daily_summary.html
 #: balseva/templates/whatsapp/history.html
 msgid "Sent"
@@ -5710,7 +6164,7 @@ msgstr ""
 msgid "Service & maintenance"
 msgstr ""
 
-#: balseva/templates/dashboard.html
+#: balseva/services/notifications.py balseva/templates/dashboard.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Service due"
 msgstr ""
@@ -5732,6 +6186,10 @@ msgstr ""
 msgid "Service entry saved."
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Service overdue"
+msgstr ""
+
 #: balseva/services/expenses.py
 msgid "Servicing"
 msgstr ""
@@ -5744,6 +6202,7 @@ msgstr ""
 msgid "Session"
 msgstr ""
 
+#: balseva/templates/notifications/_item.html
 #: balseva/templates/sessions/_switch.html
 #, python-format
 msgid "Session %(label)s"
@@ -5804,7 +6263,8 @@ msgstr ""
 msgid "Setting saved."
 msgstr ""
 
-#: balseva/nav.py
+#: balseva/nav.py balseva/templates/notifications/_panel.html
+#: balseva/templates/notifications/index.html
 msgid "Settings"
 msgstr ""
 
@@ -5889,6 +6349,10 @@ msgstr ""
 #: balseva/templates/maintenance/index.html
 #, python-format
 msgid "Spent %(total)s"
+msgstr ""
+
+#: balseva/templates/notifications/_today.html
+msgid "Start"
 msgstr ""
 
 #: balseva/templates/sessions/index.html
@@ -6102,7 +6566,8 @@ msgstr ""
 msgid "Super Admin"
 msgstr ""
 
-#: balseva/templates/_theme_switch.html balseva/templates/accounts/index.html
+#: balseva/services/notifications.py balseva/templates/_theme_switch.html
+#: balseva/templates/accounts/index.html
 #: balseva/templates/prefs/appearance.html
 msgid "System"
 msgstr ""
@@ -6146,6 +6611,15 @@ msgstr ""
 
 #: balseva/templates/admin/user_form.html
 msgid "Temporary password"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "Test"
+msgstr ""
+
+#: balseva/blueprints/notifications.py
+#, python-format
+msgid "Test notification sent to %(n)s phone(s)."
 msgstr ""
 
 #: balseva/templates/whatsapp/templates.html
@@ -6285,6 +6759,14 @@ msgstr ""
 
 #: balseva/services/maintenance.py
 msgid "The next service km must be more than the odometer reading"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "The nightly backup failed"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "The off-site backup copy failed"
 msgstr ""
 
 #: balseva/services/odometer.py
@@ -6432,6 +6914,10 @@ msgstr ""
 msgid "This is a previous version."
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "This is a test. Real notifications look like this."
+msgstr ""
+
 #: balseva/templates/approvals/index.html
 msgid "This is not a duplicate"
 msgstr ""
@@ -6468,6 +6954,10 @@ msgstr ""
 msgid "This payment was already saved (duplicate submit ignored)."
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+msgid "This phone"
+msgstr ""
+
 #: balseva/services/payments.py
 msgid "This student is not on your bus"
 msgstr ""
@@ -6485,7 +6975,10 @@ msgid "Tick the box to confirm."
 msgstr ""
 
 #: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
-#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+#: balseva/templates/fuel/mileage.html
+#: balseva/templates/notifications/index.html
+#: balseva/templates/notifications/settings.html
+#: balseva/templates/payments/index.html
 msgid "To"
 msgstr ""
 
@@ -6495,6 +6988,11 @@ msgstr ""
 
 #: balseva/blueprints/masters.py
 msgid "To km (exclusive, blank = no limit)"
+msgstr ""
+
+#: balseva/templates/notifications/_list.html
+#: balseva/templates/notifications/_today.html
+msgid "Today"
 msgstr ""
 
 #: balseva/templates/sessions/new.html
@@ -6583,7 +7081,20 @@ msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
 #: balseva/templates/driver/home.html
+#: balseva/templates/notifications/settings.html
 msgid "Turn on"
+msgstr ""
+
+#: balseva/templates/notifications/index.html
+msgid "Turn on notifications"
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid "Turn on notifications on each phone you use, while signed in."
+msgstr ""
+
+#: balseva/blueprints/notifications.py
+msgid "Turn on notifications on this phone first."
 msgstr ""
 
 #: balseva/templates/maintenance/form.html
@@ -6668,6 +7179,14 @@ msgid ""
 "Unpaid fees are brought forward once, as an opening balance in the new "
 "session; the old months are marked as carried, so nothing is counted "
 "twice."
+msgstr ""
+
+#: balseva/templates/notifications/_item.html
+msgid "Unread"
+msgstr ""
+
+#: balseva/templates/notifications/index.html
+msgid "Unread only"
 msgstr ""
 
 #: balseva/services/uploads.py
@@ -6825,6 +7344,10 @@ msgstr ""
 msgid "Variables:"
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "Vehicles"
+msgstr ""
+
 #: balseva/services/accounts.py balseva/templates/expenses/_fields.html
 #: balseva/templates/expenses/detail.html
 msgid "Vendor"
@@ -6850,7 +7373,8 @@ msgstr ""
 msgid "Void"
 msgstr ""
 
-#: balseva/templates/dashboard.html
+#: balseva/templates/dashboard.html balseva/templates/notifications/_item.html
+#: balseva/templates/notifications/_today.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Waiting for approval"
 msgstr ""
@@ -6868,6 +7392,10 @@ msgstr ""
 
 #: balseva/templates/driver/home.html
 msgid "We'll tell you when the office approves or rejects your entries."
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid "What to send to my phone"
 msgstr ""
 
 #: balseva/templates/driver/expense_new.html
@@ -6955,6 +7483,10 @@ msgstr ""
 msgid "Who gets it"
 msgstr ""
 
+#: balseva/templates/notifications/_today.html
+msgid "Who paid today"
+msgstr ""
+
 #: balseva/templates/maintenance/detail.html
 #: balseva/templates/maintenance/form.html
 msgid "Work done / parts"
@@ -6985,6 +7517,10 @@ msgstr ""
 
 #: balseva/templates/driver/fuel_review.html
 msgid "Yes, full tank"
+msgstr ""
+
+#: balseva/templates/notifications/_list.html
+msgid "Yesterday"
 msgstr ""
 
 #: balseva/templates/sessions/_banner.html
@@ -7045,6 +7581,10 @@ msgstr ""
 msgid "You cannot remove your own superadmin role."
 msgstr ""
 
+#: balseva/templates/notifications/index.html
+msgid "You do not get these on your phone or in the top bar yet."
+msgstr ""
+
 #: balseva/templates/errors/403.html
 msgid "You don't have access to this page"
 msgstr ""
@@ -7090,6 +7630,11 @@ msgstr ""
 msgid "already left but still owing (old dues only)"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "and %(n)s more"
+msgstr ""
+
 #: balseva/templates/students/detail.html
 msgid "applied to next charges"
 msgstr ""
@@ -7103,6 +7648,10 @@ msgstr ""
 #: balseva/templates/maintenance/index.html
 #, python-format
 msgid "at %(km)s km"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "below the last reading: check"
 msgstr ""
 
 #: balseva/templates/students/detail.html
@@ -7149,6 +7698,11 @@ msgstr ""
 msgid "collect"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "collected by %(name)s"
+msgstr ""
+
 #: balseva/services/accounts.py
 msgid "credit refund"
 msgstr ""
@@ -7165,6 +7719,10 @@ msgstr ""
 msgid "deleted"
 msgstr ""
 
+#: balseva/templates/notifications/settings.html
+msgid "delivered to the push service"
+msgstr ""
+
 #: balseva/templates/accounts/index.html
 msgid "deposit slip / UTR"
 msgstr ""
@@ -7172,6 +7730,16 @@ msgstr ""
 #: balseva/templates/payments/view.html
 #, python-format
 msgid "driver submission #%(id)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "due %(date)s"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "due at %(km)s km"
 msgstr ""
 
 #: balseva/templates/students/detail.html
@@ -7200,6 +7768,14 @@ msgstr ""
 
 #: balseva/templates/students/detail.html
 msgid "e.g. sibling"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "end below start: check"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "end of day"
 msgstr ""
 
 #: balseva/templates/reports/daily_summary.html
@@ -7281,6 +7857,11 @@ msgstr ""
 
 #: balseva/blueprints/fuel.py
 msgid "km/litre"
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+#, python-format
+msgid "last sent %(when)s"
 msgstr ""
 
 #: balseva/templates/sessions/new.html
@@ -7452,6 +8033,11 @@ msgstr ""
 msgid "pending from %(dues_count)s students"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "ran %(km)s km without a reading"
+msgstr ""
+
 #: balseva/templates/driver/_conf.html
 #, python-format
 msgid "read %(pct)s%%"
@@ -7460,6 +8046,11 @@ msgstr ""
 #: balseva/templates/accounts/index.html balseva/templates/ai/_answer.html
 #: balseva/templates/payments/needs_mode.html
 msgid "reason"
+msgstr ""
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "receipt %(no)s"
 msgstr ""
 
 #: balseva/templates/whatsapp/history.html
@@ -7504,6 +8095,10 @@ msgstr ""
 msgid "slab fee"
 msgstr ""
 
+#: balseva/services/notifications.py
+msgid "start of day"
+msgstr ""
+
 #: balseva/templates/students/detail.html
 #, python-format
 msgid "stop: %(km)s km"
@@ -7519,6 +8114,10 @@ msgstr ""
 
 #: balseva/templates/whatsapp/send.html
 msgid "template not mapped"
+msgstr ""
+
+#: balseva/templates/notifications/settings.html
+msgid "to"
 msgstr ""
 
 #: balseva/templates/reports/daily_summary.html
@@ -7549,6 +8148,10 @@ msgstr ""
 
 #: balseva/templates/admin/audit.html
 msgid "values"
+msgstr ""
+
+#: balseva/services/notifications.py
+msgid "waiting for approval"
 msgstr ""
 
 #: balseva/templates/fees/held_credit.html

@@ -54,6 +54,8 @@ def run_once(limit: int = 20) -> dict:
     _register()
     from .daily_summary import tick
     tick()  # the owner's daily summary, once a day at the set time (queues a whatsapp.send job)
+    from . import notifications
+    notifications.tick()  # vehicle alerts and the 90-day clean-up, once a day
     stats = {"done": 0, "retry": 0, "failed": 0}
     for job in _claim(limit):
         fn = HANDLERS.get(job.kind)
@@ -97,7 +99,7 @@ def _on_failed(job: Job):
         hook(json.loads(job.payload or "{}"), job.last_error)
 
 
-def work_forever(interval: float = 3.0):  # pragma: no cover - loop
+def work_forever(interval: float = 2.0):  # pragma: no cover - loop
     while True:
         stats = run_once()
         if not any(stats.values()):
@@ -106,4 +108,4 @@ def work_forever(interval: float = 3.0):  # pragma: no cover - loop
 
 def _register():
     # import modules that define handlers
-    from . import push, whatsapp  # noqa: F401
+    from . import notifications, push, whatsapp  # noqa: F401

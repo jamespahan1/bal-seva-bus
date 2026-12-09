@@ -1,13 +1,26 @@
 ﻿english,english_plural,hindi,hindi_plural,bangla,bangla_plural,where
 %(amount)s collected this month,,इस महीने %(amount)s वसूले गए,,এই মাসে %(amount)s আদায় হয়েছে,,templates/driver/home.html
 %(amount)s of this payment is <strong>held credit</strong> (settled above the fee in the old app). Release it to auto-apply to open months.,,इस भुगतान में से %(amount)s <strong>रोकी गई जमा राशि</strong> है (पुराने ऐप में फ़ीस से ज़्यादा जमा हुई थी)। इसे छोड़ें ताकि यह खुले महीनों में अपने-आप लग जाए।,,এই পেমেন্টের %(amount)s <strong>আটকে রাখা জমা</strong> (পুরনো অ্যাপে ফি-র চেয়ে বেশি জমা হয়েছিল)। ছেড়ে দিলে এটা খোলা মাসগুলোয় নিজে থেকে বসে যাবে।,,templates/payments/view.html
+%(amount)s paid for %(student)s,,%(student)s के लिए %(amount)s जमा,,%(student)s-এর জন্য %(amount)s জমা,,services/notifications.py
 %(amount)s still due,,%(amount)s अभी बाकी,,%(amount)s এখনও বাকি,,templates/approvals/index.html
 %(args)s → %(rows)s rows,,%(args)s → %(rows)s पंक्तियाँ,,%(args)s → %(rows)s সারি,,templates/ai/audit.html
+%(bus)s: %(doc)s expired,,%(bus)s: %(doc)s की अवधि समाप्त,,%(bus)s: %(doc)s-এর মেয়াদ শেষ,,services/notifications.py
+%(bus)s: %(doc)s expires in %(days)s days,,%(bus)s: %(doc)s %(days)s दिन में समाप्त होगा,,%(bus)s: %(doc)s %(days)s দিনে মেয়াদ শেষ হবে,,services/notifications.py
+%(bus)s: service due soon,,%(bus)s: सर्विस जल्द होनी है,,%(bus)s: শীঘ্রই সার্ভিস করাতে হবে,,services/notifications.py
+%(bus)s: service overdue,,%(bus)s: सर्विस की तारीख निकल गई,,%(bus)s: সার্ভিসের সময় পেরিয়ে গেছে,,services/notifications.py
 %(calls)s calls · input %(i)s · output %(o)s · cache read %(cr)s · cache write %(cw)s,,%(calls)s कॉल · इनपुट %(i)s · आउटपुट %(o)s · कैश रीड %(cr)s · कैश राइट %(cw)s,,%(calls)s কল · ইনপুট %(i)s · আউটপুট %(o)s · ক্যাশ রিড %(cr)s · ক্যাশ রাইট %(cw)s,,templates/ai/audit.html
+%(category)s · %(amount)s · waiting for approval,,%(category)s · %(amount)s · मंज़ूरी बाकी,,%(category)s · %(amount)s · অনুমোদনের অপেক্ষায়,,services/notifications.py
 %(change)s vs %(month)s,,%(change)s %(month)s की तुलना में,,%(change)s %(month)s-এর তুলনায়,,templates/dashboard.html
 %(date)s (%(num)s days ago),,%(date)s (%(num)s दिन पहले),,%(date)s (%(num)s দিন আগে),,templates/maintenance/_due.html
 %(date)s (in %(num)s days),,%(date)s (%(num)s दिन में),,%(date)s (%(num)s দিনে),,templates/maintenance/_due.html
 %(date)s (today),,%(date)s (आज),,%(date)s (আজ),,templates/maintenance/_due.html
+%(driver)s changed the %(kind)s odometer reading for %(bus)s,,%(driver)s ने %(bus)s की %(kind)s ओडोमीटर रीडिंग बदली,,%(driver)s %(bus)s-এর %(kind)s ওডোমিটার রিডিং বদলেছেন,,services/notifications.py
+%(driver)s collected %(amount)s from %(student)s,,%(driver)s ने %(student)s से %(amount)s लिए,,%(driver)s %(student)s-এর থেকে %(amount)s নিয়েছেন,,services/notifications.py
+%(driver)s deleted the %(kind)s odometer reading for %(bus)s,,%(driver)s ने %(bus)s की %(kind)s ओडोमीटर रीडिंग हटाई,,%(driver)s %(bus)s-এর %(kind)s ওডোমিটার রিডিং মুছেছেন,,services/notifications.py
+%(driver)s sent a bill for %(bus)s,,%(driver)s ने %(bus)s का बिल भेजा,,%(driver)s %(bus)s-এর বিল পাঠিয়েছেন,,services/notifications.py
+%(driver)s sent a fuel fill for %(bus)s,,%(driver)s ने %(bus)s में ईंधन भरवाने की एंट्री भेजी,,%(driver)s %(bus)s-এর জ্বালানি ভরার এন্ট্রি পাঠিয়েছেন,,services/notifications.py
+%(driver)s sent the %(kind)s odometer reading for %(bus)s,,%(driver)s ने %(bus)s की %(kind)s ओडोमीटर रीडिंग भेजी,,%(driver)s %(bus)s-এর %(kind)s ওডোমিটার রিডিং পাঠিয়েছেন,,services/notifications.py
+%(driver)s signed in,,%(driver)s ने साइन इन किया,,%(driver)s সাইন ইন করেছেন,,services/notifications.py
 %(drivers)s active drivers,,%(drivers)s सक्रिय ड्राइवर,,%(drivers)s জন সক্রিয় ড্রাইভার,,templates/dashboard.html
 %(due)s still due today,,आज तक %(due)s बाकी,,আজ পর্যন্ত %(due)s বাকি,,templates/dashboard.html
 %(dup)s Tick 'not a duplicate' to approve anyway.,,%(dup)s फिर भी मंज़ूर करना हो तो 'डुप्लिकेट नहीं है' पर टिक करें।,,%(dup)s তবুও অনুমোদন করতে চাইলে 'ডুপ্লিকেট নয়' টিক দিন।,,blueprints/approvals.py
@@ -15,11 +28,12 @@
 %(fee_pending)s fee · %(fuel_pending)s fuel,,%(fee_pending)s फ़ीस · %(fuel_pending)s फ़्यूल,,%(fee_pending)s ফি · %(fuel_pending)s জ্বালানি,,templates/dashboard.html
 %(fees)s fees · %(fuel)s fuel · %(bills)s bills,,%(fees)s फ़ीस · %(fuel)s ईंधन · %(bills)s बिल,,%(fees)s ফি · %(fuel)s জ্বালানি · %(bills)s বিল,,templates/reports/daily_summary.html
 %(field)s is too long,,%(field)s बहुत लंबा है,,%(field)s খুব লম্বা,,services/bulk.py
+%(km)s km,,%(km)s कि.मी.,,%(km)s কিমি,,services/notifications.py
 %(km)s km below the reading of %(date)s: check,,%(date)s की रीडिंग से %(km)s किमी कम: जाँचें,,%(date)s-এর রিডিং থেকে %(km)s কিমি কম: যাচাই করুন,,templates/_macros.html
 %(km)s km in %(month)s,,%(month)s में %(km)s किमी,,%(month)s-এ %(km)s কিমি,,templates/fuel/odometer.html
 %(km)s km over,,%(km)s किमी ज़्यादा,,%(km)s কিমি বেশি,,templates/maintenance/_due.html
 %(km)s km to go,,%(km)s किमी बाकी,,%(km)s কিমি বাকি,,templates/maintenance/_due.html
-%(km)s km today,,आज %(km)s किमी,,আজ %(km)s কিমি,,templates/driver/home.html
+%(km)s km today,,आज %(km)s किमी,,আজ %(km)s কিমি,,services/notifications.py templates/driver/home.html
 %(km)s km without a reading,,%(km)s किमी बिना रीडिंग के,,%(km)s কিমি রিডিং ছাড়া,,templates/fuel/odometer.html
 %(label)s can be started from %(day)s,,%(label)s को %(day)s से शुरू किया जा सकता है,,%(label)s %(day)s থেকে শুরু করা যাবে,,services/sessions.py
 %(label)s cannot be negative,,%(label)s माइनस में नहीं हो सकता,,%(label)s মাইনাস হতে পারে না,,blueprints/_forms.py
@@ -33,11 +47,13 @@
 "%(label)s started: %(n)s students, %(c)s balances brought forward from %(old)s (total %(total)s).",,"%(label)s शुरू हुआ: %(n)s छात्र, %(old)s से %(c)s बकाया आगे लाए गए (कुल %(total)s)।",,"%(label)s শুরু হল: %(n)s জন ছাত্রছাত্রী, %(old)s থেকে %(c)sটি বকেয়া এগিয়ে আনা হল (মোট %(total)s)।",,blueprints/sessions.py
 %(label)s: enter a 10-digit mobile number,,%(label)s: 10 अंकों का मोबाइल नंबर डालें,,%(label)s: 10 সংখ্যার মোবাইল নম্বর দিন,,blueprints/_forms.py
 %(label)s: invalid value,,%(label)s: गलत मान,,%(label)s: ভুল মান,,blueprints/_forms.py
+%(litres)s L · %(amount)s · waiting for approval,,%(litres)s ली. · %(amount)s · मंज़ूरी बाकी,,%(litres)s লি. · %(amount)s · অনুমোদনের অপেক্ষায়,,services/notifications.py
 %(mb)s MB,,%(mb)s MB,,%(mb)s MB,,templates/admin/backups.html templates/admin/data_reset.html
 %(mode)s received,,%(mode)s से मिला,,%(mode)s-এ পাওয়া গেছে,,templates/approvals/index.html
 %(month)s by mode,,%(month)s — मोड के हिसाब से,,%(month)s — মোড অনুযায়ী,,templates/dashboard.html
 %(n)s files,,%(n)s फ़ाइलें,,%(n)sটি ফাইল,,i18n.py
 %(n)s months,,%(n)s महीने,,%(n)s মাস,,templates/sessions/index.html
+"%(n)s payments, %(amount)s",,"%(n)s भुगतान, %(amount)s",,"%(n)sটি পেমেন্ট, %(amount)s",,services/notifications.py
 %(name)s (deleted),,%(name)s (हटाया गया),,%(name)s (মুছে ফেলা),,models.py
 %(name)s balance,,%(name)s बैलेंस,,%(name)s ব্যালান্স,,templates/accounts/index.html
 %(name)s continues,,%(name)s जारी रहेगा,,%(name)s থাকবে,,templates/sessions/new.html
@@ -45,8 +61,12 @@
 %(net_due)s pending,,%(net_due)s बकाया,,%(net_due)s বকেয়া,,templates/driver/students.html
 %(no_phone)s without parent phone,,%(no_phone)s बिना अभिभावक फ़ोन के,,%(no_phone)s জনের অভিভাবকের ফোন নেই,,templates/dashboard.html
 %(num)d bill,%(num)d bills,%(num)d बिल,%(num)d बिल,%(num)dটি বিল,%(num)dটি বিল,templates/dashboard.html
+%(num)d bus still missing a reading,%(num)d buses still missing a reading,%(num)d बस की रीडिंग अभी बाकी,%(num)d बसों की रीडिंग अभी बाकी,%(num)dটি বাসের রিডিং এখনও বাকি,%(num)dটি বাসের রিডিং এখনও বাকি,templates/notifications/_today.html
+%(num)d receipt,%(num)d receipts,%(num)d रसीद,%(num)d रसीदें,%(num)dটি রসিদ,%(num)dটি রসিদ,templates/notifications/_today.html
 %(num)d student,%(num)d students,%(num)d छात्र,%(num)d छात्र,%(num)d জন ছাত্রছাত্রী,%(num)d জন ছাত্রছাত্রী,templates/driver/home.html
+%(num)d unread,%(num)d unread,%(num)d अपठित,%(num)d अपठित,%(num)dটি না-পড়া,%(num)dটি না-পড়া,templates/notifications/_panel.html
 %(num)d waiting,%(num)d waiting,%(num)d प्रतीक्षा में,%(num)d प्रतीक्षा में,%(num)dটি অপেক্ষায়,%(num)dটি অপেক্ষায়,templates/base.html
+%(num)d waiting for approval,%(num)d waiting for approval,%(num)d मंज़ूरी के लिए बाकी,%(num)d मंज़ूरी के लिए बाकी,%(num)dটি অনুমোদনের অপেক্ষায়,%(num)dটি অনুমোদনের অপেক্ষায়,templates/notifications/_panel.html
 %(num)s academic session,%(num)s academic sessions,%(num)s शैक्षणिक सत्र,%(num)s शैक्षणिक सत्र,%(num)sটি শিক্ষাবর্ষ,%(num)sটি শিক্ষাবর্ষ,templates/admin/data_reset.html
 %(num)s active,,%(num)s सक्रिय,,%(num)s জন সক্রিয়,,templates/students/index.html
 %(num)s audit log entry,%(num)s audit log entries,%(num)s ऑडिट लॉग प्रविष्टि,%(num)s ऑडिट लॉग प्रविष्टियाँ,%(num)sটি অডিট লগ এন্ট্রি,%(num)sটি অডিট লগ এন্ট্রি,templates/admin/data_reset.html
@@ -88,6 +108,7 @@
 %(num)s without a parent phone,,%(num)s बिना अभिभावक फ़ोन के,,%(num)s জনের অভিভাবকের ফোন নেই,,templates/students/index.html
 %(number)s valid till %(date)s,,"%(number)s, %(date)s तक मान्य",,"%(number)s, %(date)s পর্যন্ত বৈধ",,templates/expenses/detail.html
 %(ok)s can receive WhatsApp · %(skipped)s will be skipped (no valid phone / opted out),,%(ok)s को WhatsApp जा सकता है · %(skipped)s छोड़े जाएँगे (सही फ़ोन नहीं / मना किया),,%(ok)s জনকে WhatsApp যাবে · %(skipped)s জন বাদ যাবে (সঠিক ফোন নেই / বন্ধ করেছে),,templates/whatsapp/send.html
+%(old)s → %(new)s km,,%(old)s → %(new)s कि.मी.,,%(old)s → %(new)s কিমি,,services/notifications.py
 %(pct)s%% of what is due has come in,,बकाया का %(pct)s%% आ गया है,,বকেয়ার %(pct)s%% এসে গেছে,,templates/dashboard.html templates/driver/home.html
 %(pending)s pending,,%(pending)s बाकी,,%(pending)s বাকি,,templates/expenses/index.html
 %(problem)s. Give a reason (e.g. meter replaced) to approve anyway.,,%(problem)s। फिर भी मंज़ूर करने के लिए कारण लिखें (जैसे मीटर बदला गया)।,,%(problem)s। তবুও অনুমোদন করতে কারণ লিখুন (যেমন মিটার বদলানো হয়েছে)।,,services/fuel.py
@@ -164,6 +185,7 @@ Add the mobile number before turning the daily summary on,,दैनिक स�
 Add user,,यूज़र जोड़ें,,ইউজার যোগ করুন,,templates/admin/users.html
 Add version,,संस्करण जोड़ें,,সংস্করণ যোগ করুন,,templates/students/detail.html
 Added,,जोड़ा गया,,যোগ করা হয়েছে,,templates/documents/detail.html
+Added %(date)s,,%(date)s को जोड़ा,,%(date)s তারিখে যোগ করা,,templates/notifications/settings.html
 Admin,,एडमिन,,অ্যাডমিন,,permissions.py
 Admission No,,एडमिशन नं.,,ভর্তি নং,,services/receipts.py
 Admission no,,एडमिशन नं.,,ভর্তি নং,,blueprints/students.py services/bulk.py templates/students/detail.html
@@ -177,16 +199,20 @@ AI assistant questions,,AI सहायक से पूछे गए सवा�
 AI audit,,AI ऑडिट,,AI অডিট,,nav.py templates/ai/audit.html
 "AI usage this month: %(n)s questions, about US$%(usd)s",,"इस महीने AI का उपयोग: %(n)s सवाल, लगभग US$%(usd)s",,"এই মাসে AI ব্যবহার: %(n)s টি প্রশ্ন, প্রায় US$%(usd)s",,templates/ai/audit.html
 All,,सभी,,সব,,templates/accounts/report.html templates/dashboard.html templates/driver/students.html templates/fuel/index.html …
+All %(n)s,,सभी %(n)s,,সব %(n)s,,templates/notifications/_today.html
 All actions,,सभी काम,,সব কাজ,,templates/admin/audit.html
 All appearance settings,,रूप-रंग की सभी सेटिंग्स,,চেহারার সব সেটিংস,,templates/base.html
 All buses,,सभी बसें,,সব বাস,,templates/bulk/index.html templates/documents/index.html templates/expenses/index.html templates/fuel/mileage.html …
 all buses,,सभी बसें,,সব বাস,,services/reports.py
+All buses sent both readings,,सभी बसों ने दोनों रीडिंग भेज दीं,,সব বাস দুটো রিডিংই পাঠিয়েছে,,templates/notifications/_today.html
 All categories,,सभी श्रेणियाँ,,সব ক্যাটেগরি,,templates/expenses/index.html
 All caught up,,सब निपट गया,,সব কাজ শেষ,,templates/approvals/index.html
 All documents,,सभी दस्तावेज़,,সব কাগজপত্র,,templates/dashboard.html templates/documents/index.html
 All messages →,,सभी मैसेज →,,সব মেসেজ →,,templates/students/detail.html
 All modes,,सभी मोड,,সব মোড,,templates/payments/index.html
+All notifications marked read.,,सभी सूचनाएँ पढ़ी हुई मान ली गईं।,,সব বিজ্ঞপ্তি পড়া হয়েছে বলে চিহ্নিত।,,blueprints/notifications.py
 All payments,,सभी भुगतान,,সব পেমেন্ট,,templates/dashboard.html
+All read,,सब पढ़ लिया,,সব পড়া হয়েছে,,templates/notifications/_panel.html
 All records,,सभी रिकॉर्ड,,সব রেকর্ড,,templates/admin/audit.html
 All routes,,सभी रूट,,সব রুট,,templates/masters/stops.html
 All rows are validated first; nothing is saved if any row has an error.,,पहले सभी पंक्तियाँ जाँची जाती हैं; किसी एक में भी गलती हो तो कुछ सेव नहीं होता।,,আগে সব সারি যাচাই হয়; একটাতেও ভুল থাকলে কিছুই সেভ হয় না।,,templates/bulk/index.html
@@ -208,6 +234,7 @@ Amount paid,,जमा की गई रकम,,জমা দেওয়া ট
 Amount received,,मिली रकम,,পাওয়া টাকা,,templates/driver/collect.html templates/payments/collect.html
 Amount Rs,,रकम Rs,,টাকা Rs,,templates/driver/expense_new.html templates/driver/fuel_review.html templates/expenses/_fields.html templates/maintenance/form.html
 An entry with an amount is added to Expenses (category Maintenance) automatically.,,राशि वाली एंट्री अपने-आप खर्च में जुड़ जाती है (श्रेणी: मरम्मत)।,,টাকার অঙ্কসহ এন্ট্রি নিজে থেকেই খরচে যোগ হয় (বিভাগ: রক্ষণাবেক্ষণ)।,,templates/maintenance/form.html
+and %(n)s more,,और %(n)s,,আরও %(n)sটি,,services/notifications.py
 Announcement text,,सूचना का मैसेज,,ঘোষণার লেখা,,templates/whatsapp/send.html
 Answer,,जवाब,,উত্তর,,templates/ai/audit.html
 Answer withheld: it mentioned amounts that are not in the data.,,जवाब रोका गया: इसमें ऐसी रकम थी जो डेटा में नहीं है।,,উত্তর আটকে রাখা হয়েছে: এতে এমন টাকার অঙ্ক ছিল যা ডেটায় নেই।,,templates/ai/_answer.html
@@ -250,8 +277,10 @@ Awaiting approval,,मंज़ूरी बाकी,,অনুমোদনে�
 Back,,वापस,,ফিরে যান,,templates/bulk/import_errors.html
 Back to %(label)s,,%(label)s पर लौटें,,%(label)s-এ ফিরুন,,templates/sessions/_banner.html
 Backup,,बैकअप,,ব্যাকআপ,,templates/admin/backups.html
+Backup failed,,बैकअप नहीं हुआ,,ব্যাকআপ ব্যর্থ,,services/notifications.py
 Backups,,बैकअप,,ব্যাকআপ,,nav.py templates/admin/backups.html templates/admin/data_reset.html templates/dashboard.html
 Bal Seva Bus,,बाल सेवा बस,,বাল সেবা বাস,,blueprints/push_pwa.py
+Bal Seva notifications work,,बाल सेवा की सूचनाएँ काम कर रही हैं,,বাল সেবার বিজ্ঞপ্তি কাজ করছে,,services/notifications.py
 Balance after,,बाद का बैलेंस,,পরের ব্যালান্স,,templates/approvals/index.html templates/payments/view.html
 Balance before,,पहले का बैलेंस,,আগের ব্যালান্স,,templates/payments/view.html
 Balances,,बैलेंस,,ব্যালান্স,,templates/accounts/_nav.html
@@ -269,6 +298,7 @@ Before: Clear drivers,,इससे पहले: ड्राइवर हट�
 Before: Clear students,,इससे पहले: छात्र हटाएँ,,এর আগে: ছাত্রছাত্রী মুছুন,,templates/admin/data_reset.html
 Before: Clear transactions,,इससे पहले: लेन-देन हटाएँ,,এর আগে: লেনদেন মুছুন,,templates/admin/data_reset.html
 Before: Reset everything,,इससे पहले: सब कुछ रीसेट करें,,এর আগে: সব কিছু রিসেট করুন,,templates/admin/data_reset.html
+below the last reading: check,,पिछली रीडिंग से कम: जाँचें,,আগের রিডিংয়ের চেয়ে কম: দেখে নিন,,services/notifications.py
 Bill,,बिल,,বিল,,templates/dashboard.html templates/driver/fuel_review.html templates/expenses/detail.html templates/fuel/index.html
 Bill %(num)s,,बिल %(num)s,,বিল %(num)s,,templates/maintenance/detail.html templates/maintenance/form.html
 Bill approved,,बिल मंज़ूर,,বিল অনুমোদিত,,services/expenses.py
@@ -278,6 +308,7 @@ Bill PDF,,बिल PDF,,বিল PDF,,templates/expenses/detail.html
 Bill photo or PDF,,बिल की फ़ोटो या PDF,,বিলের ছবি বা PDF,,templates/expenses/new.html
 Bill photos or PDF,,बिल की फ़ोटो या PDF,,বিলের ছবি বা PDF,,templates/maintenance/form.html
 Bill rejected,,बिल अस्वीकार,,বিল বাতিল,,services/expenses.py
+Bill sent for approval,,बिल मंज़ूरी के लिए भेजा गया,,বিল অনুমোদনের জন্য পাঠানো হয়েছে,,services/notifications.py
 Bill sent for office approval.,,बिल ऑफ़िस की मंज़ूरी के लिए भेजा गया।,,বিল অফিসের অনুমোদনের জন্য পাঠানো হয়েছে।,,blueprints/driver_ops.py
 Billed,,बिल,,বিল,,templates/students/detail.html
 Billed %(billed)s | Paid %(paid)s | Pending %(pending)s (%(n)s students),,बिल %(billed)s | जमा %(paid)s | बाकी %(pending)s (%(n)s छात्र),,বিল %(billed)s | জমা %(paid)s | বাকি %(pending)s (%(n)s জন),,services/reports.py
@@ -288,6 +319,7 @@ Billing months of a closed session cannot be changed; correct the balance in the
 Billing settings saved; charges updated.,,बिलिंग सेटिंग सेव हुई; चार्ज अपडेट हो गए।,,বিলিং সেটিং সেভ হয়েছে; চার্জ আপডেট হয়েছে।,,blueprints/students.py
 Billing · %(label)s,,बिलिंग · %(label)s,,বিলিং · %(label)s,,templates/students/detail.html
 Bills,,बिल,,বিল,,templates/base.html
+Bills %(n)s,,बिल %(n)s,,বিল %(n)s,,templates/notifications/_panel.html
 Bills already saved,,पहले से सेव बिल,,আগে সেভ করা বিল,,templates/maintenance/form.html
 blank = slab,,ख़ाली = स्लैब,,খালি = স্ল্যাব,,templates/students/detail.html
 blank = slab fee by distance,,ख़ाली = दूरी के हिसाब से स्लैब फ़ीस,,খালি = দূরত্ব অনুযায়ী স্ল্যাব ফি,,templates/students/form.html
@@ -298,6 +330,7 @@ Brought forward for the old dues only; no monthly fee in %(next)s.,,केवल
 Brought forward from %(label)s,,%(label)s से आगे लाया गया,,%(label)s থেকে এগিয়ে আনা,,services/fees.py
 Bulk details entry,,एक साथ जानकारी भरें,,একসাথে তথ্য ভরুন,,nav.py templates/bulk/index.html
 Bulk entry,,एक साथ एंट्री,,একসাথে এন্ট্রি,,templates/students/index.html
+Bundle fee payments: one notification every %(n)s minutes,,फ़ीस भुगतान एक साथ: हर %(n)s मिनट में एक सूचना,,ফি পেমেন্ট একসাথে: প্রতি %(n)s মিনিটে একটি বিজ্ঞপ্তি,,templates/notifications/settings.html
 Bus,,बस,,বাস,,blueprints/fuel.py blueprints/masters.py blueprints/students.py services/accounts.py …
 Bus (cash from),,बस (नकद कहाँ से),,বাস (নগদ কোথা থেকে),,templates/accounts/index.html
 Bus fee collection: %(month)s (%(session)s),,बस फ़ीस वसूली: %(month)s (%(session)s),,বাস ফি আদায়: %(month)s (%(session)s),,services/reports.py
@@ -310,6 +343,7 @@ Bus-wise profit and loss,,बस के हिसाब से लाभ-हा�
 Bus-wise profit and loss %(start)s - %(end)s,,बस के हिसाब से लाभ-हानि %(start)s - %(end)s,,বাস অনুযায়ী লাভ-ক্ষতি %(start)s - %(end)s,,services/accounts.py
 Buses,,बसें,,বাস,,blueprints/masters.py nav.py templates/dashboard.html templates/reports/daily_summary.html
 By,,किसने,,কে,,templates/accounts/index.html templates/payments/view.html
+By %(by)s: %(reason)s,,%(by)s द्वारा: %(reason)s,,%(by)s: %(reason)s,,services/notifications.py
 by %(name)s,,%(name)s द्वारा,,%(name)s,,templates/admin/users.html templates/payments/view.html
 by %(name)s · %(when)s,,%(name)s द्वारा · %(when)s,,%(name)s · %(when)s,,templates/fuel/detail.html
 by %(username)s,,%(username)s द्वारा,,%(username)s,,templates/ai/audit.html
@@ -385,6 +419,7 @@ Choose the month the new terms start.,,"नई शर्तें किस म�
 Choose the type of work,,काम का प्रकार चुनें,,কাজের ধরন বেছে নিন,,services/maintenance.py
 Choose two different accounts,,दो अलग खाते चुनें,,দুটো আলাদা অ্যাকাউন্ট বেছে নিন,,services/accounts.py
 Choose valid joining / fee-till months for this session.,,इस सत्र के लिए सही शुरू होने / फ़ीस ख़त्म होने के महीने चुनें।,,এই সেশনের জন্য সঠিক শুরুর / ফি শেষের মাস বেছে নিন।,,blueprints/students.py
+Choose what reaches your phone. The Notifications page always keeps everything for 90 days.,,चुनें कि आपके फ़ोन पर क्या आए। सूचनाएँ पेज पर सब कुछ 90 दिन तक रहता है।,,আপনার ফোনে কী আসবে বেছে নিন। বিজ্ঞপ্তি পেজে সবকিছু ৯০ দিন থাকে।,,templates/notifications/settings.html
 Choose who gets the notification,,चुनें कि सूचना किसे मिले,,বেছে নিন কে বিজ্ঞপ্তি পাবেন,,services/daily_summary.py
 Choose…,,चुनें…,,বেছে নিন…,,templates/documents/form.html templates/driver/expense_new.html templates/expenses/_fields.html templates/maintenance/form.html
 "Chrome yellow and smoked glass, like the bus itself. Easy to read outdoors.",,बस जैसा पीला रंग और धुंधला शीशा। बाहर धूप में भी आसानी से पढ़ा जा सकता है।,,বাসের মতো হলুদ রং আর ধোঁয়াটে কাচ। বাইরে রোদেও সহজে পড়া যায়।,,blueprints/prefs.py
@@ -393,6 +428,7 @@ Class / Division,,कक्षा / सेक्शन,,ক্লাস / সে
 Class in %(next)s,,%(next)s में कक्षा,,%(next)s-এ শ্রেণি,,templates/sessions/new.html
 Class now,,अभी कक्षा,,এখনকার শ্রেণি,,templates/sessions/new.html
 Class of %(name)s in %(next)s,,%(next)s में %(name)s की कक्षा,,%(next)s-এ %(name)s-এর শ্রেণি,,templates/sessions/new.html
+Clear,,हटाएँ,,মুছুন,,templates/notifications/index.html
 Clear drivers,,ड्राइवर हटाएँ,,ড্রাইভার মুছুন,,templates/admin/data_reset.html
 Clear Glass,,साफ़ शीशा,,স্বচ্ছ কাচ,,blueprints/prefs.py templates/_palette_switch.html
 Clear students,,छात्र हटाएँ,,ছাত্রছাত্রী মুছুন,,templates/admin/data_reset.html
@@ -408,12 +444,19 @@ Collect,,वसूली,,আদায়,,templates/base.html templates/driver/
 collect,,वसूलें,,আদায়,,templates/driver/students.html
 Collect fee,,फ़ीस वसूलें,,ফি আদায়,,nav.py templates/dashboard.html templates/payments/collect.html templates/students/detail.html
 Collected,,वसूल हुआ,,আদায় হয়েছে,,i18n.py templates/dashboard.html templates/reports/daily_summary.html
+Collected %(amount)s from %(n)s receipts,,%(n)s रसीदों से %(amount)s जमा,,%(n)sটি রসিদে %(amount)s জমা,,services/notifications.py
 Collected by,,किसने वसूला,,কে আদায় করেছে,,templates/fees/held_credit.html templates/payments/view.html
+Collected by %(driver)s · receipt %(no)s · approved by %(by)s,,%(driver)s ने लिया · रसीद %(no)s · %(by)s ने मंज़ूर किया,,%(driver)s নিয়েছেন · রসিদ %(no)s · %(by)s অনুমোদন করেছেন,,services/notifications.py
+Collected by %(driver)s · rejected by %(by)s: %(reason)s,,%(driver)s ने लिया · %(by)s ने अस्वीकार किया: %(reason)s,,%(driver)s নিয়েছেন · %(by)s বাতিল করেছেন: %(reason)s,,services/notifications.py
+collected by %(name)s,,%(name)s ने लिया,,%(name)s নিয়েছেন,,services/notifications.py
 Collected by: %(name)s,,वसूल करने वाले: %(name)s,,আদায়কারী: %(name)s,,services/receipts.py
 Collected on,,वसूली की तारीख,,আদায়ের তারিখ,,templates/approvals/index.html
 Collected on %(date)s,,%(date)s को वसूली,,%(date)s-এ আদায়,,templates/reports/daily_summary.html
+Collected today,,आज जमा,,আজ জমা,,templates/notifications/_today.html
 Collection approved,,वसूली मंज़ूर,,আদায় অনুমোদিত,,services/payments.py
+Collection approved: %(amount)s for %(student)s,,वसूली मंज़ूर: %(student)s के लिए %(amount)s,,আদায় অনুমোদিত: %(student)s-এর জন্য %(amount)s,,services/notifications.py
 Collection rejected,,वसूली अस्वीकार,,আদায় বাতিল,,services/payments.py
+Collection rejected: %(amount)s for %(student)s,,वसूली अस्वीकार: %(student)s के लिए %(amount)s,,আদায় বাতিল: %(student)s-এর জন্য %(amount)s,,services/notifications.py
 Collection statement,,वसूली विवरण,,আদায়ের বিবরণী,,nav.py services/reports.py templates/reports/collection.html
 Collection statement: %(month)s (%(session)s) - %(bus)s,,वसूली विवरण: %(month)s (%(session)s) - %(bus)s,,আদায়ের বিবরণী: %(month)s (%(session)s) - %(bus)s,,services/reports.py
 Collections by mode,,मोड के हिसाब से वसूली,,মোড অনুযায়ী আদায়,,blueprints/accounts.py
@@ -456,6 +499,10 @@ Current password,,मौजूदा पासवर्ड,,বর্তমা�
 Current password is incorrect.,,मौजूदा पासवर्ड गलत है।,,বর্তমান পাসওয়ার্ড ভুল।,,blueprints/auth.py
 custom,,अपना,,নিজস্ব,,templates/accounts/modes.html
 Daily summary,,दैनिक सारांश,,দৈনিক সারাংশ,,nav.py services/daily_summary.py templates/admin/daily_summary.html templates/reports/daily_summary.html
+Daily summary failed,,दैनिक सारांश नहीं गया,,দৈনিক সারাংশ পাঠানো যায়নি,,services/notifications.py
+Daily summary not sent for %(day)s,,%(day)s का दैनिक सारांश नहीं गया,,%(day)s-এর দৈনিক সারাংশ পাঠানো হয়নি,,services/notifications.py
+Daily summary sent,,दैनिक सारांश भेजा गया,,দৈনিক সারাংশ পাঠানো হয়েছে,,services/notifications.py
+Daily summary sent for %(day)s,,%(day)s का दैनिक सारांश भेजा गया,,%(day)s-এর দৈনিক সারাংশ পাঠানো হয়েছে,,services/notifications.py
 Daily summary to the owner,,मालिक को दैनिक सारांश,,মালিককে দৈনিক সারাংশ,,services/whatsapp.py
 Danger zone,,ख़तरे का क्षेत्र,,বিপদ অঞ্চল,,templates/admin/data_reset.html
 Dark,,डार्क,,ডার্ক,,templates/_theme_switch.html templates/prefs/appearance.html
@@ -488,6 +535,7 @@ Deletes every money record:,,पैसे का हर रिकॉर्ड �
 "Deletes every student, with everything that belongs only to them: their fee settings, dues, payments, receipts and messages.",,"हर छात्र को हटाता है, उनसे जुड़ी हर चीज़ के साथ: उनकी फ़ीस सेटिंग, बकाया, भुगतान, रसीदें और संदेश।",,"প্রতিটি ছাত্রছাত্রীকে মুছে দেয়, শুধু তাদের যা কিছু আছে তার সঙ্গে: তাদের ফি-র সেটিং, বকেয়া, পেমেন্ট, রসিদ ও বার্তা।",,templates/admin/data_reset.html
 Deletes the driver records and the driver logins. Buses are left with no driver assigned.,,ड्राइवर रिकॉर्ड और ड्राइवर लॉगिन हटाता है। बसों पर कोई ड्राइवर नहीं रहता।,,ড্রাইভারের রেকর্ড ও ড্রাইভার লগইন মুছে দেয়। বাসগুলিতে কোনো ড্রাইভার থাকে না।,,templates/admin/data_reset.html
 Delivered,,पहुँच गया,,পৌঁছেছে,,i18n.py templates/whatsapp/history.html
+delivered to the push service,,पुश सेवा तक पहुँचा,,পুশ পরিষেবায় পৌঁছেছে,,templates/notifications/settings.html
 deposit slip / UTR,,जमा पर्ची / UTR,,জমার স্লিপ / UTR,,templates/accounts/index.html
 Description,,विवरण,,বিবরণ,,services/accounts.py templates/expenses/_fields.html
 Details,,विवरण,,বিস্তারিত,,templates/driver/expense_new.html templates/expenses/detail.html templates/masters/_bus_tabs.html
@@ -510,6 +558,8 @@ Division,,सेक्शन,,সেকশন,,blueprints/students.py services/b
 Document,,दस्तावेज़,,কাগজ,,templates/documents/form.html templates/documents/index.html templates/expenses/detail.html
 Document / policy no,,दस्तावेज़ / पॉलिसी नं.,,কাগজ / পলিসি নং,,templates/expenses/_fields.html
 Document deleted.,,दस्तावेज़ हटा दिया।,,নথি মুছে ফেলা হয়েছে।,,blueprints/documents.py
+Document expired,,दस्तावेज़ की अवधि समाप्त,,নথির মেয়াদ শেষ,,services/notifications.py
+Document expiring,,दस्तावेज़ की अवधि समाप्त होने वाली,,নথির মেয়াদ শেষ হতে চলেছে,,services/notifications.py
 Document saved.,,दस्तावेज़ सेव हो गया।,,নথি সেভ হয়েছে।,,blueprints/documents.py
 Documents,,दस्तावेज़,,নথি,,nav.py templates/documents/bus.html templates/documents/index.html templates/masters/_bus_tabs.html …
 Documents expiring,,ख़त्म होने वाले दस्तावेज़,,মেয়াদ ফুরোচ্ছে এমন কাগজপত্র,,templates/dashboard.html templates/reports/daily_summary.html
@@ -523,23 +573,30 @@ Download this bus,,यह बस डाउनलोड करें,,এই ব�
 Draft,,ड्राफ़्ट,,খসড়া,,i18n.py templates/payments/collect.html
 Drive keeps the last %(daily)s nightly copies and one copy a month for %(monthly)s months. Only the backup key file can open them: keep it safe.,,ड्राइव पर आख़िरी %(daily)s रातों की कॉपी और %(monthly)s महीनों तक हर महीने की एक कॉपी रखी जाती है। इन्हें सिर्फ़ बैकअप की-फ़ाइल से खोला जा सकता है: उसे सुरक्षित रखें।,,ড্রাইভে শেষ %(daily)sটি রাতের কপি আর %(monthly)s মাস ধরে প্রতি মাসের একটি কপি রাখা হয়। শুধু ব্যাকআপ কী-ফাইল দিয়েই এগুলো খোলা যায়: সেটি নিরাপদে রাখুন।,,templates/admin/backups.html
 Driver,,ड्राइवर,,ড্রাইভার,,blueprints/masters.py i18n.py permissions.py services/dashboard.py …
+Driver collection approved,,ड्राइवर की वसूली मंज़ूर,,চালকের আদায় অনুমোদিত,,services/notifications.py
+Driver collection rejected,,ड्राइवर की वसूली अस्वीकार,,চালকের আদায় বাতিল,,services/notifications.py
+Driver collection sent for approval,,ड्राइवर की वसूली मंज़ूरी के लिए भेजी गई,,চালকের আদায় অনুমোদনের জন্য পাঠানো হয়েছে,,services/notifications.py
 Driver collections and approvals,,ड्राइवर वसूली और मंज़ूरियाँ,,ড্রাইভারের আদায় ও অনুমোদন,,services/users.py
 Driver collections waiting for the office. Receipts are issued on approval.,,ड्राइवरों की वसूली ऑफ़िस की मंज़ूरी का इंतज़ार कर रही है। मंज़ूरी पर रसीद बनती है।,,ড্রাইভারদের আদায় অফিসের অনুমোদনের অপেক্ষায়। অনুমোদন হলে রসিদ কাটা হয়।,,templates/approvals/index.html
 Driver menu,,ड्राइवर मेन्यू,,ড্রাইভার মেনু,,templates/base.html
 Driver note: “%(note)s”,,ड्राइवर का नोट: “%(note)s”,,ড্রাইভারের নোট: “%(note)s”,,templates/fuel/detail.html
 Driver record,,ड्राइवर रिकॉर्ड,,ড্রাইভার রেকর্ড,,templates/admin/user_delete.html templates/admin/users.html
 Driver record (for driver logins),,ड्राइवर रिकॉर्ड (ड्राइवर लॉगिन के लिए),,ড্রাইভার রেকর্ড (ড্রাইভার লগইনের জন্য),,templates/admin/user_form.html
+Driver signed in,,ड्राइवर ने साइन इन किया,,চালক সাইন ইন করেছেন,,services/notifications.py
 driver submission #%(id)s,,ड्राइवर की एंट्री #%(id)s,,ড্রাইভারের এন্ট্রি #%(id)s,,templates/payments/view.html
 Driver's note: “%(notes)s”,,ड्राइवर का नोट: “%(notes)s”,,ড্রাইভারের নোট: “%(notes)s”,,templates/approvals/index.html
-Drivers,,ड्राइवर,,ড্রাইভার,,blueprints/masters.py nav.py
+Drivers,,ड्राइवर,,ড্রাইভার,,blueprints/masters.py nav.py services/notifications.py
 Drivers & buses,,ड्राइवर और बसें,,ড্রাইভার ও বাস,,nav.py
+Drivers do not get the owner's notifications,,ड्राइवरों को मालिक की सूचनाएँ नहीं मिलतीं,,চালকেরা মালিকের বিজ্ঞপ্তি পান না,,services/notifications.py
 "Drivers send a reading at the start and at the end of each day, with a photo of the odometer when they take one. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong.",,"ड्राइवर हर दिन की शुरुआत और अंत में रीडिंग भेजते हैं, और फ़ोटो लें तो ओडोमीटर की फ़ोटो भी। चले किमी = अंत - शुरुआत। अगर शुरुआत की रीडिंग पिछली रीडिंग से मेल नहीं खाती तो चेतावनी दिखती है: बस बिना रीडिंग के चली, या कोई रीडिंग ग़लत है।",,"চালকরা প্রতিদিনের শুরু ও শেষে রিডিং পাঠান, ছবি তুললে ওডোমিটারের ছবিও। চলা কিমি = শেষ - শুরু। শুরুর রিডিং আগের রিডিংয়ের সঙ্গে না মিললে সতর্কতা দেখানো হয়: বাস রিডিং ছাড়া চলেছে, বা কোনো রিডিং ভুল।",,templates/fuel/odometer.html
 "Drivers still have fuel, odometer, expense or collection records. Clear transactions first. Nothing was changed.",,"ड्राइवरों के ईंधन, ओडोमीटर, खर्च या वसूली के रिकॉर्ड अभी बाकी हैं। पहले लेन-देन हटाएँ। कुछ नहीं बदला गया।",,"ড্রাইভারদের জ্বালানি, ওডোমিটার, খরচ বা আদায়ের রেকর্ড এখনও আছে। আগে লেনদেন মুছুন। কিছুই বদলানো হয়নি।",,blueprints/admin.py
 Drivers: sign in with the username the office gave you. Ask the office if you are locked out.,,ड्राइवर: ऑफ़िस से मिले यूज़रनेम से लॉग इन करें। लॉक हो जाएँ तो ऑफ़िस से पूछें।,,ড্রাইভার: অফিস থেকে পাওয়া ইউজারনেম দিয়ে লগইন করুন। লক হয়ে গেলে অফিসে জানান।,,templates/auth/login.html
 Drop only,,सिर्फ़ छोड़ना,,শুধু নামানো,,i18n.py
 Drop stop,,छोड़ने का स्टॉप,,নামানোর স্টপ,,blueprints/students.py
 Due,,बकाया,,বকেয়া,,i18n.py templates/students/_rows.html
+due %(date)s,,%(date)s को होनी है,,%(date)s তারিখে বাকি,,services/notifications.py
 Due as of today,,आज तक बकाया,,আজ পর্যন্ত বকেয়া,,templates/payments/collect.html templates/students/detail.html
+due at %(km)s km,,%(km)s कि.मी. पर होनी है,,%(km)s কিমিতে বাকি,,services/notifications.py
 due minus credit,,बकाया में से जमा घटाकर,,বকেয়া থেকে জমা বাদ দিয়ে,,templates/students/detail.html
 Due soon,,जल्द बाकी,,শীঘ্রই বাকি,,templates/maintenance/_due.html
 Due today,,आज बकाया,,আজ বকেয়া,,templates/students/index.html templates/whatsapp/send.html
@@ -571,7 +628,10 @@ Edited by driver,,ड्राइवर ने बदला,,ড্রাইভ�
 Effective from,,कब से लागू,,কবে থেকে চালু,,templates/masters/fee_slabs.html
 Effective from (month),,कब से लागू (महीना),,কবে থেকে চালু (মাস),,blueprints/masters.py
 Enable notifications,,नोटिफ़िकेशन चालू करें,,নোটিফিকেশন চালু করুন,,templates/base.html
+End,,अंत,,শেষ,,templates/notifications/_today.html
+end below start: check,,अंत की रीडिंग शुरू से कम: जाँचें,,শেষের রিডিং শুরুর চেয়ে কম: দেখে নিন,,services/notifications.py
 End of day,,दिन का अंत,,দিনের শেষ,,templates/driver/home.html templates/fuel/odometer.html
+end of day,,दिन के अंत,,দিনের শেষের,,services/notifications.py
 End of day reading,,दिन के अंत की रीडिंग,,দিনের শেষের রিডিং,,templates/driver/odometer_new.html
 End of day reading deleted. You can enter it again.,,दिन के अंत की रीडिंग हटा दी गई। आप इसे फिर से डाल सकते हैं।,,দিনের শেষের রিডিং মুছে ফেলা হয়েছে। আপনি আবার দিতে পারেন।,,blueprints/driver_ops.py
 End of day reading saved.,,दिन के अंत की रीडिंग सहेजी गई।,,দিনের শেষের রিডিং সংরক্ষিত হয়েছে।,,blueprints/driver_ops.py
@@ -593,7 +653,7 @@ Enter the litres filled,,भरे गए लीटर डालें,,কত �
 Enter the name of the document,,दस्तावेज़ का नाम डालें,,নথির নাম দিন,,services/documents.py
 Enter the odometer reading,,ओडोमीटर रीडिंग डालें,,ওডোমিটার রিডিং দিন,,services/fuel.py
 Enter the odometer reading in km,,ओडोमीटर रीडिंग किमी में डालें,,ওডোমিটার রিডিং কিমিতে লিখুন,,services/odometer.py
-"Enter the time as HH:MM, for example 20:00",,"समय HH:MM में डालें, जैसे 20:00",,"সময় HH:MM আকারে লিখুন, যেমন 20:00",,services/daily_summary.py
+"Enter the time as HH:MM, for example 20:00",,"समय HH:MM में डालें, जैसे 20:00",,"সময় HH:MM আকারে লিখুন, যেমন 20:00",,services/daily_summary.py services/notifications.py
 Entered,,दर्ज किया,,লিখেছেন,,templates/maintenance/detail.html
 Error,,गड़बड़ी,,সমস্যা,,i18n.py
 "Every evening a short summary on the owner's phone: the day's collections, approvals waiting, what is outstanding, and fuel and mileage for each bus. Totals only, no children's names.",,"हर शाम मालिक के फ़ोन पर एक छोटा सारांश: दिन की वसूली, मंज़ूरी के लिए रुकी प्रविष्टियाँ, कुल बकाया, और हर बस का ईंधन और माइलेज। केवल कुल राशि, बच्चों के नाम नहीं।",,"প্রতি সন্ধ্যায় মালিকের ফোনে একটি ছোট সারাংশ: দিনের আদায়, অনুমোদনের অপেক্ষায় থাকা এন্ট্রি, মোট বকেয়া, এবং প্রতিটি বাসের জ্বালানি ও মাইলেজ। শুধু মোট অঙ্ক, বাচ্চাদের নাম নয়।",,templates/admin/daily_summary.html
@@ -623,6 +683,7 @@ Expiring in 30 days,,30 दिन में समाप्त,,30 দিনে 
 Expiry,,समाप्ति,,মেয়াদ,,templates/documents/index.html
 Expiry date,,समाप्ति तारीख़,,মেয়াদ শেষের তারিখ,,templates/documents/detail.html templates/documents/form.html
 expiry date,,समाप्ति तारीख़,,মেয়াদ শেষের তারিখ,,services/documents.py
+Expiry date %(date)s,,समाप्ति तिथि %(date)s,,মেয়াদ শেষের তারিখ %(date)s,,services/notifications.py
 Failed,,असफल,,ব্যর্থ,,i18n.py templates/admin/backups.html templates/admin/daily_summary.html
 Fee cannot be negative,,फ़ीस माइनस में नहीं हो सकती,,ফি মাইনাস হতে পারে না,,services/fees.py
 Fee collection,,फ़ीस वसूली,,ফি আদায়,,templates/dashboard.html templates/driver/collect.html
@@ -632,6 +693,7 @@ Fee income,,फ़ीस आय,,ফি থেকে আয়,,services/account
 Fee month(s) settled,,चुकता फ़ीस महीने,,মেটানো ফি-র মাস,,services/receipts.py
 Fee months,,फ़ीस के महीने,,ফি-র মাস,,templates/payments/view.html templates/sessions/index.html
 Fee override,,अलग फ़ीस,,আলাদা ফি,,templates/students/detail.html
+"Fee payments, driver updates, vehicle reminders and system messages as they happen. Kept for 90 days.",,"फ़ीस भुगतान, ड्राइवरों की जानकारी, गाड़ियों के रिमाइंडर और सिस्टम संदेश, जैसे ही होते हैं। 90 दिन तक रखे जाते हैं।",,"ফি পেমেন্ট, চালকদের আপডেট, গাড়ির রিমাইন্ডার আর সিস্টেম বার্তা, ঘটার সঙ্গে সঙ্গে। ৯০ দিন রাখা হয়।",,templates/notifications/index.html
 Fee reminder,,फ़ीस रिमाइंडर,,ফি রিমাইন্ডার,,templates/students/detail.html
 Fee slab added. Open charges were re-priced where it applies.,,फ़ीस स्लैब जुड़ गया। जहाँ लागू है वहाँ खुले चार्ज की नई क़ीमत लगाई गई।,,ফি স্ল্যাব যোগ হয়েছে। যেখানে লাগে সেখানে খোলা চার্জের দাম নতুন করে ধরা হয়েছে।,,blueprints/masters.py
 Fee slabs,,फ़ीस स्लैब,,ফি স্ল্যাব,,templates/masters/fee_slabs.html
@@ -639,10 +701,14 @@ Fee slabs (km),,फ़ीस स्लैब (km),,ফি স্ল্যাব 
 Fee terms saved; charges from that month were re-priced.,,फ़ीस की शर्तें सेव हुईं; उस महीने से चार्ज की नई क़ीमत लगाई गई।,,ফি-র শর্ত সেভ হয়েছে; সেই মাস থেকে চার্জ নতুন করে ধরা হয়েছে।,,blueprints/students.py
 Fee till,,फ़ीस कब तक,,ফি কবে পর্যন্ত,,templates/students/detail.html
 "Fee, fuel and bill entries you make while offline stay on this phone and are sent automatically when the connection is back.",,"ऑफ़लाइन रहते हुए की गई फ़ीस, फ़्यूल और बिल की एंट्री इसी फ़ोन में रहती हैं और नेटवर्क आते ही अपने-आप भेज दी जाती हैं।",,"অফলাইনে থাকার সময় করা ফি, ফুয়েল আর বিলের এন্ট্রি এই ফোনেই থাকে, নেট ফিরলে নিজে থেকেই পাঠানো হয়।",,blueprints/push_pwa.py
+Fees,,फ़ीस,,ফি,,services/notifications.py
+Fees %(a)s · Fuel %(b)s · Bills %(c)s,,फ़ीस %(a)s · ईंधन %(b)s · बिल %(c)s,,ফি %(a)s · জ্বালানি %(b)s · বিল %(c)s,,templates/notifications/_today.html
+Fees %(n)s,,फ़ीस %(n)s,,ফি %(n)s,,templates/notifications/_panel.html
 Fees & payments,,फ़ीस और भुगतान,,ফি ও পেমেন্ট,,nav.py
 Fees clear,,फ़ीस पूरी जमा,,ফি পুরো জমা,,templates/driver/students.html
 Fees pending,,फ़ीस बाकी,,ফি বাকি,,templates/driver/home.html templates/driver/students.html
 fees received in the period,,इस अवधि में मिली फ़ीस,,এই সময়ে পাওয়া ফি,,templates/accounts/report.html
+Fewer interruptions,,कम रुकावट,,কম বিরক্তি,,templates/notifications/settings.html
 Fill the “New fee” column. All rows are checked first; nothing is saved if any row is wrong.,,“नई फ़ीस” कॉलम भरें। पहले सभी पंक्तियाँ जाँची जाती हैं; किसी एक में भी गलती हो तो कुछ सेव नहीं होता।,,“নতুন ফি” কলাম ভরুন। আগে সব সারি যাচাই হয়; একটাতেও ভুল থাকলে কিছুই সেভ হয় না।,,templates/fees/stop_fees.html
 Fills,,भराई,,কতবার ভরা,,blueprints/fuel.py templates/fuel/mileage.html
 Filter,,फ़िल्टर,,ফিল্টার,,templates/admin/audit.html templates/documents/index.html templates/expenses/index.html templates/maintenance/index.html …
@@ -655,13 +721,15 @@ Fix odometer reading,,ओडोमीटर रीडिंग ठीक कर�
 Fix start of day reading,,दिन की शुरुआत की रीडिंग ठीक करें,,দিনের শুরুর রিডিং ঠিক করুন,,templates/driver/odometer_edit.html
 Fix these rows in the sheet and upload it again:,,शीट में ये पंक्तियाँ ठीक करके फिर से अपलोड करें:,,শিটে এই সারিগুলো ঠিক করে আবার আপলোড করুন:,,templates/bulk/import_errors.html
 Folder %(folder)s,,फ़ोल्डर %(folder)s,,ফোল্ডার %(folder)s,,templates/admin/backups.html
+"For a busy collection day: ""3 payments, ₹4,500"" instead of one notification per receipt.",,"ज़्यादा वसूली वाले दिन के लिए: हर रसीद की अलग सूचना के बजाय ""3 भुगतान, ₹4,500""।",,"বেশি আদায়ের দিনের জন্য: প্রতিটি রসিদের আলাদা বিজ্ঞপ্তির বদলে ""৩টি পেমেন্ট, ₹4,500""।",,templates/notifications/settings.html
 "frees the username %(username)s, so a new login can use it;",,"यूज़रनेम %(username)s खाली करता है, ताकि नया लॉगिन इसे ले सके;",,"ইউজারনেম %(username)s খালি করে, যাতে নতুন লগইন এটি নিতে পারে;",,templates/admin/user_delete.html
-From,,से,,থেকে,,templates/accounts/index.html templates/accounts/report.html templates/fuel/mileage.html templates/payments/index.html
+From,,से,,থেকে,,templates/accounts/index.html templates/accounts/report.html templates/fuel/mileage.html templates/notifications/index.html …
 From %(cur)s to %(next)s,,%(cur)s से %(next)s,,%(cur)s থেকে %(next)s,,templates/sessions/new.html
 From expense #%(id)s,,खर्च #%(id)s से,,খরচ #%(id)s থেকে,,services/documents.py
 From km (inclusive),,km से (शामिल),,km থেকে (সহ),,blueprints/masters.py
 From month,,किस महीने से,,কোন মাস থেকে,,templates/students/detail.html
 Fuel,,फ़्यूल,,ফুয়েল,,i18n.py nav.py services/accounts.py templates/base.html …
+Fuel %(n)s,,ईंधन %(n)s,,জ্বালানি %(n)s,,templates/notifications/_panel.html
 Fuel & mileage,,फ़्यूल और माइलेज,,ফুয়েল ও মাইলেজ,,templates/fuel/mileage.html
 Fuel and mileage %(start)s - %(end)s,,फ़्यूल और माइलेज %(start)s - %(end)s,,ফুয়েল ও মাইলেজ %(start)s - %(end)s,,blueprints/fuel.py
 Fuel approvals,,फ़्यूल मंज़ूरी,,ফুয়েল অনুমোদন,,templates/fuel/index.html
@@ -678,6 +746,7 @@ Fuel entry sent for office approval.,,फ़्यूल एंट्री ऑ�
 Fuel fill,,फ़्यूल भराई,,ফুয়েল ভরা,,blueprints/push_pwa.py templates/dashboard.html templates/driver/fuel_new.html templates/driver/home.html
 Fuel fill #%(id)s,,फ़्यूल भराई #%(id)s,,ফুয়েল ভরা #%(id)s,,templates/fuel/detail.html
 Fuel fill photos,,फ़्यूल भराई की फ़ोटो,,ফুয়েল ভরার ছবি,,templates/driver/fuel_new.html
+Fuel fill sent for approval,,ईंधन एंट्री मंज़ूरी के लिए भेजी गई,,জ্বালানির এন্ট্রি অনুমোদনের জন্য পাঠানো হয়েছে,,services/notifications.py
 Fuel fills,,फ़्यूल भराई,,ফুয়েল ভরা,,nav.py templates/driver/fuel_list.html
 Fuel spend,,फ़्यूल ख़र्च,,ফুয়েল খরচ,,templates/dashboard.html
 Fuel spend by bus,,बस के हिसाब से फ़्यूल ख़र्च,,বাস অনুযায়ী ফুয়েল খরচ,,templates/ai/_chat.html
@@ -700,8 +769,10 @@ General (no bus),,सामान्य (कोई बस नहीं),,সা�
 General / unassigned,,सामान्य / किसी बस का नहीं,,সাধারণ / কোনো বাসের নয়,,services/accounts.py
 Get approval alerts,,मंज़ूरी के अलर्ट पाएँ,,অনুমোদনের খবর পান,,templates/driver/home.html
 Get it on this phone,,इस फ़ोन पर पाएँ,,এই ফোনে পান,,templates/admin/daily_summary.html
+Get notifications (the bell in the top bar and on my phone),,सूचनाएँ पाएँ (ऊपर की पट्टी में घंटी और मेरे फ़ोन पर),,বিজ্ঞপ্তি পান (উপরের বারে ঘণ্টা এবং আমার ফোনে),,templates/notifications/settings.html
 Give a reason (for the audit log).,,कारण लिखें (ऑडिट लॉग के लिए)।,,কারণ লিখুন (অডিট লগের জন্য)।,,blueprints/sessions.py
 Give a reason for the correction,,सुधार का कारण लिखें,,সংশোধনের কারণ লিখুন,,services/odometer.py
+"Give both times for quiet hours, or leave both empty",,"शांत समय के दोनों समय भरें, या दोनों खाली छोड़ें",,"শান্ত সময়ের দুটো সময়ই দিন, অথবা দুটোই খালি রাখুন",,services/notifications.py
 Give the new mode a unique short code and a label,,नए मोड को एक अलग छोटा कोड और नाम दें,,নতুন মোডকে একটা আলাদা ছোট কোড আর নাম দিন,,blueprints/accounts.py
 Go home,,होम पर जाएँ,,হোমে যান,,templates/errors/403.html templates/errors/404.html templates/errors/500.html
 Goes to the office for approval. The receipt is issued after approval.,,मंज़ूरी के लिए ऑफ़िस जाता है। मंज़ूरी के बाद रसीद बनती है।,,অনুমোদনের জন্য অফিসে যায়। অনুমোদনের পরে রসিদ কাটা হয়।,,templates/driver/collect.html
@@ -762,6 +833,7 @@ KB,,KB,,KB,,i18n.py
 "Keeps only your login (%(username)s), the app settings needed to run (domain, keys, backups, daily summary, WhatsApp templates) and the parents who asked for no WhatsApp messages. Payment modes, expense categories and accounts go back to the built-in ones. Receipt numbers start again from 1, and a new, empty academic session for this year is made so the app works straight away. The audit log keeps one entry: this reset.",,"सिर्फ़ आपका लॉगिन (%(username)s), ऐप चलाने के लिए ज़रूरी सेटिंग (डोमेन, कुंजियाँ, बैकअप, दैनिक सारांश, WhatsApp टेम्पलेट) और वे अभिभावक जिन्होंने WhatsApp संदेश न भेजने को कहा है, बने रहते हैं। भुगतान के तरीके, खर्च की श्रेणियाँ और खाते पहले से बने वाले हो जाते हैं। रसीद नंबर फिर 1 से शुरू होते हैं, और इस साल का एक नया, खाली शैक्षणिक सत्र बनता है ताकि ऐप तुरंत काम करे। ऑडिट लॉग में एक ही प्रविष्टि रहती है: यह रीसेट।",,"শুধু আপনার লগইন (%(username)s), অ্যাপ চালাতে দরকারি সেটিং (ডোমেন, কী, ব্যাকআপ, দৈনিক সারাংশ, WhatsApp টেমপ্লেট) এবং যে অভিভাবকরা WhatsApp বার্তা না পাঠাতে বলেছেন, তাঁরা থেকে যান। পেমেন্টের মাধ্যম, খরচের বিভাগ ও অ্যাকাউন্ট আগে থেকে তৈরি অবস্থায় ফিরে যায়। রসিদ নম্বর আবার 1 থেকে শুরু হয়, আর এই বছরের একটি নতুন, খালি শিক্ষাবর্ষ তৈরি হয় যাতে অ্যাপ সঙ্গে সঙ্গে চলে। অডিট লগে একটিই এন্ট্রি থাকে: এই রিসেট।",,templates/admin/data_reset.html
 "Keeps students, buses and their documents, routes and stops, stop fees and fee slabs, drivers, logins and settings. Monthly dues of current students are worked out again from their fee settings, with nothing paid. Balances brought over from the old app do not come back.",,"छात्र, बसें और उनके दस्तावेज़, रूट और स्टॉप, स्टॉप फ़ीस और फ़ीस स्लैब, ड्राइवर, लॉगिन और सेटिंग बने रहते हैं। मौजूदा छात्रों का मासिक बकाया उनकी फ़ीस सेटिंग से फिर से निकाला जाता है, बिना किसी भुगतान के। पुराने ऐप से लाया गया बकाया वापस नहीं आता।",,"ছাত্রছাত্রী, বাস ও তাদের নথি, রুট ও স্টপ, স্টপের ফি ও ফি স্ল্যাব, ড্রাইভার, লগইন ও সেটিং থেকে যায়। বর্তমান ছাত্রছাত্রীদের মাসিক বকেয়া তাদের ফি-র সেটিং থেকে আবার হিসাব করা হয়, কোনো পেমেন্ট ছাড়াই। পুরোনো অ্যাপ থেকে আনা বকেয়া আর ফেরে না।",,templates/admin/data_reset.html
 Kept for 14 days,,14 दिन तक रखे जाते हैं,,14 দিন রাখা হয়,,templates/admin/backups.html
+Km,,कि.मी.,,কিমি,,templates/notifications/_today.html
 km / L,,km / L,,km / L,,templates/fuel/mileage.html
 Km per litre,,किमी प्रति लीटर,,কিমি প্রতি লিটার,,templates/reports/daily_summary.html
 Km run,,चले किमी,,চলা কিমি,,templates/fuel/odometer.html templates/reports/daily_summary.html
@@ -775,6 +847,7 @@ Last login,,पिछला लॉगिन,,শেষ লগইন,,templates/a
 Last off-site backup: %(when)s,,आख़िरी ऑफ़-साइट बैकअप: %(when)s,,শেষ অফ-সাইট ব্যাকআপ: %(when)s,,templates/admin/backups.html
 Last off-site backup: none yet. The off-site copy is not set up on this server.,,आख़िरी ऑफ़-साइट बैकअप: अभी तक कोई नहीं। इस सर्वर पर ऑफ़-साइट कॉपी सेट नहीं है।,,শেষ অফ-সাইট ব্যাকআপ: এখনও নেই। এই সার্ভারে অফ-সাইট কপি চালু করা নেই।,,templates/admin/backups.html
 Last run: %(day)s,,पिछली बार: %(day)s,,শেষবার: %(day)s,,templates/admin/daily_summary.html
+last sent %(when)s,,पिछली बार %(when)s को भेजी,,শেষ পাঠানো %(when)s,,templates/notifications/settings.html
 Last service %(date)s,,पिछली सर्विस %(date)s,,শেষ সার্ভিস %(date)s,,templates/maintenance/index.html
 Last successful copy: %(when)s,,आख़िरी सफल कॉपी: %(when)s,,শেষ সফল কপি: %(when)s,,templates/admin/backups.html
 Last successful off-site backup: %(when)s.,,आख़िरी सफल ऑफ़-साइट बैकअप: %(when)s।,,শেষ সফল অফ-সাইট ব্যাকআপ: %(when)s।,,templates/dashboard.html
@@ -811,6 +884,8 @@ Make a service entry,,सर्विस एंट्री बनाएँ,,স
 Make read-only,,केवल देखने योग्य बनाएँ,,শুধু দেখার জন্য করুন,,templates/sessions/_banner.html templates/sessions/index.html
 Manage sessions,,सत्र प्रबंधित करें,,সেশন পরিচালনা,,templates/sessions/_switch.html
 mapped,,मैप किया,,ম্যাপ করা,,templates/whatsapp/templates.html
+Mark all read,,सब पढ़ा हुआ करें,,সব পড়া হয়েছে করুন,,templates/notifications/_panel.html templates/notifications/index.html
+Mark read,,पढ़ा हुआ करें,,পড়া হয়েছে করুন,,templates/notifications/_item.html
 Matched,,मेल खाया,,মিলেছে,,i18n.py
 Message,,मैसेज,,মেসেজ,,templates/whatsapp/batch.html templates/whatsapp/history.html templates/whatsapp/send.html
 Message history,,मैसेज इतिहास,,মেসেজের ইতিহাস,,nav.py templates/whatsapp/batch.html
@@ -823,6 +898,7 @@ Mileage,,माइलेज,,মাইলেজ,,nav.py
 "Mileage is measured full tank to full tank: all litres filled after the previous full tank, up to and including this one, over the km between the two full-tank readings.",,"माइलेज फ़ुल टैंक से फ़ुल टैंक तक नापा जाता है: पिछले फ़ुल टैंक के बाद से इस बार तक (इसे मिलाकर) भरे सभी लीटर, दोनों फ़ुल टैंक रीडिंग के बीच के km पर।",,"মাইলেজ ফুল ট্যাংক থেকে ফুল ট্যাংক মাপা হয়: আগের ফুল ট্যাংকের পর থেকে এবার পর্যন্ত (এটা সহ) ভরা সব লিটার, দুই ফুল ট্যাংক রিডিংয়ের মাঝের km-এর ওপর।",,templates/fuel/mileage.html
 Mileage report,,माइलेज रिपोर्ट,,মাইলেজ রিপোর্ট,,templates/fuel/index.html
 Miscellaneous,,अन्य,,বিবিধ,,services/expenses.py
+Missing,,नहीं आई,,আসেনি,,templates/notifications/_today.html
 missing,,नहीं है,,নেই,,templates/students/detail.html
 "Missing: %(missing)s. Follow %(doc)s (Meta Business account, WhatsApp Cloud API number, approved templates), then put the values in the server's %(file)s. Until then nothing is sent; use the manual “Share via WhatsApp” links.",,"कमी: %(missing)s। %(doc)s देखें (Meta Business अकाउंट, WhatsApp Cloud API नंबर, मंज़ूर टेम्पलेट), फिर ये मान सर्वर की %(file)s फ़ाइल में डालें। तब तक कुछ नहीं भेजा जाएगा; हाथ से “WhatsApp से भेजें” लिंक इस्तेमाल करें।",,"যা নেই: %(missing)s। %(doc)s দেখুন (Meta Business অ্যাকাউন্ট, WhatsApp Cloud API নম্বর, অনুমোদিত টেমপ্লেট), তারপর মানগুলো সার্ভারের %(file)s ফাইলে দিন। ততক্ষণ কিছু পাঠানো হবে না; হাতে “WhatsApp-এ শেয়ার” লিংক ব্যবহার করুন।",,templates/whatsapp/_notset.html
 Mode,,मोड,,মোড,,blueprints/accounts.py services/accounts.py services/receipts.py templates/approvals/index.html …
@@ -858,18 +934,16 @@ Net surplus / (deficit),,कुल बचत / (घाटा),,নিট উদ�
 "Neutral glass with a blue accent, like a Mac or iPhone.",,"नीले रंग के साथ सादा शीशा, Mac या iPhone जैसा।",,"নীল রঙের সাথে সাধারণ কাচ, Mac বা iPhone-এর মতো।",,blueprints/prefs.py
 never,,कभी नहीं,,কখনও না,,templates/admin/backups.html templates/dashboard.html
 New %(thing)s,,नया %(thing)s,,নতুন %(thing)s,,templates/masters/form.html
-New bill to approve,,मंज़ूरी के लिए नया बिल,,অনুমোদনের জন্য নতুন বিল,,services/expenses.py
 New expense,,नया ख़र्च,,নতুন খরচ,,templates/expenses/new.html
 New expiry date (updates the bus),,नई समाप्ति तिथि (बस में अपडेट होगी),,নতুন মেয়াদ শেষের তারিখ (বাসে আপডেট হবে),,templates/expenses/_fields.html
 New fee,,नई फ़ीस,,নতুন ফি,,services/stopfees.py templates/fees/stop_fees.html
-New fee collection to verify,,जाँच के लिए नई फ़ीस वसूली,,যাচাইয়ের জন্য নতুন ফি আদায়,,services/payments.py
 New fee terms,,नई फ़ीस शर्तें,,নতুন ফি-র শর্ত,,templates/students/detail.html
 New fees apply from,,नई फ़ीस कब से लागू,,নতুন ফি কবে থেকে,,templates/fees/stop_fees.html
-New fuel entry to approve,,मंज़ूरी के लिए नई फ़्यूल एंट्री,,অনুমোদনের জন্য নতুন ফুয়েল এন্ট্রি,,services/fuel.py
 New fuel fill,,नई फ़्यूल भराई,,নতুন ফুয়েল ভরা,,templates/driver/fuel_list.html templates/driver/fuel_new.html
 New login,,नया लॉगिन,,নতুন লগইন,,templates/admin/user_form.html
 New maintenance bill,,नया रखरखाव बिल,,নতুন মেরামতের বিল,,templates/driver/expense_list.html
 New name,,नया नाम,,নতুন নাম,,templates/accounts/modes.html
+New notifications,,नई सूचनाएँ,,নতুন বিজ্ঞপ্তি,,templates/notifications/index.html
 New password,,नया पासवर्ड,,নতুন পাসওয়ার্ড,,templates/auth/change_password.html
 New password (blank = unchanged),,नया पासवर्ड (ख़ाली = वही रहेगा),,নতুন পাসওয়ার্ড (খালি = আগেরটাই থাকবে),,templates/admin/user_form.html
 New photo (optional),,नई फ़ोटो (ज़रूरी नहीं),,নতুন ছবি (ঐচ্ছিক),,templates/driver/odometer_edit.html
@@ -885,6 +959,7 @@ Next service date,,अगली सर्विस की तारीख़,,�
 Next service due,,अगली सर्विस कब,,পরের সার্ভিস কবে,,templates/maintenance/detail.html templates/maintenance/form.html
 next student · saves automatically,,अगला छात्र · अपने-आप सेव होता है,,পরের ছাত্রছাত্রী · নিজে থেকে সেভ হয়,,templates/bulk/index.html
 No,,नहीं,,না,,blueprints/fuel.py templates/fuel/detail.html templates/fuel/index.html templates/fuel/mileage.html
+No active buses,,कोई चालू बस नहीं,,কোনো চালু বাস নেই,,templates/notifications/_today.html
 No active students in %(cur)s,,%(cur)s में कोई सक्रिय छात्र नहीं,,%(cur)s-এ কোনো সক্রিয় ছাত্রছাত্রী নেই,,templates/sessions/new.html
 "No amount, no expense",,"राशि नहीं, खर्च नहीं",,"টাকা নেই, খরচ নেই",,templates/maintenance/detail.html
 No approved fuel entries in this period,,इस अवधि में कोई मंज़ूर फ़्यूल एंट्री नहीं,,এই সময়ে কোনো অনুমোদিত ফুয়েল এন্ট্রি নেই,,templates/fuel/mileage.html
@@ -917,15 +992,19 @@ no full-to-full yet,,अभी फ़ुल-से-फ़ुल नहीं,,�
 No held credit to review,,जाँचने के लिए कोई रोकी गई जमा नहीं,,যাচাইয়ের জন্য কোনো আটকে রাখা জমা নেই,,templates/fees/held_credit.html
 No messages,,कोई मैसेज नहीं,,কোনো মেসেজ নেই,,templates/whatsapp/history.html
 No new payments or edits.,,कोई नया भुगतान या बदलाव नहीं।,,কোনো নতুন পেমেন্ট বা পরিবর্তন নয়।,,templates/sessions/_banner.html
+No notifications yet,,अभी कोई सूचना नहीं,,এখনও কোনো বিজ্ঞপ্তি নেই,,templates/notifications/_panel.html
 No number,,कोई नंबर नहीं,,নম্বর নেই,,templates/documents/bus.html templates/documents/detail.html
 no odometer reading yet,,अभी कोई ओडोमीटर रीडिंग नहीं,,এখনো কোনো ওডোমিটার রিডিং নেই,,templates/maintenance/_due.html
 No parent mobile: WhatsApp not available,,अभिभावक का मोबाइल नहीं: WhatsApp नहीं भेज सकते,,অভিভাবকের মোবাইল নেই: WhatsApp পাঠানো যাবে না,,templates/payments/view.html
 No payments,,कोई भुगतान नहीं,,কোনো পেমেন্ট নেই,,templates/payments/index.html
 No payments yet,,अभी कोई भुगतान नहीं,,এখনও কোনো পেমেন্ট নেই,,templates/dashboard.html templates/students/detail.html
+No payments yet today,,आज अभी कोई भुगतान नहीं,,আজ এখনও কোনো পেমেন্ট নেই,,templates/notifications/_today.html
 No pending fees,,कोई फ़ीस बाकी नहीं,,কোনো ফি বাকি নেই,,templates/driver/home.html
 No phone,,फ़ोन नहीं,,ফোন নেই,,templates/driver/students.html
 no phone,,फ़ोन नहीं,,ফোন নেই,,i18n.py templates/payments/collect.html
 no phone / opted out / nothing due,,फ़ोन नहीं / मना किया / कुछ बाकी नहीं,,ফোন নেই / বন্ধ করেছে / কিছু বাকি নেই,,templates/whatsapp/batch.html
+No phone has notifications turned on for you yet.,,आपके लिए अभी किसी फ़ोन पर सूचनाएँ चालू नहीं हैं।,,আপনার জন্য এখনও কোনো ফোনে বিজ্ঞপ্তি চালু নেই।,,templates/notifications/settings.html
+No phone notifications in these hours; they still appear on the Notifications page. Leave empty for none.,,इन घंटों में फ़ोन पर सूचना नहीं आएगी; वे सूचनाएँ पेज पर फिर भी दिखेंगी। न चाहिए तो खाली छोड़ें।,,এই সময়ে ফোনে বিজ্ঞপ্তি আসবে না; তবু বিজ্ঞপ্তি পেজে দেখা যাবে। না চাইলে খালি রাখুন।,,templates/notifications/settings.html
 No photo,,फ़ोटो नहीं,,ছবি নেই,,templates/fuel/detail.html templates/fuel/odometer.html
 No photo was saved with this reading.,,इस रीडिंग के साथ कोई फ़ोटो सहेजी नहीं गई।,,এই রিডিংয়ের সঙ্গে কোনো ছবি সংরক্ষণ করা হয়নি।,,templates/driver/odometer_edit.html
 No questions yet,,अभी कोई सवाल नहीं,,এখনও কোনো প্রশ্ন নেই,,templates/ai/audit.html
@@ -982,31 +1061,44 @@ Nothing due today,,आज कुछ बकाया नहीं,,আজ কি�
 Nothing expires in the next 30 days,,अगले 30 दिनों में कुछ भी समाप्त नहीं हो रहा,,আগামী 30 দিনে কিছুর মেয়াদ শেষ হচ্ছে না,,templates/dashboard.html
 Nothing here,,यहाँ कुछ नहीं,,এখানে কিছু নেই,,templates/approvals/index.html templates/fuel/index.html
 Nothing here yet,,यहाँ अभी कुछ नहीं,,এখানে এখনও কিছু নেই,,templates/masters/list.html
+"Nothing here yet. New fee payments, odometer readings and other events appear here as they happen.",,"यहाँ अभी कुछ नहीं। नए फ़ीस भुगतान, ओडोमीटर रीडिंग और बाकी घटनाएँ होते ही यहाँ दिखेंगी।",,"এখানে এখনও কিছু নেই। নতুন ফি পেমেন্ট, ওডোমিটার রিডিং ও অন্যান্য ঘটনা ঘটার সঙ্গে সঙ্গে এখানে দেখা যাবে।",,templates/notifications/_list.html
 Nothing in this period,,इस अवधि में कुछ नहीं,,এই সময়ে কিছু নেই,,templates/accounts/report.html
 "Nothing is changed automatically. To move a student to the stop fee, add new fee terms on the student page with the override left blank.",,अपने-आप कुछ नहीं बदलता। किसी छात्र को स्टॉप फ़ीस पर लाने के लिए छात्र पेज पर अलग फ़ीस ख़ाली छोड़कर नई फ़ीस शर्तें जोड़ें।,,নিজে থেকে কিছু বদলায় না। কাউকে স্টপ ফি-তে আনতে ছাত্রের পাতায় আলাদা ফি খালি রেখে নতুন ফি-র শর্ত যোগ করুন।,,services/stopfees.py
 Nothing is waiting for you,,आपके लिए कुछ भी बाकी नहीं है,,আপনার জন্য কিছুই অপেক্ষায় নেই,,templates/dashboard.html
 Nothing open,,कुछ खुला नहीं,,কিছু খোলা নেই,,templates/payments/collect.html
 Nothing submitted yet,,अभी कुछ नहीं भेजा,,এখনও কিছু পাঠানো হয়নি,,templates/driver/home.html
 Nothing was saved,,कुछ भी सेव नहीं हुआ,,কিছুই সেভ হয়নি,,templates/bulk/import_errors.html
-Notifications are not set up on the server yet.,,सर्वर पर अभी नोटिफ़िकेशन सेट नहीं हैं।,,সার্ভারে এখনও নোটিফিকেশন চালু করা হয়নি।,,i18n.py templates/admin/daily_summary.html
+Notification settings saved.,,सूचना सेटिंग सहेजी गई।,,বিজ্ঞপ্তির সেটিং সংরক্ষিত।,,blueprints/notifications.py
+Notifications,,सूचनाएँ,,বিজ্ঞপ্তি,,nav.py services/users.py templates/base.html templates/notifications/_panel.html …
+Notifications are not set up on the server yet.,,सर्वर पर अभी नोटिफ़िकेशन सेट नहीं हैं।,,সার্ভারে এখনও নোটিফিকেশন চালু করা হয়নি।,,i18n.py templates/admin/daily_summary.html templates/notifications/settings.html
 Notifications are on for this device.,,इस डिवाइस पर नोटिफ़िकेशन चालू हैं।,,এই ফোনে নোটিফিকেশন চালু আছে।,,i18n.py
+Notifications for me,,मेरे लिए सूचनाएँ,,আমার জন্য বিজ্ঞপ্তি,,templates/notifications/settings.html
 notifications not turned on yet,,सूचनाएँ अभी चालू नहीं,,বিজ্ঞপ্তি এখনও চালু হয়নি,,templates/admin/daily_summary.html
 Notifications on %(num)s phone,Notifications on %(num)s phones,%(num)s फ़ोन पर सूचनाएँ चालू,%(num)s फ़ोन पर सूचनाएँ चालू,%(num)s ফোনে বিজ্ঞপ্তি চালু,%(num)s ফোনে বিজ্ঞপ্তি চালু,templates/admin/daily_summary.html
 Notifications were not allowed.,,नोटिफ़िकेशन की अनुमति नहीं मिली।,,নোটিফিকেশনের অনুমতি দেওয়া হয়নি।,,i18n.py
+"Notifications, %(n)s unread",,"सूचनाएँ, %(n)s अपठित",,"বিজ্ঞপ্তি, %(n)sটি না-পড়া",,templates/base.html
+"Notifications, %(num)d unread","Notifications, %(num)d unread","सूचनाएँ, %(num)d अपठित","सूचनाएँ, %(num)d अपठित","বিজ্ঞপ্তি, %(num)dটি না-পড়া","বিজ্ঞপ্তি, %(num)dটি না-পড়া",templates/base.html
 Number,,नंबर,,নম্বর,,templates/documents/detail.html templates/documents/form.html templates/documents/index.html templates/whatsapp/batch.html …
 OCR,,OCR,,OCR,,templates/fuel/index.html
 OCR read the photos; badges show its confidence. The driver confirmed the values below.,,OCR ने फ़ोटो पढ़ीं; बैज उसका भरोसा दिखाते हैं। नीचे के मान ड्राइवर ने पक्के किए हैं।,,OCR ছবিগুলো পড়েছে; ব্যাজে তার ভরসা দেখানো আছে। নিচের মানগুলো ড্রাইভার মিলিয়ে দিয়েছেন।,,templates/fuel/detail.html
 Odometer,,ओडोमीटर,,ওডোমিটার,,templates/driver/fuel_review.html templates/fuel/detail.html templates/fuel/index.html templates/fuel/mileage.html …
 Odometer %(km)s km is lower than the previous approved reading %(prev)s km on %(date)s,,"ओडोमीटर %(km)s km है, जो %(date)s की पिछली मंज़ूर रीडिंग %(prev)s km से कम है",,"ওডোমিটার %(km)s km, যা %(date)s-এর আগের অনুমোদিত রিডিং %(prev)s km-এর চেয়ে কম",,services/fuel.py
+Odometer by bus,,बस के अनुसार ओडोमीटर,,বাস অনুযায়ী ওডোমিটার,,templates/notifications/_today.html
 Odometer km,,ओडोमीटर km,,ওডোমিটার km,,blueprints/fuel.py templates/driver/fuel_review.html templates/fuel/detail.html
 Odometer override,,ओडोमीटर की छूट,,ওডোমিটার ছাড়,,templates/fuel/detail.html
 Odometer override reason,,ओडोमीटर की छूट का कारण,,ওডোমিটার ছাড়ের কারণ,,templates/fuel/detail.html
 Odometer photo,,ओडोमीटर की फ़ोटो,,ওডোমিটারের ছবি,,templates/driver/fuel_review.html
 Odometer reading,,ओडोमीटर रीडिंग,,ওডোমিটার রিডিং,,nav.py templates/driver/odometer_new.html
 Odometer reading (km),,ओडोमीटर रीडिंग (किमी),,ওডোমিটার রিডিং (কিমি),,templates/maintenance/form.html
+Odometer reading added,,ओडोमीटर रीडिंग जोड़ी गई,,ওডোমিটার রিডিং যোগ হয়েছে,,services/notifications.py
+Odometer reading changed,,ओडोमीटर रीडिंग बदली गई,,ওডোমিটার রিডিং বদলানো হয়েছে,,services/notifications.py
+Odometer reading deleted,,ओडोमीटर रीडिंग हटाई गई,,ওডোমিটার রিডিং মোছা হয়েছে,,services/notifications.py
 Odometer readings,,ओडोमीटर रीडिंग,,ওডোমিটার রিডিং,,nav.py services/users.py templates/fuel/odometer.html templates/reports/daily_summary.html
+Odometer readings today,,आज की ओडोमीटर रीडिंग,,আজকের ওডোমিটার রিডিং,,templates/notifications/_today.html
 Odometer today,,आज का ओडोमीटर,,আজকের ওডোমিটার,,templates/driver/home.html
 "Off by default. When on, the “Fee slabs” screen appears in the menu.",,डिफ़ॉल्ट रूप से बंद। चालू करने पर मेनू में “फ़ीस स्लैब” स्क्रीन दिखती है।,,ডিফল্টভাবে বন্ধ। চালু করলে মেনুতে “ফি স্ল্যাব” পাতা দেখা যায়।,,templates/fees/stop_fees.html
+Off until you turn it on. You only get notifications about records you can open.,,"जब तक आप चालू न करें, बंद है। आपको सिर्फ़ उन्हीं रिकॉर्ड की सूचनाएँ मिलती हैं जिन्हें आप खोल सकते हैं।",,আপনি চালু না করা পর্যন্ত বন্ধ। আপনি শুধু সেই রেকর্ডের বিজ্ঞপ্তি পান যা খুলতে পারেন।,,templates/notifications/settings.html
+Off-site copy failed,,बाहर की कॉपी नहीं बनी,,বাইরের কপি ব্যর্থ,,services/notifications.py
 Offered,,दिखाया जाए,,দেখানো হয়,,templates/accounts/modes.html
 Office,,ऑफ़िस,,অফিস,,i18n.py
 Office copy,,ऑफ़िस प्रति,,অফিস কপি,,services/receipts.py
@@ -1017,10 +1109,12 @@ Offline: entries are saved on this phone and sent when you're back online,,ऑ�
 Oil change,,ऑयल बदलना,,তেল বদল,,models.py
 OK,,ठीक,,ঠিক আছে,,i18n.py templates/admin/backups.html
 Old app,,पुराना ऐप,,পুরনো অ্যাপ,,i18n.py
-Older →,,पुराने →,,পুরনো →,,templates/admin/audit.html
+Older →,,पुराने →,,পুরনো →,,templates/admin/audit.html templates/notifications/_list.html
 oldest %(oldest_pending)s,,सबसे पुराना %(oldest_pending)s,,সবচেয়ে পুরনো %(oldest_pending)s,,templates/dashboard.html
 On,,चालू,,চালু,,templates/whatsapp/templates.html
+On for the owner unless turned off here.,,"मालिक के लिए चालू है, जब तक यहाँ बंद न करें।",,"মালিকের জন্য চালু, যদি না এখানে বন্ধ করেন।",,templates/notifications/settings.html
 On Google Drive,,Google Drive पर है,,Google Drive-এ আছে,,templates/admin/data_reset.html
+"On iPhone and iPad, notifications only work from the app on the Home Screen: tap Share, then ""Add to Home Screen"", open Bal Seva from there and turn notifications on.",,"iPhone और iPad पर सूचनाएँ सिर्फ़ होम स्क्रीन वाले ऐप से आती हैं: शेयर दबाएँ, फिर ""होम स्क्रीन में जोड़ें"", वहाँ से बाल सेवा खोलें और सूचनाएँ चालू करें।",,"iPhone ও iPad-এ বিজ্ঞপ্তি শুধু হোম স্ক্রিনের অ্যাপ থেকে আসে: শেয়ার চাপুন, তারপর ""হোম স্ক্রিনে যোগ করুন"", সেখান থেকে বাল সেবা খুলে বিজ্ঞপ্তি চালু করুন।",,templates/notifications/settings.html
 On the server,,सर्वर पर,,সার্ভারে,,templates/admin/backups.html
 "One-off, at most the amount due.",,"एक बार की, ज़्यादा से ज़्यादा बकाया रकम तक।",,"একবারের জন্য, বড়জোর বকেয়ার সমান।",,templates/payments/collect.html
 Only a closed session can be locked or opened for changes.,,केवल बंद सत्र को ही लॉक या बदलाव के लिए खोला जा सकता है।,,শুধু বন্ধ সেশনই লক বা পরিবর্তনের জন্য খোলা যায়।,,services/sessions.py
@@ -1105,6 +1199,8 @@ Payment mode corrected. Receipt %(receipt_no)s keeps its number.,,भुगत�
 Payment modes,,भुगतान मोड,,পেমেন্ট মোড,,nav.py templates/accounts/_nav.html templates/accounts/modes.html
 Payment modes & accounts,,भुगतान मोड और खाते,,পেমেন্ট মোড ও অ্যাকাউন্ট,,templates/accounts/modes.html
 Payment modes & which account each posts to,,भुगतान मोड और हर मोड किस खाते में जाता है,,পেমেন্ট মোড আর প্রতিটি মোড কোন অ্যাকাউন্টে যায়,,templates/accounts/index.html
+Payment recorded,,भुगतान दर्ज हुआ,,পেমেন্ট নথিভুক্ত,,services/notifications.py
+Payment reversed,,भुगतान रद्द हुआ,,পেমেন্ট বাতিল,,services/notifications.py
 Payment saved. Receipt %(receipt_no)s.,,भुगतान सेव हुआ। रसीद %(receipt_no)s।,,পেমেন্ট সেভ হয়েছে। রসিদ %(receipt_no)s।,,blueprints/payments.py
 Payments,,भुगतान,,পেমেন্ট,,nav.py templates/payments/index.html templates/students/detail.html
 Payments and receipts,,भुगतान और रसीदें,,পেমেন্ট ও রসিদ,,services/users.py
@@ -1154,6 +1250,9 @@ Push is not set up on the server,,सर्वर पर पुश सेट न
 Question,,सवाल,,প্রশ্ন,,templates/ai/audit.html
 Queue messages,,मैसेज कतार में डालें,,মেসেজ লাইনে রাখুন,,templates/whatsapp/send.html
 Queued,,कतार में,,লাইনে আছে,,i18n.py templates/whatsapp/batch.html
+Quiet hours (India time),,शांत समय (भारतीय समय),,শান্ত সময় (ভারতীয় সময়),,templates/notifications/settings.html
+Quiet hours must start and end at different times,,शांत समय का शुरू और खत्म होने का समय अलग होना चाहिए,,শান্ত সময়ের শুরু আর শেষ আলাদা হতে হবে,,services/notifications.py
+ran %(km)s km without a reading,,बिना रीडिंग %(km)s कि.मी. चली,,রিডিং ছাড়া %(km)s কিমি চলেছে,,services/notifications.py
 Ran %(km)s km without a reading since %(date)s,,%(date)s के बाद %(km)s किमी बिना रीडिंग के चली,,%(date)s-এর পর %(km)s কিমি রিডিং ছাড়া চলেছে,,templates/_macros.html
 Rate,,दर,,দর,,templates/fuel/detail.html
 Rate / litre,,दर / लीटर,,দর / লিটার,,templates/driver/fuel_review.html
@@ -1173,6 +1272,8 @@ Reason (e.g. the fee was actually higher),,कारण (जैसे असल 
 Reason (shown to the driver),,कारण (ड्राइवर को दिखेगा),,কারণ (ড্রাইভার দেখতে পাবেন),,templates/approvals/index.html templates/fuel/detail.html
 Reason: %(reject_reason)s,,कारण: %(reject_reason)s,,কারণ: %(reject_reason)s,,templates/driver/fuel_review.html
 Receipt,,रसीद,,রসিদ,,services/accounts.py templates/dashboard.html templates/fees/held_credit.html templates/payments/index.html …
+receipt %(no)s,,रसीद %(no)s,,রসিদ %(no)s,,services/notifications.py
+"Receipt %(no)s reversed (%(amount)s, %(student)s)",,"रसीद %(no)s रद्द (%(amount)s, %(student)s)",,"রসিদ %(no)s বাতিল (%(amount)s, %(student)s)",,services/notifications.py
 Receipt %(number)s,,रसीद %(number)s,,রসিদ %(number)s,,services/receipts.py
 Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment.,,रसीद %(receipt)s में इस छात्र के लिए %(date)s को %(mode)s से %(amount)s पहले से दर्ज है। सिर्फ़ तभी दोबारा सेव करें जब यह अलग भुगतान हो।,,রসিদ %(receipt)s-এ এই ছাত্রছাত্রীর জন্য %(date)s তারিখে %(mode)s-এ %(amount)s আগেই লেখা আছে। এটা আলাদা পেমেন্ট হলে তবেই আবার সেভ করুন।,,templates/payments/collect.html
 Receipt %(receipt_no)s,,रसीद %(receipt_no)s,,রসিদ %(receipt_no)s,,templates/payments/view.html
@@ -1311,7 +1412,9 @@ Search students,,छात्र खोजें,,ছাত্রছাত্র
 Search students and receipts,,छात्र और रसीदें खोजें,,ছাত্রছাত্রী ও রসিদ খুঁজুন,,templates/base.html
 "Search students, receipts…",,"छात्र, रसीद खोजें…",,"ছাত্রছাত্রী, রসিদ খুঁজুন…",,templates/base.html
 Seats,,सीटें,,আসন,,blueprints/masters.py
+See all,,सब देखें,,সব দেখুন,,templates/notifications/_panel.html
 Select all,,सभी चुनें,,সব বেছে নিন,,templates/whatsapp/send.html
+Send a test,,टेस्ट भेजें,,টেস্ট পাঠান,,templates/notifications/settings.html
 Send as,,कैसे भेजें,,কীভাবে পাঠাবেন,,templates/admin/daily_summary.html
 Send at (India time),,भेजने का समय (भारतीय समय),,পাঠানোর সময় (ভারতীয় সময়),,templates/admin/daily_summary.html
 Send for approval,,मंज़ूरी के लिए भेजें,,অনুমোদনের জন্য পাঠান,,templates/driver/collect.html templates/driver/expense_new.html templates/driver/fuel_review.html
@@ -1319,20 +1422,22 @@ Send messages,,मैसेज भेजें,,মেসেজ পাঠান,
 Send the daily summary,,दैनिक सारांश भेजें,,দৈনিক সারাংশ পাঠান,,templates/admin/daily_summary.html
 Send WhatsApp,,WhatsApp भेजें,,WhatsApp পাঠান,,nav.py templates/whatsapp/send.html
 Sending,,भेजा जा रहा है,,পাঠানো হচ্ছে,,i18n.py templates/admin/daily_summary.html
+"Sends one notification marked ""Test"" to your own phones only.",,"सिर्फ़ आपके अपने फ़ोन पर ""टेस्ट"" लिखी एक सूचना भेजता है।",,"শুধু আপনার নিজের ফোনে ""টেস্ট"" লেখা একটি বিজ্ঞপ্তি পাঠায়।",,templates/notifications/settings.html
 Sent,,भेजा गया,,পাঠানো হয়েছে,,i18n.py templates/admin/daily_summary.html templates/whatsapp/history.html
 sent,,भेजा,,পাঠানো,,templates/whatsapp/history.html
 Sent for office approval (#%(id)s). It becomes official once verified.,,ऑफ़िस की मंज़ूरी के लिए भेजा गया (#%(id)s)। जाँच के बाद यह पक्का होगा।,,অফিসের অনুমোদনের জন্য পাঠানো হয়েছে (#%(id)s)। যাচাইয়ের পরে এটা পাকা হবে।,,blueprints/driver.py
 sent in the background,,पीछे से भेजा जाता है,,পেছনে পাঠানো হয়,,templates/whatsapp/batch.html
 Service,,सर्विस,,সার্ভিস,,i18n.py
 Service & maintenance,,सर्विस और मरम्मत,,সার্ভিস ও মেরামত,,nav.py templates/dashboard.html templates/maintenance/index.html templates/masters/_bus_tabs.html …
-Service due,,सर्विस बाकी,,সার্ভিস বাকি,,templates/dashboard.html templates/reports/daily_summary.html
+Service due,,सर्विस बाकी,,সার্ভিস বাকি,,services/notifications.py templates/dashboard.html templates/reports/daily_summary.html
 Service entry,,सर्विस एंट्री,,সার্ভিস এন্ট্রি,,templates/expenses/detail.html
 Service entry #%(id)s,,सर्विस एंट्री #%(id)s,,সার্ভিস এন্ট্রি #%(id)s,,templates/maintenance/detail.html
 Service entry deleted. Its expense was reversed.,,सर्विस एंट्री हटा दी। इसका खर्च रद्द हो गया।,,সার্ভিস এন্ট্রি মুছে ফেলা হয়েছে। এর খরচ বাতিল হয়েছে।,,blueprints/maintenance.py
 Service entry saved.,,सर्विस एंट्री सेव हो गई।,,সার্ভিস এন্ট্রি সেভ হয়েছে।,,blueprints/maintenance.py
+Service overdue,,सर्विस की तारीख निकल गई,,সার্ভিসের সময় পেরিয়ে গেছে,,services/notifications.py
 Servicing,,सर्विसिंग,,সার্ভিসিং,,services/expenses.py
 Session,,सत्र,,সেশন,,services/accounts.py services/receipts.py templates/accounts/report.html templates/maintenance/index.html …
-Session %(label)s,,सत्र %(label)s,,সেশন %(label)s,,templates/sessions/_switch.html
+Session %(label)s,,सत्र %(label)s,,সেশন %(label)s,,templates/notifications/_item.html templates/sessions/_switch.html
 Session %(label)s already exists,,सत्र %(label)s पहले से है,,সেশন %(label)s আগে থেকেই আছে,,blueprints/sessions.py services/sessions.py
 Session %(label)s has not started; nothing is due yet.,,सत्र %(label)s शुरू नहीं हुआ है; अभी कुछ बकाया नहीं।,,সেশন %(label)s শুরু হয়নি; এখনও কিছু বকেয়া নেই।,,templates/dashboard.html
 Session %(label)s is closed. Changes are switched off; the owner can allow them in Settings > Sessions.,,सत्र %(label)s बंद है। बदलाव बंद हैं; मालिक सेटिंग्स > सत्र में इनकी अनुमति दे सकते हैं।,,সেশন %(label)s বন্ধ। পরিবর্তন বন্ধ আছে; মালিক সেটিংস > সেশনে অনুমতি দিতে পারেন।,,services/sessions.py
@@ -1344,7 +1449,7 @@ Sessions,,सत्र,,সেশন,,nav.py templates/sessions/index.html
 Sessions (June – May),,सत्र (जून – मई),,সেশন (জুন – মে),,templates/sessions/index.html
 "Set the bus on the expense first (Correct), then make the service entry",,"पहले खर्च पर बस डालें (सुधारें), फिर सर्विस एंट्री बनाएँ",,"আগে খরচে বাস দিন (সংশোধন), তারপর সার্ভিস এন্ট্রি তৈরি করুন",,services/maintenance.py
 Setting saved.,,सेटिंग सेव हुई।,,সেটিং সেভ হয়েছে।,,blueprints/admin.py blueprints/feeadmin.py
-Settings,,सेटिंग्स,,সেটিংস,,nav.py
+Settings,,सेटिंग्स,,সেটিংস,,nav.py templates/notifications/_panel.html templates/notifications/index.html
 Settled,,चुकता,,মেটানো,,i18n.py templates/reports/collection.html
 Share via WhatsApp (manual),,WhatsApp से भेजें (हाथ से),,WhatsApp-এ শেয়ার (হাতে),,templates/payments/view.html templates/students/detail.html
 "short code, e.g. card",,"छोटा कोड, जैसे card",,"ছোট কোড, যেমন card",,templates/accounts/modes.html
@@ -1366,11 +1471,13 @@ Source,,स्रोत,,উৎস,,templates/expenses/index.html templates/paym
 Spend,,ख़र्च,,খরচ,,blueprints/fuel.py templates/fuel/mileage.html
 Spent,,दिया,,খরচ হয়েছে,,services/accounts.py
 Spent %(total)s,,खर्च %(total)s,,খরচ %(total)s,,templates/maintenance/index.html
+Start,,शुरू,,শুরু,,templates/notifications/_today.html
 Start %(label)s,,%(label)s शुरू करें,,%(label)s শুরু করুন,,templates/sessions/index.html
 Start %(label)s now? Unpaid balances of %(old)s are brought forward and %(old)s becomes read-only.,,%(label)s अभी शुरू करें? %(old)s के बकाया आगे लाए जाएँगे और %(old)s केवल देखने के लिए हो जाएगा।,,%(label)s এখনই শুরু করবেন? %(old)s-এর বকেয়া এগিয়ে আনা হবে এবং %(old)s শুধু দেখার জন্য হয়ে যাবে।,,templates/sessions/index.html
 Start %(next)s,,%(next)s शुरू करें,,%(next)s শুরু করুন,,templates/sessions/new.html
 Start a new session,,नया सत्र शुरू करें,,নতুন সেশন শুরু করুন,,templates/sessions/index.html
 Start of day,,दिन की शुरुआत,,দিনের শুরু,,templates/driver/home.html templates/fuel/odometer.html
+start of day,,दिन की शुरुआत,,দিনের শুরুর,,services/notifications.py
 Start of day reading,,दिन की शुरुआत की रीडिंग,,দিনের শুরুর রিডিং,,templates/driver/odometer_new.html
 Start of day reading deleted. You can enter it again.,,दिन की शुरुआत की रीडिंग हटा दी गई। आप इसे फिर से डाल सकते हैं।,,দিনের শুরুর রিডিং মুছে ফেলা হয়েছে। আপনি আবার দিতে পারেন।,,blueprints/driver_ops.py
 Start of day reading saved.,,दिन की शुरुआत की रीडिंग सहेजी गई।,,দিনের শুরুর রিডিং সংরক্ষিত হয়েছে।,,blueprints/driver_ops.py
@@ -1411,7 +1518,7 @@ Submitted by %(name)s,,%(name)s ने भेजा,,পাঠিয়েছে
 Summary,,सारांश,,সারাংশ,,templates/admin/audit.html
 Summary to the owner,,मालिक को सारांश,,মালিককে সারাংশ,,templates/admin/daily_summary.html
 Super Admin,,सुपर एडमिन,,সুপার অ্যাডমিন,,permissions.py
-System,,सिस्टम,,সিস্টেম,,templates/_theme_switch.html templates/accounts/index.html templates/prefs/appearance.html
+System,,सिस्टम,,সিস্টেম,,services/notifications.py templates/_theme_switch.html templates/accounts/index.html templates/prefs/appearance.html
 system,,सिस्टम,,সিস্টেম,,templates/admin/audit.html
 System follows your phone or computer setting.,,सिस्टम आपके फ़ोन या कंप्यूटर की सेटिंग के अनुसार चलता है।,,সিস্টেম আপনার ফোন বা কম্পিউটারের সেটিং অনুসরণ করে।,,templates/prefs/appearance.html
 "Take it after the last trip, when the bus is parked.",,"आख़िरी ट्रिप के बाद, बस खड़ी होने पर लें।",,"শেষ ট্রিপের পরে, বাস পার্ক করা অবস্থায় নিন।",,templates/driver/odometer_new.html
@@ -1424,6 +1531,8 @@ Template mapping saved.,,टेम्पलेट मैपिंग सेव �
 template not mapped,,टेम्पलेट मैप नहीं किया,,টেমপ্লেট ম্যাপ করা হয়নি,,templates/whatsapp/send.html
 Templates,,टेम्पलेट,,টেমপ্লেট,,templates/admin/daily_summary.html templates/whatsapp/history.html
 Temporary password,,अस्थायी पासवर्ड,,অস্থায়ী পাসওয়ার্ড,,templates/admin/user_form.html
+Test,,टेस्ट,,টেস্ট,,services/notifications.py
+Test notification sent to %(n)s phone(s).,,टेस्ट सूचना %(n)s फ़ोन पर भेजी गई।,,টেস্ট বিজ্ঞপ্তি %(n)sটি ফোনে পাঠানো হয়েছে।,,blueprints/notifications.py
 Text to submit,,जमा करने वाला टेक्स्ट,,জমা দেওয়ার লেখা,,templates/whatsapp/templates.html
 That admission number is already used by another student.,,यह एडमिशन नंबर पहले से किसी दूसरे छात्र का है।,,এই ভর্তি নম্বর আগে থেকেই অন্য ছাত্রছাত্রীর।,,blueprints/students.py
 That category exists already.,,यह श्रेणी पहले से है।,,এই ক্যাটেগরি আগে থেকেই আছে।,,blueprints/expenses.py
@@ -1456,6 +1565,8 @@ The issue date cannot be in the future,,जारी होने की ता�
 The new passwords do not match.,,दोनों नए पासवर्ड मेल नहीं खाते।,,দুটো নতুন পাসওয়ার্ড মিলছে না।,,blueprints/auth.py
 The next service date must be after the service date,,अगली सर्विस की तारीख़ सर्विस की तारीख़ के बाद होनी चाहिए,,পরের সার্ভিসের তারিখ সার্ভিসের তারিখের পরে হতে হবে,,services/maintenance.py
 The next service km must be more than the odometer reading,,अगली सर्विस के किमी ओडोमीटर रीडिंग से ज़्यादा होने चाहिए,,পরের সার্ভিসের কিমি ওডোমিটার রিডিংয়ের চেয়ে বেশি হতে হবে,,services/maintenance.py
+The nightly backup failed,,रात का बैकअप नहीं हुआ,,রাতের ব্যাকআপ ব্যর্থ হয়েছে,,services/notifications.py
+The off-site backup copy failed,,बैकअप की बाहर वाली कॉपी नहीं बनी,,ব্যাকআপের বাইরের কপি ব্যর্থ হয়েছে,,services/notifications.py
 The office has corrected this reading. Ask the office to change it.,,ऑफ़िस ने यह रीडिंग सुधार दी है। बदलने के लिए ऑफ़िस से कहें।,,অফিস এই রিডিং সংশোধন করেছে। বদলাতে অফিসকে বলুন।,,services/odometer.py
 The owner starts it from Settings > Sessions.,,मालिक इसे सेटिंग्स > सत्र से शुरू करते हैं।,,মালিক এটি সেটিংস > সেশন থেকে শুরু করেন।,,templates/dashboard.html
 "The page could not be shown. Please try again in a moment; if it keeps happening, tell the office.",,"पेज नहीं दिखाया जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें; अगर ऐसा बार-बार हो, तो ऑफ़िस को बताएँ।",,পেজটি দেখানো যায়নি। একটু পরে আবার চেষ্টা করুন; বারবার এমন হলে অফিসকে জানান।,,templates/errors/500.html
@@ -1482,6 +1593,7 @@ This entry was deleted,,यह एंट्री हटाई जा चुक�
 This expense comes from service entry #%(id)s. Edit or delete it there.,,यह खर्च सर्विस एंट्री #%(id)s से है। वहीं बदलें या हटाएँ।,,এই খরচ সার্ভিস এন্ট্রি #%(id)s থেকে এসেছে। সেখানেই সম্পাদনা করুন বা মুছুন।,,services/expenses.py
 This expense is already linked to service entry #%(id)s,,यह खर्च पहले से सर्विस एंट्री #%(id)s से जुड़ा है,,এই খরচ আগে থেকেই সার্ভিস এন্ট্রি #%(id)s-এর সঙ্গে যুক্ত,,services/maintenance.py
 This is a previous version.,,यह पिछला संस्करण है।,,এটি আগের সংস্করণ।,,templates/documents/detail.html
+This is a test. Real notifications look like this.,,यह एक टेस्ट है। असली सूचनाएँ ऐसी दिखती हैं।,,এটি একটি টেস্ট। আসল বিজ্ঞপ্তি এমন দেখায়।,,services/notifications.py
 This is not a duplicate,,यह डुप्लिकेट नहीं है,,এটা ডুপ্লিকেট নয়,,templates/approvals/index.html
 "This is the last active Super Admin, so it cannot be deleted.",,"यह आख़िरी सक्रिय सुपर एडमिन है, इसलिए इसे हटाया नहीं जा सकता।",,"এটি শেষ সক্রিয় সুপার অ্যাডমিন, তাই এটি মোছা যাবে না।",,services/users.py
 This login has already been deleted.,,यह लॉगिन पहले ही हटाया जा चुका है।,,এই লগইন আগেই মুছে ফেলা হয়েছে।,,services/users.py
@@ -1491,14 +1603,17 @@ This month's income vs expenses,,इस महीने की आय बना�
 This payment has no held credit,,इस भुगतान में कोई रोकी गई जमा नहीं है,,এই পেমেন্টে কোনো আটকে রাখা জমা নেই,,services/heldcredit.py
 This payment is already reversed,,यह भुगतान पहले ही रिवर्स हो चुका है,,এই পেমেন্ট আগেই রিভার্স হয়ে গেছে,,services/payments.py
 This payment was already saved (duplicate submit ignored).,,यह भुगतान पहले ही सेव हो चुका था (दोबारा भेजना अनदेखा किया)।,,এই পেমেন্ট আগেই সেভ হয়েছিল (আবার পাঠানোটা বাদ দেওয়া হয়েছে)।,,blueprints/payments.py
+This phone,,यह फ़ोन,,এই ফোন,,templates/notifications/settings.html
 This student is not on your bus,,यह छात्र आपकी बस में नहीं है,,এই ছাত্রছাত্রী আপনার বাসে নেই,,services/payments.py
 This submission has already been resolved,,इस एंट्री का फ़ैसला पहले ही हो चुका है,,এই এন্ট্রির নিষ্পত্তি আগেই হয়ে গেছে,,services/payments.py
 Tick or untick everyone,,सबको चुनें या हटाएँ,,সবাইকে টিক দিন বা সরান,,templates/sessions/new.html
 Tick the box to confirm.,,पुष्टि के लिए बॉक्स पर टिक करें।,,নিশ্চিত করতে বাক্সে টিক দিন।,,blueprints/sessions.py
-To,,तक,,পর্যন্ত,,templates/accounts/index.html templates/accounts/report.html templates/fuel/mileage.html templates/payments/index.html
+To,,तक,,পর্যন্ত,,templates/accounts/index.html templates/accounts/report.html templates/fuel/mileage.html templates/notifications/index.html …
+to,,से,,থেকে,,templates/notifications/settings.html
 to approve,,मंज़ूरी बाकी,,অনুমোদন বাকি,,templates/reports/daily_summary.html
 "To confirm, type these words exactly:",,पुष्टि के लिए ये शब्द ठीक ऐसे ही लिखें:,,নিশ্চিত করতে এই শব্দগুলি হুবহু লিখুন:,,templates/admin/data_reset.html
 "To km (exclusive, blank = no limit)",,"km तक (शामिल नहीं, ख़ाली = कोई सीमा नहीं)",,"km পর্যন্ত (বাদে, খালি = কোনো সীমা নেই)",,blueprints/masters.py
+Today,,आज,,আজ,,templates/notifications/_list.html templates/notifications/_today.html
 "Today is before 1 June, so %(next)s is created as upcoming: nothing is billed and no balance moves until you press Start from 1 June.",,"आज 1 जून से पहले है, इसलिए %(next)s आने वाले सत्र के रूप में बनेगा: 1 जून से आपके 'शुरू करें' दबाने तक न बिल बनेगा, न बकाया आगे जाएगा।",,"আজ ১ জুনের আগে, তাই %(next)s আসন্ন সেশন হিসেবে তৈরি হবে: ১ জুন থেকে আপনি 'শুরু করুন' না চাপা পর্যন্ত কোনো বিল হবে না, বকেয়াও সরবে না।",,templates/sessions/new.html
 "Today, %(date)s. The message stays in English for now.",,"आज, %(date)s। संदेश अभी अंग्रेज़ी में ही रहेगा।",,"আজ, %(date)s। বার্তাটি আপাতত ইংরেজিতেই থাকবে।",,templates/admin/daily_summary.html
 Toggle,,चालू/बंद,,চালু/বন্ধ,,templates/masters/stops.html
@@ -1518,7 +1633,10 @@ Transport fee receipt,,परिवहन फ़ीस रसीद,,পরি�
 Trip type,,यात्रा का प्रकार,,যাতায়াতের ধরন,,blueprints/students.py templates/students/detail.html
 Try again,,फिर कोशिश करें,,আবার চেষ্টা করুন,,blueprints/push_pwa.py
 Try another bus or clear the search.,,दूसरी बस चुनें या खोज साफ़ करें।,,অন্য বাস বেছে নিন বা খোঁজ মুছে দিন।,,templates/students/_rows.html
-Turn on,,चालू करें,,চালু করুন,,templates/admin/daily_summary.html templates/driver/home.html
+Turn on,,चालू करें,,চালু করুন,,templates/admin/daily_summary.html templates/driver/home.html templates/notifications/settings.html
+Turn on notifications,,सूचनाएँ चालू करें,,বিজ্ঞপ্তি চালু করুন,,templates/notifications/index.html
+"Turn on notifications on each phone you use, while signed in.",,"हर उस फ़ोन पर, जिसे आप इस्तेमाल करते हैं, साइन इन करके सूचनाएँ चालू करें।",,"যে ফোনগুলো ব্যবহার করেন, প্রতিটিতে সাইন ইন করে বিজ্ঞপ্তি চালু করুন।",,templates/notifications/settings.html
+Turn on notifications on this phone first.,,पहले इस फ़ोन पर सूचनाएँ चालू करें।,,আগে এই ফোনে বিজ্ঞপ্তি চালু করুন।,,blueprints/notifications.py
 Type,,प्रकार,,ধরন,,templates/maintenance/form.html templates/maintenance/index.html
 "Type %(phrase)s exactly, in capital letters, to confirm. Nothing was changed.",,"पुष्टि के लिए %(phrase)s ठीक ऐसे ही, बड़े अक्षरों में लिखें। कुछ नहीं बदला गया।",,"নিশ্চিত করতে %(phrase)s হুবহু, বড় হাতের অক্ষরে লিখুন। কিছুই বদলানো হয়নি।",,blueprints/admin.py
 "Type a name, admission no or phone…",,"नाम, एडमिशन नं. या फ़ोन लिखें…",,"নাম, ভর্তি নং বা ফোন লিখুন…",,templates/payments/collect.html
@@ -1536,6 +1654,8 @@ Unmatched,,मेल नहीं खाया,,মেলেনি,,i18n.py
 Unpaid,,बकाया,,বকেয়া,,templates/students/detail.html templates/students/index.html
 "Unpaid fees are brought forward once, as an opening balance in the new session; the old months are marked as carried, so nothing is counted twice.",,"बकाया फ़ीस एक बार नए सत्र में शुरुआती बकाया के रूप में आगे लाई जाती है; पुराने महीने आगे ले जाए गए दिखते हैं, इसलिए कुछ भी दो बार नहीं गिना जाता।",,"বকেয়া ফি একবারই নতুন সেশনে প্রারম্ভিক বকেয়া হিসেবে এগিয়ে আনা হয়; পুরনো মাসগুলি এগিয়ে নেওয়া হিসেবে চিহ্নিত হয়, তাই কিছুই দুবার গোনা হয় না।",,templates/sessions/index.html
 "unpaid, brought forward from %(cur)s",,"बकाया, %(cur)s से आगे लाया गया",,"বকেয়া, %(cur)s থেকে এগিয়ে আনা",,templates/sessions/new.html
+Unread,,अपठित,,না-পড়া,,templates/notifications/_item.html
+Unread only,,सिर्फ़ अपठित,,শুধু না-পড়া,,templates/notifications/index.html
 Unsupported image type %(fmt)s,,यह फ़ोटो प्रकार नहीं चलता: %(fmt)s,,এই ধরনের ছবি চলে না: %(fmt)s,,services/uploads.py
 "Unticked students are marked as left. If they still owe money, the balance is still brought forward (old dues only, no new monthly fee).",,"जिन छात्रों से टिक हटाया गया वे 'छोड़ चुके' माने जाते हैं। अगर उन पर बकाया है, तो वह फिर भी आगे लाया जाता है (केवल पुराना बकाया, कोई नई मासिक फ़ीस नहीं)।",,"টিক সরানো ছাত্রছাত্রীরা 'ছেড়ে গেছে' হিসেবে চিহ্নিত হয়। বকেয়া থাকলে তা তবুও এগিয়ে আনা হয় (শুধু পুরনো বকেয়া, নতুন মাসিক ফি নয়)।",,templates/sessions/new.html
 Upcoming,,आने वाला,,আসছে,,i18n.py templates/sessions/_switch.html templates/sessions/index.html templates/students/index.html
@@ -1578,16 +1698,19 @@ Values cannot be negative,,मान माइनस में नहीं ह�
 Values pre-filled by OCR,,मान OCR से पहले से भरे गए,,মান OCR আগে থেকে ভরে দিয়েছে,,templates/fuel/index.html
 Values were read from your photos. <strong>Check every number</strong> before sending.,,मान आपकी फ़ोटो से पढ़े गए हैं। भेजने से पहले <strong>हर नंबर जाँच लें</strong>।,,মানগুলো আপনার ছবি থেকে পড়া হয়েছে। পাঠানোর আগে <strong>প্রতিটি সংখ্যা মিলিয়ে নিন</strong>।,,templates/driver/fuel_review.html
 Variables:,,वेरिएबल:,,ভেরিয়েবল:,,templates/whatsapp/templates.html
+Vehicles,,गाड़ियाँ,,গাড়ি,,services/notifications.py
 Vendor,,दुकानदार,,দোকান / বিক্রেতা,,services/accounts.py templates/expenses/_fields.html templates/expenses/detail.html
 Vendor / details,,दुकानदार / विवरण,,দোকান / বিস্তারিত,,templates/expenses/index.html
 View,,देखें,,দেখুন,,templates/documents/detail.html
 View PDF bill,,PDF बिल देखें,,PDF বিল দেখুন,,templates/fuel/detail.html
 View session,,सत्र देखें,,সেশন দেখুন,,templates/sessions/_switch.html
 Void,,रद्द,,বাতিল,,i18n.py
-Waiting for approval,,मंज़ूरी की प्रतीक्षा में,,অনুমোদনের অপেক্ষায়,,templates/dashboard.html templates/reports/daily_summary.html
+Waiting for approval,,मंज़ूरी की प्रतीक्षा में,,অনুমোদনের অপেক্ষায়,,templates/dashboard.html templates/notifications/_item.html templates/notifications/_today.html templates/reports/daily_summary.html
+waiting for approval,,मंज़ूरी बाकी,,অনুমোদনের অপেক্ষায়,,services/notifications.py
 Waiting to send (%(n)s),,भेजना बाकी (%(n)s),,পাঠানো বাকি (%(n)s),,i18n.py
 We read the bill and odometer for you. You check the numbers on the next screen.,,हम बिल और ओडोमीटर आपके लिए पढ़ लेते हैं। अगली स्क्रीन पर आप नंबर जाँच लें।,,আমরা বিল আর ওডোমিটার আপনার হয়ে পড়ে নিই। পরের পাতায় সংখ্যাগুলো মিলিয়ে নিন।,,templates/driver/fuel_new.html
 We'll tell you when the office approves or rejects your entries.,,ऑफ़िस आपकी एंट्री मंज़ूर या अस्वीकार करेगा तो हम आपको बताएँगे।,,অফিস আপনার এন্ট্রি অনুমোদন বা বাতিল করলে আমরা জানাব।,,templates/driver/home.html
+What to send to my phone,,मेरे फ़ोन पर क्या भेजें,,আমার ফোনে কী পাঠাবে,,templates/notifications/settings.html
 What was it for?,,यह किसलिए था?,,এটা কীসের জন্য?,,templates/driver/expense_new.html
 WhatsApp API not set up yet: messages will be refused until it is (WhatsApp > Templates).,,"WhatsApp API अभी सेट नहीं है: जब तक सेट न हो, मैसेज नहीं जाएँगे (WhatsApp > Templates)।",,WhatsApp API এখনও চালু করা নেই: চালু না হওয়া পর্যন্ত মেসেজ যাবে না (WhatsApp > Templates)।,,templates/students/detail.html
 WhatsApp batch,,WhatsApp बैच,,WhatsApp ব্যাচ,,templates/whatsapp/batch.html
@@ -1608,6 +1731,7 @@ Which of my students still owe fees?,,मेरे किन छात्रो�
 Which students on Bus 1 have pending fees?,,Bus 1 के किन छात्रों की फ़ीस बाकी है?,,Bus 1-এর কোন ছাত্রছাত্রীদের ফি বাকি?,,templates/ai/_chat.html
 Which students owe fees?,,किन छात्रों की फ़ीस बाकी है?,,কাদের ফি বাকি?,,templates/ai/_chat.html
 Who gets it,,किसे मिले,,কে পাবেন,,templates/admin/daily_summary.html
+Who paid today,,आज किसने भुगतान किया,,আজ কে পেমেন্ট করেছে,,templates/notifications/_today.html
 why duplicate,,डुप्लिकेट क्यों,,কেন ডুপ্লিকেট,,templates/fees/held_credit.html
 Work done / parts,,किया गया काम / पुर्ज़े,,করা কাজ / যন্ত্রাংশ,,templates/maintenance/detail.html templates/maintenance/form.html
 Write off,,बट्टे खाते डालें,,রাইট-অফ করুন,,templates/fees/held_credit.html
@@ -1616,6 +1740,7 @@ Write the announcement text,,सूचना का मैसेज लिखे
 Yearly summary,,सालाना सारांश,,বার্ষিক সারাংশ,,blueprints/accounts.py nav.py services/accounts.py templates/accounts/_nav.html
 Yes,,हाँ,,হ্যাঁ,,blueprints/fuel.py templates/expenses/categories.html templates/fuel/detail.html templates/fuel/index.html …
 "Yes, full tank",,"हाँ, फ़ुल टैंक",,"হ্যাঁ, ফুল ট্যাংক",,templates/driver/fuel_review.html
+Yesterday,,कल,,গতকাল,,templates/notifications/_list.html
 You are viewing %(label)s (closed). Changes are allowed by the owner.,,आप %(label)s (बंद) देख रहे हैं। मालिक ने बदलाव की अनुमति दी है।,,আপনি %(label)s (বন্ধ) দেখছেন। মালিক পরিবর্তনের অনুমতি দিয়েছেন।,,templates/sessions/_banner.html
 "You are viewing %(label)s, a past session. Read-only.",,"आप %(label)s देख रहे हैं, एक पिछला सत्र। केवल देखने के लिए।",,"আপনি %(label)s দেখছেন, একটি আগের সেশন। শুধু দেখার জন্য।",,templates/sessions/_banner.html
 "You are viewing %(label)s, the upcoming session.",,"आप %(label)s देख रहे हैं, आने वाला सत्र।",,"আপনি %(label)s দেখছেন, আসন্ন সেশন।",,templates/sessions/_banner.html
@@ -1627,6 +1752,7 @@ You can fix or delete this reading until midnight today. After that only the off
 You can only change readings you entered for your bus.,,आप सिर्फ़ अपनी बस की वही रीडिंग बदल सकते हैं जो आपने डाली हैं।,,আপনি শুধু নিজের বাসের নিজের দেওয়া রিডিং বদলাতে পারেন।,,services/odometer.py
 You cannot delete your own login.,,आप अपना ही लॉगिन नहीं हटा सकते।,,আপনি নিজের লগইন মুছতে পারবেন না।,,services/users.py
 You cannot remove your own superadmin role.,,आप अपनी ही सुपर एडमिन भूमिका नहीं हटा सकते।,,আপনি নিজের সুপার অ্যাডমিন ভূমিকা সরাতে পারবেন না।,,blueprints/admin.py
+You do not get these on your phone or in the top bar yet.,,ये अभी आपको फ़ोन पर या ऊपर की पट्टी में नहीं मिलतीं।,,এগুলো এখনও আপনার ফোনে বা উপরের বারে আসে না।,,templates/notifications/index.html
 You don't have access to this page,,आपको इस पेज की अनुमति नहीं है,,এই পাতা দেখার অনুমতি আপনার নেই,,templates/errors/403.html
 You have been signed out.,,आप लॉग आउट हो गए।,,আপনি লগআউট হয়েছেন।,,blueprints/auth.py
 You're offline,,आप ऑफ़लाइन हैं,,আপনি অফলাইনে আছেন,,blueprints/push_pwa.py

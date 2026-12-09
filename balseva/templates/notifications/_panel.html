@@ -1,0 +1,14 @@
+{# The bell's drop-down, loaded when it opens (notify.js). #}
+<div class="bp-head" data-latest="{{ latest }}">
+  <h2>{{ _('Notifications') }}</h2>
+  <span class="sub">{{ ngettext('%(num)d unread', '%(num)d unread', unread) if unread else _('All read') }}</span>
+  {% if unread %}<button class="btn btn-ghost btn-sm" type="button" data-read-all="{{ url_for('notifications.read_all') }}">{{ _('Mark all read') }}</button>{% endif %}
+</div>
+{% if pending.total %}<div class="bp-wait"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>{{ ngettext('%(num)d waiting for approval', '%(num)d waiting for approval', pending.total) }}:</span>
+  {% if pending.fees %}<a href="{{ url_for('approvals.index') }}">{{ _('Fees %(n)s', n=pending.fees) }}</a>{% endif %}
+  {% if pending.fuel %}<a href="{{ url_for('fuel.index', status='pending') }}">{{ _('Fuel %(n)s', n=pending.fuel) }}</a>{% endif %}
+  {% if pending.bills %}<a href="{{ url_for('expenses.index', status='pending') }}">{{ _('Bills %(n)s', n=pending.bills) }}</a>{% endif %}
+</div>{% endif %}
+{% if items %}<ul class="nlist compact">{% set compact = true %}{% for it in items %}{% include "notifications/_item.html" %}{% endfor %}</ul>
+{% else %}<div class="empty py-4">{{ _('No notifications yet') }}</div>{% endif %}
+<div class="bp-foot"><a href="{{ url_for('notifications.index') }}">{{ _('See all') }}</a><a href="{{ url_for('notifications.settings') }}"><i class="bi bi-gear" aria-hidden="true"></i> {{ _('Settings') }}</a></div>

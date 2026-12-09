@@ -105,12 +105,19 @@ def _push_job(payload):
     k = keys()
     if sub is None or not sub.active or k is None:
         return
-    data = json.dumps({"title": payload["title"], "body": payload["body"], "url": payload.get("url", "/")})
+    data = json.dumps({"title": payload["title"], "body": payload["body"], "url": payload.get("url", "/"),
+                       **({"tag": payload["tag"]} if payload.get("tag") else {})})
+    from ..models import utcnow
     try:
-        _send(sub, data, k)
+        resp = _send(sub, data, k)
     except Exception as exc:  # pywebpush.WebPushException carries the response
         status = getattr(getattr(exc, "response", None), "status_code", None)
+        sub.last_push_at, sub.last_push_status = utcnow(), status
+        current_app.logger.warning("push to subscription %s failed: %s", sub.id, status or exc)
         if status in (404, 410):  # subscription expired or revoked
             sub.active = False
             return
-        raise
+        raise  # retried with backoff (the status above is kept only for 404/410)
+    # The push service's answer (201 Created = accepted for delivery), shown in Settings > Notifications.
+    sub.last_push_at, sub.last_push_status = utcnow(), getattr(resp, "status_code", None)
+    current_app.logger.info("push to subscription %s: %s", sub.id, sub.last_push_status)

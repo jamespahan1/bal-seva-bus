@@ -48,6 +48,9 @@ def record(ok: bool, file: str | None = None, detail: str | None = None, at: dat
         names = [n for n in (json.loads(sent.value) if sent.value else []) if n != file]
         sent.value = json.dumps((names + [file])[-KEEP_SENT:])
         db.session.add(sent)
+    if not ok:
+        from . import notifications
+        notifications.emit("offsite_failed", {"detail": (detail or "")[:200], "file": file}, "/admin/backups")
     db.session.commit()
     return data
 

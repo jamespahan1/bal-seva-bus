@@ -30,7 +30,7 @@ from sqlalchemy import delete, func, or_, select, update
 from ..extensions import db
 from ..models import (AcademicSession, Account, AiAction, AiAudit, AppSetting, AuditLog, Bus, Conductor,
                       CreditSettlement, Driver, Expense, ExpenseCategory, FeeAdjustment, FeeCharge, FeeSlab, FuelEntry,
-                      Job, JournalEntry, JournalLine, LoginAttempt, OdometerReading, OpeningBalance, Payment,
+                      Job, JournalEntry, JournalLine, LoginAttempt, Notification, NotificationRead, OdometerReading, OpeningBalance, Payment,
                       PaymentAllocation, PaymentMode, PaymentReversal, PaymentSubmission, PushSubscription,
                       ReceiptCounter, Reconciliation, Route, ServiceEntry, ServiceEntryFile, Stop, StopFee, StoredFile,
                       Student, StudentEnrolment, StudentFeeRate, StudentPause, Transfer, User, VehicleDocument,
@@ -162,6 +162,15 @@ def _orphan_jobs():
     return _del(Job, Job.id.in_(gone)) if gone else 0
 
 
+def _clear_notifications(*where) -> int:
+    """Notification-centre entries about records that are being deleted (all of them when no condition)."""
+    ids = select(Notification.id)
+    if where:
+        ids = ids.where(*where)
+    _del(NotificationRead, NotificationRead.notification_id.in_(ids))
+    return _del(Notification, *where)
+
+
 def _file_keys(where=None) -> list[str]:
     q = select(StoredFile.storage_key)
     return list(db.session.scalars(q.where(where) if where is not None else q))
@@ -170,6 +179,7 @@ def _file_keys(where=None) -> list[str]:
 def _clear_payments(student_ids=None) -> dict:
     """Payments and everything hanging off them; all of them (every payment belongs to a student)."""
     c = {}
+    c["notifications"] = _clear_notifications(Notification.category == "fees")
     pay = select(Payment.id)
     c["receipt_messages"] = _del(WhatsAppMessage, WhatsAppMessage.payment_id.in_(pay))
     c["settlements"] = _del(CreditSettlement)
@@ -199,6 +209,8 @@ def _clear_transactions(restart_receipts: bool) -> tuple[dict, list[str]]:
     c["service"] = _del(ServiceEntry)
     c["fuel"] = _del(FuelEntry)
     c["odometer"] = _del(OdometerReading)
+    c["notifications"] += _clear_notifications(Notification.kind.in_(
+        ("odometer_added", "odometer_edited", "odometer_deleted", "fuel_submitted", "expense_submitted")))
     c["transfers"] = _del(Transfer)
     c["openings"] = _del(OpeningBalance) + _del(Reconciliation)
     # Every stored file except vehicle documents is a fuel bill, odometer photo, expense or service bill.
@@ -239,8 +251,10 @@ def _forget_users(ids: list[int]) -> int:
     if not ids:
         return 0
     n = _del(PushSubscription, PushSubscription.user_id.in_(ids))
+    _del(NotificationRead, NotificationRead.user_id.in_(ids))
+    _del(AppSetting, AppSetting.key.in_([f"notify:{i}" for i in ids] + [f"notify_bundled:{i}" for i in ids]))
     for table, col in _user_fk_columns():
-        if table.name in ("users", "push_subscriptions"):
+        if table.name in ("users", "push_subscriptions", "notification_reads"):
             continue
         if not col.nullable:  # payment_submissions.driver_user_id: guarded by driver_blockers / cleared before
             continue
@@ -267,6 +281,7 @@ def _reset_everything(actor: User) -> tuple[dict, list[str]]:
         c[k] = c.get(k, 0) + v
     c["messages"] = c.get("messages", 0) + _del(WhatsAppMessage)
     c["jobs"] = c.get("jobs", 0) + _del(Job)
+    c["notifications"] = c.get("notifications", 0) + _clear_notifications()
     _del(AiAction)
     _del(AiAudit)
     _del(LoginAttempt)

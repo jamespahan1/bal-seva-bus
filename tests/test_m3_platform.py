@@ -34,6 +34,8 @@ def test_push_subscribe_and_notifications_on_submission_flow(world, db, client, 
     login(client, "office")
     assert client.get("/push/key").get_json()["publicKey"]
     assert client.post("/push/subscribe", json=SUB).get_json()["ok"]
+    client.post("/notifications/settings", data={"on": "1", **{f"cat_{c}": "1" for c in ("fees", "drivers")},
+                                                 "ev_collection_submitted": "1"})  # an admin opts in (item 21)
     login(client, "driver1")
     assert client.post("/push/subscribe", json={**SUB, "endpoint": "https://push.example.invalid/drv"}).get_json()["ok"]
     assert client.post("/push/subscribe", json={"endpoint": "http://insecure"}).status_code == 400
@@ -42,7 +44,8 @@ def test_push_subscribe_and_notifications_on_submission_flow(world, db, client, 
                                          "idempotency_key": "k-1"})
     db.session.commit()
     jobs.run_once()
-    assert vapid[0][0].endswith("/abc") and vapid[0][1]["title"] == "New fee collection to verify"
+    jobs.run_once()  # notify.push queues the push.send jobs, sent on the next pass
+    assert vapid[0][0].endswith("/abc") and vapid[0][1]["title"] == "Fees · Driver1 collected ₹1,200 from Asha Synthetic"
     # admin approves -> driver notified
     sub = db.session.scalar(db.select(PaymentSubmission))
     login(client, "office")

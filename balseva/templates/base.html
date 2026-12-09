@@ -77,6 +77,11 @@
         {% if can('dashboard.view') %}<a class="icon-btn mobile-only" href="{{ url_for('students.index') }}" aria-label="{{ _('Search students and receipts') }}"><i class="bi bi-search"></i></a>{% endif %}
         <button class="btn btn-ghost btn-sm d-none" id="installBtn" type="button"><i class="bi bi-download"></i> <span class="desktop-only">{{ _('Install app') }}</span></button>
         {% if active_session %}{% include "sessions/_switch.html" %}{% endif %}
+        {% if bell %}<div class="dropdown bell" id="bell" data-feed="{{ url_for('notifications.feed') }}" data-panel="{{ url_for('notifications.panel') }}" data-latest="{{ bell.latest }}">
+          <button class="icon-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-display="static" aria-expanded="false" aria-haspopup="true"
+            aria-label="{{ ngettext('Notifications, %(num)d unread', 'Notifications, %(num)d unread', bell.unread) }}" data-label-0="{{ _('Notifications') }}" data-label-n="{{ _('Notifications, %(n)s unread', n='{n}') }}" title="{{ _('Notifications') }}"><i class="bi bi-bell" aria-hidden="true"></i><span class="bell-count" aria-hidden="true" {{ 'hidden' if not bell.unread }}>{{ bell.unread if bell.unread < 100 else '99+' }}</span></button>
+          <div class="dropdown-menu dropdown-menu-end bell-panel"><div class="bell-body" aria-live="polite"><div class="bell-skel" aria-hidden="true"><span></span><span></span><span></span></div></div></div>
+        </div>{% endif %}
         {% if can('ai.use') or can('ai.driver') %}<button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="{{ _('Ask the assistant') }}" aria-label="{{ _('Ask the assistant') }}"><i class="bi bi-stars"></i></button>{% endif %}
         <button class="icon-btn desktop-only" type="button" id="themeQuick" title="{{ _('Light or dark') }}" aria-label="{{ _('Light or dark') }}"><i class="bi bi-circle-half"></i></button>
         <div class="dropdown">
@@ -143,6 +148,7 @@
 <script defer src="{{ asset('js/app.js') }}"></script>
 <script defer src="{{ asset('js/offline.js') }}"></script>
 <script defer src="{{ asset('js/pwa.js') }}"></script>
+{% if not is_driver and current_user.is_authenticated %}<script defer src="{{ asset('js/notify.js') }}"></script>{% endif %}
 {% block scripts %}{% endblock %}
 {# Chrome/Edge/Android: fetch a page in the background when a link is hovered (~200 ms) or touched, so the click
    opens it at once. GET pages only; downloads, uploaded files and anything marked data-no-prefetch are left alone. #}

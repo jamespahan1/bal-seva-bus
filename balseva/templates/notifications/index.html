@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ _('Notifications') }}{% endblock %}
+{% block lede %}<p>{{ _('Fee payments, driver updates, vehicle reminders and system messages as they happen. Kept for 90 days.') }}</p>{% endblock %}
+{% block head_actions %}<div class="actions d-flex gap-2">
+  <form method="post" action="{{ url_for('notifications.read_all') }}">{{ csrf() }}<button class="btn btn-ghost btn-sm" {{ 'disabled' if not unread }}><i class="bi bi-check2-all" aria-hidden="true"></i> {{ _('Mark all read') }}</button></form>
+  <a class="btn btn-ghost btn-sm" href="{{ url_for('notifications.settings') }}"><i class="bi bi-gear" aria-hidden="true"></i> {{ _('Settings') }}</a>
+</div>{% endblock %}
+{% block content %}
+{% if not prefs.on %}<div class="alert alert-info small"><i class="bi bi-bell" aria-hidden="true"></i><div>{{ _('You do not get these on your phone or in the top bar yet.') }} <a href="{{ url_for('notifications.settings') }}">{{ _('Turn on notifications') }}</a></div></div>{% endif %}
+{% include "notifications/_today.html" %}
+<div class="card-x notif-card" data-live-page>
+  <div class="hd ntabs-row">
+    <nav class="seg ntabs" aria-label="{{ _('Category') }}">
+      {% set base_args = request.args.to_dict() %}
+      {% for c in [None] + cats|list %}{% set n_unread = (by_cat.values()|sum) if c is none else by_cat.get(c, 0) %}
+      <a class="{{ 'on' if f.category == c }}" {{ 'aria-current=page' if f.category == c }} href="{{ url_for('notifications.index', **dict(base_args, cat=c or '', before='')) }}">{% if c %}<i class="bi {{ cat_icons[c] }}" aria-hidden="true"></i> {{ _(cat_labels[c]) }}{% else %}{{ _('All') }}{% endif %}<span class="tcount" {{ 'hidden' if not n_unread }}>{{ n_unread }}</span></a>
+      {% endfor %}
+    </nav>
+    <form class="nfilters" method="get">
+      <input type="hidden" name="cat" value="{{ f.category or '' }}">
+      <label class="visually-hidden" for="nf-from">{{ _('From') }}</label><input class="form-control form-control-sm" type="date" id="nf-from" name="from" value="{{ f.day_from.isoformat() if f.day_from }}" aria-label="{{ _('From') }}">
+      <label class="visually-hidden" for="nf-to">{{ _('To') }}</label><input class="form-control form-control-sm" type="date" id="nf-to" name="to" value="{{ f.day_to.isoformat() if f.day_to }}" aria-label="{{ _('To') }}">
+      <label class="visually-hidden" for="nf-bus">{{ _('Bus') }}</label><select class="form-select form-select-sm" id="nf-bus" name="bus"><option value="">{{ _('All buses') }}</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if f.bus_id == b.id }}>{{ b.name }}</option>{% endfor %}</select>
+      <div class="form-check form-check-inline m-0"><input class="form-check-input" type="checkbox" name="unread" value="1" id="nf-unread" {{ 'checked' if f.unread_only }}><label class="form-check-label small" for="nf-unread">{{ _('Unread only') }}</label></div>
+      <button class="btn btn-ghost btn-sm">{{ _('Filter') }}</button>
+      {% if f.day_from or f.day_to or f.bus_id or f.unread_only %}<a class="btn btn-link btn-sm" href="{{ url_for('notifications.index', cat=f.category or '') }}">{{ _('Clear') }}</a>{% endif %}
+    </form>
+  </div>
+  <button class="nnew" type="button" id="notifNew" hidden><i class="bi bi-arrow-up" aria-hidden="true"></i> {{ _('New notifications') }}</button>
+  {% include "notifications/_list.html" %}
+</div>
+{% endblock %}

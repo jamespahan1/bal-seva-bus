@@ -1,0 +1,11 @@
+{# One notification row (bell panel and Notifications page). `it` is services.notifications.Item. #}
+{% set n = it.n %}
+<li class="nitem cat-{{ n.category }}{{ ' unread' if not it.read }}" data-id="{{ n.id }}">
+  <span class="nic" aria-hidden="true"><i class="bi {{ it.icon }}"></i></span>
+  <a class="nmain" href="{{ url_for('notifications.open_', nid=n.id) }}">
+    <span class="ntitle">{% if not it.read %}<span class="visually-hidden">{{ _('Unread') }}: </span>{% endif %}{{ it.title }}</span>
+    {% if it.body %}<span class="nbody">{{ it.body }}</span>{% endif %}
+    <span class="nmeta"><span>{{ it.category_label }}</span><time datetime="{{ it.when.isoformat() }}">{{ it.when|ldate('%H:%M') if it.when.date() == today else it.when|ldate('%d %b, %H:%M') }}</time>{% if n.waiting %}<span class="nwait">{{ _('Waiting for approval') }}</span>{% endif %}{% if it.session_label and not compact %}<span class="nsess">{{ _('Session %(label)s', label=it.session_label|replace('-20', '–')) }}</span>{% endif %}</span>
+  </a>
+  {% if not it.read %}<button class="nread" type="button" data-read="{{ url_for('notifications.read', nid=n.id) }}" title="{{ _('Mark read') }}" aria-label="{{ _('Mark read') }}"><span class="dot"></span></button>{% endif %}
+</li>

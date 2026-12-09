@@ -158,7 +158,17 @@ def record_payment(student: Student, amount, mode: str, paid_on: date | None = N
     ledger.post_payment(payment)
     audit.record("create", payment, f"Payment {payment.receipt_no} {amount} {mode} for student #{student.id}",
                  actor=actor)
+    if source not in ("driver", "legacy"):  # an approved driver collection is announced as "approved"
+        from . import notifications
+        notifications.emit("payment_recorded", payment_params(payment), f"/payments/{payment.id}", actor=actor,
+                           bus_id=student.bus_id, session_id=payment.session_id, entity=payment)
     return Recorded(payment)
+
+
+def payment_params(payment: Payment) -> dict:
+    """What a fee notification says about a payment (services/notifications.py renders it per language)."""
+    return {"student": payment.student.name, "amount": str(payment.amount), "mode": payment.mode,
+            "receipt": payment.receipt_no, "collected_by": payment.collected_by_name}
 
 
 def record_payment_safely(*args, **kwargs) -> Recorded:
@@ -207,6 +217,12 @@ def reverse_payment(payment: Payment, reason: str, actor=None, legacy=False, rev
         ledger.post_payment_reversal(payment)
     audit.record("reverse", payment, f"Payment {payment.receipt_no} reversed: {reason}"[:255], before=before,
                  after=audit.snapshot(payment, ["status", "amount"]), actor=actor)
+    if not legacy:
+        from . import notifications
+        notifications.emit("payment_reversed", {**payment_params(payment), "reason": reason.strip()[:200],
+                                                "by": rev.reversed_by_name},
+                           f"/payments/{payment.id}", actor=actor, bus_id=payment.student.bus_id,
+                           session_id=payment.session_id, entity=payment)
     return rev
 
 
@@ -246,9 +262,10 @@ def submit_collection(driver_user, student: Student, amount, mode, paid_on=None,
     db.session.flush()
     audit.record("create", sub, f"Driver submission #{sub.id}: {amount} {mode} for student #{student.id}",
                  actor=driver_user)
-    from . import push
-    push.notify_admins(N_("New fee collection to verify"), f"{driver_user.name}: Rs {amount} from {student.name}",
-                       "/approvals/")
+    from . import notifications
+    notifications.emit("collection_submitted", {"driver": driver_user.name, "student": student.name,
+                                                "amount": str(amount), "mode": mode},
+                       "/approvals/", actor=driver_user, bus_id=student.bus_id, entity=sub, waiting=True)
     return sub
 
 
@@ -274,6 +291,11 @@ def approve_submission(sub: PaymentSubmission, actor, amount=None, discount=None
     from . import push
     push.notify_users([sub.driver_user], N_("Collection approved"),
                       f"{sub.student.name}: Rs {amount}, receipt {result.payment.receipt_no}", "/driver/submissions")
+    from . import notifications
+    notifications.emit("collection_approved", {**payment_params(result.payment), "driver": sub.driver_user.name,
+                                               "by": actor.name},
+                       f"/payments/{result.payment.id}", actor=actor, bus_id=sub.student.bus_id,
+                       session_id=result.payment.session_id, entity=result.payment)
     audit.record("approve", sub, f"Submission #{sub.id} approved as {result.payment.receipt_no}"
                  + (" (amount corrected)" if amount != sub.amount or discount != sub.discount else ""),
                  before=before, actor=actor)
@@ -290,6 +312,11 @@ def reject_submission(sub: PaymentSubmission, actor, reason: str):
     sub.resolved_by_id = actor.id
     sub.resolved_at = utcnow()
     audit.record("reject", sub, f"Submission #{sub.id} rejected: {reason}"[:255], actor=actor)
+    from . import notifications
+    notifications.emit("collection_rejected", {"driver": sub.driver_user.name, "student": sub.student.name,
+                                               "amount": str(sub.amount), "by": actor.name,
+                                               "reason": reason.strip()[:200]},
+                       "/approvals/?status=rejected", actor=actor, bus_id=sub.student.bus_id, entity=sub)
     from . import push
     push.notify_users([sub.driver_user], N_("Collection rejected"), f"{sub.student.name}: {reason}"[:120],
                       "/driver/submissions")

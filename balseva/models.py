@@ -1000,6 +1000,9 @@ class PushSubscription(db.Model):
     user_agent: Mapped[str | None] = mapped_column(String(255))
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    # The push service's answer to the last notification sent to this phone (201 = accepted).
+    last_push_at: Mapped[datetime | None] = mapped_column(DateTime)
+    last_push_status: Mapped[int | None] = mapped_column(Integer)
     user = relationship("User")
 
 
@@ -1163,3 +1166,38 @@ class ServiceEntryFile(db.Model):
     position: Mapped[int] = mapped_column(Integer, default=1)
 
     file = relationship("StoredFile")
+
+
+# ================================================================ Notification centre (item 21)
+
+class Notification(db.Model):
+    """One event for the owner's notification centre and phone (services/notifications.py). The title and body are
+    rendered from `kind` + `params` in the reader's language, so the centre and each push follow the recipient's
+    language. Kept 90 days."""
+    __tablename__ = "notifications"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    category: Mapped[str] = mapped_column(String(12), index=True)  # fees | drivers | vehicles | system
+    kind: Mapped[str] = mapped_column(String(32), index=True)  # payment_recorded, odometer_added, ...
+    params: Mapped[str] = mapped_column(Text, default="{}")  # JSON: what the text is made of
+    link: Mapped[str | None] = mapped_column(String(255))  # the record (a path in the app)
+    perm: Mapped[str] = mapped_column(String(32))  # who may see it: the permission that opens the record
+    actor_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True)
+    bus_id: Mapped[int | None] = mapped_column(ForeignKey("buses.id"), index=True)
+    session_id: Mapped[int | None] = mapped_column(ForeignKey("academic_sessions.id"))
+    entity_type: Mapped[str | None] = mapped_column(String(40))
+    entity_id: Mapped[int | None] = mapped_column(Integer)
+    waiting: Mapped[bool] = mapped_column(Boolean, default=False)  # an item now waiting for approval
+    dedupe_key: Mapped[str | None] = mapped_column(String(80), unique=True)  # daily alerts: once per state
+
+    actor = relationship("User")
+    bus = relationship("Bus")
+    session = relationship("AcademicSession")
+
+
+class NotificationRead(db.Model):
+    """A notification the user has read (above their "mark all read" watermark, kept in their settings)."""
+    __tablename__ = "notification_reads"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    notification_id: Mapped[int] = mapped_column(ForeignKey("notifications.id", ondelete="CASCADE"), primary_key=True)
+    read_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

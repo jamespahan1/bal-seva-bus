@@ -53,6 +53,14 @@ everywhere, its username is freed (it becomes `deleted~<id>`, the old one is kep
 hidden from the users list (*Show deleted* brings it back) and every picker; receipts, reports and the audit log keep
 showing the name, marked "(deleted)". Every delete is in the audit log. See `balseva/services/users.py`. A driver login must be linked to a driver record. The driver sees the buses whose *Assigned driver* is that record.
 
+**Notifications (item 21).** The owner's notification centre: a bell in the top bar, the *Notifications* page (Today
+summary, category tabs, filters) and phone notifications (Web Push). Services call `notifications.emit()`; the row is
+written by a commit hook in the same transaction, so an event that did not save is never announced, and the job worker
+sends the push within a few seconds. Open pages poll `/notifications/feed` every 20 s while visible (and at once when
+a push arrives), not SSE, to keep gunicorn's 8 threads free. The owner receives by default; admins and the accountant
+opt in under *Settings → Notifications* (per category and event, quiet hours, 15-minute fee bundling). Drivers never
+see it. Kept 90 days. See `balseva/services/notifications.py`.
+
 ## 3. Run
 
 ```bash

@@ -23,7 +23,9 @@ from ..i18n import N_, _
 from ..models import PushSubscription, User, utcnow
 from . import audit
 
-NOT_HISTORY = {("push_subscriptions", "user_id")}  # login state: removed with the login, never kept
+# Login state: removed with the login, never kept. A notification about what the person did is kept with the
+# rest of the history (notifications.actor_user_id); which notifications they had read is not.
+NOT_HISTORY = {("push_subscriptions", "user_id"), ("notification_reads", "user_id")}
 
 
 # What the confirm page calls each kind of record (anything else is "Other records").
@@ -34,6 +36,7 @@ KINDS = {
     "fuel_entries": N_("Fuel entries"), "odometer_readings": N_("Odometer readings"),
     "expenses": N_("Expenses"), "service_entries": N_("Expenses"),
     "stored_files": N_("Uploaded photos and files"),
+    "notifications": N_("Notifications"),
 }
 OTHER = N_("Other records")
 
@@ -89,6 +92,9 @@ def delete_user(user: User, actor: User) -> str:
     before = audit.snapshot(user)
     username, uid = user.username, user.id
     subs = db.session.execute(delete(PushSubscription).where(PushSubscription.user_id == uid)).rowcount
+    from ..models import AppSetting, NotificationRead
+    db.session.execute(delete(NotificationRead).where(NotificationRead.user_id == uid))
+    db.session.execute(delete(AppSetting).where(AppSetting.key.in_((f"notify:{uid}", f"notify_bundled:{uid}"))))
     if not refs:
         db.session.delete(user)
         db.session.flush()
@@ -113,3 +119,13 @@ def delete_user(user: User, actor: User) -> str:
                  entity_type="users", entity_id=uid, before=before,
                  after={"kept_for_history": refs, "username_now": user.username, "push_subscriptions": subs})
     return "kept"
+
+
+def announce_driver_login(user) -> None:
+    """Owner notification when a driver signs in (Notifications > Drivers), with their bus(es)."""
+    from ..models import Bus
+    from . import notifications
+    buses = db.session.scalars(select(Bus).where(Bus.driver_id == user.driver_id, Bus.active.is_(True))
+                               .order_by(Bus.name)).all() if user.driver_id else []
+    notifications.emit("driver_login", {"driver": user.name, "bus": ", ".join(b.name for b in buses)},
+                       "/masters/drivers", actor=user, bus_id=buses[0].id if len(buses) == 1 else None)

@@ -94,7 +94,34 @@ def record(driver_user, bus: Bus, kind: str, km, photo_upload, day: date | None 
     audit.record("update" if before else "create", row,
                  f"Odometer {kind} of day {day} for bus {bus.name}: {km} km" + (" (sent again)" if before else ""),
                  before=before, after=audit.snapshot(row, AUDIT_FIELDS), actor=driver_user)
+    _announce("odometer_edited" if before else "odometer_added", row, driver_user,
+              old_km=before["km"] if before else None)
     return row
+
+
+def _announce(kind: str, row: OdometerReading, actor, old_km=None, reason=None) -> None:
+    """Owner notification (services/notifications.py): driver, bus, reading, km run today once the end is in, and
+    a start that does not match the previous reading."""
+    from . import notifications
+    from .fees import session_for_date
+    params = {"driver": actor.name, "bus": row.bus.name, "reading": row.kind, "km": str(row.km)}
+    if old_km is not None and str(old_km) != str(row.km):
+        params["old_km"] = str(old_km)
+    if reason:
+        params["reason"] = reason[:200]
+    if kind != "odometer_deleted":
+        d = day_km(row.bus_id, row.day)
+        if d.km is not None:
+            params["km_today"] = str(d.km)
+        flags = [f for f in d.flags if f in ("ran_unrecorded", "below_previous", "end_below_start")]
+        if flags:
+            params["flags"] = flags
+            if d.gap_km is not None:
+                params["gap_km"] = str(abs(d.gap_km))
+    sess = session_for_date(row.day)
+    notifications.emit(kind, params, f"/fuel/odometer?month={row.day:%Y-%m}&bus={row.bus_id}", actor=actor,
+                       bus_id=row.bus_id, session_id=sess.id if sess else None,
+                       entity=row if kind != "odometer_deleted" else None)
 
 
 AUDIT_FIELDS = ["km", "photo_file_id", "submitted_by_id"]
@@ -151,6 +178,7 @@ def driver_edit(driver_user, row: OdometerReading, km, photo_upload=None) -> Odo
     audit.record("update", row, f"Odometer {row.kind} of day {row.day} for bus {row.bus.name} edited by the driver: "
                  f"{_fmt(before['km'])} -> {_fmt(km)} km" + (" (new photo)" if has_photo else ""),
                  before=before, after=audit.snapshot(row, AUDIT_FIELDS), actor=driver_user)
+    _announce("odometer_edited", row, driver_user, old_km=before["km"])
     return row
 
 
@@ -166,6 +194,7 @@ def driver_delete(driver_user, row: OdometerReading) -> None:
     before = audit.snapshot(row, AUDIT_FIELDS + ["day", "kind", "bus_id"])
     audit.record("delete", row, f"Odometer {row.kind} of day {row.day} for bus {row.bus.name} deleted by the driver: "
                  f"{_fmt(row.km)} km", before=before, after=None, actor=driver_user)
+    _announce("odometer_deleted", row, driver_user)
     db.session.delete(row)
     db.session.flush()
 
@@ -184,6 +213,8 @@ def correct(row: OdometerReading, km, reason: str, actor) -> OdometerReading:
     row.km, row.corrected_by_id, row.correction_reason = km, actor.id, reason[:255]
     audit.record("update", row, f"Odometer {row.kind} of {row.day} corrected to {km} km: {reason}"[:255],
                  before=before, after={"km": str(km)}, actor=actor)
+    db.session.flush()
+    _announce("odometer_edited", row, actor, old_km=before["km"], reason=reason)
     return row
 
 

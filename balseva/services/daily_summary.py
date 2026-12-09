@@ -355,12 +355,20 @@ def tick(now: datetime | None = None) -> str | None:
     last = last_run() or {}
     if last.get("day") == now.date().isoformat():
         return None
+    from . import notifications
     try:
         send(now.date())
         result = {"day": now.date().isoformat(), "ok": True, "detail": None, "method": cfg["method"]}
+        s = build(now.date())
+        pushed = [u.id for u in recipients(cfg["user_ids"])] if cfg["method"] == "push" else []
+        notifications.emit("daily_summary_sent", {"day": now.date().isoformat(), "total": str(s.total),
+                                                  "receipts": s.receipts, "pushed_to": pushed},
+                           f"/reports/daily-summary?date={now.date().isoformat()}")
     except Exception as exc:  # noqa: BLE001 - record any failure for Settings and move on
         db.session.rollback()
         result = {"day": now.date().isoformat(), "ok": False, "detail": str(exc)[:300], "method": cfg["method"]}
+        notifications.emit("daily_summary_failed", {"day": now.date().isoformat(), "detail": str(exc)[:200]},
+                           "/admin/daily-summary")
     result["at"] = now.isoformat(timespec="minutes")
     row = db.session.get(AppSetting, LAST_KEY) or AppSetting(key=LAST_KEY)
     row.value = json.dumps(result)

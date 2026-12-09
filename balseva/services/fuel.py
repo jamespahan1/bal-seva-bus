@@ -129,9 +129,10 @@ def submit(entry: FuelEntry, driver_user, form) -> FuelEntry:
     apply_values(entry, form)
     entry.driver_notes = (form.get("notes") or "").strip() or None
     entry.status = "pending"
-    from . import push
-    push.notify_admins(N_("New fuel entry to approve"), f"{driver_user.name}: {entry.litres} L, Rs {entry.amount}",
-                       f"/fuel/{entry.id}")
+    from . import notifications
+    notifications.emit("fuel_submitted", {"driver": driver_user.name, "bus": entry.bus.name, "litres": str(entry.litres),
+                                          "amount": str(entry.amount)},
+                       f"/fuel/{entry.id}", actor=driver_user, bus_id=entry.bus_id, entity=entry, waiting=True)
     audit.record("update", entry, f"Fuel entry #{entry.id} submitted for approval", actor=driver_user,
                  after=audit.snapshot(entry, ["fill_date", "litres", "amount", "odometer_km", "full_tank", "bill_no"]))
     return entry

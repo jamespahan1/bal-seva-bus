@@ -1,0 +1,49 @@
+{# "Today" at the top of the Notifications page (India day). Re-fetched live (?part=today). #}
+<section id="notifToday" class="ntoday" aria-labelledby="todayTitle">
+  <h2 class="visually-hidden" id="todayTitle">{{ _('Today') }}</h2>
+  <div class="kpi-grid ntoday-kpis">
+    {% if t.can_fees %}
+    <a class="card-x stat" href="{{ url_for('payments.index', **{'from': t.day.isoformat(), 'to': t.day.isoformat()}) }}">
+      <div class="label"><span class="ico"><i class="bi bi-cash-coin" aria-hidden="true"></i></span>{{ _('Collected today') }}</div>
+      <div class="value">{{ t.total|money }}</div>
+      <div class="small text-muted mt-1">{{ ngettext('%(num)d receipt', '%(num)d receipts', t.count) }} · {{ t.day|ldate('%a, %d %b') }}</div>
+    </a>
+    <a class="card-x stat" href="{{ url_for('approvals.index') }}">
+      <div class="label"><span class="ico"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>{{ _('Waiting for approval') }}</div>
+      <div class="value">{{ t.pending.total }}</div>
+      <div class="small text-muted mt-1">{{ _('Fees %(a)s · Fuel %(b)s · Bills %(c)s', a=t.pending.fees, b=t.pending.fuel, c=t.pending.bills) }}</div>
+    </a>
+    {% endif %}
+    {% if t.can_drivers %}
+    <a class="card-x stat" href="{{ url_for('fuel.odometer') }}">
+      <div class="label"><span class="ico"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>{{ _('Odometer readings today') }}</div>
+      <div class="value">{{ t.readings_in }}<span class="of"> / {{ t.buses|length * 2 }}</span></div>
+      <div class="small text-muted mt-1">{% if t.buses and not t.missing %}{{ _('All buses sent both readings') }}{% else %}{{ ngettext('%(num)d bus still missing a reading', '%(num)d buses still missing a reading', t.missing|length) }}{% endif %}</div>
+    </a>
+    {% endif %}
+  </div>
+  <div class="ntoday-grid">
+    {% if t.can_fees %}
+    <div class="card-x">
+      <div class="hd"><h3>{{ _('Who paid today') }}</h3>{% if t.count > 8 %}<a class="small" href="{{ url_for('payments.index', **{'from': t.day.isoformat(), 'to': t.day.isoformat()}) }}">{{ _('All %(n)s', n=t.count) }}</a>{% endif %}</div>
+      {% if t.payers %}<ul class="payers">{% for p in t.payers[:8] %}
+        <li><a href="{{ url_for('payments.view', payment_id=p.id) }}"><span class="who">{{ p.student.name }}</span><span class="how">{{ p.mode|mode }} · {{ p.receipt_no }}{% if p.collected_by_name %} · {{ p.collected_by_name }}{% endif %}</span></a><span class="amt">{{ p.amount|inr }}</span></li>
+      {% endfor %}</ul>
+      {% else %}<div class="empty py-3">{{ _('No payments yet today') }}</div>{% endif %}
+    </div>
+    {% endif %}
+    {% if t.can_drivers %}
+    <div class="card-x">
+      <div class="hd"><h3>{{ _('Odometer by bus') }}</h3></div>
+      {% if t.buses %}<div class="table-wrap"><table class="table-x table-dense odo-today"><thead><tr><th>{{ _('Bus') }}</th><th>{{ _('Start') }}</th><th>{{ _('End') }}</th><th class="num">{{ _('Km') }}</th></tr></thead><tbody>
+        {% for b in t.buses %}<tr>
+          <td><a href="{{ url_for('fuel.odometer', bus=b.bus_id) }}">{{ b.name }}</a></td>
+          {% for r in (b.start, b.end) %}<td>{% if r %}<span class="badge-x b-paid">{{ r.km|qty }}</span>{% else %}<span class="badge-x b-due">{{ _('Missing') }}</span>{% endif %}</td>{% endfor %}
+          <td class="num">{{ b.km|qty if b.km is not none else '–' }}</td>
+        </tr>{% endfor %}
+      </tbody></table></div>
+      {% else %}<div class="empty py-3">{{ _('No active buses') }}</div>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>

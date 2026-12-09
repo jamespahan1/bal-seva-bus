@@ -71,8 +71,16 @@ def register_cli(app):
     def backup_cmd(label):
         """Write database + uploads to BACKUP_DIR/balseva-backup-<timestamp>.tar.gz."""
         from .services.backup import create_backup
-        path = create_backup(current_app.config["SQLALCHEMY_DATABASE_URI"], current_app.config["UPLOAD_DIR"],
-                             current_app.config["BACKUP_DIR"], label)
+        try:
+            path = create_backup(current_app.config["SQLALCHEMY_DATABASE_URI"], current_app.config["UPLOAD_DIR"],
+                                 current_app.config["BACKUP_DIR"], label)
+        except Exception as exc:
+            from .services import notifications
+            db.session.rollback()
+            notifications.emit("backup_failed", {"detail": (str(exc) or exc.__class__.__name__)[:200]},
+                               "/admin/backups")
+            db.session.commit()
+            raise
         click.echo(f"Backup written: {path}")
 
     @app.cli.command("restore")

@@ -1,0 +1,12 @@
+{# The Notifications page list, grouped by day (India time). Re-fetched live by notify.js (?part=list). #}
+<div id="notifList" data-latest="{{ latest }}" data-unread="{{ unread }}">
+{% if items %}
+{% for day, group in items|groupby('day')|reverse %}
+  <h3 class="nday">{% if day == today %}{{ _('Today') }}{% elif (today - day).days == 1 %}{{ _('Yesterday') }}{% else %}{{ day|ldate('%A, %d %b %Y') }}{% endif %}</h3>
+  <ul class="nlist">{% for it in group|sort(attribute='n.id', reverse=true) %}{% include "notifications/_item.html" %}{% endfor %}</ul>
+{% endfor %}
+{% if more %}<div class="pager justify-content-center"><a class="btn btn-ghost btn-sm" href="{{ more }}">{{ _('Older →') }}</a></div>{% endif %}
+{% else %}
+<div class="empty py-5"><i class="bi bi-bell-slash d-block fs-3 mb-2" aria-hidden="true"></i>{{ _('Nothing here yet. New fee payments, odometer readings and other events appear here as they happen.') }}</div>
+{% endif %}
+</div>

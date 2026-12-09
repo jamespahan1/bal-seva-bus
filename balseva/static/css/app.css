@@ -246,3 +246,110 @@ body.is-offline .offline-banner { display: block; }
 .del-form .btn { justify-self: start; }
 .row-deleted td { color: var(--text-3); }
 @media (max-width: 575.98px) { .del-form .btn { justify-self: stretch; } }
+/* Notification centre (item 21): top-bar bell, its panel, the Notifications page and Settings > Notifications.
+   Colours come from the palette tokens, so all three palettes and light/dark need nothing extra here. */
+.bell-count {
+  position: absolute; top: 2px; right: 1px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  background: var(--danger-fill); color: #fff; font: 700 10.5px/17px var(--font-sans); text-align: center;
+  font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--pip-ring); pointer-events: none;
+}
+.bell-count[hidden] { display: none; }
+.bell-panel { width: 384px; max-width: calc(100vw - 24px); padding: 0; overflow: hidden; }
+.bell-panel.show { display: block; right: 0; left: auto; top: calc(100% + 6px); }
+.bell-body { min-height: 236px; max-height: min(72vh, 560px); display: flex; flex-direction: column; }
+.bell-skel { display: grid; gap: 14px; padding: 56px 18px 18px; }
+.bell-skel span { height: 44px; border-radius: 10px; background: var(--well-bg); }
+.bp-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px 10px; border-bottom: 1px solid var(--hairline); }
+.bp-head h2 { font-size: 15px; font-weight: 650; margin: 0; }
+.bp-head .sub { color: var(--text-3); font-size: 12.5px; }
+.bp-head .btn { margin-left: auto; }
+.bp-wait { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 14px; font-size: 13px;
+  background: var(--warning-soft); color: var(--text); border-bottom: 1px solid var(--warning-line); }
+.bp-wait .bi { color: var(--warning); }
+.bp-wait a { font-weight: 650; }
+.bell-body .nlist { overflow-y: auto; flex: 1; overscroll-behavior: contain; }
+.bp-foot { display: flex; justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--hairline); font-size: 13.5px; font-weight: 600; }
+@media (max-width: 575.98px) {
+  /* Phones: the panel spans the screen under the top bar instead of hanging off the bell. */
+  .bell-panel.show { position: fixed; top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px)); left: 8px; right: 8px; width: auto; max-width: none; }
+  .bell-body { max-height: calc(100dvh - var(--topbar-h) - 24px); }
+}
+
+.nlist { list-style: none; margin: 0; padding: 0; }
+.nitem { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 12px 44px 12px 16px; border-bottom: 1px solid var(--hairline); }
+.nlist .nitem:last-child { border-bottom: 0; }
+.nitem:hover { background: var(--surface-hover); }
+.nitem.unread { background: var(--primary-soft); }
+.nitem.unread:hover { background: color-mix(in srgb, var(--primary-soft) 70%, var(--surface-hover)); }
+.nic { flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-size: 15px; background: var(--neutral-soft); color: var(--neutral); }
+.cat-fees .nic { background: var(--success-soft); color: var(--success); }
+.cat-drivers .nic { background: var(--info-soft); color: var(--info); }
+.cat-vehicles .nic { background: var(--warning-soft); color: var(--warning); }
+.cat-system .nic { background: var(--neutral-soft); color: var(--neutral); }
+.nmain { flex: 1; min-width: 0; display: grid; gap: 2px; color: var(--text); text-decoration: none; }
+.nmain:hover { color: var(--text); }
+.nmain::after { content: ""; position: absolute; inset: 0; }  /* the whole row opens the record */
+.ntitle { font-size: 14px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.nitem.unread .ntitle { font-weight: 700; }
+.nbody { font-size: 13px; color: var(--text-2); line-height: 1.4; overflow-wrap: anywhere; }
+.nmeta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; color: var(--text-3); }
+.nmeta time { font-variant-numeric: tabular-nums; }
+.nwait { color: var(--warning); font-weight: 650; }
+.nsess { color: var(--text-3); }
+.compact .nitem { padding: 10px 40px 10px 14px; }
+.compact .nbody { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nread { position: absolute; z-index: 1; top: 8px; right: 6px; width: 32px; height: 32px; border: 0; background: transparent; border-radius: 8px; display: grid; place-items: center; }
+.nread:hover { background: var(--control-bg-hover); }
+.nread:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.nread .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px var(--pip-ring); }
+.nday { font-size: 12.5px; font-weight: 650; color: var(--text-3); margin: 0; padding: 10px 16px 6px; background: var(--table-group-bg); border-bottom: 1px solid var(--hairline); text-transform: none; }
+
+.ntoday { display: grid; gap: 16px; margin-bottom: 16px; }
+.ntoday-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ntoday-kpis .value .of { font-size: .6em; font-weight: 600; color: var(--text-3); }
+.ntoday-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.payers { list-style: none; margin: 0; padding: 0 0 6px; }
+.payers li { display: flex; align-items: center; gap: 12px; padding: 8px 20px; border-top: 1px solid var(--hairline); }
+.payers a { flex: 1; min-width: 0; display: grid; color: var(--text); text-decoration: none; }
+.payers .who { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.payers .how { font-size: 12.5px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.payers .amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.odo-today td { white-space: nowrap; }
+
+.ntabs-row { gap: 10px 16px; }
+.ntabs { overflow-x: auto; scrollbar-width: none; }
+.ntabs a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.ntabs .tcount { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-text); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.ntabs .tcount[hidden] { display: none; }
+.nfilters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.nfilters input[type=date] { width: 150px; }
+.nfilters select { width: 150px; }
+.notif-card { position: relative; }
+.nnew { position: sticky; top: calc(var(--topbar-h) + 8px); z-index: 3; display: flex; align-items: center; gap: 6px; margin: 0 auto -34px; height: 34px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--primary-line); background: var(--surface-raised); color: var(--primary-text); font-size: 13px; font-weight: 650; box-shadow: var(--shadow-2); }
+.nnew[hidden] { display: none; }
+@media (max-width: 991.98px) {
+  .ntoday-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .ntoday-grid { grid-template-columns: minmax(0, 1fr); }
+  .nfilters { margin-left: 0; width: 100%; }
+  .nfilters input[type=date], .nfilters select { flex: 1 1 130px; width: auto; }
+  .nread { width: 44px; height: 44px; top: 4px; right: 2px; }
+  .nitem { padding-right: 48px; }
+}
+
+.nset { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 16px; align-items: start; max-width: 1100px; }
+.ns-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.ns-cat { margin: 0; padding: 12px 14px; border: 1px solid var(--hairline); border-radius: var(--radius); background: var(--well-bg-soft); min-width: 0; }
+.ns-cat legend { float: none; width: auto; font-size: 14.5px; margin-bottom: 6px; }
+.ns-events { display: grid; gap: 4px; padding-left: 2px; font-size: 14px; }
+.ns-cat.off .ns-events { opacity: .5; }
+.ns-time { width: 140px; }
+.ns-phones { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.ns-phones li { display: flex; gap: 10px; align-items: flex-start; }
+.ns-phones small { display: block; color: var(--text-3); font-size: 12px; }
+.ns-phones .badge-x { height: 20px; font-size: 11px; margin-left: 4px; }
+@media (max-width: 991.98px) {
+  .nset { grid-template-columns: minmax(0, 1fr); }
+  .ns-events .form-check { min-height: 36px; display: flex; align-items: center; gap: 8px; }
+}
+.nset .form-switch .form-check-label { margin-left: 8px; }

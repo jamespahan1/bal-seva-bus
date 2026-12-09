@@ -64,6 +64,7 @@ def create_app(overrides: dict | None = None) -> Flask:
             _sqlite_pragmas(db.engine)
 
     from . import models  # noqa: F401
+    from .services import notifications  # noqa: F401  (commit hooks that write notifications)
 
     @login_manager.user_loader
     def load_user(user_id):

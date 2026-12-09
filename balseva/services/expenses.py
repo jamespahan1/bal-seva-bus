@@ -98,8 +98,10 @@ def submit_by_driver(user, bus: Bus, form, bill_file, client_key=None) -> Expens
     db.session.add(e)
     db.session.flush()
     audit.record("create", e, f"Driver expense #{e.id} submitted: {cat.name} {e.amount}", actor=user)
-    from . import push
-    push.notify_admins(N_("New bill to approve"), f"{user.name}: {cat.name} Rs {e.amount}", f"/expenses/{e.id}")
+    from . import notifications
+    notifications.emit("expense_submitted", {"driver": user.name, "bus": bus.name, "category": cat.name,
+                                             "amount": str(e.amount)},
+                       f"/expenses/{e.id}", actor=user, bus_id=bus.id, entity=e, waiting=True)
     return e
 
 

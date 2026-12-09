@@ -13,3 +13,5 @@ def register_blueprints(app):
     from . import documents, maintenance
     app.register_blueprint(documents.bp)
     app.register_blueprint(maintenance.bp)
+    from . import notifications
+    app.register_blueprint(notifications.bp)
