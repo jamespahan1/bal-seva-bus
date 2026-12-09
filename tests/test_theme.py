@@ -139,3 +139,15 @@ def test_phone_appearance_lives_in_account_menu(world, db, client):
     menu = html.split('class="dropdown-menu dropdown-menu-end"', 1)[1].split("</ul>", 1)[0]
     assert 'data-palette-choice="monsoon"' in menu and 'data-theme-choice="dark"' in menu  # desktop: inline in the menu
     assert menu.count('<li class="desktop-only">') == 3  # palette, theme, Appearance page link: hidden on phones
+
+
+def test_phone_menu_surface_is_solid():
+    """Phones drop the blur under menus, so their surface must be opaque and must come after the base (90 %)
+    .dropdown-menu rule, or page text shows through the account menu."""
+    css = (STATIC / "css" / "glass.css").read_text()
+    base = css.index("\n.dropdown-menu {")
+    phone = css.index("@media (max-width: 991.98px) { .dropdown-menu { background: var(--overlay-bg); } }")
+    assert phone > base
+    tokens = (STATIC / "css" / "tokens.css").read_text()
+    values = re.findall(r"--overlay-bg:\s*([^;]+);", tokens)
+    assert values and all(re.fullmatch(r"#[0-9a-fA-F]{6}", v.strip()) for v in values)

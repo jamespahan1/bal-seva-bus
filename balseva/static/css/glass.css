@@ -498,7 +498,6 @@ a.card-x.stat:hover { color: var(--text); }
      Android (measured). Solid smoked glass instead; the account menu likewise. */
   .sidebar, .dropdown-menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sidebar { background: var(--side-solid); }
-  .dropdown-menu { background: var(--overlay-bg); }
   .dropdown-menu.show { animation: none; }
   .dropdown-menu { contain: layout paint; }
   .sidebar-mini .sidebar { width: min(300px, 86vw) !important; }
@@ -570,6 +569,9 @@ a.card-x.stat:hover { color: var(--text); }
 }
 .dropdown-menu.show { animation: menuIn var(--dur) var(--ease) both; }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+/* Phones: no live blur under menus (raster cost), so the surface must be solid or page text shows through.
+   Declared after the base rule above so it wins; --overlay-bg is opaque in every palette, light and dark. */
+@media (max-width: 991.98px) { .dropdown-menu { background: var(--overlay-bg); } }
 .dropdown-item { border-radius: 8px; color: var(--text); font-size: 14px; padding: 7px 10px; display: flex; align-items: center; gap: 8px; }
 .dropdown-item:hover, .dropdown-item:focus { background: var(--primary-soft); color: var(--text); }
 .dropdown-item-text { color: var(--text-3); }
