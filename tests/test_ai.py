@@ -99,6 +99,32 @@ def test_pending_fees_answer_with_table_and_audit(world, db, fake):
     assert a.answer == res.answer and a.status == "ok"
 
 
+def test_prompt_caching_and_usage_recorded(world, db, fake, client):
+    c = fake([([tool("unpaid_students", {"bus": "Bus A"})], "tool_use"),
+              ([text("Asha Synthetic owes Rs 7,200.00 as of today.")], "end_turn")])
+    u1 = NS(input_tokens=1900, output_tokens=80, cache_read_input_tokens=0, cache_creation_input_tokens=1500)
+    u2 = NS(input_tokens=300, output_tokens=40, cache_read_input_tokens=1800, cache_creation_input_tokens=200)
+    script = [u1, u2]
+    orig = c.create
+    c.beta.messages.create = lambda **kw: NS(**{**vars(orig(**kw)), "usage": script.pop(0)})
+    ai.ask(user(world, "admin"), "Who owes on Bus A?")
+    r0, r1 = c.requests
+    # stable SYSTEM carries the breakpoint; the dated context comes after it; the conversation is auto-cached
+    assert r0["system"][0]["cache_control"] == {"type": "ephemeral"} and "Today is" not in r0["system"][0]["text"]
+    assert "Today is" in r0["system"][1]["text"] and "cache_control" not in r0["system"][1]
+    assert r0["cache_control"] == {"type": "ephemeral"}
+    assert r0["system"] == r1["system"] and r0["tools"] == r1["tools"]
+    a = db.session.scalar(db.select(AiAudit))
+    assert (a.api_calls, a.input_tokens, a.output_tokens, a.cache_read_tokens, a.cache_write_tokens) == (2, 2200, 120, 1800, 1700)
+    usd = ai.cost_usd("claude-sonnet-5-5", 2200, 120, 1800, 1700)
+    assert abs(usd - (2200 * 2 + 120 * 10 + 1800 * 0.1 + 1700 * 2.5) / 1e6) < 1e-12
+    m = ai.month_usage(a.created_at.date(), a.created_at.date())
+    assert m["questions"] == 1 and abs(m["usd"] - usd) < 1e-12
+    login(client, world["users"]["admin"].username)
+    page = client.get("/ai/audit").get_data(as_text=True)
+    assert "AI usage this month: 1 questions" in page
+
+
 def test_ungrounded_figures_are_withheld(world, db, fake):
     fake([([tool("unpaid_students", {})], "tool_use"),
           ([text("Total due is Rs 9,999 across students.")], "end_turn")])

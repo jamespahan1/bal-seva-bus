@@ -948,6 +948,12 @@ class AiAudit(db.Model):
     status: Mapped[str] = mapped_column(String(15), default="ok")  # ok | ungrounded | error | not_configured
     ungrounded: Mapped[str | None] = mapped_column(Text)  # figures not found in tool output
     model: Mapped[str | None] = mapped_column(String(60))
+    # Token usage summed over the question's API calls (rounds); cost is estimated from these.
+    api_calls: Mapped[int | None] = mapped_column(Integer)
+    input_tokens: Mapped[int | None] = mapped_column(Integer)
+    output_tokens: Mapped[int | None] = mapped_column(Integer)
+    cache_read_tokens: Mapped[int | None] = mapped_column(Integer)
+    cache_write_tokens: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
     user = relationship("User")
     actions = relationship("AiAction", back_populates="audit")

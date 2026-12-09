@@ -3,6 +3,7 @@
 %(amount)s of this payment is <strong>held credit</strong> (settled above the fee in the old app). Release it to auto-apply to open months.,,इस भुगतान में से %(amount)s <strong>रोकी गई जमा राशि</strong> है (पुराने ऐप में फ़ीस से ज़्यादा जमा हुई थी)। इसे छोड़ें ताकि यह खुले महीनों में अपने-आप लग जाए।,,এই পেমেন্টের %(amount)s <strong>আটকে রাখা জমা</strong> (পুরনো অ্যাপে ফি-র চেয়ে বেশি জমা হয়েছিল)। ছেড়ে দিলে এটা খোলা মাসগুলোয় নিজে থেকে বসে যাবে।,,templates/payments/view.html
 %(amount)s still due,,%(amount)s अभी बाकी,,%(amount)s এখনও বাকি,,templates/approvals/index.html
 %(args)s → %(rows)s rows,,%(args)s → %(rows)s पंक्तियाँ,,%(args)s → %(rows)s সারি,,templates/ai/audit.html
+%(calls)s calls · input %(i)s · output %(o)s · cache read %(cr)s · cache write %(cw)s,,%(calls)s कॉल · इनपुट %(i)s · आउटपुट %(o)s · कैश रीड %(cr)s · कैश राइट %(cw)s,,%(calls)s কল · ইনপুট %(i)s · আউটপুট %(o)s · ক্যাশ রিড %(cr)s · ক্যাশ রাইট %(cw)s,,templates/ai/audit.html
 %(change)s vs %(month)s,,%(change)s %(month)s की तुलना में,,%(change)s %(month)s-এর তুলনায়,,templates/dashboard.html
 %(drivers)s active drivers,,%(drivers)s सक्रिय ड्राइवर,,%(drivers)s জন সক্রিয় ড্রাইভার,,templates/dashboard.html
 %(due)s still due today,,आज तक %(due)s बाकी,,আজ পর্যন্ত %(due)s বাকি,,templates/dashboard.html
@@ -141,6 +142,7 @@ Advance credit,,एडवांस जमा,,অগ্রিম জমা,,serv
 advance credit %(amount)s,,एडवांस जमा %(amount)s,,অগ্রিম জমা %(amount)s,,services/receipts.py templates/payments/view.html
 Advance credit now,,अब एडवांस जमा,,এখন অগ্রিম জমা,,templates/approvals/index.html
 AI audit,,AI ऑडिट,,AI অডিট,,nav.py templates/ai/audit.html
+"AI usage this month: %(n)s questions, about US$%(usd)s",,"इस महीने AI का उपयोग: %(n)s सवाल, लगभग US$%(usd)s",,"এই মাসে AI ব্যবহার: %(n)s টি প্রশ্ন, প্রায় US$%(usd)s",,templates/ai/audit.html
 All,,सभी,,সব,,templates/accounts/report.html templates/dashboard.html templates/driver/students.html templates/fuel/index.html …
 All actions,,सभी काम,,সব কাজ,,templates/admin/audit.html
 All buses,,सभी बसें,,সব বাস,,templates/bulk/index.html templates/expenses/index.html templates/fuel/mileage.html templates/fuel/odometer.html …
@@ -1297,6 +1299,7 @@ Upload & read,,अपलोड करें और पढ़ें,,আপলো
 Upload applied: %(changed)s of %(rows)s students changed.,,अपलोड लागू हुआ: %(rows)s में से %(changed)s छात्रों की जानकारी बदली।,,আপলোড হয়েছে: %(rows)s জনের মধ্যে %(changed)s জনের তথ্য বদলেছে।,,blueprints/bulk.py
 Upload fee list,,फ़ीस सूची अपलोड करें,,ফি তালিকা আপলোড করুন,,templates/fees/stop_fees.html
 Upload not applied,,अपलोड लागू नहीं हुआ,,আপলোড হয়নি,,templates/bulk/import_errors.html
+US$%(usd)s,,US$%(usd)s,,US$%(usd)s,,templates/ai/audit.html
 Use 'Fuel fill' for fuel bills,,फ़्यूल बिल के लिए 'फ़्यूल भराई' इस्तेमाल करें,,ফুয়েল বিলের জন্য 'ফুয়েল ভরা' ব্যবহার করুন,,services/expenses.py
 Use a mix of letters and numbers.,,अक्षर और अंक मिलाकर इस्तेमाल करें।,,অক্ষর আর সংখ্যা মিলিয়ে দিন।,,security.py
 Use distance (km) slabs for students without a stop fee,,"जिन छात्रों की स्टॉप फ़ीस नहीं है, उनके लिए दूरी (km) स्लैब इस्तेमाल करें",,যাদের স্টপ ফি নেই তাদের জন্য দূরত্ব (km) স্ল্যাব ব্যবহার করুন,,templates/fees/stop_fees.html

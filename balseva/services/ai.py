@@ -45,8 +45,19 @@ quote amounts exactly as a tool returned them (tools return totals), written as 
 If the tools cannot answer, reply "I don't have that data." Keep answers short and plain (a few sentences
 or a short list). Dues are always "as of today"; never call future months due.
 When the user asks you to DO something (send reminders, approve or reject a submission), do not claim it
-is done: call propose_action, then tell the user to confirm on the card shown below the answer.
-Today is {today}. The user is a {role}.{language}"""
+is done: call propose_action, then tell the user to confirm on the card shown below the answer."""
+# Kept out of SYSTEM so the cached prefix (tools + SYSTEM) is the same for every user, day and language.
+CONTEXT = "Today is {today}. The user is a {role}.{language}"
+
+# US$ per million tokens: input, output, cache read, cache write (5-minute TTL = 1.25x input).
+PRICES = {"claude-sonnet-5-5": (2.00, 10.00, 0.10, 2.50), "claude-sonnet-5": (2.00, 10.00, 0.20, 2.50),
+          "claude-opus-5-5": (4.00, 20.00, 0.20, 5.00), "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125)}
+
+
+def cost_usd(model, input_tokens, output_tokens, cache_read, cache_write) -> float:
+    p = PRICES.get(model or "", PRICES[DEFAULT_MODEL])
+    return ((input_tokens or 0) * p[0] + (output_tokens or 0) * p[1] + (cache_read or 0) * p[2]
+            + (cache_write or 0) * p[3]) / 1_000_000
 LANGUAGE_NOTE = {"hi": "\nReply in simple everyday Hindi (Devanagari script), as spoken in a Pune transport office. Keep "
                        "names, receipt numbers, bus numbers and amounts exactly as the tools return them, with Western "
                        "digits (Rs 1,00,000). Common English words such as bus, UPI, receipt and km may stay in English.",
@@ -417,6 +428,26 @@ def _client():
     return anthropic.Anthropic(api_key=key, timeout=60.0, max_retries=2)
 
 
+def _add_usage(total: dict, u) -> None:
+    total["calls"] += 1
+    if u is None:
+        return
+    total["input"] += getattr(u, "input_tokens", 0) or 0
+    total["output"] += getattr(u, "output_tokens", 0) or 0
+    total["cache_read"] += getattr(u, "cache_read_input_tokens", 0) or 0
+    total["cache_write"] += getattr(u, "cache_creation_input_tokens", 0) or 0
+
+
+def month_usage(start: date, end: date) -> dict:
+    """Questions asked and estimated API cost (US$) between two dates, from ai_audit."""
+    rows = db.session.execute(select(AiAudit.model, AiAudit.input_tokens, AiAudit.output_tokens,
+                                     AiAudit.cache_read_tokens, AiAudit.cache_write_tokens)
+                              .where(AiAudit.created_at >= start, AiAudit.created_at < end + timedelta(days=1),
+                                     AiAudit.status != "not_configured")).all()
+    return {"questions": len(rows), "usd": sum(cost_usd(*r) for r in rows),
+            "tokens": sum((r[1] or 0) + (r[2] or 0) + (r[3] or 0) + (r[4] or 0) for r in rows)}
+
+
 @dataclass
 class Result:
     answer: str
@@ -445,15 +476,21 @@ def ask(user, question: str) -> Result:
     messages = [{"role": "user", "content": question}]
     calls, results, tables, proposals = [], [], [], []
     text, status = "", "ok"
+    # Prompt caching: tools + SYSTEM are identical across questions (breakpoint on SYSTEM); the dated
+    # context follows it, and the top-level breakpoint caches the growing conversation between rounds.
+    system = [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}},
+              {"type": "text", "text": CONTEXT.format(today=today().strftime("%d %B %Y"), role=user.role,
+                                                      language=LANGUAGE_NOTE.get(i18n_current(), ""))}]
+    tools = tool_specs(user)
+    usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "calls": 0}
     try:
         for _round in range(MAX_ROUNDS):
             resp = client.beta.messages.create(
-                model=model, max_tokens=4096,
-                system=SYSTEM.format(today=today().strftime("%d %B %Y"), role=user.role,
-                                     language=LANGUAGE_NOTE.get(i18n_current(), "")),
-                tools=tool_specs(user), messages=messages,
+                model=model, max_tokens=4096, system=system, tools=tools, messages=messages,
+                cache_control={"type": "ephemeral"},
                 betas=["server-side-fallback-2026-07-01"], fallbacks="default",
             )
+            _add_usage(usage, getattr(resp, "usage", None))
             if resp.stop_reason == "refusal":
                 text, status = "I can't help with that request.", "error"
                 break
@@ -494,6 +531,8 @@ def ask(user, question: str) -> Result:
             text = _("I don't have that data.")
     entry.tool_calls = json.dumps(calls, default=str)
     entry.answer, entry.status = text, status
+    entry.api_calls, entry.input_tokens, entry.output_tokens = usage["calls"], usage["input"], usage["output"]
+    entry.cache_read_tokens, entry.cache_write_tokens = usage["cache_read"], usage["cache_write"]
     db.session.flush()
     actions = []
     if status in ("ok", "ungrounded"):

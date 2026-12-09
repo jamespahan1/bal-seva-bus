@@ -2,11 +2,12 @@
 {% from "_macros.html" import badge %}
 {% block title %}{{ _('AI audit') }}{% endblock %}
 {% block content %}
+<p class="mb-3"><i class="bi bi-stars"></i> {{ _('AI usage this month: %(n)s questions, about US$%(usd)s', n=usage.questions, usd='%.2f'|format(usage.usd)) }}</p>
 <div class="card-x"><div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('When') }}</th><th>{{ _('User') }}</th><th>{{ _('Question') }}</th><th>{{ _('Tools called') }}</th><th>{{ _('Answer') }}</th><th>{{ _('Status') }}</th><th>{{ _('Actions') }}</th></tr></thead><tbody>
 {% for r in rows %}<tr><td class="small text-nowrap">{{ r.created_at|dt }}</td><td>{{ r.user.username if r.user }} <span class="small text-muted">{{ r.role }}</span></td><td class="small">{{ r.question }}</td>
   <td class="small">{% for c in loads(r.tool_calls) %}<div><code>{{ c.name }}</code> {{ _('%(args)s → %(rows)s rows', args=c.args|tojson, rows=c.rows) }}{% if c.error %} <span class="text-danger">{{ c.error }}</span>{% endif %}</div>{% endfor %}</td>
   <td class="small" style="max-width:320px">{{ r.answer }}{% if r.ungrounded %}<div class="text-warning">{{ _('ungrounded: %(ungrounded)s', ungrounded=r.ungrounded) }}</div>{% endif %}</td>
-  <td><span class="badge-x {{ 'b-paid' if r.status == 'ok' else 'b-due' }}">{{ r.status }}</span></td>
+  <td><span class="badge-x {{ 'b-paid' if r.status == 'ok' else 'b-due' }}">{{ r.status }}</span>{% if r.api_calls %}<div class="small text-muted text-nowrap" title="{{ _('%(calls)s calls · input %(i)s · output %(o)s · cache read %(cr)s · cache write %(cw)s', calls=r.api_calls, i=r.input_tokens, o=r.output_tokens, cr=r.cache_read_tokens, cw=r.cache_write_tokens) }}">{{ _('US$%(usd)s', usd='%.3f'|format(cost(r.model, r.input_tokens, r.output_tokens, r.cache_read_tokens, r.cache_write_tokens))) }}</div>{% endif %}</td>
   <td class="small">{% for a in r.actions %}<div>{{ a.summary }} {{ badge(a.status) }}{% if a.confirmed_by %} {{ _('by %(username)s', username=a.confirmed_by.username) }}{% endif %}</div>{% endfor %}</td></tr>
 {% else %}<tr><td colspan="7"><div class="empty">{{ _('No questions yet') }}</div></td></tr>{% endfor %}</tbody></table></div></div>
 {% endblock %}

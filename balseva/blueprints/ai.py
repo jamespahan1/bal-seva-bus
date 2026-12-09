@@ -6,7 +6,7 @@ from flask_login import current_user
 from sqlalchemy import select
 
 from ..extensions import db
-from ..models import AiAction, AiAudit
+from ..models import AiAction, AiAudit, utcnow
 from ..permissions import can, require
 from ..services import ai
 
@@ -43,4 +43,6 @@ def ask():
 @require("audit.view")
 def audit_log():
     rows = db.session.scalars(select(AiAudit).order_by(AiAudit.id.desc()).limit(200)).all()
-    return render_template("ai/audit.html", rows=rows, loads=lambda s: json.loads(s) if s else [])
+    now = utcnow().date()  # created_at is stored in UTC
+    return render_template("ai/audit.html", rows=rows, loads=lambda s: json.loads(s) if s else [],
+                           usage=ai.month_usage(now.replace(day=1), now), cost=ai.cost_usd)

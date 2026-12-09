@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 10:18+0530\n"
+"POT-Creation-Date: 2026-12-09 10:30+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -37,6 +37,11 @@ msgstr "%(amount)s এখনও বাকি"
 #, python-format
 msgid "%(args)s → %(rows)s rows"
 msgstr "%(args)s → %(rows)s সারি"
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "%(calls)s calls · input %(i)s · output %(o)s · cache read %(cr)s · cache write %(cw)s"
+msgstr "%(calls)s কল · ইনপুট %(i)s · আউটপুট %(o)s · ক্যাশ রিড %(cr)s · ক্যাশ রাইট %(cw)s"
 
 #: balseva/templates/dashboard.html
 #, python-format
@@ -583,6 +588,11 @@ msgstr "ছাত্রছাত্রীর মাসিক ফি আসে �
 #: balseva/nav.py balseva/templates/ai/audit.html
 msgid "AI audit"
 msgstr "AI অডিট"
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "AI usage this month: %(n)s questions, about US$%(usd)s"
+msgstr "এই মাসে AI ব্যবহার: %(n)s টি প্রশ্ন, প্রায় US$%(usd)s"
 
 #: balseva/templates/masters/sessions.html
 msgid "Academic sessions"
@@ -5284,6 +5294,11 @@ msgstr "UPI"
 #: balseva/templates/driver/collect.html
 msgid "UPI / cheque reference"
 msgstr "UPI / চেক রেফারেন্স"
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "US$%(usd)s"
+msgstr "US$%(usd)s"
 
 #: balseva/templates/fees/held_credit.html
 msgid "UTR / voucher"

@@ -20,6 +20,13 @@ msgstr ""
 msgid "%(args)s → %(rows)s rows"
 msgstr ""
 
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid ""
+"%(calls)s calls · input %(i)s · output %(o)s · cache read %(cr)s · cache "
+"write %(cw)s"
+msgstr ""
+
 #: balseva/templates/dashboard.html
 #, python-format
 msgid "%(change)s vs %(month)s"
@@ -584,6 +591,11 @@ msgstr ""
 
 #: balseva/nav.py balseva/templates/ai/audit.html
 msgid "AI audit"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "AI usage this month: %(n)s questions, about US$%(usd)s"
 msgstr ""
 
 #: balseva/templates/masters/sessions.html
@@ -5452,6 +5464,11 @@ msgstr ""
 
 #: balseva/templates/driver/collect.html
 msgid "UPI / cheque reference"
+msgstr ""
+
+#: balseva/templates/ai/audit.html
+#, python-format
+msgid "US$%(usd)s"
 msgstr ""
 
 #: balseva/templates/fees/held_credit.html
