@@ -259,7 +259,7 @@ by %(username)s,,%(username)s द्वारा,,%(username)s,,templates/ai/aud
 By mode,,मोड के हिसाब से,,মোড অনুযায়ী,,templates/accounts/_nav.html
 By payment mode,,भुगतान माध्यम अनुसार,,পেমেন্ট মাধ্যম অনুযায়ী,,nav.py
 Call parent,,अभिभावक को कॉल करें,,অভিভাবককে ফোন করুন,,templates/driver/students.html
-Cancel,,रद्द करें,,বাতিল,,templates/admin/user_form.html templates/expenses/new.html templates/masters/form.html templates/students/form.html
+Cancel,,रद्द करें,,বাতিল,,templates/admin/user_form.html templates/driver/odometer_edit.html templates/expenses/new.html templates/masters/form.html …
 Cancel (reverse) with reason,,कारण के साथ रद्द (रिवर्स) करें,,কারণ দিয়ে বাতিল (রিভার্স) করুন,,templates/expenses/detail.html
 Cancel receipt %(receipt)s?,,रसीद %(receipt)s रद्द करें?,,রসিদ %(receipt)s বাতিল করবেন?,,templates/payments/view.html
 Cancel this receipt,,यह रसीद रद्द करें,,এই রসিদ বাতিল করুন,,templates/payments/view.html
@@ -278,6 +278,7 @@ Category added.,,श्रेणी जोड़ी गई।,,ক্যাট�
 Change,,बदलें,,বদলান,,templates/driver/collect.html
 Change password,,पासवर्ड बदलें,,পাসওয়ার্ড বদলান,,nav.py templates/auth/change_password.html templates/base.html
 Change payment mode,,भुगतान मोड बदलें,,পেমেন্ট মোড বদলান,,templates/payments/view.html
+Change the reading or add a new photo.,,रीडिंग बदलें या नई फ़ोटो जोड़ें।,,রিডিং বদলান বা নতুন ছবি দিন।,,services/odometer.py
 Changes,,बदलाव,,পরিবর্তন,,templates/admin/audit.html
 Charge,,चार्ज,,চার্জ,,templates/payments/collect.html
 check %(pct)s%%,,जाँचें %(pct)s%%,,দেখে নিন %(pct)s%%,,templates/driver/_conf.html
@@ -396,7 +397,11 @@ Deactivate,,बंद करें,,নিষ্ক্রিয় করুন,
 Deactivate this %(thing)s?,,यह %(thing)s बंद करें?,,এই %(thing)s নিষ্ক্রিয় করবেন?,,templates/masters/list.html
 Default,,डिफ़ॉल्ट,,ডিফল্ট,,templates/prefs/appearance.html
 Default bus,,डिफ़ॉल्ट बस,,ডিফল্ট বাস,,blueprints/masters.py
+Delete,,हटाएँ,,মুছুন,,templates/driver/home.html
+Delete or fix the end of day reading first.,,पहले दिन के अंत की रीडिंग हटाएँ या ठीक करें।,,আগে দিনের শেষের রিডিং মুছুন বা ঠিক করুন।,,services/odometer.py
 "Delete records to start again. Before anything is deleted, a full backup of the app is saved (and a locked copy is sent to Google Drive), so every action here can be undone at the bottom of this page. Only the owner can see this page.",,"नए सिरे से शुरू करने के लिए रिकॉर्ड हटाएँ। कुछ भी हटाने से पहले ऐप का पूरा बैकअप सहेजा जाता है (और एक लॉक की हुई कॉपी Google Drive पर भेजी जाती है), इसलिए यहाँ का हर काम इस पेज के नीचे से वापस लिया जा सकता है। यह पेज सिर्फ़ मालिक देख सकते हैं।",,"নতুন করে শুরু করতে রেকর্ড মুছুন। কিছু মোছার আগে অ্যাপের পুরো ব্যাকআপ রাখা হয় (আর একটি লক করা কপি Google Drive-এ পাঠানো হয়), তাই এখানকার প্রতিটি কাজ এই পাতার নিচ থেকে ফিরিয়ে আনা যায়। এই পাতা শুধু মালিক দেখতে পান।",,templates/admin/data_reset.html
+Delete this reading,,यह रीडिंग हटाएँ,,এই রিডিং মুছুন,,templates/driver/odometer_edit.html
+Delete this reading?,,यह रीडिंग हटाएँ?,,এই রিডিং মুছবেন?,,templates/driver/home.html templates/driver/odometer_edit.html
 Deleted in the old app,,पुराने ऐप में हटाया गया,,পুরনো অ্যাপে মুছে ফেলা হয়েছিল,,templates/payments/view.html
 Deletes every money record:,,पैसे का हर रिकॉर्ड हटाता है:,,টাকার প্রতিটি রেকর্ড মুছে দেয়:,,templates/admin/data_reset.html
 "Deletes every student, with everything that belongs only to them: their fee settings, dues, payments, receipts and messages.",,"हर छात्र को हटाता है, उनसे जुड़ी हर चीज़ के साथ: उनकी फ़ीस सेटिंग, बकाया, भुगतान, रसीदें और संदेश।",,"প্রতিটি ছাত্রছাত্রীকে মুছে দেয়, শুধু তাদের যা কিছু আছে তার সঙ্গে: তাদের ফি-র সেটিং, বকেয়া, পেমেন্ট, রসিদ ও বার্তা।",,templates/admin/data_reset.html
@@ -464,16 +469,19 @@ e.g. sibling,,जैसे भाई/बहन,,যেমন ভাইবোন,
 Each comes in light and dark.,,हर एक हल्के और गहरे रूप में।,,প্রতিটি হালকা ও গাঢ় দুই রূপে।,,templates/prefs/appearance.html
 "Each message must use a template that Meta has approved (category: <em>Utility</em>). Submit the texts below in WhatsApp Manager, then enter the approved name and language here. Exact steps: %(doc)s. Templates are in English; Hindi and Bangla versions need their own Meta approval.",,"हर मैसेज में ऐसा टेम्पलेट होना चाहिए जिसे Meta ने मंज़ूर किया हो (श्रेणी: <em>Utility</em>)। नीचे दिए टेक्स्ट WhatsApp Manager में जमा करें, फिर मंज़ूर नाम और भाषा यहाँ भरें। पूरे चरण: %(doc)s। टेम्पलेट अंग्रेज़ी में हैं; हिंदी और बांग्ला के लिए Meta से अलग मंज़ूरी लेनी होगी।",,"প্রতিটি মেসেজে Meta-র অনুমোদিত টেমপ্লেট লাগবে (ক্যাটেগরি: <em>Utility</em>)। নিচের লেখাগুলো WhatsApp Manager-এ জমা দিন, তারপর অনুমোদিত নাম আর ভাষা এখানে লিখুন। পুরো ধাপ: %(doc)s। টেমপ্লেট ইংরেজিতে; হিন্দি আর বাংলার জন্য Meta-র আলাদা অনুমোদন লাগবে।",,templates/whatsapp/templates.html
 "Each person turns on notifications once, on their own phone, while signed in (the button below).",,हर व्यक्ति अपने फ़ोन पर लॉग इन करके एक बार सूचनाएँ चालू करे (नीचे का बटन)।,,প্রত্যেকে নিজের ফোনে লগ ইন করে একবার বিজ্ঞপ্তি চালু করবেন (নিচের বোতাম)।,,templates/admin/daily_summary.html
-Edit,,बदलें,,এডিট,,templates/students/detail.html
+Edit,,बदलें,,এডিট,,templates/driver/home.html templates/students/detail.html
 Edit %(name)s,,%(name)s बदलें,,%(name)s এডিট করুন,,templates/admin/user_form.html
 Edit %(thing)s,,%(thing)s बदलें,,%(thing)s এডিট করুন,,templates/masters/form.html
 Edit student,,छात्र की जानकारी बदलें,,ছাত্রছাত্রীর তথ্য এডিট করুন,,templates/students/form.html
+Edited by driver,,ड्राइवर ने बदला,,ড্রাইভার বদলেছেন,,templates/fuel/odometer.html
 Effective from,,कब से लागू,,কবে থেকে চালু,,templates/masters/fee_slabs.html
 Effective from (month),,कब से लागू (महीना),,কবে থেকে চালু (মাস),,blueprints/masters.py
 Enable notifications,,नोटिफ़िकेशन चालू करें,,নোটিফিকেশন চালু করুন,,templates/base.html
 End of day,,दिन का अंत,,দিনের শেষ,,templates/driver/home.html templates/fuel/odometer.html
 End of day reading,,दिन के अंत की रीडिंग,,দিনের শেষের রিডিং,,templates/driver/odometer_new.html
+End of day reading deleted. You can enter it again.,,दिन के अंत की रीडिंग हटा दी गई। आप इसे फिर से डाल सकते हैं।,,দিনের শেষের রিডিং মুছে ফেলা হয়েছে। আপনি আবার দিতে পারেন।,,blueprints/driver_ops.py
 End of day reading saved.,,दिन के अंत की रीडिंग सहेजी गई।,,দিনের শেষের রিডিং সংরক্ষিত হয়েছে।,,blueprints/driver_ops.py
+End of day reading updated.,,दिन के अंत की रीडिंग बदल दी गई।,,দিনের শেষের রিডিং বদলানো হয়েছে।,,blueprints/driver_ops.py
 End reading is below the start: check,,अंत की रीडिंग शुरुआत से कम है: जाँचें,,শেষের রিডিং শুরুর চেয়ে কম: যাচাই করুন,,templates/_macros.html
 Engine repairs,,इंजन मरम्मत,,ইঞ্জিন মেরামত,,services/expenses.py
 Enter a 10-digit Indian mobile number,,10 अंकों का भारतीय मोबाइल नंबर डालें,,১০ সংখ্যার ভারতীয় মোবাইল নম্বর লিখুন,,services/daily_summary.py
@@ -538,6 +546,9 @@ Fitness,,फ़िटनेस,,ফিটনেস,,blueprints/masters.py servic
 Fitness certificate no,,फ़िटनेस सर्टिफ़िकेट नं.,,ফিটনেস সার্টিফিকেট নং,,blueprints/masters.py
 Fitness certificates,,फ़िटनेस सर्टिफ़िकेट,,ফিটনেস সার্টিফিকেট,,services/expenses.py
 Fitness expiry,,फ़िटनेस समाप्ति,,ফিটনেসের মেয়াদ শেষ,,blueprints/masters.py
+Fix end of day reading,,दिन के अंत की रीडिंग ठीक करें,,দিনের শেষের রিডিং ঠিক করুন,,templates/driver/odometer_edit.html
+Fix odometer reading,,ओडोमीटर रीडिंग ठीक करें,,ওডোমিটার রিডিং ঠিক করুন,,templates/driver/odometer_edit.html
+Fix start of day reading,,दिन की शुरुआत की रीडिंग ठीक करें,,দিনের শুরুর রিডিং ঠিক করুন,,templates/driver/odometer_edit.html
 Fix these rows in the sheet and upload it again:,,शीट में ये पंक्तियाँ ठीक करके फिर से अपलोड करें:,,শিটে এই সারিগুলো ঠিক করে আবার আপলোড করুন:,,templates/bulk/import_errors.html
 Folder %(folder)s,,फ़ोल्डर %(folder)s,,ফোল্ডার %(folder)s,,templates/admin/backups.html
 From,,से,,থেকে,,templates/accounts/index.html templates/accounts/report.html templates/fuel/mileage.html templates/payments/index.html
@@ -731,6 +742,7 @@ New maintenance bill,,नया रखरखाव बिल,,নতুন ম�
 New name,,नया नाम,,নতুন নাম,,templates/accounts/modes.html
 New password,,नया पासवर्ड,,নতুন পাসওয়ার্ড,,templates/auth/change_password.html
 New password (blank = unchanged),,नया पासवर्ड (ख़ाली = वही रहेगा),,নতুন পাসওয়ার্ড (খালি = আগেরটাই থাকবে),,templates/admin/user_form.html
+New photo (optional),,नई फ़ोटो (ज़रूरी नहीं),,নতুন ছবি (ঐচ্ছিক),,templates/driver/odometer_edit.html
 New session,,नया सत्र,,নতুন সেশন,,templates/masters/sessions.html
 New student,,नया छात्र,,নতুন ছাত্রছাত্রী,,templates/students/form.html
 New user,,नया यूज़र,,নতুন ইউজার,,templates/admin/user_form.html
@@ -863,6 +875,7 @@ On the server,,सर्वर पर,,সার্ভারে,,templates/admin
 Only a payment that is entirely held credit can be reversed as a duplicate; use refund or write-off for part of a payment,,सिर्फ़ वही भुगतान डुप्लिकेट मानकर रिवर्स हो सकता है जो पूरा रोकी गई जमा है; भुगतान के एक हिस्से के लिए रिफ़ंड या बट्टे खाते का इस्तेमाल करें,,"শুধু যে পেমেন্ট পুরোটাই আটকে রাখা জমা, সেটাই ডুপ্লিকেট হিসেবে রিভার্স করা যায়; পেমেন্টের একটা অংশের জন্য রিফান্ড বা রাইট-অফ ব্যবহার করুন",,services/heldcredit.py
 Only an active payment can be corrected,,सिर्फ़ सक्रिय भुगतान ही सुधारा जा सकता है,,শুধু সক্রিয় পেমেন্টই ঠিক করা যায়,,services/payments.py
 Only approved expenses can be reversed,,सिर्फ़ मंज़ूर ख़र्च ही रिवर्स हो सकते हैं,,শুধু অনুমোদিত খরচই রিভার্স করা যায়,,services/expenses.py
+Only if the saved photo is wrong or unclear,,"सिर्फ़ तब, जब सहेजी गई फ़ोटो गलत या धुंधली हो",,শুধু যদি সংরক্ষিত ছবিটি ভুল বা অস্পষ্ট হয়,,templates/driver/odometer_edit.html
 Only missing phone/class,,सिर्फ़ जिनका फ़ोन/कक्षा नहीं है,,শুধু যাদের ফোন/ক্লাস নেই,,templates/bulk/index.html
 Only pending entries can be approved,,सिर्फ़ बाकी एंट्री ही मंज़ूर हो सकती हैं,,শুধু অপেক্ষায় থাকা এন্ট্রিই অনুমোদন করা যায়,,services/fuel.py
 Only pending entries can be rejected,,सिर्फ़ बाकी एंट्री ही अस्वीकार हो सकती हैं,,শুধু অপেক্ষায় থাকা এন্ট্রিই বাতিল করা যায়,,services/fuel.py
@@ -981,7 +994,7 @@ Re-activate this slab? Open charges will be re-priced.,,यह स्लैब �
 Read,,पढ़ा गया,,পড়া হয়েছে,,i18n.py templates/whatsapp/history.html
 read %(pct)s%%,,पढ़ा %(pct)s%%,,পড়া %(pct)s%%,,templates/driver/_conf.html
 "Read from photo, confidence %(pct)s%%",,"फ़ोटो से पढ़ा, भरोसा %(pct)s%%",,"ছবি থেকে পড়া, ভরসা %(pct)s%%",,templates/driver/_conf.html
-Reading (km),,रीडिंग (किमी),,রিডিং (কিমি),,templates/driver/odometer_new.html templates/fuel/odometer.html
+Reading (km),,रीडिंग (किमी),,রিডিং (কিমি),,templates/driver/odometer_edit.html templates/driver/odometer_new.html templates/fuel/odometer.html
 Reading corrected.,,रीडिंग सुधारी गई।,,রিডিং সংশোধন করা হয়েছে।,,blueprints/fuel.py
 Reason,,कारण,,কারণ,,templates/expenses/detail.html templates/fees/held_credit.html templates/fuel/odometer.html templates/payments/view.html …
 reason,,कारण,,কারণ,,templates/accounts/index.html templates/ai/_answer.html templates/payments/needs_mode.html
@@ -1093,6 +1106,7 @@ Save & issue receipt,,सेव करें और रसीद दें,,স�
 Save anyway,,फिर भी सेव करें,,তবুও সেভ করুন,,templates/payments/collect.html
 Save billing settings,,बिलिंग सेटिंग सेव करें,,বিলিং সেটিং সেভ করুন,,templates/students/detail.html
 Save changed fees,,बदली फ़ीस सेव करें,,বদলানো ফি সেভ করুন,,templates/fees/stop_fees.html
+Save changes,,बदलाव सेव करें,,পরিবর্তন সেভ করুন,,templates/driver/odometer_edit.html
 Save expense,,ख़र्च सेव करें,,খরচ সেভ করুন,,templates/expenses/new.html
 Save mapping,,मैपिंग सेव करें,,ম্যাপিং সেভ করুন,,templates/whatsapp/templates.html
 Save opening balances,,शुरुआती बैलेंस सेव करें,,শুরুর ব্যালান্স সেভ করুন,,templates/accounts/index.html
@@ -1101,6 +1115,7 @@ Save reading,,रीडिंग सहेजें,,রিডিং সংর�
 Save reconciliation,,मिलान सेव करें,,মিলিয়ে দেখা সেভ করুন,,templates/accounts/index.html
 Saved,,सहेजा गया,,সংরক্ষিত,,templates/driver/home.html
 Saved on this phone. It will be sent automatically when you are back online (see Home).,,इस फ़ोन में सेव हुआ। नेटवर्क आते ही अपने-आप भेज दिया जाएगा (होम पर देखें)।,,এই ফোনে সেভ হয়েছে। নেট ফিরলেই নিজে থেকে পাঠানো হবে (হোমে দেখুন)।,,templates/driver/collect.html templates/driver/expense_new.html templates/driver/fuel_new.html templates/driver/odometer_new.html
+Saved photo,,सहेजी गई फ़ोटो,,সংরক্ষিত ছবি,,templates/driver/odometer_edit.html
 Saved.,,सेव हुआ।,,সেভ হয়েছে।,,blueprints/accounts.py
 Saving…,,सेव हो रहा है…,,সেভ হচ্ছে…,,i18n.py
 Say whether the tank was filled full,,बताएँ कि टैंक फ़ुल भरा या नहीं,,ট্যাংক ফুল ভরা হয়েছে কিনা বলুন,,services/fuel.py
@@ -1151,7 +1166,9 @@ Spend,,ख़र्च,,খরচ,,blueprints/fuel.py templates/fuel/mileage.htm
 Spent,,दिया,,খরচ হয়েছে,,services/accounts.py
 Start of day,,दिन की शुरुआत,,দিনের শুরু,,templates/driver/home.html templates/fuel/odometer.html
 Start of day reading,,दिन की शुरुआत की रीडिंग,,দিনের শুরুর রিডিং,,templates/driver/odometer_new.html
+Start of day reading deleted. You can enter it again.,,दिन की शुरुआत की रीडिंग हटा दी गई। आप इसे फिर से डाल सकते हैं।,,দিনের শুরুর রিডিং মুছে ফেলা হয়েছে। আপনি আবার দিতে পারেন।,,blueprints/driver_ops.py
 Start of day reading saved.,,दिन की शुरुआत की रीडिंग सहेजी गई।,,দিনের শুরুর রিডিং সংরক্ষিত হয়েছে।,,blueprints/driver_ops.py
+Start of day reading updated.,,दिन की शुरुआत की रीडिंग बदल दी गई।,,দিনের শুরুর রিডিং বদলানো হয়েছে।,,blueprints/driver_ops.py
 Start receipt numbers again from 1,,रसीद नंबर फिर से 1 से शुरू करें,,রসিদ নম্বর আবার 1 থেকে শুরু করুন,,templates/admin/data_reset.html
 Starting year (June),,शुरुआती साल (जून),,শুরুর বছর (জুন),,templates/masters/sessions.html
 Status,,स्थिति,,অবস্থা,,services/accounts.py services/reports.py templates/accounts/index.html templates/admin/users.html …
@@ -1216,16 +1233,20 @@ The AI service returned an error (%(code)s).,,AI सेवा ने गड़�
 The assistant is not set up.,,असिस्टेंट सेट नहीं है।,,অ্যাসিস্ট্যান্ট চালু করা নেই।,,templates/ai/page.html
 "The backup could not be made, so nothing was deleted (%(error)s).",,"बैकअप नहीं बन सका, इसलिए कुछ नहीं हटाया गया (%(error)s)।",,"ব্যাকআপ তৈরি করা যায়নি, তাই কিছুই মোছা হয়নি (%(error)s)।",,services/datareset.py
 The bill date cannot be in the future,,बिल की तारीख आगे की नहीं हो सकती,,বিলের তারিখ ভবিষ্যতের হতে পারে না,,services/fuel.py
+The driver changed this reading the same day. The old value and photo are in the audit log.,,ड्राइवर ने यह रीडिंग उसी दिन बदली। पुरानी रीडिंग और फ़ोटो ऑडिट लॉग में हैं।,,ড্রাইভার এই রিডিং একই দিনে বদলেছেন। পুরনো রিডিং ও ছবি অডিট লগে আছে।,,templates/fuel/odometer.html
+The end of day reading cannot be below today's start reading (%(km)s km). Fix the start reading first if that one is wrong.,,दिन के अंत की रीडिंग आज की शुरुआत की रीडिंग (%(km)s किमी) से कम नहीं हो सकती। अगर वह गलत है तो पहले शुरुआत की रीडिंग ठीक करें।,,দিনের শেষের রিডিং আজকের শুরুর রিডিং (%(km)s কিমি)-এর চেয়ে কম হতে পারে না। সেটি ভুল হলে আগে শুরুর রিডিং ঠিক করুন।,,services/odometer.py
 The expense date cannot be in the future,,ख़र्च की तारीख आगे की नहीं हो सकती,,খরচের তারিখ ভবিষ্যতের হতে পারে না,,services/expenses.py
 The expense stays in the register; a reversal posting undoes it.,,ख़र्च रजिस्टर में बना रहता है; एक रिवर्सल पोस्टिंग उसे उलट देती है।,,খরচ খাতায় থেকে যায়; একটা রিভার্সাল পোস্টিং সেটা উল্টে দেয়।,,templates/expenses/detail.html
 The file is empty,,फ़ाइल ख़ाली है,,ফাইল খালি,,services/uploads.py
 The file is larger than 10 MB,,फ़ाइल 10 MB से बड़ी है,,ফাইল 10 MB-র চেয়ে বড়,,services/uploads.py
 The Google Drive backup is out of date.,,गूगल ड्राइव का बैकअप पुराना हो गया है।,,গুগল ড্রাইভের ব্যাকআপ পুরনো হয়ে গেছে।,,templates/dashboard.html
 The new passwords do not match.,,दोनों नए पासवर्ड मेल नहीं खाते।,,দুটো নতুন পাসওয়ার্ড মিলছে না।,,blueprints/auth.py
+The office has corrected this reading. Ask the office to change it.,,ऑफ़िस ने यह रीडिंग सुधार दी है। बदलने के लिए ऑफ़िस से कहें।,,অফিস এই রিডিং সংশোধন করেছে। বদলাতে অফিসকে বলুন।,,services/odometer.py
 "The page could not be shown. Please try again in a moment; if it keeps happening, tell the office.",,"पेज नहीं दिखाया जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें; अगर ऐसा बार-बार हो, तो ऑफ़िस को बताएँ।",,পেজটি দেখানো যায়নি। একটু পরে আবার চেষ্টা করুন; বারবার এমন হলে অফিসকে জানান।,,templates/errors/500.html
 The parent replied STOP; no messages are sent.,,अभिभावक ने STOP लिखा है; कोई मैसेज नहीं भेजा जाता।,,অভিভাবক STOP লিখেছেন; কোনো মেসেজ পাঠানো হয় না।,,templates/students/detail.html
 "The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again.",,"भुगतान कभी हटाया नहीं जाता। रिवर्सल रिकॉर्ड में रहता है कि किसने, कब और क्यों किया, और जिन महीनों को इसने चुकाया था वे फिर से बकाया हो जाते हैं।",,"পেমেন্ট কখনও মোছা হয় না। রিভার্সাল রেকর্ডে থাকে কে, কবে আর কেন করেছে, আর যে মাসগুলো এটা মিটিয়েছিল সেগুলো আবার বকেয়া হয়ে যায়।",,templates/payments/view.html
 The restore failed (%(error)s). The database was left as it was; the backup of it is %(name)s.,,रिस्टोर नहीं हो सका (%(error)s)। डेटाबेस जैसा था वैसा ही है; उसका बैकअप %(name)s है।,,রিস্টোর হয়নি (%(error)s)। ডেটাবেস যেমন ছিল তেমনই আছে; তার ব্যাকআপ %(name)s।,,services/datareset.py
+The start of day reading cannot be above today's end reading (%(km)s km). Fix the end reading first if that one is wrong.,,दिन की शुरुआत की रीडिंग आज के अंत की रीडिंग (%(km)s किमी) से ज़्यादा नहीं हो सकती। अगर वह गलत है तो पहले अंत की रीडिंग ठीक करें।,,দিনের শুরুর রিডিং আজকের শেষের রিডিং (%(km)s কিমি)-এর চেয়ে বেশি হতে পারে না। সেটি ভুল হলে আগে শেষের রিডিং ঠিক করুন।,,services/odometer.py
 The user must change it at first login.,,यूज़र को पहले लॉगिन पर इसे बदलना होगा।,,ইউজারকে প্রথম লগইনে এটা বদলাতে হবে।,,templates/admin/user_form.html
 "Their payments go too: every payment belongs to a student, so all payments and receipts are deleted, and the cash, bank and UPI balances no longer include those fees.",,"उनके भुगतान भी जाते हैं: हर भुगतान किसी छात्र का होता है, इसलिए सभी भुगतान और रसीदें हट जाती हैं, और नकद, बैंक और UPI शेष में वह फ़ीस नहीं रहती।",,"তাদের পেমেন্টও চলে যায়: প্রতিটি পেমেন্ট কোনো ছাত্রছাত্রীর, তাই সব পেমেন্ট ও রসিদ মুছে যায়, আর নগদ, ব্যাংক ও UPI ব্যালান্সে সেই ফি আর থাকে না।",,templates/admin/data_reset.html
 Theme,,थीम,,থিম,,templates/_theme_switch.html
@@ -1356,6 +1377,9 @@ Write the announcement text,,सूचना का मैसेज लिखे
 Yearly summary,,सालाना सारांश,,বার্ষিক সারাংশ,,blueprints/accounts.py nav.py services/accounts.py templates/accounts/_nav.html
 Yes,,हाँ,,হ্যাঁ,,blueprints/fuel.py templates/expenses/categories.html templates/fuel/detail.html templates/fuel/index.html …
 "Yes, full tank",,"हाँ, फ़ुल टैंक",,"হ্যাঁ, ফুল ট্যাংক",,templates/driver/fuel_review.html
+You can change a reading only on the day it was taken. Ask the office to correct it.,,रीडिंग सिर्फ़ उसी दिन बदली जा सकती है जिस दिन ली गई। सुधार के लिए ऑफ़िस से कहें।,,রিডিং শুধু যেদিন নেওয়া হয়েছে সেদিনই বদলানো যায়। সংশোধনের জন্য অফিসকে বলুন।,,services/odometer.py
+You can fix or delete this reading until midnight today. After that only the office can change it.,,आज आधी रात तक आप यह रीडिंग ठीक कर सकते हैं या हटा सकते हैं। उसके बाद सिर्फ़ ऑफ़िस इसे बदल सकता है।,,আজ মাঝরাত পর্যন্ত আপনি এই রিডিং ঠিক করতে বা মুছতে পারেন। তার পরে শুধু অফিস এটি বদলাতে পারবে।,,templates/driver/odometer_edit.html
+You can only change readings you entered for your bus.,,आप सिर्फ़ अपनी बस की वही रीडिंग बदल सकते हैं जो आपने डाली हैं।,,আপনি শুধু নিজের বাসের নিজের দেওয়া রিডিং বদলাতে পারেন।,,services/odometer.py
 You cannot remove your own superadmin role.,,आप अपनी ही सुपर एडमिन भूमिका नहीं हटा सकते।,,আপনি নিজের সুপার অ্যাডমিন ভূমিকা সরাতে পারবেন না।,,blueprints/admin.py
 You don't have access to this page,,आपको इस पेज की अनुमति नहीं है,,এই পাতা দেখার অনুমতি আপনার নেই,,templates/errors/403.html
 You have been signed out.,,आप लॉग आउट हो गए।,,আপনি লগআউট হয়েছেন।,,blueprints/auth.py

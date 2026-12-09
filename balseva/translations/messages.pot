@@ -1253,8 +1253,10 @@ msgstr ""
 msgid "Call parent"
 msgstr ""
 
-#: balseva/templates/admin/user_form.html balseva/templates/expenses/new.html
-#: balseva/templates/masters/form.html balseva/templates/students/form.html
+#: balseva/templates/admin/user_form.html
+#: balseva/templates/driver/odometer_edit.html
+#: balseva/templates/expenses/new.html balseva/templates/masters/form.html
+#: balseva/templates/students/form.html
 msgid "Cancel"
 msgstr ""
 
@@ -1331,6 +1333,10 @@ msgstr ""
 
 #: balseva/templates/payments/view.html
 msgid "Change payment mode"
+msgstr ""
+
+#: balseva/services/odometer.py
+msgid "Change the reading or add a new photo."
 msgstr ""
 
 #: balseva/templates/admin/audit.html
@@ -1821,12 +1827,29 @@ msgstr ""
 msgid "Default bus"
 msgstr ""
 
+#: balseva/templates/driver/home.html
+msgid "Delete"
+msgstr ""
+
+#: balseva/services/odometer.py
+msgid "Delete or fix the end of day reading first."
+msgstr ""
+
 #: balseva/templates/admin/data_reset.html
 msgid ""
 "Delete records to start again. Before anything is deleted, a full backup "
 "of the app is saved (and a locked copy is sent to Google Drive), so every"
 " action here can be undone at the bottom of this page. Only the owner can"
 " see this page."
+msgstr ""
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Delete this reading"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+#: balseva/templates/driver/odometer_edit.html
+msgid "Delete this reading?"
 msgstr ""
 
 #: balseva/templates/payments/view.html
@@ -2113,7 +2136,7 @@ msgid ""
 " in (the button below)."
 msgstr ""
 
-#: balseva/templates/students/detail.html
+#: balseva/templates/driver/home.html balseva/templates/students/detail.html
 msgid "Edit"
 msgstr ""
 
@@ -2129,6 +2152,10 @@ msgstr ""
 
 #: balseva/templates/students/form.html
 msgid "Edit student"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+msgid "Edited by driver"
 msgstr ""
 
 #: balseva/templates/masters/fee_slabs.html
@@ -2152,7 +2179,15 @@ msgid "End of day reading"
 msgstr ""
 
 #: balseva/blueprints/driver_ops.py
+msgid "End of day reading deleted. You can enter it again."
+msgstr ""
+
+#: balseva/blueprints/driver_ops.py
 msgid "End of day reading saved."
+msgstr ""
+
+#: balseva/blueprints/driver_ops.py
+msgid "End of day reading updated."
 msgstr ""
 
 #: balseva/templates/_macros.html
@@ -2425,6 +2460,18 @@ msgstr ""
 
 #: balseva/blueprints/masters.py
 msgid "Fitness expiry"
+msgstr ""
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Fix end of day reading"
+msgstr ""
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Fix odometer reading"
+msgstr ""
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Fix start of day reading"
 msgstr ""
 
 #: balseva/templates/bulk/import_errors.html
@@ -3211,6 +3258,10 @@ msgstr ""
 msgid "New password (blank = unchanged)"
 msgstr ""
 
+#: balseva/templates/driver/odometer_edit.html
+msgid "New photo (optional)"
+msgstr ""
+
 #: balseva/templates/masters/sessions.html
 msgid "New session"
 msgstr ""
@@ -3688,6 +3739,10 @@ msgstr ""
 
 #: balseva/services/expenses.py
 msgid "Only approved expenses can be reversed"
+msgstr ""
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Only if the saved photo is wrong or unclear"
 msgstr ""
 
 #: balseva/templates/bulk/index.html
@@ -4181,6 +4236,7 @@ msgstr ""
 msgid "Read from photo, confidence %(pct)s%%"
 msgstr ""
 
+#: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/driver/odometer_new.html
 #: balseva/templates/fuel/odometer.html
 msgid "Reading (km)"
@@ -4662,6 +4718,10 @@ msgstr ""
 msgid "Save changed fees"
 msgstr ""
 
+#: balseva/templates/driver/odometer_edit.html
+msgid "Save changes"
+msgstr ""
+
 #: balseva/templates/expenses/new.html
 msgid "Save expense"
 msgstr ""
@@ -4697,6 +4757,10 @@ msgstr ""
 msgid ""
 "Saved on this phone. It will be sent automatically when you are back "
 "online (see Home)."
+msgstr ""
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Saved photo"
 msgstr ""
 
 #: balseva/blueprints/accounts.py
@@ -4901,7 +4965,15 @@ msgid "Start of day reading"
 msgstr ""
 
 #: balseva/blueprints/driver_ops.py
+msgid "Start of day reading deleted. You can enter it again."
+msgstr ""
+
+#: balseva/blueprints/driver_ops.py
 msgid "Start of day reading saved."
+msgstr ""
+
+#: balseva/blueprints/driver_ops.py
+msgid "Start of day reading updated."
 msgstr ""
 
 #: balseva/templates/admin/data_reset.html
@@ -5190,6 +5262,19 @@ msgstr ""
 msgid "The bill date cannot be in the future"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+msgid ""
+"The driver changed this reading the same day. The old value and photo are"
+" in the audit log."
+msgstr ""
+
+#: balseva/services/odometer.py
+#, python-format
+msgid ""
+"The end of day reading cannot be below today's start reading (%(km)s km)."
+" Fix the start reading first if that one is wrong."
+msgstr ""
+
 #: balseva/services/expenses.py
 msgid "The expense date cannot be in the future"
 msgstr ""
@@ -5208,6 +5293,10 @@ msgstr ""
 
 #: balseva/blueprints/auth.py
 msgid "The new passwords do not match."
+msgstr ""
+
+#: balseva/services/odometer.py
+msgid "The office has corrected this reading. Ask the office to change it."
 msgstr ""
 
 #: balseva/templates/errors/500.html
@@ -5231,6 +5320,13 @@ msgstr ""
 msgid ""
 "The restore failed (%(error)s). The database was left as it was; the "
 "backup of it is %(name)s."
+msgstr ""
+
+#: balseva/services/odometer.py
+#, python-format
+msgid ""
+"The start of day reading cannot be above today's end reading (%(km)s km)."
+" Fix the end reading first if that one is wrong."
 msgstr ""
 
 #: balseva/templates/admin/user_form.html
@@ -5796,6 +5892,22 @@ msgstr ""
 
 #: balseva/templates/driver/fuel_review.html
 msgid "Yes, full tank"
+msgstr ""
+
+#: balseva/services/odometer.py
+msgid ""
+"You can change a reading only on the day it was taken. Ask the office to "
+"correct it."
+msgstr ""
+
+#: balseva/templates/driver/odometer_edit.html
+msgid ""
+"You can fix or delete this reading until midnight today. After that only "
+"the office can change it."
+msgstr ""
+
+#: balseva/services/odometer.py
+msgid "You can only change readings you entered for your bus."
 msgstr ""
 
 #: balseva/blueprints/admin.py

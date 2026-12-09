@@ -647,6 +647,7 @@ class OdometerReading(db.Model):
     submitted_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     corrected_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     correction_reason: Mapped[str | None] = mapped_column(String(255))
+    driver_edited_at: Mapped[datetime | None] = mapped_column(DateTime)  # the driver fixed it the same day (audit log)
     client_key: Mapped[str | None] = mapped_column(String(64), unique=True)  # offline replay idempotency
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)

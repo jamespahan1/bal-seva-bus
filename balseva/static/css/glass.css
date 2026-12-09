@@ -553,6 +553,11 @@ a.card-x.stat:hover { color: var(--text); }
 .odo-slot strong { font-size: var(--fs-md); }
 .odo-slot strong .bi { color: var(--primary-text); }
 .odo-slot.done { border-style: solid; border-color: var(--hairline); }
+div.odo-slot.done:hover { background: var(--well-bg); }
+.odo-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.odo-actions > * { flex: 1 1 64px; display: flex; }
+.odo-actions .btn { flex: 1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding-inline: 6px; white-space: nowrap; }
+.odo-edited { font-size: 11.5px; }
 .odo-flag { white-space: normal; height: auto; min-height: 23px; padding-top: 3px; padding-bottom: 3px; max-width: 260px; text-align: start; border-radius: var(--radius-xs); }
 .photo-drop i { font-size: 24px; color: var(--primary-text); }
 .photo-drop.has-file { border-style: solid; border-color: var(--success-line); background: var(--alert-success-bg); }

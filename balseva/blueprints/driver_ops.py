@@ -152,5 +152,58 @@ def odometer_new():
             flash(str(exc), "danger")
     bus_id = request.args.get("bus", type=int)
     today_rows = odometer.today_for_driver([b.id for b in buses])
+    if request.method == "GET" and bus_id and today_rows.get(bus_id, {}).get(kind) is not None:
+        row = today_rows[bus_id][kind]  # already saved today: fix it (or see why not) instead of sending it again
+        if odometer.can_driver_change(row, current_user):
+            return redirect(url_for("driver_ops.odometer_edit", reading_id=row.id))
     return render_template("driver/odometer_new.html", buses=buses, kind=kind, bus_id=bus_id, key=uuid.uuid4().hex,
                            done=today_rows)
+
+
+def _my_reading(reading_id):
+    """A reading on one of this driver's buses (404 otherwise). Whether they may change it is the service's rule."""
+    from ..models import OdometerReading
+    row = db.session.get(OdometerReading, reading_id)
+    if row is None or row.bus_id not in set(driver_bus_ids(current_user)):
+        abort(404)
+    return row
+
+
+@bp.route("/odometer/<int:reading_id>/edit", methods=["GET", "POST"])
+@require("driver.portal")
+def odometer_edit(reading_id):
+    """Fix today's reading: a new number and/or a new photo. Same day only (India time), own readings only."""
+    from ..services import odometer
+    row = _my_reading(reading_id)
+    refusal = odometer.driver_refusal(row, current_user)
+    if refusal:
+        flash(refusal, "warning")
+        return redirect(url_for("driver.home"))
+    if request.method == "POST":
+        try:
+            odometer.driver_edit(current_user, row, request.form.get("km"), request.files.get("photo"))
+            db.session.commit()
+            flash(_('Start of day reading updated.') if row.kind == "start" else _('End of day reading updated.'),
+                  "success")
+            return redirect(url_for("driver.home"))
+        except (odometer.OdometerError, UploadError) as exc:
+            db.session.rollback()
+            flash(str(exc), "danger")
+    return render_template("driver/odometer_edit.html", row=row)
+
+
+@bp.route("/odometer/<int:reading_id>/delete", methods=["POST"])
+@require("driver.portal")
+def odometer_delete(reading_id):
+    from ..services import odometer
+    row = _my_reading(reading_id)
+    kind = row.kind
+    try:
+        odometer.driver_delete(current_user, row)
+        db.session.commit()
+        flash(_('Start of day reading deleted. You can enter it again.') if kind == "start"
+              else _('End of day reading deleted. You can enter it again.'), "success")
+    except odometer.OdometerError as exc:
+        db.session.rollback()
+        flash(str(exc), "danger")
+    return redirect(url_for("driver.home"))

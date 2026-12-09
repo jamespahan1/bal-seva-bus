@@ -6,12 +6,18 @@ start and at the end of the day.
   higher, the bus ran that many km with no reading taken ("ran without a reading"); when it is lower, one of the
   two readings is wrong. Both are flagged; neither changes the km run that day.
 * An end reading lower than the start of the same day is flagged and gives no km.
-A driver can send a reading again the same day (it replaces the first one); the office can correct a reading with a
-reason. Every change is in the audit log."""
+A driver can fix (new number and/or photo) or delete a reading they entered, on the same calendar day in India time
+only, while the office has not corrected it; after midnight only the office can change it. Sending the same kind
+again that day replaces it under the same rules. Rules for a driver's change (new, fixed or replaced reading):
+* an end reading may not be below the same day's start, nor a start above the same day's end (refused);
+* a reading below the previous day's reading is flagged, not refused: the older reading may be the wrong one and
+  only the office can correct it, so refusing would lock the driver out;
+* a start reading cannot be deleted while that day's end reading exists: delete or fix the end reading first.
+The office can correct a reading with a reason. Every change is in the audit log (old km and photo, who, when)."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 
 from sqlalchemy import select
@@ -20,7 +26,17 @@ from ..extensions import db
 from ..i18n import _
 from ..models import Bus, OdometerReading
 from . import audit
-from .fees import today
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def today() -> date:
+    """The calendar day in India (the server runs on UTC). Tests pin it with FIXED_TODAY."""
+    from flask import current_app, has_app_context
+    if has_app_context() and current_app.config.get("FIXED_TODAY"):
+        return date.fromisoformat(current_app.config["FIXED_TODAY"])
+    return datetime.now(IST).date()
 
 KINDS = ("start", "end")
 MAX_KM = Decimal("9999999")
@@ -57,21 +73,100 @@ def record(driver_user, bus: Bus, kind: str, km, photo_upload, day: date | None 
     km = parse_km(km)
     if photo_upload is None or not getattr(photo_upload, "filename", ""):
         raise OdometerError(_("Add a photo of the odometer"))
-    photo = store_upload(photo_upload, "odometer", allow_pdf=False, user=driver_user)
     row = db.session.scalar(select(OdometerReading).where(OdometerReading.bus_id == bus.id,
                                                           OdometerReading.day == day, OdometerReading.kind == kind))
-    before = audit.snapshot(row, ["km"]) if row else None
+    if row is not None:
+        refusal = driver_refusal(row, driver_user)
+        if refusal:
+            raise OdometerError(refusal)
+    check_order(bus.id, day, kind, km)
+    photo = store_upload(photo_upload, "odometer", allow_pdf=False, user=driver_user)
+    before = audit.snapshot(row, AUDIT_FIELDS) if row else None
     if row is None:
         row = OdometerReading(bus_id=bus.id, day=day, kind=kind)
         db.session.add(row)
+    else:
+        row.driver_edited_at = datetime.utcnow()
     row.km, row.photo_file_id, row.client_key = km, photo.id, client_key
     row.driver_id, row.submitted_by_id = driver_user.driver_id, driver_user.id
-    row.corrected_by_id = row.correction_reason = None
     db.session.flush()
     audit.record("update" if before else "create", row,
                  f"Odometer {kind} of day {day} for bus {bus.name}: {km} km" + (" (sent again)" if before else ""),
-                 before=before, after={"km": str(km)}, actor=driver_user)
+                 before=before, after=audit.snapshot(row, AUDIT_FIELDS), actor=driver_user)
     return row
+
+
+AUDIT_FIELDS = ["km", "photo_file_id", "submitted_by_id"]
+
+
+def driver_refusal(row: OdometerReading, user) -> str | None:
+    """Why this driver may not change this reading now (None: they may). The page hides the buttons on the same
+    rule; the server checks it again on every change."""
+    from .scope import driver_bus_ids
+    if row.bus_id not in set(driver_bus_ids(user)) or row.submitted_by_id != user.id:
+        return _("You can only change readings you entered for your bus.")
+    if row.day != today():
+        return _("You can change a reading only on the day it was taken. Ask the office to correct it.")
+    if row.corrected_by_id:
+        return _("The office has corrected this reading. Ask the office to change it.")
+    return None
+
+
+def can_driver_change(row: OdometerReading | None, user) -> bool:
+    return row is not None and driver_refusal(row, user) is None
+
+
+def check_order(bus_id: int, day: date, kind: str, km: Decimal) -> None:
+    """Same-day order: end not below that day's start, start not above that day's end."""
+    other = db.session.scalar(select(OdometerReading).where(
+        OdometerReading.bus_id == bus_id, OdometerReading.day == day,
+        OdometerReading.kind == ("end" if kind == "start" else "start")))
+    if other is None:
+        return
+    if kind == "end" and km < other.km:
+        raise OdometerError(_("The end of day reading cannot be below today's start reading (%(km)s km). "
+                              "Fix the start reading first if that one is wrong.", km=_fmt(other.km)))
+    if kind == "start" and km > other.km:
+        raise OdometerError(_("The start of day reading cannot be above today's end reading (%(km)s km). "
+                              "Fix the end reading first if that one is wrong.", km=_fmt(other.km)))
+
+
+def driver_edit(driver_user, row: OdometerReading, km, photo_upload=None) -> OdometerReading:
+    """The driver fixes their own reading the same day: a new number and/or a new photo."""
+    from .uploads import store_upload
+    refusal = driver_refusal(row, driver_user)
+    if refusal:
+        raise OdometerError(refusal)
+    km = parse_km(km)
+    check_order(row.bus_id, row.day, row.kind, km)
+    has_photo = photo_upload is not None and getattr(photo_upload, "filename", "")
+    if km == row.km and not has_photo:
+        raise OdometerError(_("Change the reading or add a new photo."))
+    before = audit.snapshot(row, AUDIT_FIELDS)
+    if has_photo:
+        row.photo_file_id = store_upload(photo_upload, "odometer", allow_pdf=False, user=driver_user).id
+    row.km, row.driver_edited_at = km, datetime.utcnow()
+    db.session.flush()
+    audit.record("update", row, f"Odometer {row.kind} of day {row.day} for bus {row.bus.name} edited by the driver: "
+                 f"{_fmt(before['km'])} -> {_fmt(km)} km" + (" (new photo)" if has_photo else ""),
+                 before=before, after=audit.snapshot(row, AUDIT_FIELDS), actor=driver_user)
+    return row
+
+
+def driver_delete(driver_user, row: OdometerReading) -> None:
+    """The driver deletes their own reading the same day so they can enter it again. The photo file is kept and
+    the audit log has the old km and photo. A start reading goes only after that day's end reading."""
+    refusal = driver_refusal(row, driver_user)
+    if refusal:
+        raise OdometerError(refusal)
+    if row.kind == "start" and db.session.scalar(select(OdometerReading.id).where(
+            OdometerReading.bus_id == row.bus_id, OdometerReading.day == row.day, OdometerReading.kind == "end")):
+        raise OdometerError(_("Delete or fix the end of day reading first."))
+    before = audit.snapshot(row, AUDIT_FIELDS + ["day", "kind", "bus_id"])
+    audit.record("delete", row, f"Odometer {row.kind} of day {row.day} for bus {row.bus.name} deleted by the driver: "
+                 f"{_fmt(row.km)} km", before=before, after=None, actor=driver_user)
+    db.session.delete(row)
+    db.session.flush()
 
 
 def correct(row: OdometerReading, km, reason: str, actor) -> OdometerReading:

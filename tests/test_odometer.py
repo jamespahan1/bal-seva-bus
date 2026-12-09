@@ -120,3 +120,144 @@ def test_office_pages_and_correction(world, client, db):
     assert "Corrected: driver typed 575" in page and "Ran 15 km" not in page
     login(client, "driver1")
     assert client.get("/fuel/odometer").status_code in (302, 403)
+
+
+# --- Item 14: the driver fixes or deletes a wrong reading the same day (India time) -----------------------------
+
+def _reading(db, bus, kind, d=15):
+    return db.session.query(OdometerReading).filter_by(bus_id=bus.id, day=NOV(d), kind=kind).one_or_none()
+
+
+def test_driver_edits_and_deletes_same_day(world, client, db):
+    from balseva.models import AuditLog
+    bus = world["bus1"]
+    _add(db, bus, 14, "end", 1000)
+    db.session.commit()
+    login(client, "driver1")
+    _post(client, "start", "1100")  # typo: 100 km too high, flagged as run without a reading
+    start = _reading(db, bus, "start")
+    old_photo = start.photo_file_id
+    assert odo.day_km(bus.id, NOV(15)).flags == ["ran_unrecorded"]
+    home = client.get("/driver/").get_data(as_text=True)
+    assert f"/driver/odometer/{start.id}/edit" in home and f"/driver/odometer/{start.id}/delete" in home
+    assert "Delete this reading?" in home
+    assert client.get("/driver/odometer?kind=start&bus=%d" % bus.id).headers["Location"].endswith(
+        f"/driver/odometer/{start.id}/edit")  # tapping a saved slot opens the fix screen
+    page = client.get(f"/driver/odometer/{start.id}/edit").get_data(as_text=True)
+    assert "Fix start of day reading" in page and 'value="1100"' in page
+    r = client.post(f"/driver/odometer/{start.id}/edit", data={"km": "1000"}, content_type="multipart/form-data")
+    assert r.status_code == 302
+    db.session.refresh(start)
+    assert start.km == Decimal("1000") and start.photo_file_id == old_photo and start.driver_edited_at
+    assert odo.day_km(bus.id, NOV(15)).flags == []  # flags recomputed
+    # a new photo alone is a change too
+    client.post(f"/driver/odometer/{start.id}/edit", data={"km": "1000", "photo": (jpeg(), "o.jpg")},
+                content_type="multipart/form-data")
+    db.session.refresh(start)
+    assert start.photo_file_id != old_photo
+    assert "Change the reading or add a new photo" in client.post(
+        f"/driver/odometer/{start.id}/edit", data={"km": "1000"}, follow_redirects=True,
+        content_type="multipart/form-data").get_data(as_text=True)
+    log = db.session.query(AuditLog).filter(AuditLog.entity_type == "odometer_readings",
+                                            AuditLog.entity_id == str(start.id)).order_by(AuditLog.id).all()
+    assert '"km": "1100.000"' in log[1].before and str(old_photo) in log[1].before
+    assert log[1].actor_user_id == world["users"]["driver1"].id and "edited by the driver" in log[1].summary
+    # same checks as a new reading: end not below start, start not above end
+    _post(client, "end", "1080")
+    end = _reading(db, bus, "end")
+    assert "cannot be below today" in _post(client, "end", "990").get_data(as_text=True)
+    assert "cannot be above today" in client.post(f"/driver/odometer/{start.id}/edit", data={"km": "1090"},
+                                                  follow_redirects=True).get_data(as_text=True)
+    assert "cannot be below today" in client.post(f"/driver/odometer/{end.id}/edit", data={"km": "999"},
+                                                  follow_redirects=True).get_data(as_text=True)
+    assert "Enter the odometer reading" in client.post(f"/driver/odometer/{end.id}/edit", data={"km": "x"},
+                                                       follow_redirects=True).get_data(as_text=True)
+    assert odo.day_km(bus.id, NOV(15)).km == Decimal("80")
+    # delete: the start goes only after the end
+    r = client.post(f"/driver/odometer/{start.id}/delete", follow_redirects=True).get_data(as_text=True)
+    assert "Delete or fix the end of day reading first" in r and _reading(db, bus, "start") is not None
+    client.post(f"/driver/odometer/{end.id}/delete")
+    assert _reading(db, bus, "end") is None
+    client.post(f"/driver/odometer/{start.id}/delete")
+    assert _reading(db, bus, "start") is None
+    deleted = db.session.query(AuditLog).filter(AuditLog.action == "delete",
+                                                AuditLog.entity_type == "odometer_readings").all()
+    assert len(deleted) == 2 and all('"photo_file_id"' in a.before for a in deleted)
+    _post(client, "start", "1000")  # entered again
+    assert odo.day_km(bus.id, NOV(15)).start.km == Decimal("1000")
+    # the daily summary (built when sent) uses the readings as they are now
+    assert "km: no end reading yet" in ds.push_body(ds.build(NOV(15)))
+
+
+def test_next_day_both_refused(world, client, db, app):
+    bus = world["bus1"]
+    login(client, "driver1")
+    _post(client, "start", "500")
+    _post(client, "end", "560")
+    start, end = _reading(db, bus, "start"), _reading(db, bus, "end")
+    app.config["FIXED_TODAY"] = "2026-11-16"  # after midnight
+    home = client.get("/driver/").get_data(as_text=True)
+    assert f"/odometer/{end.id}/edit" not in home and f"/odometer/{end.id}/delete" not in home
+    r = client.post(f"/driver/odometer/{end.id}/edit", data={"km": "570"}, follow_redirects=True)
+    assert "only on the day it was taken" in r.get_data(as_text=True)
+    r = client.post(f"/driver/odometer/{end.id}/delete", follow_redirects=True)
+    assert "only on the day it was taken" in r.get_data(as_text=True)
+    _post(client, "end", "570", day="2026-11-15")  # sent "again" for yesterday: refused too
+    db.session.expire_all()
+    assert (_reading(db, bus, "start").km, _reading(db, bus, "end").km) == (Decimal("500"), Decimal("560"))
+    assert start.driver_edited_at is None
+
+
+def test_other_driver_cannot_edit(world, client, db):
+    from tests.conftest import make_user
+    bus = world["bus1"]
+    login(client, "driver1")
+    _post(client, "start", "500")
+    start = _reading(db, bus, "start")
+    login(client, "driver2")  # another bus
+    assert client.get(f"/driver/odometer/{start.id}/edit").status_code == 404
+    assert client.post(f"/driver/odometer/{start.id}/edit", data={"km": "1"}).status_code == 404
+    assert client.post(f"/driver/odometer/{start.id}/delete").status_code == 404
+    make_user("relief", "driver", world["users"]["driver1"].driver)  # same bus, another login
+    db.session.commit()
+    login(client, "relief")
+    assert f"/odometer/{start.id}/edit" not in client.get("/driver/").get_data(as_text=True)
+    r = client.post(f"/driver/odometer/{start.id}/delete", follow_redirects=True)
+    assert "only change readings you entered" in r.get_data(as_text=True)
+    assert "only change readings you entered" in _post(client, "start", "600").get_data(as_text=True)
+    login(client, "office")  # not a driver
+    assert client.post(f"/driver/odometer/{start.id}/delete").status_code in (302, 403)
+    db.session.expire_all()
+    assert _reading(db, bus, "start").km == Decimal("500")
+
+
+def test_office_edits_still_work_and_show_driver_mark(world, client, db):
+    bus = world["bus1"]
+    login(client, "driver1")
+    _post(client, "start", "500")
+    start = _reading(db, bus, "start")
+    client.post(f"/driver/odometer/{start.id}/edit", data={"km": "510"})
+    login(client, "office")
+    page = client.get("/fuel/odometer?month=2026-11").get_data(as_text=True)
+    assert "Edited by driver" in page
+    client.post(f"/fuel/odometer/{start.id}", data={"km": "505", "reason": "photo shows 505"})
+    db.session.refresh(start)
+    assert start.km == Decimal("505") and start.correction_reason == "photo shows 505"
+    login(client, "driver1")  # once the office has corrected it, the driver cannot change it
+    assert f"/odometer/{start.id}/edit" not in client.get("/driver/").get_data(as_text=True)
+    r = client.post(f"/driver/odometer/{start.id}/edit", data={"km": "520"}, follow_redirects=True)
+    assert "office has corrected" in r.get_data(as_text=True)
+    db.session.refresh(start)
+    assert start.km == Decimal("505")
+
+
+def test_india_day(app, monkeypatch):
+    from datetime import datetime as real
+    app.config["FIXED_TODAY"] = None
+
+    class Fake(real):
+        @classmethod
+        def now(cls, tz=None):
+            return real(2026, 11, 15, 19, 0, tzinfo=__import__("datetime").timezone.utc).astimezone(tz)
+    monkeypatch.setattr(odo, "datetime", Fake)
+    assert odo.today() == NOV(16)  # 19:00 UTC is 00:30 the next day in India

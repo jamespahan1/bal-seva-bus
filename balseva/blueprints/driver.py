@@ -43,7 +43,9 @@ def home():
         PaymentSubmission.paid_on >= first, PaymentSubmission.status != "rejected"))), ZERO)
     from ..services import odometer
     odo = odometer.today_for_driver([b.id for b in buses])
+    odo_editable = {r.id for slots in odo.values() for r in slots.values() if odometer.can_driver_change(r, current_user)}
     return render_template("driver/home.html", buses=buses, students=students, balances=balances, odo=odo,
+                           odo_editable=odo_editable,
                            pending_total=pending_total, subs=subs, collected=collected,
                            dues_count=sum(1 for b in balances.values() if b.net_due > 0))
 

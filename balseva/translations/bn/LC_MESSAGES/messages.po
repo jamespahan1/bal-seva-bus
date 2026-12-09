@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 11:18+0530\n"
+"POT-Creation-Date: 2026-12-09 12:06+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -1241,8 +1241,10 @@ msgstr "পেমেন্ট মাধ্যম অনুযায়ী"
 msgid "Call parent"
 msgstr "অভিভাবককে ফোন করুন"
 
-#: balseva/templates/admin/user_form.html balseva/templates/expenses/new.html
-#: balseva/templates/masters/form.html balseva/templates/students/form.html
+#: balseva/templates/admin/user_form.html
+#: balseva/templates/driver/odometer_edit.html
+#: balseva/templates/expenses/new.html balseva/templates/masters/form.html
+#: balseva/templates/students/form.html
 msgid "Cancel"
 msgstr "বাতিল"
 
@@ -1320,6 +1322,10 @@ msgstr "পাসওয়ার্ড বদলান"
 #: balseva/templates/payments/view.html
 msgid "Change payment mode"
 msgstr "পেমেন্ট মোড বদলান"
+
+#: balseva/services/odometer.py
+msgid "Change the reading or add a new photo."
+msgstr "রিডিং বদলান বা নতুন ছবি দিন।"
 
 #: balseva/templates/admin/audit.html
 msgid "Changes"
@@ -1801,9 +1807,26 @@ msgstr "ডিফল্ট"
 msgid "Default bus"
 msgstr "ডিফল্ট বাস"
 
+#: balseva/templates/driver/home.html
+msgid "Delete"
+msgstr "মুছুন"
+
+#: balseva/services/odometer.py
+msgid "Delete or fix the end of day reading first."
+msgstr "আগে দিনের শেষের রিডিং মুছুন বা ঠিক করুন।"
+
 #: balseva/templates/admin/data_reset.html
 msgid "Delete records to start again. Before anything is deleted, a full backup of the app is saved (and a locked copy is sent to Google Drive), so every action here can be undone at the bottom of this page. Only the owner can see this page."
 msgstr "নতুন করে শুরু করতে রেকর্ড মুছুন। কিছু মোছার আগে অ্যাপের পুরো ব্যাকআপ রাখা হয় (আর একটি লক করা কপি Google Drive-এ পাঠানো হয়), তাই এখানকার প্রতিটি কাজ এই পাতার নিচ থেকে ফিরিয়ে আনা যায়। এই পাতা শুধু মালিক দেখতে পান।"
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Delete this reading"
+msgstr "এই রিডিং মুছুন"
+
+#: balseva/templates/driver/home.html
+#: balseva/templates/driver/odometer_edit.html
+msgid "Delete this reading?"
+msgstr "এই রিডিং মুছবেন?"
 
 #: balseva/templates/payments/view.html
 msgid "Deleted in the old app"
@@ -2062,7 +2085,7 @@ msgstr "প্রতিটি মেসেজে Meta-র অনুমোদি�
 msgid "Each person turns on notifications once, on their own phone, while signed in (the button below)."
 msgstr "প্রত্যেকে নিজের ফোনে লগ ইন করে একবার বিজ্ঞপ্তি চালু করবেন (নিচের বোতাম)।"
 
-#: balseva/templates/students/detail.html
+#: balseva/templates/driver/home.html balseva/templates/students/detail.html
 msgid "Edit"
 msgstr "এডিট"
 
@@ -2079,6 +2102,10 @@ msgstr "%(thing)s এডিট করুন"
 #: balseva/templates/students/form.html
 msgid "Edit student"
 msgstr "ছাত্রছাত্রীর তথ্য এডিট করুন"
+
+#: balseva/templates/fuel/odometer.html
+msgid "Edited by driver"
+msgstr "ড্রাইভার বদলেছেন"
 
 #: balseva/templates/masters/fee_slabs.html
 msgid "Effective from"
@@ -2101,8 +2128,16 @@ msgid "End of day reading"
 msgstr "দিনের শেষের রিডিং"
 
 #: balseva/blueprints/driver_ops.py
+msgid "End of day reading deleted. You can enter it again."
+msgstr "দিনের শেষের রিডিং মুছে ফেলা হয়েছে। আপনি আবার দিতে পারেন।"
+
+#: balseva/blueprints/driver_ops.py
 msgid "End of day reading saved."
 msgstr "দিনের শেষের রিডিং সংরক্ষিত হয়েছে।"
+
+#: balseva/blueprints/driver_ops.py
+msgid "End of day reading updated."
+msgstr "দিনের শেষের রিডিং বদলানো হয়েছে।"
 
 #: balseva/templates/_macros.html
 msgid "End reading is below the start: check"
@@ -2364,6 +2399,18 @@ msgstr "ফিটনেস সার্টিফিকেট"
 #: balseva/blueprints/masters.py
 msgid "Fitness expiry"
 msgstr "ফিটনেসের মেয়াদ শেষ"
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Fix end of day reading"
+msgstr "দিনের শেষের রিডিং ঠিক করুন"
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Fix odometer reading"
+msgstr "ওডোমিটার রিডিং ঠিক করুন"
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Fix start of day reading"
+msgstr "দিনের শুরুর রিডিং ঠিক করুন"
 
 #: balseva/templates/bulk/import_errors.html
 msgid "Fix these rows in the sheet and upload it again:"
@@ -3106,6 +3153,10 @@ msgstr "নতুন পাসওয়ার্ড"
 msgid "New password (blank = unchanged)"
 msgstr "নতুন পাসওয়ার্ড (খালি = আগেরটাই থাকবে)"
 
+#: balseva/templates/driver/odometer_edit.html
+msgid "New photo (optional)"
+msgstr "নতুন ছবি (ঐচ্ছিক)"
+
 #: balseva/templates/masters/sessions.html
 msgid "New session"
 msgstr "নতুন সেশন"
@@ -3572,6 +3623,10 @@ msgstr "শুধু সক্রিয় পেমেন্টই ঠিক �
 #: balseva/services/expenses.py
 msgid "Only approved expenses can be reversed"
 msgstr "শুধু অনুমোদিত খরচই রিভার্স করা যায়"
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Only if the saved photo is wrong or unclear"
+msgstr "শুধু যদি সংরক্ষিত ছবিটি ভুল বা অস্পষ্ট হয়"
 
 #: balseva/templates/bulk/index.html
 msgid "Only missing phone/class"
@@ -4057,6 +4112,7 @@ msgstr "পড়া হয়েছে"
 msgid "Read from photo, confidence %(pct)s%%"
 msgstr "ছবি থেকে পড়া, ভরসা %(pct)s%%"
 
+#: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/driver/odometer_new.html
 #: balseva/templates/fuel/odometer.html
 msgid "Reading (km)"
@@ -4528,6 +4584,10 @@ msgstr "বিলিং সেটিং সেভ করুন"
 msgid "Save changed fees"
 msgstr "বদলানো ফি সেভ করুন"
 
+#: balseva/templates/driver/odometer_edit.html
+msgid "Save changes"
+msgstr "পরিবর্তন সেভ করুন"
+
 #: balseva/templates/expenses/new.html
 msgid "Save expense"
 msgstr "খরচ সেভ করুন"
@@ -4562,6 +4622,10 @@ msgstr "সংরক্ষিত"
 #: balseva/templates/driver/odometer_new.html
 msgid "Saved on this phone. It will be sent automatically when you are back online (see Home)."
 msgstr "এই ফোনে সেভ হয়েছে। নেট ফিরলেই নিজে থেকে পাঠানো হবে (হোমে দেখুন)।"
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "Saved photo"
+msgstr "সংরক্ষিত ছবি"
 
 #: balseva/blueprints/accounts.py
 msgid "Saved."
@@ -4763,8 +4827,16 @@ msgid "Start of day reading"
 msgstr "দিনের শুরুর রিডিং"
 
 #: balseva/blueprints/driver_ops.py
+msgid "Start of day reading deleted. You can enter it again."
+msgstr "দিনের শুরুর রিডিং মুছে ফেলা হয়েছে। আপনি আবার দিতে পারেন।"
+
+#: balseva/blueprints/driver_ops.py
 msgid "Start of day reading saved."
 msgstr "দিনের শুরুর রিডিং সংরক্ষিত হয়েছে।"
+
+#: balseva/blueprints/driver_ops.py
+msgid "Start of day reading updated."
+msgstr "দিনের শুরুর রিডিং বদলানো হয়েছে।"
 
 #: balseva/templates/admin/data_reset.html
 msgid "Start receipt numbers again from 1"
@@ -5050,6 +5122,15 @@ msgstr "ব্যাকআপ তৈরি করা যায়নি, তা�
 msgid "The bill date cannot be in the future"
 msgstr "বিলের তারিখ ভবিষ্যতের হতে পারে না"
 
+#: balseva/templates/fuel/odometer.html
+msgid "The driver changed this reading the same day. The old value and photo are in the audit log."
+msgstr "ড্রাইভার এই রিডিং একই দিনে বদলেছেন। পুরনো রিডিং ও ছবি অডিট লগে আছে।"
+
+#: balseva/services/odometer.py
+#, python-format
+msgid "The end of day reading cannot be below today's start reading (%(km)s km). Fix the start reading first if that one is wrong."
+msgstr "দিনের শেষের রিডিং আজকের শুরুর রিডিং (%(km)s কিমি)-এর চেয়ে কম হতে পারে না। সেটি ভুল হলে আগে শুরুর রিডিং ঠিক করুন।"
+
 #: balseva/services/expenses.py
 msgid "The expense date cannot be in the future"
 msgstr "খরচের তারিখ ভবিষ্যতের হতে পারে না"
@@ -5070,6 +5151,10 @@ msgstr "ফাইল 10 MB-র চেয়ে বড়"
 msgid "The new passwords do not match."
 msgstr "দুটো নতুন পাসওয়ার্ড মিলছে না।"
 
+#: balseva/services/odometer.py
+msgid "The office has corrected this reading. Ask the office to change it."
+msgstr "অফিস এই রিডিং সংশোধন করেছে। বদলাতে অফিসকে বলুন।"
+
 #: balseva/templates/errors/500.html
 msgid "The page could not be shown. Please try again in a moment; if it keeps happening, tell the office."
 msgstr "পেজটি দেখানো যায়নি। একটু পরে আবার চেষ্টা করুন; বারবার এমন হলে অফিসকে জানান।"
@@ -5086,6 +5171,11 @@ msgstr "পেমেন্ট কখনও মোছা হয় না। র�
 #, python-format
 msgid "The restore failed (%(error)s). The database was left as it was; the backup of it is %(name)s."
 msgstr "রিস্টোর হয়নি (%(error)s)। ডেটাবেস যেমন ছিল তেমনই আছে; তার ব্যাকআপ %(name)s।"
+
+#: balseva/services/odometer.py
+#, python-format
+msgid "The start of day reading cannot be above today's end reading (%(km)s km). Fix the end reading first if that one is wrong."
+msgstr "দিনের শুরুর রিডিং আজকের শেষের রিডিং (%(km)s কিমি)-এর চেয়ে বেশি হতে পারে না। সেটি ভুল হলে আগে শেষের রিডিং ঠিক করুন।"
 
 #: balseva/templates/admin/user_form.html
 msgid "The user must change it at first login."
@@ -5618,6 +5708,18 @@ msgstr "হ্যাঁ"
 #: balseva/templates/driver/fuel_review.html
 msgid "Yes, full tank"
 msgstr "হ্যাঁ, ফুল ট্যাংক"
+
+#: balseva/services/odometer.py
+msgid "You can change a reading only on the day it was taken. Ask the office to correct it."
+msgstr "রিডিং শুধু যেদিন নেওয়া হয়েছে সেদিনই বদলানো যায়। সংশোধনের জন্য অফিসকে বলুন।"
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "You can fix or delete this reading until midnight today. After that only the office can change it."
+msgstr "আজ মাঝরাত পর্যন্ত আপনি এই রিডিং ঠিক করতে বা মুছতে পারেন। তার পরে শুধু অফিস এটি বদলাতে পারবে।"
+
+#: balseva/services/odometer.py
+msgid "You can only change readings you entered for your bus."
+msgstr "আপনি শুধু নিজের বাসের নিজের দেওয়া রিডিং বদলাতে পারেন।"
 
 #: balseva/blueprints/admin.py
 msgid "You cannot remove your own superadmin role."
