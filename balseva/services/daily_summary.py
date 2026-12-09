@@ -2,9 +2,10 @@
 bus the collections, fuel and mileage. Totals only: never a child's name.
 
 The message is English for now (it goes to the owner's phone, not shown in the app's language). How it is sent is
-pluggable: a sender is anything with send(phone_e164, summary); register one with register_sender(). The default
-is the official WhatsApp Cloud API with the Meta-approved template "daily_summary". `flask run-worker` calls
-tick() on every pass, which sends once a day at the time set in Settings > Daily summary.
+pluggable: a sender is anything with send(summary, settings); register one with register_sender(). "push" (the
+default, free) is a Web Push notification to the chosen staff logins that opens /reports/daily-summary; "whatsapp"
+uses the official Cloud API with the Meta-approved template "daily_summary" (Meta charges per message).
+`flask run-worker` calls tick() on every pass, which sends once a day at the time set in Settings > Daily summary.
 
 Mileage: the app records odometer readings only on fuel fills (FuelEntry.odometer_km with full_tank). Km run on a
 given day needs a start and an end reading for that day, which nothing records yet, so "Km today" shows "no
@@ -170,27 +171,45 @@ def text_for(day: date) -> str:
 
 # ---------------------------------------------------------------- settings
 
+METHODS = ("push", "whatsapp")
+
+
 def settings() -> dict:
     row = db.session.get(AppSetting, KEY)
     data = json.loads(row.value) if row and row.value else {}
-    return {"enabled": bool(data.get("enabled")), "phone": data.get("phone") or "",
+    return {"enabled": bool(data.get("enabled")), "method": data.get("method") or "push",
+            "user_ids": [int(i) for i in data.get("user_ids") or []], "phone": data.get("phone") or "",
             "time": data.get("time") or DEFAULT_TIME}
 
 
-def save_settings(enabled: bool, phone: str, time: str) -> dict:
+def recipients(user_ids) -> list:
+    """Active staff logins among these ids (drivers never get the owner's summary)."""
+    from ..models import User
+    if not user_ids:
+        return []
+    return db.session.scalars(select(User).where(User.id.in_(list(user_ids)), User.active.is_(True),
+                                                  User.role.in_(("superadmin", "admin", "accountant")))
+                              .order_by(User.name)).all()
+
+
+def save_settings(enabled: bool, phone: str, time: str, method: str = "push", user_ids=()) -> dict:
     """phone is stored as +91XXXXXXXXXX. Raises SettingsError (already translated) on bad input."""
     from ..i18n import _
     from .whatsapp import e164
+    method = method if method in METHODS else "push"
+    ids = [u.id for u in recipients({int(i) for i in user_ids if str(i).isdigit()})]
     phone = (phone or "").strip()
     norm = e164(phone) if phone else None
     if phone and norm is None:
         raise SettingsError(_("Enter a 10-digit Indian mobile number"))
-    if enabled and not norm:
+    if enabled and method == "whatsapp" and not norm:
         raise SettingsError(_("Add the mobile number before turning the daily summary on"))
+    if enabled and method == "push" and not ids:
+        raise SettingsError(_("Choose who gets the notification"))
     time = (time or "").strip() or DEFAULT_TIME
     if not _TIME.match(time):
         raise SettingsError(_("Enter the time as HH:MM, for example 20:00"))
-    data = {"enabled": bool(enabled), "phone": norm or "", "time": time}
+    data = {"enabled": bool(enabled), "method": method, "user_ids": ids, "phone": norm or "", "time": time}
     row = db.session.get(AppSetting, KEY) or AppSetting(key=KEY)
     row.value = json.dumps(data)
     db.session.add(row)
@@ -200,11 +219,10 @@ def save_settings(enabled: bool, phone: str, time: str) -> dict:
 # ---------------------------------------------------------------- sending (pluggable)
 
 class Sender(Protocol):
-    def send(self, phone_e164: str, summary: DailySummary) -> None: ...
+    def send(self, summary: DailySummary, cfg: dict) -> None: ...
 
 
 _SENDERS: dict[str, Callable[[], Sender]] = {}
-DEFAULT_SENDER = "whatsapp"
 LAST_KEY = "daily_summary_last"
 
 
@@ -212,37 +230,70 @@ def register_sender(name: str, factory: Callable[[], Sender]) -> None:
     _SENDERS[name] = factory
 
 
-class WhatsAppSender:
-    """Official WhatsApp Cloud API, through the app's message queue (WhatsApp > History shows delivery)."""
+def push_body(s: DailySummary) -> str:
+    """The notification text: the headline figures, then one short line per bus (Android shows several lines
+    when the notification is expanded; tapping it opens the full summary)."""
+    p = params(s)
+    lines = [f"{s.day:%a %d %b}: collected {inr(s.total)} ({s.receipts})", f"Outstanding {p[2]}",
+             f"To approve: {p[3]}"]
+    for b in s.buses:
+        if b.bus_id:
+            km = f"{_qty(b.km)} km" if b.km is not None else "km no reading"
+            lines.append(f"{b.name}: {inr(b.collected)}, {km}")
+    return "\n".join(lines)[:900]
 
-    def send(self, phone_e164: str, summary: DailySummary) -> None:
+
+class PushSender:
+    """Free: a Web Push notification on every phone where the chosen people turned notifications on."""
+
+    def send(self, summary: DailySummary, cfg: dict) -> None:
+        from ..i18n import N_
+        from . import push
+        if push.keys() is None:
+            raise LookupError("Notifications are not set up on the server (VAPID keys missing)")
+        users = recipients(cfg["user_ids"])
+        if not users:
+            raise LookupError("Choose who gets the notification in Settings > Daily summary")
+        n = push.notify_users(users, N_("Daily summary"), push_body(summary),
+                              f"/reports/daily-summary?date={summary.day.isoformat()}")
+        if not n:
+            raise LookupError("None of the chosen people has turned on notifications on a phone yet")
+
+
+class WhatsAppSender:
+    """Official WhatsApp Cloud API, through the app's message queue (WhatsApp > History shows delivery).
+    Meta charges for each message."""
+
+    def send(self, summary: DailySummary, cfg: dict) -> None:
         from ..models import WhatsAppMessage
         from . import jobs, whatsapp as wa
+        if not cfg["phone"]:
+            raise LookupError("No mobile number set in Settings > Daily summary")
         if wa.config() is None:
             raise LookupError("WhatsApp is not set up: " + ", ".join(wa.missing_config()) + " missing")
         t = wa.template("daily_summary")
         if not t.meta_name or not t.active:
             raise LookupError("Map the daily summary to its Meta-approved template name (WhatsApp > Templates)")
         p = params(summary)
-        msg = WhatsAppMessage(phone=phone_e164, template_key="daily_summary", params=json.dumps(p),
+        msg = WhatsAppMessage(phone=cfg["phone"], template_key="daily_summary", params=json.dumps(p),
                               body=wa.render("daily_summary", p), status="queued")
         db.session.add(msg)
         db.session.flush()
         jobs.enqueue("whatsapp.send", {"message_id": msg.id})
 
 
+register_sender("push", PushSender)
 register_sender("whatsapp", WhatsAppSender)
 
 
-def send(day: date, sender: str = DEFAULT_SENDER) -> str:
-    """Build the day's summary and hand it to a registered sender for the owner's number. Returns the text."""
+def send(day: date, sender: str | None = None) -> str:
+    """Build the day's summary and hand it to a sender (default: the method chosen in Settings)."""
+    cfg = settings()
+    sender = sender or cfg["method"]
     if sender not in _SENDERS:
         raise LookupError(f"No sender '{sender}'. Registered: {', '.join(sorted(_SENDERS))}")
-    cfg = settings()
-    if not cfg["phone"]:
-        raise LookupError("No mobile number set in Settings > Daily summary")
     summary = build(day)
-    _SENDERS[sender]().send(cfg["phone"], summary)
+    _SENDERS[sender]().send(summary, cfg)
     return render(summary)
 
 
@@ -264,15 +315,14 @@ def tick(now: datetime | None = None) -> str | None:
     last = last_run() or {}
     if last.get("day") == now.date().isoformat():
         return None
-    row = db.session.get(AppSetting, LAST_KEY) or AppSetting(key=LAST_KEY)
     try:
         send(now.date())
-        result = {"day": now.date().isoformat(), "ok": True, "detail": None}
+        result = {"day": now.date().isoformat(), "ok": True, "detail": None, "method": cfg["method"]}
     except Exception as exc:  # noqa: BLE001 - record any failure for Settings and move on
         db.session.rollback()
-        row = db.session.get(AppSetting, LAST_KEY) or AppSetting(key=LAST_KEY)
-        result = {"day": now.date().isoformat(), "ok": False, "detail": str(exc)[:300]}
+        result = {"day": now.date().isoformat(), "ok": False, "detail": str(exc)[:300], "method": cfg["method"]}
     result["at"] = now.isoformat(timespec="minutes")
+    row = db.session.get(AppSetting, LAST_KEY) or AppSetting(key=LAST_KEY)
     row.value = json.dumps(result)
     db.session.add(row)
     db.session.commit()

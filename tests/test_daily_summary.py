@@ -1,4 +1,5 @@
 """Owner's daily summary (item 10): totals, per-bus fuel and mileage, the CLI and Settings > Daily summary."""
+import json
 from datetime import date, datetime
 from decimal import Decimal
 
@@ -78,19 +79,57 @@ def test_pluggable_sender(day_world, db):
     sent = []
 
     class Fake:
-        def send(self, phone, summary):
-            sent.append((phone, ds.render(summary)))
+        def send(self, summary, cfg):
+            sent.append((cfg["time"], ds.render(summary)))
     ds.register_sender("fake", Fake)
-    with pytest.raises(LookupError):
-        ds.send(DAY, "fake")  # no number yet
-    ds.save_settings(True, "98765 43210", "20:00")
     ds.send(DAY, "fake")
-    assert sent[0][0] == "+919876543210" and sent[0][1].startswith("Bal Seva daily summary")
+    assert sent[0][0] == "20:00" and sent[0][1].startswith("Bal Seva daily summary")
+    with pytest.raises(LookupError):
+        ds.send(DAY, "nope")
+
+
+@pytest.fixture
+def vapid(monkeypatch):
+    from balseva.services import push
+    pub, priv = push.generate_keys()
+    monkeypatch.setenv("VAPID_PUBLIC_KEY", pub)
+    monkeypatch.setenv("VAPID_PRIVATE_KEY", priv)
+    sent = []
+    push.set_sender(lambda sub, data, k: sent.append((sub.endpoint, json.loads(data))))
+    yield sent
+    push.set_sender(None)
+
+
+def test_push_notification_at_the_set_time(day_world, db, vapid):
+    from balseva.services import push
+    root, driver = day_world["users"]["superadmin"], day_world["users"]["driver1"]
+    ds.save_settings(True, "", "20:00", "push", [root.id, driver.id])
+    assert ds.settings()["user_ids"] == [root.id]  # drivers never get the owner's summary
+    db.session.commit()
+    at = lambda h, m, d=15: datetime(2026, 11, d, h, m, tzinfo=ds.IST)  # noqa: E731
+    assert ds.tick(at(20, 0)) == "failed" and "turned on notifications" in ds.last_run()["detail"]
+    push.subscribe(root, {"endpoint": "https://push.example.invalid/owner", "keys": {"p256dh": "k", "auth": "a"}})
+    db.session.commit()
+    assert ds.tick(at(19, 0, 16)) is None
+    assert ds.tick(at(20, 30, 16)) == "sent" and ds.tick(at(23, 0, 16)) is None
+    jobs.run_once(10)
+    assert len(vapid) == 1
+    data = vapid[0][1]
+    assert data["title"] == "Daily summary" and data["url"] == "/reports/daily-summary?date=2026-11-16"
+    assert data["body"].splitlines()[0] == "Mon 16 Nov: collected Rs 0 (0)"
+    assert "Bus A: Rs 0, km no reading" in data["body"] and "Synthetic" not in data["body"]
+
+
+def test_push_body_lines(day_world):
+    body = ds.push_body(ds.build(DAY))
+    assert body.splitlines() == ["Sun 15 Nov: collected Rs 1,51,700 (3)", "Outstanding " + ds.params(ds.build(DAY))[2],
+                                 "To approve: 1 fee, 1 fuel, 0 bill", "Bus A: Rs 1,700, km no reading",
+                                 "Bus B: Rs 1,50,000, km no reading"]
 
 
 def test_whatsapp_send_at_the_set_time_once_a_day(day_world, db, app, monkeypatch):
     from tests.test_whatsapp import CFG, FakeClient
-    ds.save_settings(True, "9876543210", "20:00")
+    ds.save_settings(True, "9876543210", "20:00", "whatsapp")
     db.session.commit()
     at = lambda h, m, d=15: datetime(2026, 11, d, h, m, tzinfo=ds.IST)  # noqa: E731
     assert ds.tick(at(21, 0)) == "failed"  # WhatsApp not set up: recorded, not retried all evening
@@ -128,29 +167,47 @@ def test_owner_template_is_not_offered_to_parents(day_world, client, db):
     assert "bus_daily_summary" in client.get("/whatsapp/templates").get_data(as_text=True)
 
 
-def test_settings_validation(app, db):
-    assert ds.settings() == {"enabled": False, "phone": "", "time": "20:00"}
-    with pytest.raises(ds.SettingsError):
-        ds.save_settings(True, "", "20:00")
-    with pytest.raises(ds.SettingsError):
-        ds.save_settings(False, "12345", "20:00")
-    with pytest.raises(ds.SettingsError):
-        ds.save_settings(False, "", "8pm")
-    assert ds.save_settings(False, "", "") == {"enabled": False, "phone": "", "time": "20:00"}
+def test_settings_validation(world, db):
+    root = world["users"]["superadmin"]
+    assert ds.settings() == {"enabled": False, "method": "push", "user_ids": [], "phone": "", "time": "20:00"}
+    for args in ((True, "", "20:00", "push", []), (True, "", "20:00", "whatsapp", [root.id]),
+                 (False, "12345", "20:00"), (False, "", "8pm")):
+        with pytest.raises(ds.SettingsError):
+            ds.save_settings(*args)
+    assert ds.save_settings(False, "", "", "sms") == {"enabled": False, "method": "push", "user_ids": [], "phone": "",
+                                                       "time": "20:00"}
 
 
 def test_settings_page(day_world, client, db):
+    root = day_world["users"]["superadmin"]
     login(client, "office")
     assert client.get("/admin/daily-summary").status_code == 403  # owner-level setting
     login(client, "root")
     page = client.get("/admin/daily-summary").get_data(as_text=True)
-    assert 'id="ds-preview"' in page and "Rs 1,51,700" in page and 'value="20:00"' in page
-    assert "WhatsApp is not set up on the server yet" in page and "Not sent yet." in page
-    r = client.post("/admin/daily-summary", data={"enabled": "on", "phone": "", "time": "20:00"})
-    assert "Add the mobile number" in r.get_data(as_text=True) and not ds.settings()["enabled"]
-    client.post("/admin/daily-summary", data={"enabled": "on", "phone": "9876543210", "time": "19:30"})
-    assert ds.settings() == {"enabled": True, "phone": "+919876543210", "time": "19:30"}
+    assert 'id="ds-preview"' in page and "collected Rs 1,51,700 (3)" in page and 'value="20:00"' in page
+    assert "push-enable" in page and "notifications not turned on yet" in page and "Not sent yet." in page
+    assert 'name="user_id"' in page and "Driver1" not in page
+    r = client.post("/admin/daily-summary", data={"enabled": "on", "method": "push", "time": "20:00"})
+    assert "Choose who gets the notification" in r.get_data(as_text=True) and not ds.settings()["enabled"]
+    client.post("/admin/daily-summary", data={"enabled": "on", "method": "push", "user_id": [str(root.id)],
+                                              "time": "19:30"})
+    assert ds.settings() == {"enabled": True, "method": "push", "user_ids": [root.id], "phone": "", "time": "19:30"}
     assert db.session.query(AuditLog).filter(AuditLog.entity_id == "daily_summary").count() == 1
+    client.post("/admin/daily-summary", data={"enabled": "on", "method": "whatsapp", "phone": "9876543210",
+                                              "time": "19:30"})
+    page = client.get("/admin/daily-summary").get_data(as_text=True)
+    assert "WhatsApp is not set up on the server yet" in page and "wa-bubble" in page
     client.post("/lang", data={"lang": "hi"})
     page = client.get("/admin/daily-summary").get_data(as_text=True)
     assert "Rs 1,51,700" in page  # the message itself stays English
+
+
+def test_report_page(day_world, client):
+    login(client, "accounts")  # read-only staff may look
+    page = client.get("/reports/daily-summary?date=2026-11-15").get_data(as_text=True)
+    assert "₹1,51,700" in page and "Bus A" in page and "Synthetic" not in page and "20.5" in page
+    assert "no reading" in page and 'href="/reports/daily-summary?date=2026-11-14"' in page
+    assert "date=2026-11-16" not in page  # no next day after today
+    assert client.get("/reports/daily-summary?date=junk").status_code == 200
+    login(client, "driver1")
+    assert client.get("/reports/daily-summary").status_code in (302, 403)

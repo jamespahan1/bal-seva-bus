@@ -28,6 +28,10 @@ details > summary { cursor: pointer; }
 
 /* WhatsApp preview */
 .wa-bubble { background: var(--wa-bg); color: var(--wa-text); border: 1px solid var(--wa-line); border-radius: 14px 14px 14px 4px; padding: 9px 12px; font-size: 14px; max-width: 560px; white-space: pre-wrap; box-shadow: var(--shadow-1); overflow-wrap: anywhere; }
+.ds-notif { background: var(--surface-raised); color: var(--text); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 10px 14px; max-width: 420px; box-shadow: var(--shadow-1); }
+.ds-notif-title { font-weight: 600; font-size: var(--fs-base); margin-bottom: 2px; }
+.ds-notif-body { font-size: var(--fs-sm); color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ds-form:has(#m-push:checked) .ds-wa, .ds-form:has(#m-wa:checked) .ds-push { display: none; }
 
 /* AI assistant */
 .ai-msg { border-radius: 16px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px; overflow-wrap: anywhere; }

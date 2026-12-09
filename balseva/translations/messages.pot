@@ -50,6 +50,11 @@ msgstr ""
 msgid "%(fee_pending)s fee · %(fuel_pending)s fuel"
 msgstr ""
 
+#: balseva/templates/reports/daily_summary.html
+#, python-format
+msgid "%(fees)s fees · %(fuel)s fuel · %(bills)s bills"
+msgstr ""
+
 #: balseva/services/bulk.py
 #, python-format
 msgid "%(field)s is too long"
@@ -169,6 +174,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: balseva/templates/payments/needs_mode.html
+#: balseva/templates/reports/daily_summary.html
 #, python-format
 msgid "%(num)s receipt"
 msgid_plural "%(num)s receipts"
@@ -959,6 +965,7 @@ msgstr ""
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 #: balseva/templates/payments/index.html balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
+#: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html balseva/templates/students/index.html
 #: balseva/templates/whatsapp/send.html
 msgid "Bus"
@@ -1004,6 +1011,7 @@ msgstr ""
 
 #: balseva/blueprints/masters.py balseva/nav.py
 #: balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Buses"
 msgstr ""
 
@@ -1056,6 +1064,10 @@ msgstr ""
 
 #: balseva/models.py balseva/services/ledger.py
 msgid "Cash"
+msgstr ""
+
+#: balseva/templates/reports/daily_summary.html
+msgid "Cash / UPI / Bank"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/accounts/_nav.html
@@ -1223,6 +1235,10 @@ msgstr ""
 msgid "Choose valid joining / fee-till months for this session."
 msgstr ""
 
+#: balseva/services/daily_summary.py
+msgid "Choose who gets the notification"
+msgstr ""
+
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/expenses/_fields.html
 msgid "Choose…"
@@ -1287,6 +1303,7 @@ msgid "Collect fee"
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Collected"
 msgstr ""
 
@@ -1301,6 +1318,11 @@ msgstr ""
 
 #: balseva/templates/approvals/index.html
 msgid "Collected on"
+msgstr ""
+
+#: balseva/templates/reports/daily_summary.html
+#, python-format
+msgid "Collected on %(date)s"
 msgstr ""
 
 #: balseva/services/payments.py
@@ -1473,7 +1495,9 @@ msgstr ""
 msgid "Current password is incorrect."
 msgstr ""
 
-#: balseva/nav.py balseva/templates/admin/daily_summary.html
+#: balseva/nav.py balseva/services/daily_summary.py
+#: balseva/templates/admin/daily_summary.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Daily summary"
 msgstr ""
 
@@ -1509,7 +1533,9 @@ msgstr ""
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
-#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+#: balseva/templates/payments/view.html
+#: balseva/templates/reports/daily_summary.html
+#: balseva/templates/students/detail.html
 msgid "Date"
 msgstr ""
 
@@ -1768,6 +1794,12 @@ msgid ""
 " in English; Hindi and Bangla versions need their own Meta approval."
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
+msgid ""
+"Each person turns on notifications once, on their own phone, while signed"
+" in (the button below)."
+msgstr ""
+
 #: balseva/templates/students/detail.html
 msgid "Edit"
 msgstr ""
@@ -1860,7 +1892,7 @@ msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
 msgid ""
-"Every evening a short message to the owner's mobile: the day's "
+"Every evening a short summary on the owner's phone: the day's "
 "collections, approvals waiting, what is outstanding, and fuel and mileage"
 " for each bus. Totals only, no children's names."
 msgstr ""
@@ -2113,6 +2145,10 @@ msgstr ""
 msgid "Fuel bill photo"
 msgstr ""
 
+#: balseva/templates/reports/daily_summary.html
+msgid "Fuel cost"
+msgstr ""
+
 #: balseva/templates/expenses/detail.html
 msgid "Fuel entry"
 msgstr ""
@@ -2221,6 +2257,10 @@ msgstr ""
 
 #: balseva/templates/driver/home.html
 msgid "Get approval alerts"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Get it on this phone"
 msgstr ""
 
 #: balseva/blueprints/accounts.py
@@ -2385,6 +2425,14 @@ msgstr ""
 msgid "Kept for 14 days"
 msgstr ""
 
+#: balseva/templates/reports/daily_summary.html
+msgid "Km per litre"
+msgstr ""
+
+#: balseva/templates/reports/daily_summary.html
+msgid "Km run"
+msgstr ""
+
 #: balseva/i18n.py
 msgid "L"
 msgstr ""
@@ -2485,6 +2533,7 @@ msgstr ""
 #: balseva/blueprints/fuel.py balseva/templates/driver/fuel_review.html
 #: balseva/templates/fuel/detail.html balseva/templates/fuel/index.html
 #: balseva/templates/fuel/mileage.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Litres"
 msgstr ""
 
@@ -2536,10 +2585,6 @@ msgstr ""
 
 #: balseva/nav.py balseva/templates/whatsapp/batch.html
 msgid "Message history"
-msgstr ""
-
-#: balseva/templates/admin/daily_summary.html
-msgid "Message to the owner"
 msgstr ""
 
 #: balseva/nav.py
@@ -2794,6 +2839,10 @@ msgstr ""
 msgid "New user"
 msgstr ""
 
+#: balseva/templates/reports/daily_summary.html
+msgid "Next day"
+msgstr ""
+
 #: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 msgid "No"
@@ -2828,6 +2877,7 @@ msgid "No bus is assigned to you. Ask the office."
 msgstr ""
 
 #: balseva/templates/fuel/mileage.html
+#: balseva/templates/reports/daily_summary.html
 msgid "No buses"
 msgstr ""
 
@@ -3089,13 +3139,20 @@ msgstr ""
 msgid "Nothing was saved"
 msgstr ""
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/admin/daily_summary.html
 msgid "Notifications are not set up on the server yet."
 msgstr ""
 
 #: balseva/i18n.py
 msgid "Notifications are on for this device."
 msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+#, python-format
+msgid "Notifications on %(num)s phone"
+msgid_plural "Notifications on %(num)s phones"
+msgstr[0] ""
+msgstr[1] ""
 
 #: balseva/i18n.py
 msgid "Notifications were not allowed."
@@ -3248,6 +3305,16 @@ msgstr ""
 msgid "Open months"
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
+msgid ""
+"Open this page on your phone and turn on notifications. On iPhone, first "
+"add the app to the Home Screen."
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Open today's summary"
+msgstr ""
+
 #: balseva/services/accounts.py
 msgid "Opening"
 msgstr ""
@@ -3313,6 +3380,7 @@ msgid "Other expenses"
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/payments/collect.html
+#: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html
 msgid "Outstanding"
 msgstr ""
@@ -3546,6 +3614,10 @@ msgstr ""
 msgid "Phone"
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Phone notification (free)"
+msgstr ""
+
 #: balseva/templates/driver/expense_new.html
 msgid "Photo of the bill"
 msgstr ""
@@ -3612,6 +3684,10 @@ msgstr ""
 msgid "Previous balance"
 msgstr ""
 
+#: balseva/templates/reports/daily_summary.html
+msgid "Previous day"
+msgstr ""
+
 #: balseva/templates/accounts/report.html
 msgid "Print"
 msgstr ""
@@ -3636,8 +3712,7 @@ msgstr ""
 msgid "Queue messages"
 msgstr ""
 
-#: balseva/i18n.py balseva/templates/admin/daily_summary.html
-#: balseva/templates/whatsapp/batch.html
+#: balseva/i18n.py balseva/templates/whatsapp/batch.html
 msgid "Queued"
 msgstr ""
 
@@ -3755,6 +3830,7 @@ msgstr ""
 msgid "Receipt sharing (PDF)"
 msgstr ""
 
+#: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html
 msgid "Receipts"
 msgstr ""
@@ -4200,6 +4276,10 @@ msgid "Send WhatsApp"
 msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
+msgid "Send as"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
 msgid "Send at (India time)"
 msgstr ""
 
@@ -4221,17 +4301,14 @@ msgstr ""
 msgid "Sending"
 msgstr ""
 
-#: balseva/i18n.py balseva/templates/whatsapp/history.html
+#: balseva/i18n.py balseva/templates/admin/daily_summary.html
+#: balseva/templates/whatsapp/history.html
 msgid "Sent"
 msgstr ""
 
 #: balseva/blueprints/driver.py
 #, python-format
 msgid "Sent for office approval (#%(id)s). It becomes official once verified."
-msgstr ""
-
-#: balseva/templates/admin/daily_summary.html
-msgid "Sent on WhatsApp once a day at the time below."
 msgstr ""
 
 #: balseva/services/expenses.py
@@ -4281,6 +4358,7 @@ msgstr ""
 
 #: balseva/templates/accounts/report.html balseva/templates/fuel/mileage.html
 #: balseva/templates/reports/collection.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Show"
 msgstr ""
 
@@ -4490,6 +4568,10 @@ msgstr ""
 msgid "Summary"
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Summary to the owner"
+msgstr ""
+
 #: balseva/permissions.py
 msgid "Super Admin"
 msgstr ""
@@ -4510,6 +4592,10 @@ msgstr ""
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_new.html
 msgid "Tap to open the camera (PDF also accepted)"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Tapping the notification opens the full summary."
 msgstr ""
 
 #: balseva/blueprints/whatsapp.py
@@ -4794,6 +4880,7 @@ msgstr ""
 msgid "Try another bus or clear the search."
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
 #: balseva/templates/driver/home.html
 msgid "Turn on"
 msgstr ""
@@ -5012,6 +5099,7 @@ msgid "Void"
 msgstr ""
 
 #: balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Waiting for approval"
 msgstr ""
 
@@ -5056,6 +5144,10 @@ msgstr ""
 
 #: balseva/templates/whatsapp/_notset.html
 msgid "WhatsApp is not set up yet."
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "WhatsApp message (Meta charges for each message)"
 msgstr ""
 
 #: balseva/blueprints/whatsapp.py
@@ -5105,6 +5197,10 @@ msgstr ""
 
 #: balseva/templates/ai/_chat.html
 msgid "Which students owe fees?"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Who gets it"
 msgstr ""
 
 #: balseva/templates/fees/held_credit.html
@@ -5400,6 +5496,10 @@ msgstr ""
 msgid "no phone / opted out / nothing due"
 msgstr ""
 
+#: balseva/templates/reports/daily_summary.html
+msgid "no reading"
+msgstr ""
+
 #: balseva/templates/admin/users.html
 msgid "no role (cannot log in)"
 msgstr ""
@@ -5432,6 +5532,10 @@ msgstr ""
 
 #: balseva/i18n.py
 msgid "nothing due"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "notifications not turned on yet"
 msgstr ""
 
 #: balseva/templates/driver/submissions.html
@@ -5516,6 +5620,10 @@ msgstr ""
 
 #: balseva/templates/whatsapp/send.html
 msgid "template not mapped"
+msgstr ""
+
+#: balseva/templates/reports/daily_summary.html
+msgid "to approve"
 msgstr ""
 
 #: balseva/templates/ai/audit.html

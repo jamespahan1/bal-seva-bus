@@ -1,32 +1,47 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf %}
 {% block title %}{{ _('Daily summary') }}{% endblock %}
-{% block lede %}<p>{{ _("Every evening a short message to the owner's mobile: the day's collections, approvals waiting, what is outstanding, and fuel and mileage for each bus. Totals only, no children's names.") }}</p>{% endblock %}
+{% block lede %}<p>{{ _("Every evening a short summary on the owner's phone: the day's collections, approvals waiting, what is outstanding, and fuel and mileage for each bus. Totals only, no children's names.") }}</p>{% endblock %}
 {% block content %}
-<form method="post" class="card-x" style="max-width:720px" data-once>{{ csrf() }}
-  <div class="hd"><h2>{{ _('Message to the owner') }}</h2></div>
+{% set wa = cfg.method == 'whatsapp' %}
+<form method="post" class="card-x ds-form" style="max-width:720px" data-once>{{ csrf() }}
+  <div class="hd"><h2>{{ _('Summary to the owner') }}</h2></div>
   <div class="bd"><div class="row g-3">
-    <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="enabled" id="ds-on" {{ 'checked' if cfg.enabled }}><label class="form-check-label" for="ds-on">{{ _('Send the daily summary') }}</label></div>
-      <div class="form-text small">{{ _('Sent on WhatsApp once a day at the time below.') }}</div></div>
-    <div class="col-md-6"><label class="form-label" for="ds-phone">{{ _("Owner's mobile number") }}</label><input class="form-control" id="ds-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" value="{{ cfg.phone }}"></div>
+    <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" name="enabled" id="ds-on" {{ 'checked' if cfg.enabled }}><label class="form-check-label" for="ds-on">{{ _('Send the daily summary') }}</label></div></div>
+    <fieldset class="col-12"><legend class="form-label">{{ _('Send as') }}</legend>
+      <div class="form-check"><input class="form-check-input" type="radio" name="method" value="push" id="m-push" {{ 'checked' if not wa }}><label class="form-check-label" for="m-push">{{ _('Phone notification (free)') }}</label></div>
+      <div class="form-check"><input class="form-check-input" type="radio" name="method" value="whatsapp" id="m-wa" {{ 'checked' if wa }}><label class="form-check-label" for="m-wa">{{ _('WhatsApp message (Meta charges for each message)') }}</label></div>
+    </fieldset>
+    <fieldset class="col-12 ds-push"><legend class="form-label">{{ _('Who gets it') }}</legend>
+      {% for u in staff %}<div class="form-check"><input class="form-check-input" type="checkbox" name="user_id" value="{{ u.id }}" id="u{{ u.id }}" {{ 'checked' if u.id in cfg.user_ids }}><label class="form-check-label" for="u{{ u.id }}">{{ u.name }}
+        {% if devices.get(u.id) %}<span class="badge-x b-paid">{{ ngettext('Notifications on %(num)s phone', 'Notifications on %(num)s phones', devices[u.id]) }}</span>{% else %}<span class="small text-muted">· {{ _('notifications not turned on yet') }}</span>{% endif %}</label></div>{% endfor %}
+      <div class="form-text small">{{ _('Each person turns on notifications once, on their own phone, while signed in (the button below).') }}</div>
+    </fieldset>
+    <div class="col-md-6 ds-wa"><label class="form-label" for="ds-phone">{{ _("Owner's mobile number") }}</label><input class="form-control" id="ds-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98765 43210" value="{{ cfg.phone }}"></div>
     <div class="col-md-6"><label class="form-label" for="ds-time">{{ _('Send at (India time)') }}</label><input class="form-control" id="ds-time" name="time" type="time" value="{{ cfg.time }}"></div>
   </div></div>
   <div class="hd border-0"><span></span><button class="btn btn-brand">{{ _('Save') }}</button></div>
 </form>
+<div class="card-x push-card" style="max-width:720px"><div class="bd d-flex align-items-center gap-3"><i class="bi bi-bell fs-4 text-primary"></i><div class="flex-grow-1"><div class="fw-semibold">{{ _('Get it on this phone') }}</div><div class="small text-muted" id="pushStatus">{{ _('Open this page on your phone and turn on notifications. On iPhone, first add the app to the Home Screen.') }}</div></div><button class="btn btn-brand btn-sm push-enable text-nowrap" type="button">{{ _('Turn on') }}</button></div></div>
 <section class="card-x" style="max-width:720px" aria-labelledby="dsState">
   <div class="hd"><h2 id="dsState">{{ _('Sending') }}</h2></div>
   <div class="bd" id="ds-state">
-    {% if not wa_ready or not mapped %}<div class="alert alert-warning small mb-2"><i class="bi bi-exclamation-triangle"></i><div>
+    {% if wa and (not wa_ready or not mapped) %}<div class="alert alert-warning small mb-2"><i class="bi bi-exclamation-triangle"></i><div>
       {% if not wa_ready %}{{ _('WhatsApp is not set up on the server yet, so nothing can be sent. See WhatsApp > Templates for what is needed.') }}
       {% else %}{{ _('Submit the "Daily summary to the owner" template to Meta and enter its approved name in WhatsApp > Templates.') }}{% endif %}
-      <a href="{{ url_for('whatsapp.templates') }}">{{ _('Templates') }}</a></div></div>{% endif %}
+      <a href="{{ url_for('whatsapp.templates') }}">{{ _('Templates') }}</a></div></div>
+    {% elif not wa and not push_ready %}<div class="alert alert-warning small mb-2"><i class="bi bi-exclamation-triangle"></i><div>{{ _('Notifications are not set up on the server yet.') }}</div></div>{% endif %}
     {% if last %}<p class="small mb-0">{{ _('Last run: %(day)s', day=last.day) }}
-      {% if last.ok %}<span class="badge-x b-paid"><i class="bi bi-check-lg"></i> {{ _('Queued') }}</span>{% else %}<span class="badge-x b-due"><i class="bi bi-x-lg"></i> {{ _('Failed') }}</span> <span class="text-muted">{{ last.detail }}</span>{% endif %}</p>
+      {% if last.ok %}<span class="badge-x b-paid"><i class="bi bi-check-lg"></i> {{ _('Sent') }}</span>{% else %}<span class="badge-x b-due"><i class="bi bi-x-lg"></i> {{ _('Failed') }}</span> <span class="text-muted">{{ last.detail }}</span>{% endif %}</p>
     {% else %}<p class="small text-muted mb-0">{{ _('Not sent yet.') }}</p>{% endif %}
   </div>
 </section>
 <section class="card-x" style="max-width:720px" aria-labelledby="dsPrev">
   <div class="hd"><h2 id="dsPrev">{{ _('Preview') }}</h2><span class="sub">{{ _('Today, %(date)s. The message stays in English for now.', date=day|ldate) }}</span></div>
-  <div class="bd"><div class="wa-bubble" id="ds-preview">{{ preview }}</div></div>
+  <div class="bd">
+    {% if wa %}<div class="wa-bubble" id="ds-preview">{{ preview }}</div>
+    {% else %}<div class="ds-notif" id="ds-preview"><div class="ds-notif-title"><i class="bi bi-bell"></i> {{ _('Daily summary') }}</div><div class="ds-notif-body">{{ push_preview }}</div></div>
+      <p class="small text-muted mt-2 mb-0">{{ _('Tapping the notification opens the full summary.') }} <a href="{{ url_for('reports.daily_summary', date=day.isoformat()) }}">{{ _("Open today's summary") }}</a></p>{% endif %}
+  </div>
 </section>
 {% endblock %}

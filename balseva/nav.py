@@ -77,7 +77,8 @@ ADMIN = [
         Item("assistant", _l("Assistant"), "ai.page", match=_m("ai.page"), perm="ai.use"),
     ]),
     Section("reports", _l("Reports"), "bi-bar-chart-line", [
-        Item("collection", _l("Collection statement"), "reports.collection", match=_m("reports.")),
+        Item("daily", _l("Daily summary"), "reports.daily_summary", match=_m("reports.daily_summary")),
+        Item("collection", _l("Collection statement"), "reports.collection", match=_m("reports.collection")),
         Item("r_income", _l("Income register"), "accounts.report", {"name": "income"}, match=_m("accounts.report"), match_args={"name": "income"}),
         Item("r_expenses", _l("Expense register"), "accounts.report", {"name": "expenses"}, match=_m("accounts.report"), match_args={"name": "expenses"}),
         Item("r_cashflow", _l("Cash flow"), "accounts.report", {"name": "cashflow"}, match=_m("accounts.report"), match_args={"name": "cashflow"}),

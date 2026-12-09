@@ -123,27 +123,34 @@ def backups():
 @bp.route("/daily-summary", methods=["GET", "POST"])
 @require("users.manage")
 def daily_summary():
-    """Settings > Daily summary: the owner's evening message (on/off, mobile number, time) and today's preview."""
-    from ..services import daily_summary as ds
+    """Settings > Daily summary: the owner's evening summary (on/off, how, to whom, when) and today's preview."""
+    from ..models import PushSubscription
+    from ..services import daily_summary as ds, push, whatsapp as wa
     from ..services.fees import today
     cfg = ds.settings()
     if request.method == "POST":
         before = dict(cfg)
+        form = dict(enabled=bool(request.form.get("enabled")), phone=request.form.get("phone", ""),
+                    time=request.form.get("time", ""), method=request.form.get("method", "push"),
+                    user_ids=request.form.getlist("user_id"))
         try:
-            cfg = ds.save_settings(bool(request.form.get("enabled")), request.form.get("phone", ""),
-                                   request.form.get("time", ""))
+            cfg = ds.save_settings(**form)
         except ds.SettingsError as exc:
             flash(str(exc), "danger")
-            cfg = {"enabled": bool(request.form.get("enabled")), "phone": request.form.get("phone", ""),
-                   "time": request.form.get("time", "")}
+            cfg = {**form, "user_ids": [int(i) for i in form["user_ids"] if i.isdigit()]}
         else:
-            audit.record("update", None, f"Daily summary {'on' if cfg['enabled'] else 'off'} at {cfg['time']}",
-                         entity_type="app_settings", entity_id=ds.KEY, before=before, after=cfg)
+            audit.record("update", None, f"Daily summary {'on' if cfg['enabled'] else 'off'} by {cfg['method']} "
+                         f"at {cfg['time']}", entity_type="app_settings", entity_id=ds.KEY, before=before, after=cfg)
             db.session.commit()
             flash(_('Setting saved.'), "success")
             return redirect(url_for("admin.daily_summary"))
-    from ..services import whatsapp as wa
+    staff = db.session.scalars(select(User).where(User.active.is_(True), User.role.in_(
+        ("superadmin", "admin", "accountant"))).order_by(User.name)).all()
+    devices = dict(db.session.execute(select(PushSubscription.user_id, func.count(PushSubscription.id))
+                                      .where(PushSubscription.active.is_(True)).group_by(PushSubscription.user_id)).all())
     day = today()
-    return render_template("admin/daily_summary.html", cfg=cfg, day=day, preview=ds.text_for(day),
-                           wa_ready=wa.config() is not None, mapped=bool(wa.template("daily_summary").meta_name),
-                           last=ds.last_run())
+    summary = ds.build(day)
+    return render_template("admin/daily_summary.html", cfg=cfg, day=day, preview=ds.render(summary),
+                           push_preview=ds.push_body(summary), staff=staff, devices=devices,
+                           push_ready=push.keys() is not None, wa_ready=wa.config() is not None,
+                           mapped=bool(wa.template("daily_summary").meta_name), last=ds.last_run())

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Daily summary') }}{% endblock %}
+{% block content %}
+<div class="card-x mb-3"><div class="hd flex-wrap">
+  <form class="d-flex flex-wrap gap-2 align-items-end">
+    <div><label class="form-label" for="dsd">{{ _('Date') }}</label><input class="form-control form-control-sm" type="date" id="dsd" name="date" value="{{ day.isoformat() }}" max="{{ today.isoformat() }}"></div>
+    <button class="btn btn-ghost btn-sm">{{ _('Show') }}</button>
+  </form>
+  <div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('reports.daily_summary', date=prev.isoformat()) }}" aria-label="{{ _('Previous day') }}"><i class="bi bi-chevron-left"></i></a>
+    {% if next %}<a class="btn btn-ghost btn-sm" href="{{ url_for('reports.daily_summary', date=next.isoformat()) }}" aria-label="{{ _('Next day') }}"><i class="bi bi-chevron-right"></i></a>{% endif %}</div>
+</div></div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="card-x stat"><div class="label">{{ _('Collected on %(date)s', date=day|ldate('%d %b')) }}</div><div class="value">{{ s.total|inr }}</div><div class="small text-muted">{{ ngettext('%(num)s receipt', '%(num)s receipts', s.receipts) }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-x stat accent-cyan"><div class="label">{{ _('Cash / UPI / Bank') }}</div><div class="value fs-6">{{ s.by_mode.get('cash', 0)|inr }} / {{ s.by_mode.get('upi', 0)|inr }} / {{ s.by_mode.get('bank_transfer', 0)|inr }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-x stat accent-red"><div class="label">{{ _('Outstanding') }}</div><div class="value">{{ s.outstanding|inr }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card-x stat accent-violet"><div class="label">{{ _('Waiting for approval') }}</div><div class="value">{{ s.pending }}</div><div class="small text-muted">{{ _('%(fees)s fees · %(fuel)s fuel · %(bills)s bills', fees=s.pending_fees, fuel=s.pending_fuel, bills=s.pending_bills) }}</div></div></div>
+</div>
+<div class="card-x"><div class="hd"><h2>{{ _('Buses') }}</h2><span class="sub">{{ day|ldate }}</span></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Bus') }}</th><th class="num">{{ _('Collected') }}</th><th class="num">{{ _('Km run') }}</th><th class="num">{{ _('Km per litre') }}</th><th class="num">{{ _('Litres') }}</th><th class="num">{{ _('Fuel cost') }}</th><th class="num">{{ _('Receipts') }}</th></tr></thead><tbody>
+  {% for b in s.buses if b.bus_id or b.receipts or b.fills %}<tr><td class="text-nowrap">{{ b.name }}</td><td class="num">{{ b.collected|inr }}</td>
+    <td class="num text-nowrap">{{ b.km|qty if b.km is not none else _('no reading') }}</td><td class="num text-nowrap">{% if b.kmpl is not none %}{{ b.kmpl }} <span class="small text-muted">({{ b.kmpl_on|ldate('%d %b') }})</span>{% elif b.bus_id %}{{ _('no reading') }}{% endif %}</td>
+    <td class="num">{{ b.litres|qty if b.fills else '-' }}</td><td class="num text-nowrap">{{ b.fuel_cost|inr if b.fills else '-' }}{% if b.fills_pending %} <span class="badge-x b-upcoming">{{ _('to approve') }}</span>{% endif %}</td><td class="num">{{ b.receipts }}</td></tr>
+  {% else %}<tr><td colspan="7"><div class="empty">{{ _('No buses') }}</div></td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endblock %}

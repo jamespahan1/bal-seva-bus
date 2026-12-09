@@ -119,7 +119,7 @@ def register_cli(app):
     @app.cli.command("daily-summary")
     @click.option("--date", "day", default=None, help="YYYY-MM-DD (default today)")
     @click.option("--print", "print_", is_flag=True, help="Print the message instead of sending it.")
-    @click.option("--sender", default="whatsapp", show_default=True, help="Registered sender to use.")
+    @click.option("--sender", default=None, help="push or whatsapp (default: the method chosen in Settings).")
     def daily_summary_cmd(day, print_, sender):
         """The owner's daily summary: collections, approvals, outstanding, and fuel and mileage per bus.
         The worker sends it by itself at the time set in Settings; this sends (or prints) one now."""
@@ -134,7 +134,7 @@ def register_cli(app):
         except LookupError as exc:
             raise click.ClickException(str(exc))
         db.session.commit()
-        click.echo("Queued; the worker sends it (WhatsApp > History shows delivery).")
+        click.echo("Queued; the worker sends it within a few seconds.")
 
     @app.cli.command("seed-defaults")
     def seed_defaults_cmd():

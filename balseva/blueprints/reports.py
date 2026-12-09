@@ -47,3 +47,20 @@ def collection_export(fmt):
         return send_file(statement_pdf(st, current_app.config["SCHOOL_NAME"]), as_attachment=True,
                          download_name=name + ".pdf", mimetype="application/pdf")
     return ("Unknown format", 404)
+
+
+@bp.route("/daily-summary")
+@require("reports.view")
+def daily_summary():
+    """One day at a glance: what the owner's evening notification links to. Totals only, no children's names."""
+    from datetime import date, timedelta
+
+    from ..services import daily_summary as ds
+    from ..services.fees import today
+    try:
+        day = date.fromisoformat(request.args.get("date") or "")
+    except ValueError:
+        day = today()
+    day = min(day, today())
+    return render_template("reports/daily_summary.html", s=ds.build(day), day=day,
+                           prev=day - timedelta(days=1), next=day + timedelta(days=1) if day < today() else None)

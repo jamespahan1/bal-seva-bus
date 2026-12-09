@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 09:00+0530\n"
+"POT-Creation-Date: 2026-12-09 09:18+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -67,6 +67,11 @@ msgstr "%(total)s-এর মধ্যে %(entered)s টি ভরা হয়�
 #, python-format
 msgid "%(fee_pending)s fee · %(fuel_pending)s fuel"
 msgstr "%(fee_pending)s ফি · %(fuel_pending)s জ্বালানি"
+
+#: balseva/templates/reports/daily_summary.html
+#, python-format
+msgid "%(fees)s fees · %(fuel)s fuel · %(bills)s bills"
+msgstr "%(fees)s ফি · %(fuel)s জ্বালানি · %(bills)s বিল"
 
 #: balseva/services/bulk.py
 #, python-format
@@ -187,6 +192,7 @@ msgstr[0] "%(num)s টি পেমেন্টে জমা আটকে আছ
 msgstr[1] "%(num)s টি পেমেন্টে জমা আটকে আছে"
 
 #: balseva/templates/payments/needs_mode.html
+#: balseva/templates/reports/daily_summary.html
 #, python-format
 msgid "%(num)s receipt"
 msgid_plural "%(num)s receipts"
@@ -949,6 +955,7 @@ msgstr "একসাথে এন্ট্রি"
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 #: balseva/templates/payments/index.html balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
+#: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html balseva/templates/students/index.html
 #: balseva/templates/whatsapp/send.html
 msgid "Bus"
@@ -994,6 +1001,7 @@ msgstr "বাস অনুযায়ী লাভ-ক্ষতি %(start)s -
 
 #: balseva/blueprints/masters.py balseva/nav.py
 #: balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Buses"
 msgstr "বাস"
 
@@ -1047,6 +1055,10 @@ msgstr "এগিয়ে নেওয়া"
 #: balseva/models.py balseva/services/ledger.py
 msgid "Cash"
 msgstr "নগদ"
+
+#: balseva/templates/reports/daily_summary.html
+msgid "Cash / UPI / Bank"
+msgstr "নগদ / UPI / ব্যাংক"
 
 #: balseva/nav.py balseva/templates/accounts/_nav.html
 msgid "Cash flow"
@@ -1211,6 +1223,10 @@ msgstr "দুটো আলাদা অ্যাকাউন্ট বেছে
 msgid "Choose valid joining / fee-till months for this session."
 msgstr "এই সেশনের জন্য সঠিক শুরুর / ফি শেষের মাস বেছে নিন।"
 
+#: balseva/services/daily_summary.py
+msgid "Choose who gets the notification"
+msgstr "বেছে নিন কে বিজ্ঞপ্তি পাবেন"
+
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/expenses/_fields.html
 msgid "Choose…"
@@ -1273,6 +1289,7 @@ msgid "Collect fee"
 msgstr "ফি আদায়"
 
 #: balseva/i18n.py balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Collected"
 msgstr "আদায় হয়েছে"
 
@@ -1288,6 +1305,11 @@ msgstr "আদায়কারী: %(name)s"
 #: balseva/templates/approvals/index.html
 msgid "Collected on"
 msgstr "আদায়ের তারিখ"
+
+#: balseva/templates/reports/daily_summary.html
+#, python-format
+msgid "Collected on %(date)s"
+msgstr "%(date)s-এ আদায়"
 
 #: balseva/services/payments.py
 msgid "Collection approved"
@@ -1457,7 +1479,9 @@ msgstr "বর্তমান পাসওয়ার্ড"
 msgid "Current password is incorrect."
 msgstr "বর্তমান পাসওয়ার্ড ভুল।"
 
-#: balseva/nav.py balseva/templates/admin/daily_summary.html
+#: balseva/nav.py balseva/services/daily_summary.py
+#: balseva/templates/admin/daily_summary.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Daily summary"
 msgstr "দৈনিক সারাংশ"
 
@@ -1493,7 +1517,9 @@ msgstr "ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি, �
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
-#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+#: balseva/templates/payments/view.html
+#: balseva/templates/reports/daily_summary.html
+#: balseva/templates/students/detail.html
 msgid "Date"
 msgstr "তারিখ"
 
@@ -1742,6 +1768,10 @@ msgstr "প্রতিটি হালকা ও গাঢ় দুই রূ�
 msgid "Each message must use a template that Meta has approved (category: <em>Utility</em>). Submit the texts below in WhatsApp Manager, then enter the approved name and language here. Exact steps: %(doc)s. Templates are in English; Hindi and Bangla versions need their own Meta approval."
 msgstr "প্রতিটি মেসেজে Meta-র অনুমোদিত টেমপ্লেট লাগবে (ক্যাটেগরি: <em>Utility</em>)। নিচের লেখাগুলো WhatsApp Manager-এ জমা দিন, তারপর অনুমোদিত নাম আর ভাষা এখানে লিখুন। পুরো ধাপ: %(doc)s। টেমপ্লেট ইংরেজিতে; হিন্দি আর বাংলার জন্য Meta-র আলাদা অনুমোদন লাগবে।"
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Each person turns on notifications once, on their own phone, while signed in (the button below)."
+msgstr "প্রত্যেকে নিজের ফোনে লগ ইন করে একবার বিজ্ঞপ্তি চালু করবেন (নিচের বোতাম)।"
+
 #: balseva/templates/students/detail.html
 msgid "Edit"
 msgstr "এডিট"
@@ -1833,8 +1863,8 @@ msgid "Error"
 msgstr "সমস্যা"
 
 #: balseva/templates/admin/daily_summary.html
-msgid "Every evening a short message to the owner's mobile: the day's collections, approvals waiting, what is outstanding, and fuel and mileage for each bus. Totals only, no children's names."
-msgstr "প্রতি সন্ধ্যায় মালিকের মোবাইলে একটি ছোট বার্তা: দিনের আদায়, অনুমোদনের অপেক্ষায় থাকা এন্ট্রি, মোট বকেয়া, এবং প্রতিটি বাসের জ্বালানি ও মাইলেজ। শুধু মোট অঙ্ক, বাচ্চাদের নাম নয়।"
+msgid "Every evening a short summary on the owner's phone: the day's collections, approvals waiting, what is outstanding, and fuel and mileage for each bus. Totals only, no children's names."
+msgstr "প্রতি সন্ধ্যায় মালিকের ফোনে একটি ছোট সারাংশ: দিনের আদায়, অনুমোদনের অপেক্ষায় থাকা এন্ট্রি, মোট বকেয়া, এবং প্রতিটি বাসের জ্বালানি ও মাইলেজ। শুধু মোট অঙ্ক, বাচ্চাদের নাম নয়।"
 
 #: balseva/templates/admin/backups.html
 msgid "Every night the server saves the database and uploaded photos, then sends a locked (encrypted) copy to Google Drive. Times are India time."
@@ -2076,6 +2106,10 @@ msgstr "ফুয়েল বিল"
 msgid "Fuel bill photo"
 msgstr "ফুয়েল বিলের ছবি"
 
+#: balseva/templates/reports/daily_summary.html
+msgid "Fuel cost"
+msgstr "জ্বালানি খরচ"
+
 #: balseva/templates/expenses/detail.html
 msgid "Fuel entry"
 msgstr "ফুয়েল এন্ট্রি"
@@ -2185,6 +2219,10 @@ msgstr "সাধারণ / কোনো বাসের নয়"
 #: balseva/templates/driver/home.html
 msgid "Get approval alerts"
 msgstr "অনুমোদনের খবর পান"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Get it on this phone"
+msgstr "এই ফোনে পান"
 
 #: balseva/blueprints/accounts.py
 msgid "Give the new mode a unique short code and a label"
@@ -2341,6 +2379,14 @@ msgstr "KB"
 msgid "Kept for 14 days"
 msgstr "14 দিন রাখা হয়"
 
+#: balseva/templates/reports/daily_summary.html
+msgid "Km per litre"
+msgstr "কিমি প্রতি লিটার"
+
+#: balseva/templates/reports/daily_summary.html
+msgid "Km run"
+msgstr "চলা কিমি"
+
 #: balseva/i18n.py
 msgid "L"
 msgstr "L"
@@ -2435,6 +2481,7 @@ msgstr "ড্রাইভার লগইনের সঙ্গে একটা
 #: balseva/blueprints/fuel.py balseva/templates/driver/fuel_review.html
 #: balseva/templates/fuel/detail.html balseva/templates/fuel/index.html
 #: balseva/templates/fuel/mileage.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Litres"
 msgstr "লিটার"
 
@@ -2487,10 +2534,6 @@ msgstr "মেসেজ"
 #: balseva/nav.py balseva/templates/whatsapp/batch.html
 msgid "Message history"
 msgstr "মেসেজের ইতিহাস"
-
-#: balseva/templates/admin/daily_summary.html
-msgid "Message to the owner"
-msgstr "মালিককে বার্তা"
 
 #: balseva/nav.py
 msgid "Messages"
@@ -2731,6 +2774,10 @@ msgstr "নতুন ছাত্রছাত্রী"
 msgid "New user"
 msgstr "নতুন ইউজার"
 
+#: balseva/templates/reports/daily_summary.html
+msgid "Next day"
+msgstr "পরের দিন"
+
 #: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 msgid "No"
@@ -2765,6 +2812,7 @@ msgid "No bus is assigned to you. Ask the office."
 msgstr "আপনাকে কোনো বাস দেওয়া হয়নি। অফিসে জিজ্ঞেস করুন।"
 
 #: balseva/templates/fuel/mileage.html
+#: balseva/templates/reports/daily_summary.html
 msgid "No buses"
 msgstr "কোনো বাস নেই"
 
@@ -3020,13 +3068,20 @@ msgstr "এখনও কিছু পাঠানো হয়নি"
 msgid "Nothing was saved"
 msgstr "কিছুই সেভ হয়নি"
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/admin/daily_summary.html
 msgid "Notifications are not set up on the server yet."
 msgstr "সার্ভারে এখনও নোটিফিকেশন চালু করা হয়নি।"
 
 #: balseva/i18n.py
 msgid "Notifications are on for this device."
 msgstr "এই ফোনে নোটিফিকেশন চালু আছে।"
+
+#: balseva/templates/admin/daily_summary.html
+#, python-format
+msgid "Notifications on %(num)s phone"
+msgid_plural "Notifications on %(num)s phones"
+msgstr[0] "%(num)s ফোনে বিজ্ঞপ্তি চালু"
+msgstr[1] "%(num)s ফোনে বিজ্ঞপ্তি চালু"
 
 #: balseva/i18n.py
 msgid "Notifications were not allowed."
@@ -3173,6 +3228,14 @@ msgstr "পুরো মাপে খুলুন"
 msgid "Open months"
 msgstr "খোলা মাস"
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Open this page on your phone and turn on notifications. On iPhone, first add the app to the Home Screen."
+msgstr "এই পেজটি আপনার ফোনে খুলুন এবং বিজ্ঞপ্তি চালু করুন। iPhone-এ আগে অ্যাপটি হোম স্ক্রিনে যোগ করুন।"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Open today's summary"
+msgstr "আজকের সারাংশ খুলুন"
+
 #: balseva/services/accounts.py
 msgid "Opening"
 msgstr "শুরুর"
@@ -3233,6 +3296,7 @@ msgid "Other expenses"
 msgstr "অন্যান্য খরচ"
 
 #: balseva/i18n.py balseva/templates/payments/collect.html
+#: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html
 msgid "Outstanding"
 msgstr "বকেয়া"
@@ -3466,6 +3530,10 @@ msgstr "ফোন"
 msgid "Phone"
 msgstr "ফোন"
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Phone notification (free)"
+msgstr "ফোনে বিজ্ঞপ্তি (বিনামূল্যে)"
+
 #: balseva/templates/driver/expense_new.html
 msgid "Photo of the bill"
 msgstr "বিলের ছবি"
@@ -3532,6 +3600,10 @@ msgstr "প্রিভিউ (প্রথম প্রাপক)"
 msgid "Previous balance"
 msgstr "আগের বকেয়া"
 
+#: balseva/templates/reports/daily_summary.html
+msgid "Previous day"
+msgstr "আগের দিন"
+
 #: balseva/templates/accounts/report.html
 msgid "Print"
 msgstr "প্রিন্ট"
@@ -3556,8 +3628,7 @@ msgstr "প্রশ্ন"
 msgid "Queue messages"
 msgstr "মেসেজ লাইনে রাখুন"
 
-#: balseva/i18n.py balseva/templates/admin/daily_summary.html
-#: balseva/templates/whatsapp/batch.html
+#: balseva/i18n.py balseva/templates/whatsapp/batch.html
 msgid "Queued"
 msgstr "লাইনে আছে"
 
@@ -3671,6 +3742,7 @@ msgstr "রসিদের সিরিজ"
 msgid "Receipt sharing (PDF)"
 msgstr "রসিদ পাঠানো (PDF)"
 
+#: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html
 msgid "Receipts"
 msgstr "রসিদ"
@@ -4110,6 +4182,10 @@ msgid "Send WhatsApp"
 msgstr "WhatsApp পাঠান"
 
 #: balseva/templates/admin/daily_summary.html
+msgid "Send as"
+msgstr "কীভাবে পাঠাবেন"
+
+#: balseva/templates/admin/daily_summary.html
 msgid "Send at (India time)"
 msgstr "পাঠানোর সময় (ভারতীয় সময়)"
 
@@ -4131,7 +4207,8 @@ msgstr "দৈনিক সারাংশ পাঠান"
 msgid "Sending"
 msgstr "পাঠানো হচ্ছে"
 
-#: balseva/i18n.py balseva/templates/whatsapp/history.html
+#: balseva/i18n.py balseva/templates/admin/daily_summary.html
+#: balseva/templates/whatsapp/history.html
 msgid "Sent"
 msgstr "পাঠানো হয়েছে"
 
@@ -4139,10 +4216,6 @@ msgstr "পাঠানো হয়েছে"
 #, python-format
 msgid "Sent for office approval (#%(id)s). It becomes official once verified."
 msgstr "অফিসের অনুমোদনের জন্য পাঠানো হয়েছে (#%(id)s)। যাচাইয়ের পরে এটা পাকা হবে।"
-
-#: balseva/templates/admin/daily_summary.html
-msgid "Sent on WhatsApp once a day at the time below."
-msgstr "নিচের সময়ে দিনে একবার WhatsApp-এ পাঠানো হয়।"
 
 #: balseva/services/expenses.py
 msgid "Servicing"
@@ -4191,6 +4264,7 @@ msgstr "WhatsApp-এ শেয়ার (হাতে)"
 
 #: balseva/templates/accounts/report.html balseva/templates/fuel/mileage.html
 #: balseva/templates/reports/collection.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Show"
 msgstr "দেখান"
 
@@ -4398,6 +4472,10 @@ msgstr "পাঠিয়েছেন %(name)s"
 msgid "Summary"
 msgstr "সারাংশ"
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Summary to the owner"
+msgstr "মালিককে সারাংশ"
+
 #: balseva/permissions.py
 msgid "Super Admin"
 msgstr "সুপার অ্যাডমিন"
@@ -4419,6 +4497,10 @@ msgstr "ট্যাংক ফুল ভরা হয়েছে?"
 #: balseva/templates/driver/fuel_new.html
 msgid "Tap to open the camera (PDF also accepted)"
 msgstr "ক্যামেরা খুলতে ট্যাপ করুন (PDF-ও চলবে)"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Tapping the notification opens the full summary."
+msgstr "বিজ্ঞপ্তিতে ট্যাপ করলে পুরো সারাংশ খোলে।"
 
 #: balseva/blueprints/whatsapp.py
 msgid "Template mapping saved."
@@ -4682,6 +4764,7 @@ msgstr "আবার চেষ্টা করুন"
 msgid "Try another bus or clear the search."
 msgstr "অন্য বাস বেছে নিন বা খোঁজ মুছে দিন।"
 
+#: balseva/templates/admin/daily_summary.html
 #: balseva/templates/driver/home.html
 msgid "Turn on"
 msgstr "চালু করুন"
@@ -4898,6 +4981,7 @@ msgid "Void"
 msgstr "বাতিল"
 
 #: balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Waiting for approval"
 msgstr "অনুমোদনের অপেক্ষায়"
 
@@ -4937,6 +5021,10 @@ msgstr "সার্ভারে WhatsApp এখনও সেট করা হ�
 #: balseva/templates/whatsapp/_notset.html
 msgid "WhatsApp is not set up yet."
 msgstr "WhatsApp এখনও চালু করা নেই।"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "WhatsApp message (Meta charges for each message)"
+msgstr "WhatsApp বার্তা (Meta প্রতিটি বার্তার জন্য চার্জ নেয়)"
 
 #: balseva/blueprints/whatsapp.py
 msgid "WhatsApp message queued."
@@ -4986,6 +5074,10 @@ msgstr "Bus 1-এর কোন ছাত্রছাত্রীদের ফি
 #: balseva/templates/ai/_chat.html
 msgid "Which students owe fees?"
 msgstr "কাদের ফি বাকি?"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Who gets it"
+msgstr "কে পাবেন"
 
 #: balseva/templates/fees/held_credit.html
 msgid "Write off"
@@ -5278,6 +5370,10 @@ msgstr "ফোন নেই"
 msgid "no phone / opted out / nothing due"
 msgstr "ফোন নেই / বন্ধ করেছে / কিছু বাকি নেই"
 
+#: balseva/templates/reports/daily_summary.html
+msgid "no reading"
+msgstr "রিডিং নেই"
+
 #: balseva/templates/admin/users.html
 msgid "no role (cannot log in)"
 msgstr "কোনো ভূমিকা নেই (লগইন করতে পারবেন না)"
@@ -5311,6 +5407,10 @@ msgstr "ঠিক করা নেই"
 #: balseva/i18n.py
 msgid "nothing due"
 msgstr "কিছু বাকি নেই"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "notifications not turned on yet"
+msgstr "বিজ্ঞপ্তি এখনও চালু হয়নি"
 
 #: balseva/templates/driver/submissions.html
 #, python-format
@@ -5395,6 +5495,10 @@ msgstr "সিস্টেম"
 #: balseva/templates/whatsapp/send.html
 msgid "template not mapped"
 msgstr "টেমপ্লেট ম্যাপ করা হয়নি"
+
+#: balseva/templates/reports/daily_summary.html
+msgid "to approve"
+msgstr "অনুমোদন বাকি"
 
 #: balseva/templates/ai/audit.html
 #, python-format
