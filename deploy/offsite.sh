@@ -1,6 +1,7 @@
 #!/bin/bash
 # Off-site copy (balseva-offsite.service, started after each successful nightly backup): encrypt the newest
-# nightly archive with age and upload it to Google Drive (folder BalSeva-Backups), then thin out old copies:
+# nightly archive (or the archive named as the first argument: balseva-offsite-request.service passes the backup
+# taken before a data reset or restore in Settings > Data reset) with age and upload it to Google Drive (folder BalSeva-Backups), then thin out old copies:
 # keep the last 30 nightly copies plus the newest copy of each of the last 12 months (`flask offsite-expired`).
 # Every run is reported to the app (`flask offsite-record`, shown on Settings > Backups) and logged to the journal:
 #   journalctl -u balseva-offsite -n 50
@@ -8,6 +9,10 @@
 # encrypted file opens), age-recipient.txt (public key) and rclone.conf (the Google Drive token).
 set -euo pipefail
 cd /opt/balseva
+# One run at a time (the nightly copy and a requested one may overlap).
+exec 9>/run/balseva-offsite.lock
+flock 9
+WANT="${1:-}"
 CONF=/root/.config/balseva-backup
 REMOTE="gdrive:BalSeva-Backups"
 WORK=/var/lib/balseva-offsite
@@ -29,7 +34,13 @@ trap 'fail "unexpected error on line $LINENO"' ERR
 install -d -m 700 "$WORK"
 rm -f "$WORK"/*.part "$WORK"/*.age
 
-SRC=$(docker compose exec -T app sh -c 'ls -1t /app/backups/balseva-backup-????????-??????.tar.gz 2>/dev/null | head -1' | tr -d '\r')
+if [ -n "$WANT" ]; then
+  [[ "$WANT" =~ ^balseva-backup-[0-9]{8}-[0-9]{6}(-[A-Za-z0-9._-]+)?\.tar\.gz$ ]] || fail "bad archive name: $WANT"
+  SRC="/app/backups/$WANT"
+  docker compose exec -T app test -f "$SRC" || fail "requested archive not found: $WANT"
+else
+  SRC=$(docker compose exec -T app sh -c 'ls -1t /app/backups/balseva-backup-????????-??????.tar.gz 2>/dev/null | head -1' | tr -d '\r')
+fi
 [ -n "$SRC" ] || fail "no nightly backup archive found"
 NAME=$(basename "$SRC")
 FILE="$NAME.age"

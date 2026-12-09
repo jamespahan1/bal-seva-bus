@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ _('Data reset') }}{% endblock %}
+{% block lede %}<p>{{ _('Delete records to start again. Before anything is deleted, a full backup of the app is saved (and a locked copy is sent to Google Drive), so every action here can be undone at the bottom of this page. Only the owner can see this page.') }}</p>{% endblock %}
+
+{% macro item(key, n) -%}
+  {%- if key == 'payments' %}{{ ngettext('%(num)s payment (with its receipt)', '%(num)s payments (with their receipts)', n) }}
+  {%- elif key == 'charges' %}{{ ngettext('%(num)s fee charge (dues)', '%(num)s fee charges (dues)', n) }}
+  {%- elif key == 'adjustments' %}{{ ngettext('%(num)s discount, waiver or carry-forward', '%(num)s discounts, waivers and carry-forwards', n) }}
+  {%- elif key == 'submissions' %}{{ ngettext('%(num)s driver collection (approvals queue)', '%(num)s driver collections (approvals queue)', n) }}
+  {%- elif key == 'expenses' %}{{ ngettext('%(num)s expense', '%(num)s expenses', n) }}
+  {%- elif key == 'fuel' %}{{ ngettext('%(num)s fuel entry', '%(num)s fuel entries', n) }}
+  {%- elif key == 'odometer' %}{{ ngettext('%(num)s odometer reading', '%(num)s odometer readings', n) }}
+  {%- elif key == 'transfers' %}{{ ngettext('%(num)s transfer between accounts', '%(num)s transfers between accounts', n) }}
+  {%- elif key == 'ledger' %}{{ ngettext('%(num)s ledger line', '%(num)s ledger lines', n) }}
+  {%- elif key == 'openings' %}{{ ngettext('%(num)s opening balance or cash count', '%(num)s opening balances and cash counts', n) }}
+  {%- elif key == 'receipt_messages' %}{{ ngettext('%(num)s receipt message', '%(num)s receipt messages', n) }}
+  {%- elif key == 'photos' %}{{ ngettext('%(num)s bill or odometer photo', '%(num)s bill and odometer photos', n) }}
+  {%- elif key == 'students' %}{{ ngettext('%(num)s student', '%(num)s students', n) }}
+  {%- elif key == 'messages' %}{{ ngettext('%(num)s WhatsApp message', '%(num)s WhatsApp messages', n) }}
+  {%- elif key == 'drivers' %}{{ ngettext('%(num)s driver', '%(num)s drivers', n) }}
+  {%- elif key == 'driver_logins' %}{{ ngettext('%(num)s driver login', '%(num)s driver logins', n) }}
+  {%- elif key == 'buses' %}{{ ngettext('%(num)s bus', '%(num)s buses', n) }}
+  {%- elif key == 'routes' %}{{ ngettext('%(num)s route (with its stops)', '%(num)s routes (with their stops)', n) }}
+  {%- elif key == 'conductors' %}{{ ngettext('%(num)s conductor', '%(num)s conductors', n) }}
+  {%- elif key == 'sessions' %}{{ ngettext('%(num)s academic session', '%(num)s academic sessions', n) }}
+  {%- elif key == 'logins' %}{{ ngettext('%(num)s other login', '%(num)s other logins', n) }}
+  {%- elif key == 'audit' %}{{ ngettext('%(num)s audit log entry', '%(num)s audit log entries', n) }}
+  {%- endif %}
+{%- endmacro %}
+
+{% macro deletes(c) -%}
+  <ul class="dz-list">{% for k, n in c.items() %}<li class="{{ 'zero' if not n }}"><i class="bi bi-x-circle" aria-hidden="true"></i><span>{{ item(k, n) }}</span></li>{% endfor %}</ul>
+{%- endmacro %}
+
+{% macro confirm_form(action, button, disabled=false, extra='') -%}
+  <details class="dz-confirm"{{ ' open' if request.args.get('open') == action }}>
+    <summary class="btn btn-outline-danger btn-sm">{{ button }}…</summary>
+    <form method="post" action="{{ url_for('admin.data_reset_run', action=action) }}" class="dz-form" data-once>{{ csrf() }}
+      {{ extra }}
+      <div><label class="form-label" for="pw-{{ action }}">{{ _('Your password') }}</label>
+        <input class="form-control" type="password" id="pw-{{ action }}" name="password" autocomplete="current-password" required></div>
+      <div><label class="form-label" for="ph-{{ action }}">{{ _('To confirm, type these words exactly:') }} <code class="dz-phrase" translate="no">{{ phrases[action] }}</code></label>
+        <input class="form-control dz-phrase-input" id="ph-{{ action }}" name="phrase" autocomplete="off" autocapitalize="characters" spellcheck="false" data-phrase="{{ phrases[action] }}" required></div>
+      <button class="btn btn-danger" {{ 'disabled' if disabled }}><i class="bi bi-trash3" aria-hidden="true"></i> {{ button }}</button>
+    </form>
+  </details>
+{%- endmacro %}
+
+{% block content %}
+<section aria-labelledby="dzH">
+  <h2 id="dzH" class="dz-title"><i class="bi bi-exclamation-octagon" aria-hidden="true"></i> {{ _('Danger zone') }}</h2>
+  <div class="dz-grid">
+
+  <article class="card-x dz-card" id="transactions" aria-labelledby="tH">
+    <div class="hd"><h3 id="tH">{{ _('Clear transactions') }}</h3></div>
+    <div class="bd">
+      <p class="dz-what">{{ _('Deletes every money record:') }}</p>
+      {{ deletes(counts.transactions) }}
+      <p class="dz-keep"><i class="bi bi-shield-check" aria-hidden="true"></i><span>{{ _('Keeps students, buses, routes and stops, stop fees and fee slabs, drivers, logins and settings. Monthly dues of current students are worked out again from their fee settings, with nothing paid. Balances brought over from the old app do not come back.') }}</span></p>
+      {% set extra %}<div class="form-check"><input class="form-check-input" type="checkbox" name="restart_receipts" id="rr" value="1"><label class="form-check-label" for="rr">{{ _('Start receipt numbers again from 1') }}</label>
+        <div class="form-text small">{{ _('Leave this off to carry on from the last receipt number, so no number is given out twice.') }}</div></div>{% endset %}
+      {{ confirm_form('transactions', _('Clear transactions'), extra=extra) }}
+    </div>
+  </article>
+
+  <article class="card-x dz-card" id="students" aria-labelledby="sH">
+    <div class="hd"><h3 id="sH">{{ _('Clear students') }}</h3></div>
+    <div class="bd">
+      <p class="dz-what">{{ _('Deletes every student, with everything that belongs only to them: their fee settings, dues, payments, receipts and messages.') }}</p>
+      {{ deletes(counts.students) }}
+      <p class="dz-warn"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>{{ _('Their payments go too: every payment belongs to a student, so all payments and receipts are deleted, and the cash, bank and UPI balances no longer include those fees.') }}</span></p>
+      <p class="dz-keep"><i class="bi bi-shield-check" aria-hidden="true"></i><span>{{ _('Keeps buses, routes and stops, drivers, logins, settings, and the expenses, fuel and transfers.') }}</span></p>
+      {{ confirm_form('students', _('Clear students')) }}
+    </div>
+  </article>
+
+  <article class="card-x dz-card" id="drivers" aria-labelledby="dH">
+    <div class="hd"><h3 id="dH">{{ _('Clear drivers') }}</h3></div>
+    <div class="bd">
+      <p class="dz-what">{{ _('Deletes the driver records and the driver logins. Buses are left with no driver assigned.') }}</p>
+      {{ deletes(counts.drivers) }}
+      <p class="dz-keep"><i class="bi bi-shield-check" aria-hidden="true"></i><span>{{ _('Keeps buses, students, all money records, the office logins and every superadmin.') }}</span></p>
+      {% if blockers %}
+      <div class="alert alert-warning small dz-block" role="status"><i class="bi bi-lock" aria-hidden="true"></i><div>
+        <strong>{{ _('Not possible yet.') }}</strong> {{ _('These records still name a driver, and deleting the driver must never delete or orphan them:') }}
+        <ul class="mb-1">{% for k, n in blockers.items() %}<li>{{ item(k, n) }}</li>{% endfor %}</ul>
+        {{ _('Clear transactions first, then clear drivers.') }}</div></div>
+      {% endif %}
+      {{ confirm_form('drivers', _('Clear drivers'), disabled=blockers|length > 0) }}
+    </div>
+  </article>
+
+  <article class="card-x dz-card dz-all" id="everything" aria-labelledby="eH">
+    <div class="hd"><h3 id="eH">{{ _('Reset everything') }}</h3></div>
+    <div class="bd">
+      <p class="dz-what">{{ _('Takes the app back to a fresh install. Deletes:') }}</p>
+      {{ deletes(counts.everything) }}
+      <p class="dz-keep"><i class="bi bi-shield-check" aria-hidden="true"></i><span>{{ _('Keeps only your login (%(username)s), the app settings needed to run (domain, keys, backups, daily summary, WhatsApp templates) and the parents who asked for no WhatsApp messages. Payment modes, expense categories and accounts go back to the built-in ones. Receipt numbers start again from 1, and a new, empty academic session for this year is made so the app works straight away. The audit log keeps one entry: this reset.', username=current_user.username) }}</span></p>
+      {{ confirm_form('everything', _('Reset everything')) }}
+    </div>
+  </article>
+  </div>
+</section>
+
+<section class="card-x dz-undo" aria-labelledby="uH" id="undo">
+  <div class="hd"><h2 id="uH"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {{ _('Undo: restore a backup') }}</h2><span class="sub">{{ _('India time') }}</span></div>
+  <div class="bd">
+    <p class="small">{{ _('Each backup below was saved just before a reset or a restore. Restoring puts the whole app, records and photos, back exactly as it was then. Anything recorded after that is replaced, but it is saved as a new backup first, so a restore can be undone too.') }}</p>
+    {% if not offsite_on %}<p class="small text-muted">{{ _('Copies to Google Drive are not set up on this server; backups stay on the server only.') }}</p>{% endif %}
+    <ul class="dz-backups">
+    {% for b in backups %}
+      <li class="dz-backup">
+        <div class="dz-b-main">
+          <div class="fw-semibold">{% if b.action == 'transactions' %}{{ _('Before: Clear transactions') }}{% elif b.action == 'students' %}{{ _('Before: Clear students') }}{% elif b.action == 'drivers' %}{{ _('Before: Clear drivers') }}{% elif b.action == 'everything' %}{{ _('Before: Reset everything') }}{% else %}{{ _('Before: a restore') }}{% endif %}</div>
+          <div class="small text-muted">{{ ist(b.at)|dt if b.at else '' }} · {{ b.by }} · {{ _('%(mb)s MB', mb='%.1f'|format(b.size / 1048576)) }}</div>
+          <div class="small">{% if 'students' in b.counts %}{{ ngettext('%(num)s student', '%(num)s students', b.counts.students) }}, {% endif %}{% if 'payments' in b.counts %}{{ ngettext('%(num)s payment', '%(num)s payments', b.counts.payments) }}{% endif %}</div>
+          <div class="small text-muted text-break" translate="no">{{ b.name }}</div>
+          {% if offsite_on %}<div class="small">{% if b.offsite %}<span class="badge-x b-paid"><i class="bi bi-cloud-check" aria-hidden="true"></i> {{ _('On Google Drive') }}</span>{% else %}<span class="badge-x b-pending"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> {{ _('Google Drive copy not confirmed yet') }}</span>{% endif %}</div>{% endif %}
+        </div>
+        <details class="dz-confirm">
+          <summary class="btn btn-ghost btn-sm">{{ _('Restore') }}…</summary>
+          <form method="post" action="{{ url_for('admin.data_reset_restore') }}" class="dz-form" data-once>{{ csrf() }}
+            <input type="hidden" name="backup" value="{{ b.name }}">
+            <div><label class="form-label" for="pw-r{{ loop.index }}">{{ _('Your password') }}</label>
+              <input class="form-control" type="password" id="pw-r{{ loop.index }}" name="password" autocomplete="current-password" required></div>
+            <div><label class="form-label" for="ph-r{{ loop.index }}">{{ _('To confirm, type these words exactly:') }} <code class="dz-phrase" translate="no">{{ phrases.restore }}</code></label>
+              <input class="form-control dz-phrase-input" id="ph-r{{ loop.index }}" name="phrase" autocomplete="off" autocapitalize="characters" spellcheck="false" data-phrase="{{ phrases.restore }}" required></div>
+            <button class="btn btn-brand"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> {{ _('Restore this backup') }}</button>
+          </form>
+        </details>
+      </li>
+    {% else %}
+      <li><div class="empty"><i class="bi bi-archive"></i>{{ _('No resets yet, so nothing to restore.') }}</div></li>
+    {% endfor %}
+    </ul>
+    <p class="small text-muted mb-0">{{ _('These backups stay on the server for 90 days and on Google Drive for good. The nightly backups are on the Backups page.') }} <a href="{{ url_for('admin.backups') }}">{{ _('Backups') }}</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Bal Seva: send a backup to Google Drive when the app asks (Settings > Data reset)
+
+[Path]
+# The `backups` Docker volume of the compose project in /opt/balseva (docker volume inspect balseva_backups).
+PathExists=/var/lib/docker/volumes/balseva_backups/_data/offsite-request
+Unit=balseva-offsite-request.service
+
+[Install]
+WantedBy=multi-user.target

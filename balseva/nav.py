@@ -96,6 +96,7 @@ ADMIN = [
         Item("audit", _l("Audit log"), "admin.audit_log", match=_m("admin.audit_log"), perm="audit.view"),
         Item("backups", _l("Backups"), "admin.backups", match=_m("admin.backups"), perm="audit.view"),
         Item("daily_summary", _l("Daily summary"), "admin.daily_summary", match=_m("admin.daily_summary"), perm="users.manage"),
+        Item("data_reset", _l("Data reset"), "admin.data_reset", match=_m("admin.data_reset"), perm="data.reset"),
         Item("ai_audit", _l("AI audit"), "ai.audit_log", match=_m("ai.audit_log"), perm="audit.view"),
         Item("password", _l("Change password"), "auth.change_password", match=_m("auth.change_password")),
     ]),

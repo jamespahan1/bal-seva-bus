@@ -178,6 +178,14 @@
       f.querySelectorAll('button[type=submit],button:not([type])').forEach(function (b) { b.disabled = true; b.dataset.orig = b.innerHTML; b.innerHTML = '<span class="spinner-border spinner-border-sm"></span> ' + (L.saving || 'Saving…'); });
     }
   });
+  // Settings > Data reset: the button works only once the confirmation words are typed exactly (the server checks too).
+  document.querySelectorAll('.dz-phrase-input').forEach(function (inp) {
+    var btn = inp.form && inp.form.querySelector('button');
+    if (!btn || btn.disabled) return;
+    var sync = function () { btn.disabled = inp.value.replace(/\s+/g, ' ').trim() !== inp.getAttribute('data-phrase'); };
+    inp.addEventListener('input', sync);
+    sync();
+  });
   // Confirm prompts.
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-confirm]');

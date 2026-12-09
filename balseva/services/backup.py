@@ -93,12 +93,18 @@ def restore_backup(archive: str, db_uri: str, upload_dir: str) -> dict:
             src.close()
             dst.close()
         else:
-            subprocess.run(["pg_restore", "--clean", "--if-exists", "--no-owner"] + _pg_args(url) + [str(dump)],
-                           check=True, env=_pg_env(url))
+            # One transaction: if anything fails, the database is left exactly as it was.
+            subprocess.run(["pg_restore", "--clean", "--if-exists", "--no-owner", "--single-transaction",
+                            "--exit-on-error"] + _pg_args(url) + [str(dump)], check=True, env=_pg_env(url))
         restored_uploads = False
         if (Path(tmp) / "uploads").is_dir():
-            if os.path.isdir(upload_dir):
-                shutil.rmtree(upload_dir)
-            shutil.copytree(Path(tmp) / "uploads", upload_dir)
+            # Empty the folder rather than removing it: in Docker it is a volume mount point, which cannot be removed.
+            os.makedirs(upload_dir, exist_ok=True)
+            for entry in os.scandir(upload_dir):
+                if entry.is_dir(follow_symlinks=False):
+                    shutil.rmtree(entry.path)
+                else:
+                    os.remove(entry.path)
+            shutil.copytree(Path(tmp) / "uploads", upload_dir, dirs_exist_ok=True)
             restored_uploads = True
     return {"manifest": manifest, "uploads": restored_uploads}

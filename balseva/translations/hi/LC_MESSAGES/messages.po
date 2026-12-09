@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 09:30+0530\n"
+"POT-Creation-Date: 2026-12-09 10:18+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -123,7 +123,7 @@ msgstr "%(label)s: 10 अंकों का मोबाइल नंबर ड
 msgid "%(label)s: invalid value"
 msgstr "%(label)s: गलत मान"
 
-#: balseva/templates/admin/backups.html
+#: balseva/templates/admin/backups.html balseva/templates/admin/data_reset.html
 #, python-format
 msgid "%(mb)s MB"
 msgstr "%(mb)s MB"
@@ -180,10 +180,52 @@ msgid_plural "%(num)d waiting"
 msgstr[0] "%(num)d प्रतीक्षा में"
 msgstr[1] "%(num)d प्रतीक्षा में"
 
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s WhatsApp message"
+msgid_plural "%(num)s WhatsApp messages"
+msgstr[0] "%(num)s WhatsApp संदेश"
+msgstr[1] "%(num)s WhatsApp संदेश"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s academic session"
+msgid_plural "%(num)s academic sessions"
+msgstr[0] "%(num)s शैक्षणिक सत्र"
+msgstr[1] "%(num)s शैक्षणिक सत्र"
+
 #: balseva/templates/students/index.html
 #, python-format
 msgid "%(num)s active"
 msgstr "%(num)s सक्रिय"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s audit log entry"
+msgid_plural "%(num)s audit log entries"
+msgstr[0] "%(num)s ऑडिट लॉग प्रविष्टि"
+msgstr[1] "%(num)s ऑडिट लॉग प्रविष्टियाँ"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s bill or odometer photo"
+msgid_plural "%(num)s bill and odometer photos"
+msgstr[0] "%(num)s बिल या ओडोमीटर फ़ोटो"
+msgstr[1] "%(num)s बिल और ओडोमीटर फ़ोटो"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s bus"
+msgid_plural "%(num)s buses"
+msgstr[0] "%(num)s बस"
+msgstr[1] "%(num)s बसें"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s conductor"
+msgid_plural "%(num)s conductors"
+msgstr[0] "%(num)s कंडक्टर"
+msgstr[1] "%(num)s कंडक्टर"
 
 #: balseva/templates/_macros.html
 #, python-format
@@ -192,10 +234,66 @@ msgid_plural "%(num)s days"
 msgstr[0] "%(num)s दिन"
 msgstr[1] "%(num)s दिन"
 
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s discount, waiver or carry-forward"
+msgid_plural "%(num)s discounts, waivers and carry-forwards"
+msgstr[0] "%(num)s छूट, माफ़ी या आगे ले जाई गई बकाया"
+msgstr[1] "%(num)s छूट, माफ़ी और आगे ले जाई गई बकाया"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s driver"
+msgid_plural "%(num)s drivers"
+msgstr[0] "%(num)s ड्राइवर"
+msgstr[1] "%(num)s ड्राइवर"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s driver collection (approvals queue)"
+msgid_plural "%(num)s driver collections (approvals queue)"
+msgstr[0] "%(num)s ड्राइवर वसूली (मंज़ूरी की कतार)"
+msgstr[1] "%(num)s ड्राइवर वसूलियाँ (मंज़ूरी की कतार)"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s driver login"
+msgid_plural "%(num)s driver logins"
+msgstr[0] "%(num)s ड्राइवर लॉगिन"
+msgstr[1] "%(num)s ड्राइवर लॉगिन"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s expense"
+msgid_plural "%(num)s expenses"
+msgstr[0] "%(num)s खर्च"
+msgstr[1] "%(num)s खर्च"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s fee charge (dues)"
+msgid_plural "%(num)s fee charges (dues)"
+msgstr[0] "%(num)s फ़ीस शुल्क (बकाया)"
+msgstr[1] "%(num)s फ़ीस शुल्क (बकाया)"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s fuel entry"
+msgid_plural "%(num)s fuel entries"
+msgstr[0] "%(num)s ईंधन प्रविष्टि"
+msgstr[1] "%(num)s ईंधन प्रविष्टियाँ"
+
 #: balseva/templates/students/index.html
 #, python-format
 msgid "%(num)s in total"
 msgstr "कुल %(num)s"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s ledger line"
+msgid_plural "%(num)s ledger lines"
+msgstr[0] "%(num)s खाता-बही पंक्ति"
+msgstr[1] "%(num)s खाता-बही पंक्तियाँ"
 
 #: balseva/templates/fees/held_credit.html
 #, python-format
@@ -203,6 +301,41 @@ msgid "%(num)s likely duplicate"
 msgid_plural "%(num)s likely duplicates"
 msgstr[0] "%(num)s संभावित डुप्लिकेट"
 msgstr[1] "%(num)s संभावित डुप्लिकेट"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s odometer reading"
+msgid_plural "%(num)s odometer readings"
+msgstr[0] "%(num)s ओडोमीटर रीडिंग"
+msgstr[1] "%(num)s ओडोमीटर रीडिंग"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s opening balance or cash count"
+msgid_plural "%(num)s opening balances and cash counts"
+msgstr[0] "%(num)s प्रारंभिक शेष या नकद गिनती"
+msgstr[1] "%(num)s प्रारंभिक शेष और नकद गिनतियाँ"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s other login"
+msgid_plural "%(num)s other logins"
+msgstr[0] "%(num)s अन्य लॉगिन"
+msgstr[1] "%(num)s अन्य लॉगिन"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s payment"
+msgid_plural "%(num)s payments"
+msgstr[0] "%(num)s भुगतान"
+msgstr[1] "%(num)s भुगतान"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s payment (with its receipt)"
+msgid_plural "%(num)s payments (with their receipts)"
+msgstr[0] "%(num)s भुगतान (रसीद सहित)"
+msgstr[1] "%(num)s भुगतान (रसीदों सहित)"
 
 #: balseva/templates/fees/held_credit.html
 #, python-format
@@ -219,6 +352,20 @@ msgid_plural "%(num)s receipts"
 msgstr[0] "%(num)s रसीद"
 msgstr[1] "%(num)s रसीदें"
 
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s receipt message"
+msgid_plural "%(num)s receipt messages"
+msgstr[0] "%(num)s रसीद संदेश"
+msgstr[1] "%(num)s रसीद संदेश"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s route (with its stops)"
+msgid_plural "%(num)s routes (with their stops)"
+msgstr[0] "%(num)s रूट (स्टॉप सहित)"
+msgstr[1] "%(num)s रूट (स्टॉप सहित)"
+
 #: balseva/blueprints/feeadmin.py
 #, python-format
 msgid "%(num)s stop fee saved from %(month)s. Students with their own override were not changed."
@@ -226,7 +373,8 @@ msgid_plural "%(num)s stop fees saved from %(month)s. Students with their own ov
 msgstr[0] "%(month)s से %(num)s स्टॉप फ़ीस सेव हुई। जिन छात्रों की अपनी अलग फ़ीस है, वे नहीं बदले गए।"
 msgstr[1] "%(month)s से %(num)s स्टॉप फ़ीस सेव हुईं। जिन छात्रों की अपनी अलग फ़ीस है, वे नहीं बदले गए।"
 
-#: balseva/services/reports.py balseva/templates/reports/collection.html
+#: balseva/services/reports.py balseva/templates/admin/data_reset.html
+#: balseva/templates/reports/collection.html
 #: balseva/templates/whatsapp/send.html
 #, python-format
 msgid "%(num)s student"
@@ -240,6 +388,13 @@ msgid "%(num)s student with an override is on a stop that has no fee yet."
 msgid_plural "%(num)s students with an override are on stops that have no fee yet."
 msgstr[0] "अलग फ़ीस वाला %(num)s छात्र ऐसे स्टॉप पर है जिसकी फ़ीस अभी तय नहीं है।"
 msgstr[1] "अलग फ़ीस वाले %(num)s छात्र ऐसे स्टॉप पर हैं जिनकी फ़ीस अभी तय नहीं है।"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s transfer between accounts"
+msgid_plural "%(num)s transfers between accounts"
+msgstr[0] "%(num)s खातों के बीच ट्रांसफ़र"
+msgstr[1] "%(num)s खातों के बीच ट्रांसफ़र"
 
 #: balseva/templates/students/index.html
 #, python-format
@@ -848,7 +1003,7 @@ msgid "Backup"
 msgstr "बैकअप"
 
 #: balseva/nav.py balseva/templates/admin/backups.html
-#: balseva/templates/dashboard.html
+#: balseva/templates/admin/data_reset.html balseva/templates/dashboard.html
 msgid "Backups"
 msgstr "बैकअप"
 
@@ -893,6 +1048,26 @@ msgstr "बैच %(batch)s"
 #: balseva/services/expenses.py
 msgid "Batteries"
 msgstr "बैटरी"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Before: Clear drivers"
+msgstr "इससे पहले: ड्राइवर हटाएँ"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Before: Clear students"
+msgstr "इससे पहले: छात्र हटाएँ"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Before: Clear transactions"
+msgstr "इससे पहले: लेन-देन हटाएँ"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Before: Reset everything"
+msgstr "इससे पहले: सब कुछ रीसेट करें"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Before: a restore"
+msgstr "इससे पहले: एक रिस्टोर"
 
 #: balseva/templates/dashboard.html balseva/templates/driver/fuel_review.html
 #: balseva/templates/expenses/detail.html balseva/templates/fuel/index.html
@@ -1140,10 +1315,6 @@ msgstr "बदलाव"
 msgid "Charge"
 msgstr "चार्ज"
 
-#: balseva/templates/fuel/odometer.html
-msgid "Check"
-msgstr "जाँच"
-
 #: balseva/templates/driver/fuel_review.html
 msgid "Check fuel fill"
 msgstr "फ़्यूल एंट्री जाँचें"
@@ -1289,6 +1460,22 @@ msgstr "कक्षा / सेक्शन"
 msgid "Clear Glass"
 msgstr "साफ़ शीशा"
 
+#: balseva/templates/admin/data_reset.html
+msgid "Clear drivers"
+msgstr "ड्राइवर हटाएँ"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Clear students"
+msgstr "छात्र हटाएँ"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Clear transactions"
+msgstr "लेन-देन हटाएँ"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Clear transactions first, then clear drivers."
+msgstr "पहले लेन-देन हटाएँ, फिर ड्राइवर हटाएँ।"
+
 #: balseva/i18n.py
 msgid "Click for the monthly statement"
 msgstr "मासिक विवरण के लिए क्लिक करें"
@@ -1423,6 +1610,10 @@ msgstr "बारिश जैसा ठंडा धूसर शीशा औ�
 msgid "Copied"
 msgstr "कॉपी हो गया"
 
+#: balseva/templates/admin/data_reset.html
+msgid "Copies to Google Drive are not set up on this server; backups stay on the server only."
+msgstr "इस सर्वर पर Google Drive की कॉपी सेट नहीं है; बैकअप सिर्फ़ सर्वर पर रहते हैं।"
+
 #: balseva/templates/reports/collection.html
 msgid "Copy WhatsApp text"
 msgstr "WhatsApp टेक्स्ट कॉपी करें"
@@ -1533,6 +1724,10 @@ msgstr "दैनिक सारांश"
 msgid "Daily summary to the owner"
 msgstr "मालिक को दैनिक सारांश"
 
+#: balseva/templates/admin/data_reset.html
+msgid "Danger zone"
+msgstr "ख़तरे का क्षेत्र"
+
 #: balseva/templates/_theme_switch.html balseva/templates/prefs/appearance.html
 msgid "Dark"
 msgstr "डार्क"
@@ -1540,6 +1735,10 @@ msgstr "डार्क"
 #: balseva/nav.py balseva/templates/dashboard.html
 msgid "Dashboard"
 msgstr "डैशबोर्ड"
+
+#: balseva/nav.py balseva/templates/admin/data_reset.html
+msgid "Data reset"
+msgstr "डेटा रीसेट"
 
 #: balseva/templates/ai/_answer.html
 #, python-format
@@ -1588,9 +1787,25 @@ msgstr "डिफ़ॉल्ट"
 msgid "Default bus"
 msgstr "डिफ़ॉल्ट बस"
 
+#: balseva/templates/admin/data_reset.html
+msgid "Delete records to start again. Before anything is deleted, a full backup of the app is saved (and a locked copy is sent to Google Drive), so every action here can be undone at the bottom of this page. Only the owner can see this page."
+msgstr "नए सिरे से शुरू करने के लिए रिकॉर्ड हटाएँ। कुछ भी हटाने से पहले ऐप का पूरा बैकअप सहेजा जाता है (और एक लॉक की हुई कॉपी Google Drive पर भेजी जाती है), इसलिए यहाँ का हर काम इस पेज के नीचे से वापस लिया जा सकता है। यह पेज सिर्फ़ मालिक देख सकते हैं।"
+
 #: balseva/templates/payments/view.html
 msgid "Deleted in the old app"
 msgstr "पुराने ऐप में हटाया गया"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Deletes every money record:"
+msgstr "पैसे का हर रिकॉर्ड हटाता है:"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Deletes every student, with everything that belongs only to them: their fee settings, dues, payments, receipts and messages."
+msgstr "हर छात्र को हटाता है, उनसे जुड़ी हर चीज़ के साथ: उनकी फ़ीस सेटिंग, बकाया, भुगतान, रसीदें और संदेश।"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Deletes the driver records and the driver logins. Buses are left with no driver assigned."
+msgstr "ड्राइवर रिकॉर्ड और ड्राइवर लॉगिन हटाता है। बसों पर कोई ड्राइवर नहीं रहता।"
 
 #: balseva/i18n.py balseva/templates/whatsapp/history.html
 msgid "Delivered"
@@ -1696,6 +1911,11 @@ msgstr "बस का कोई दस्तावेज़ अपडेट न�
 msgid "Done"
 msgstr "पूरा"
 
+#: balseva/blueprints/admin.py
+#, python-format
+msgid "Done. A backup of everything before this was saved as %(name)s; restore it below to undo."
+msgstr "हो गया। इससे पहले की हर चीज़ का बैकअप %(name)s नाम से सहेजा गया है; वापस लेने के लिए उसे नीचे से रिस्टोर करें।"
+
 #: balseva/templates/bulk/index.html
 msgid "Download all buses"
 msgstr "सभी बसें डाउनलोड करें"
@@ -1763,6 +1983,10 @@ msgstr "ड्राइवर और बसें"
 msgid "Drivers send a reading with a photo at the start and at the end of each day. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong."
 msgstr "ड्राइवर हर दिन की शुरुआत और अंत में फ़ोटो के साथ रीडिंग भेजते हैं। चले किमी = अंत - शुरुआत। अगर शुरुआत की रीडिंग पिछली रीडिंग से मेल नहीं खाती तो चेतावनी दिखती है: बस बिना रीडिंग के चली, या कोई रीडिंग ग़लत है।"
 
+#: balseva/blueprints/admin.py
+msgid "Drivers still have fuel, odometer, expense or collection records. Clear transactions first. Nothing was changed."
+msgstr "ड्राइवरों के ईंधन, ओडोमीटर, खर्च या वसूली के रिकॉर्ड अभी बाकी हैं। पहले लेन-देन हटाएँ। कुछ नहीं बदला गया।"
+
 #: balseva/templates/auth/login.html
 msgid "Drivers: sign in with the username the office gave you. Ask the office if you are locked out."
 msgstr "ड्राइवर: ऑफ़िस से मिले यूज़रनेम से लॉग इन करें। लॉक हो जाएँ तो ऑफ़िस से पूछें।"
@@ -1806,6 +2030,10 @@ msgstr "डुप्लिकेट की छूट"
 #, python-format
 msgid "Duplicate receipt %(receipt_no)s reversed."
 msgstr "डुप्लिकेट रसीद %(receipt_no)s रिवर्स की गई।"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Each backup below was saved just before a reset or a restore. Restoring puts the whole app, records and photos, back exactly as it was then. Anything recorded after that is replaced, but it is saved as a new backup first, so a restore can be undone too."
+msgstr "नीचे का हर बैकअप किसी रीसेट या रिस्टोर से ठीक पहले सहेजा गया था। रिस्टोर करने पर पूरा ऐप, रिकॉर्ड और फ़ोटो, ठीक वैसा हो जाता है जैसा तब था। उसके बाद दर्ज की गई हर चीज़ बदल जाती है, पर पहले उसे एक नए बैकअप में सहेजा जाता है, इसलिए रिस्टोर भी वापस लिया जा सकता है।"
 
 #: balseva/templates/prefs/appearance.html
 msgid "Each comes in light and dark."
@@ -2328,6 +2556,10 @@ msgstr "सुप्रभात, %(name)s"
 msgid "Google Drive copy"
 msgstr "गूगल ड्राइव कॉपी"
 
+#: balseva/templates/admin/data_reset.html
+msgid "Google Drive copy not confirmed yet"
+msgstr "Google Drive की कॉपी की अभी पुष्टि नहीं हुई"
+
 #: balseva/i18n.py balseva/templates/fees/held_credit.html
 msgid "Held"
 msgstr "रोकी गई"
@@ -2410,6 +2642,10 @@ msgstr "आय रजिस्टर %(start)s - %(end)s"
 msgid "Income vs expenses"
 msgstr "आय बनाम ख़र्च"
 
+#: balseva/templates/admin/data_reset.html
+msgid "India time"
+msgstr "भारतीय समय"
+
 #: balseva/templates/base.html
 msgid "Install app"
 msgstr "ऐप इंस्टॉल करें"
@@ -2446,6 +2682,23 @@ msgstr "जुड़ने का महीना"
 #: balseva/i18n.py
 msgid "KB"
 msgstr "KB"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Keeps buses, routes and stops, drivers, logins, settings, and the expenses, fuel and transfers."
+msgstr "बसें, रूट और स्टॉप, ड्राइवर, लॉगिन, सेटिंग, और खर्च, ईंधन और ट्रांसफ़र बने रहते हैं।"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Keeps buses, students, all money records, the office logins and every superadmin."
+msgstr "बसें, छात्र, पैसे के सभी रिकॉर्ड, ऑफ़िस के लॉगिन और हर सुपर एडमिन बने रहते हैं।"
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "Keeps only your login (%(username)s), the app settings needed to run (domain, keys, backups, daily summary, WhatsApp templates) and the parents who asked for no WhatsApp messages. Payment modes, expense categories and accounts go back to the built-in ones. Receipt numbers start again from 1, and a new, empty academic session for this year is made so the app works straight away. The audit log keeps one entry: this reset."
+msgstr "सिर्फ़ आपका लॉगिन (%(username)s), ऐप चलाने के लिए ज़रूरी सेटिंग (डोमेन, कुंजियाँ, बैकअप, दैनिक सारांश, WhatsApp टेम्पलेट) और वे अभिभावक जिन्होंने WhatsApp संदेश न भेजने को कहा है, बने रहते हैं। भुगतान के तरीके, खर्च की श्रेणियाँ और खाते पहले से बने वाले हो जाते हैं। रसीद नंबर फिर 1 से शुरू होते हैं, और इस साल का एक नया, खाली शैक्षणिक सत्र बनता है ताकि ऐप तुरंत काम करे। ऑडिट लॉग में एक ही प्रविष्टि रहती है: यह रीसेट।"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Keeps students, buses, routes and stops, stop fees and fee slabs, drivers, logins and settings. Monthly dues of current students are worked out again from their fee settings, with nothing paid. Balances brought over from the old app do not come back."
+msgstr "छात्र, बसें, रूट और स्टॉप, स्टॉप फ़ीस और फ़ीस स्लैब, ड्राइवर, लॉगिन और सेटिंग बने रहते हैं। मौजूदा छात्रों का मासिक बकाया उनकी फ़ीस सेटिंग से फिर से निकाला जाता है, बिना किसी भुगतान के। पुराने ऐप से लाया गया बकाया वापस नहीं आता।"
 
 #: balseva/templates/admin/backups.html
 msgid "Kept for 14 days"
@@ -2508,6 +2761,10 @@ msgstr "आख़िरी सफल कॉपी: %(when)s"
 #, python-format
 msgid "Last successful off-site backup: %(when)s."
 msgstr "आख़िरी सफल ऑफ़-साइट बैकअप: %(when)s।"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Leave this off to carry on from the last receipt number, so no number is given out twice."
+msgstr "आख़िरी रसीद नंबर से आगे चलने के लिए इसे बंद रखें, ताकि कोई नंबर दो बार न दिया जाए।"
 
 #: balseva/templates/students/detail.html
 msgid "Ledger"
@@ -2985,6 +3242,10 @@ msgstr "इस महीने कोई रीडिंग नहीं"
 msgid "No reconciliations yet"
 msgstr "अभी कोई मिलान नहीं"
 
+#: balseva/templates/admin/data_reset.html
+msgid "No resets yet, so nothing to restore."
+msgstr "अभी तक कोई रीसेट नहीं, इसलिए रिस्टोर करने को कुछ नहीं।"
+
 #: balseva/templates/admin/user_form.html
 msgid "No role (cannot log in)"
 msgstr "कोई भूमिका नहीं (लॉग इन नहीं कर सकते)"
@@ -3079,6 +3340,10 @@ msgstr "अधूरा"
 #: balseva/templates/errors/404.html
 msgid "Not found"
 msgstr "नहीं मिला"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Not possible yet."
+msgstr "अभी संभव नहीं।"
 
 #: balseva/templates/whatsapp/batch.html
 msgid "Not sent"
@@ -3269,6 +3534,10 @@ msgstr "पुराने →"
 #: balseva/templates/whatsapp/templates.html
 msgid "On"
 msgstr "चालू"
+
+#: balseva/templates/admin/data_reset.html
+msgid "On Google Drive"
+msgstr "Google Drive पर है"
 
 #: balseva/templates/admin/backups.html
 msgid "On the server"
@@ -4086,9 +4355,26 @@ msgstr "रिपोर्ट"
 msgid "Required for cheque and bank transfer"
 msgstr "चेक और बैंक ट्रांसफ़र के लिए ज़रूरी"
 
+#: balseva/templates/admin/data_reset.html
+msgid "Reset everything"
+msgstr "सब कुछ रीसेट करें"
+
 #: balseva/templates/approvals/index.html
 msgid "Resolved"
 msgstr "निपटाया"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Restore"
+msgstr "रिस्टोर करें"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Restore this backup"
+msgstr "यह बैकअप रिस्टोर करें"
+
+#: balseva/blueprints/admin.py
+#, python-format
+msgid "Restored %(name)s. What was there just before is saved as %(safety)s, so this can be undone too."
+msgstr "%(name)s रिस्टोर हो गया। ठीक पहले जो था वह %(safety)s नाम से सहेजा गया है, इसलिए इसे भी वापस लिया जा सकता है।"
 
 #: balseva/templates/masters/fee_slabs.html
 msgid "Retire"
@@ -4436,6 +4722,11 @@ msgstr "छोड़ा गया"
 msgid "Something went wrong"
 msgstr "कुछ गड़बड़ हो गई"
 
+#: balseva/blueprints/admin.py
+#, python-format
+msgid "Something went wrong, so nothing was deleted. The backup %(name)s was kept."
+msgstr "कुछ गड़बड़ हुई, इसलिए कुछ नहीं हटाया गया। बैकअप %(name)s रखा गया है।"
+
 #: balseva/templates/expenses/index.html balseva/templates/payments/index.html
 #: balseva/templates/payments/view.html balseva/templates/students/detail.html
 msgid "Source"
@@ -4460,6 +4751,10 @@ msgstr "दिन की शुरुआत की रीडिंग"
 #: balseva/blueprints/driver_ops.py
 msgid "Start of day reading saved."
 msgstr "दिन की शुरुआत की रीडिंग सहेजी गई।"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Start receipt numbers again from 1"
+msgstr "रसीद नंबर फिर से 1 से शुरू करें"
 
 #: balseva/templates/masters/sessions.html
 msgid "Starting year (June)"
@@ -4641,6 +4936,10 @@ msgstr "आख़िरी ट्रिप के बाद, बस खड़ी
 msgid "Take it before the first trip of the day."
 msgstr "दिन की पहली ट्रिप से पहले लें।"
 
+#: balseva/templates/admin/data_reset.html
+msgid "Takes the app back to a fresh install. Deletes:"
+msgstr "ऐप को बिल्कुल नए इंस्टॉल जैसा कर देता है। हटाता है:"
+
 #: balseva/templates/driver/fuel_review.html
 msgid "Tank filled full?"
 msgstr "टैंक फ़ुल भरा?"
@@ -4704,6 +5003,10 @@ msgid "That needed too many steps; please ask something more specific."
 msgstr "इसमें बहुत ज़्यादा चरण लगे; कृपया थोड़ा और साफ़ सवाल पूछें।"
 
 #: balseva/blueprints/admin.py
+msgid "That password is not right. Nothing was changed."
+msgstr "यह पासवर्ड सही नहीं है। कुछ नहीं बदला गया।"
+
+#: balseva/blueprints/admin.py
 msgid "That username is taken."
 msgstr "यह यूज़रनेम पहले से लिया हुआ है।"
 
@@ -4723,6 +5026,11 @@ msgstr "गूगल ड्राइव का बैकअप पुरान�
 #: balseva/templates/ai/page.html
 msgid "The assistant is not set up."
 msgstr "असिस्टेंट सेट नहीं है।"
+
+#: balseva/services/datareset.py
+#, python-format
+msgid "The backup could not be made, so nothing was deleted (%(error)s)."
+msgstr "बैकअप नहीं बन सका, इसलिए कुछ नहीं हटाया गया (%(error)s)।"
 
 #: balseva/services/fuel.py
 msgid "The bill date cannot be in the future"
@@ -4760,13 +5068,26 @@ msgstr "अभिभावक ने STOP लिखा है; कोई मै�
 msgid "The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again."
 msgstr "भुगतान कभी हटाया नहीं जाता। रिवर्सल रिकॉर्ड में रहता है कि किसने, कब और क्यों किया, और जिन महीनों को इसने चुकाया था वे फिर से बकाया हो जाते हैं।"
 
+#: balseva/services/datareset.py
+#, python-format
+msgid "The restore failed (%(error)s). The database was left as it was; the backup of it is %(name)s."
+msgstr "रिस्टोर नहीं हो सका (%(error)s)। डेटाबेस जैसा था वैसा ही है; उसका बैकअप %(name)s है।"
+
 #: balseva/templates/admin/user_form.html
 msgid "The user must change it at first login."
 msgstr "यूज़र को पहले लॉगिन पर इसे बदलना होगा।"
 
+#: balseva/templates/admin/data_reset.html
+msgid "Their payments go too: every payment belongs to a student, so all payments and receipts are deleted, and the cash, bank and UPI balances no longer include those fees."
+msgstr "उनके भुगतान भी जाते हैं: हर भुगतान किसी छात्र का होता है, इसलिए सभी भुगतान और रसीदें हट जाती हैं, और नकद, बैंक और UPI शेष में वह फ़ीस नहीं रहती।"
+
 #: balseva/templates/_theme_switch.html
 msgid "Theme"
 msgstr "थीम"
+
+#: balseva/templates/admin/data_reset.html
+msgid "These backups stay on the server for 90 days and on Google Drive for good. The nightly backups are on the Backups page."
+msgstr "ये बैकअप सर्वर पर 90 दिन और Google Drive पर हमेशा रहते हैं। रात के बैकअप बैकअप पेज पर हैं।"
 
 #: balseva/templates/fees/held_credit.html
 msgid "These payments brought in more than the month they were entered against (mostly from the old app, which ignored the extra). The extra is held, not applied, until you decide. Every action is recorded; nothing is deleted."
@@ -4775,6 +5096,10 @@ msgstr "इन भुगतानों में उस महीने से 
 #: balseva/templates/payments/needs_mode.html
 msgid "These receipts are held in the <strong>Unclassified receipts</strong> account because their payment mode is not known (from the old app's “Other”). Choose the real mode for each; the books move the money to the right account. Receipt numbers do not change."
 msgstr "ये रसीदें <strong>बिना श्रेणी की रसीदें</strong> खाते में रखी हैं क्योंकि इनका भुगतान मोड पता नहीं है (पुराने ऐप का “Other”)। हर एक का असली मोड चुनें; हिसाब में पैसा सही खाते में चला जाएगा। रसीद नंबर नहीं बदलते।"
+
+#: balseva/templates/admin/data_reset.html
+msgid "These records still name a driver, and deleting the driver must never delete or orphan them:"
+msgstr "इन रिकॉर्ड में अभी किसी ड्राइवर का नाम है, और ड्राइवर हटाने से ये कभी न हटने चाहिए न अधूरे छूटने चाहिए:"
 
 #: balseva/blueprints/auth.py
 #, python-format
@@ -4841,6 +5166,10 @@ msgstr "इस एंट्री का फ़ैसला पहले ही 
 msgid "To"
 msgstr "तक"
 
+#: balseva/templates/admin/data_reset.html
+msgid "To confirm, type these words exactly:"
+msgstr "पुष्टि के लिए ये शब्द ठीक ऐसे ही लिखें:"
+
 #: balseva/blueprints/masters.py
 msgid "To km (exclusive, blank = no limit)"
 msgstr "km तक (शामिल नहीं, ख़ाली = कोई सीमा नहीं)"
@@ -4861,6 +5190,10 @@ msgstr "मेनू खोलें/बंद करें"
 #: balseva/blueprints/auth.py
 msgid "Too many failed attempts from this connection. Wait a few minutes and try again."
 msgstr "इस कनेक्शन से बहुत सारी गलत कोशिशें हुईं। कुछ मिनट रुककर फिर कोशिश करें।"
+
+#: balseva/blueprints/admin.py
+msgid "Too many tries. Wait 15 minutes, then try again."
+msgstr "बहुत ज़्यादा कोशिशें। 15 मिनट रुकें, फिर कोशिश करें।"
 
 #: balseva/templates/ai/audit.html
 msgid "Tools called"
@@ -4926,6 +5259,11 @@ msgstr "चालू करें"
 msgid "Type %(label)s to confirm"
 msgstr "पुष्टि के लिए %(label)s लिखें"
 
+#: balseva/blueprints/admin.py
+#, python-format
+msgid "Type %(phrase)s exactly, in capital letters, to confirm. Nothing was changed."
+msgstr "पुष्टि के लिए %(phrase)s ठीक ऐसे ही, बड़े अक्षरों में लिखें। कुछ नहीं बदला गया।"
+
 #: balseva/blueprints/masters.py
 #, python-format
 msgid "Type %(sess)s to confirm closing the session."
@@ -4959,6 +5297,10 @@ msgstr "जर्नल एंट्री %(source)s बराबर नही�
 #: balseva/services/ledger.py
 msgid "Unclassified receipts"
 msgstr "बिना श्रेणी की रसीदें"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Undo: restore a backup"
+msgstr "वापस लें: बैकअप रिस्टोर करें"
 
 #: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
 msgid "Unknown"
@@ -5277,6 +5619,10 @@ msgstr "आप ऑफ़लाइन हैं"
 #: balseva/blueprints/auth.py
 msgid "Your account has not been given a role yet. Ask the administrator to activate it."
 msgstr "आपके अकाउंट को अभी कोई भूमिका नहीं दी गई है। इसे चालू करने के लिए एडमिन से कहें।"
+
+#: balseva/templates/admin/data_reset.html
+msgid "Your password"
+msgstr "आपका पासवर्ड"
 
 #: balseva/templates/ai/_answer.html
 msgid "Your role cannot confirm this."
@@ -5685,4 +6031,7 @@ msgstr "← नए"
 #, python-format
 msgid "− %(amount)s/month"
 msgstr "− %(amount)s/महीना"
+
+#~ msgid "Check"
+#~ msgstr "जाँच"
 

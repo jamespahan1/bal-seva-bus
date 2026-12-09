@@ -20,8 +20,9 @@ git archive --format=tar HEAD | ssh "$HOST" "set -e
   rm -rf /opt/balseva/.incoming
   echo $REV > /opt/balseva/REVISION
   install -m 0644 /opt/balseva/deploy/balseva-backup.service /opt/balseva/deploy/balseva-backup.timer \
-    /opt/balseva/deploy/balseva-offsite.service /etc/systemd/system/
-  systemctl daemon-reload && systemctl enable --now balseva-backup.timer >/dev/null
+    /opt/balseva/deploy/balseva-offsite.service /opt/balseva/deploy/balseva-offsite-request.service \
+    /opt/balseva/deploy/balseva-offsite-request.path /etc/systemd/system/
+  systemctl daemon-reload && systemctl enable --now balseva-backup.timer balseva-offsite-request.path >/dev/null
   cd /opt/balseva && docker compose up -d --build --remove-orphans
   docker image prune -f >/dev/null
   docker compose ps"

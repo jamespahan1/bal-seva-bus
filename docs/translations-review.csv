@@ -20,7 +20,7 @@
 %(label)s is required,,%(label)s ज़रूरी है,,%(label)s দিতে হবে,,blueprints/_forms.py
 %(label)s: enter a 10-digit mobile number,,%(label)s: 10 अंकों का मोबाइल नंबर डालें,,%(label)s: 10 সংখ্যার মোবাইল নম্বর দিন,,blueprints/_forms.py
 %(label)s: invalid value,,%(label)s: गलत मान,,%(label)s: ভুল মান,,blueprints/_forms.py
-%(mb)s MB,,%(mb)s MB,,%(mb)s MB,,templates/admin/backups.html
+%(mb)s MB,,%(mb)s MB,,%(mb)s MB,,templates/admin/backups.html templates/admin/data_reset.html
 %(mode)s received,,%(mode)s से मिला,,%(mode)s-এ পাওয়া গেছে,,templates/approvals/index.html
 %(month)s by mode,,%(month)s — मोड के हिसाब से,,%(month)s — মোড অনুযায়ী,,templates/dashboard.html
 %(name)s balance,,%(name)s बैलेंस,,%(name)s ব্যালান্স,,templates/accounts/index.html
@@ -30,15 +30,37 @@
 %(num)d bill,%(num)d bills,%(num)d बिल,%(num)d बिल,%(num)dটি বিল,%(num)dটি বিল,templates/dashboard.html
 %(num)d student,%(num)d students,%(num)d छात्र,%(num)d छात्र,%(num)d জন ছাত্রছাত্রী,%(num)d জন ছাত্রছাত্রী,templates/driver/home.html
 %(num)d waiting,%(num)d waiting,%(num)d प्रतीक्षा में,%(num)d प्रतीक्षा में,%(num)dটি অপেক্ষায়,%(num)dটি অপেক্ষায়,templates/base.html
+%(num)s academic session,%(num)s academic sessions,%(num)s शैक्षणिक सत्र,%(num)s शैक्षणिक सत्र,%(num)sটি শিক্ষাবর্ষ,%(num)sটি শিক্ষাবর্ষ,templates/admin/data_reset.html
 %(num)s active,,%(num)s सक्रिय,,%(num)s জন সক্রিয়,,templates/students/index.html
+%(num)s audit log entry,%(num)s audit log entries,%(num)s ऑडिट लॉग प्रविष्टि,%(num)s ऑडिट लॉग प्रविष्टियाँ,%(num)sটি অডিট লগ এন্ট্রি,%(num)sটি অডিট লগ এন্ট্রি,templates/admin/data_reset.html
+%(num)s bill or odometer photo,%(num)s bill and odometer photos,%(num)s बिल या ओडोमीटर फ़ोटो,%(num)s बिल और ओडोमीटर फ़ोटो,%(num)sটি বিল বা ওডোমিটারের ছবি,%(num)sটি বিল ও ওডোমিটারের ছবি,templates/admin/data_reset.html
+%(num)s bus,%(num)s buses,%(num)s बस,%(num)s बसें,%(num)sটি বাস,%(num)sটি বাস,templates/admin/data_reset.html
+%(num)s conductor,%(num)s conductors,%(num)s कंडक्टर,%(num)s कंडक्टर,%(num)s জন কন্ডাক্টর,%(num)s জন কন্ডাক্টর,templates/admin/data_reset.html
 %(num)s day,%(num)s days,%(num)s दिन,%(num)s दिन,%(num)s দিন,%(num)s দিন,templates/_macros.html
+"%(num)s discount, waiver or carry-forward","%(num)s discounts, waivers and carry-forwards","%(num)s छूट, माफ़ी या आगे ले जाई गई बकाया","%(num)s छूट, माफ़ी और आगे ले जाई गई बकाया","%(num)sটি ছাড়, মকুব বা পরের বছরে নেওয়া বকেয়া","%(num)sটি ছাড়, মকুব ও পরের বছরে নেওয়া বকেয়া",templates/admin/data_reset.html
+%(num)s driver,%(num)s drivers,%(num)s ड्राइवर,%(num)s ड्राइवर,%(num)s জন ড্রাইভার,%(num)s জন ড্রাইভার,templates/admin/data_reset.html
+%(num)s driver collection (approvals queue),%(num)s driver collections (approvals queue),%(num)s ड्राइवर वसूली (मंज़ूरी की कतार),%(num)s ड्राइवर वसूलियाँ (मंज़ूरी की कतार),%(num)sটি ড্রাইভারের আদায় (অনুমোদনের তালিকা),%(num)sটি ড্রাইভারের আদায় (অনুমোদনের তালিকা),templates/admin/data_reset.html
+%(num)s driver login,%(num)s driver logins,%(num)s ड्राइवर लॉगिन,%(num)s ड्राइवर लॉगिन,%(num)sটি ড্রাইভার লগইন,%(num)sটি ড্রাইভার লগইন,templates/admin/data_reset.html
+%(num)s expense,%(num)s expenses,%(num)s खर्च,%(num)s खर्च,%(num)sটি খরচ,%(num)sটি খরচ,templates/admin/data_reset.html
+%(num)s fee charge (dues),%(num)s fee charges (dues),%(num)s फ़ीस शुल्क (बकाया),%(num)s फ़ीस शुल्क (बकाया),%(num)sটি ফি চার্জ (বকেয়া),%(num)sটি ফি চার্জ (বকেয়া),templates/admin/data_reset.html
+%(num)s fuel entry,%(num)s fuel entries,%(num)s ईंधन प्रविष्टि,%(num)s ईंधन प्रविष्टियाँ,%(num)sটি জ্বালানির এন্ট্রি,%(num)sটি জ্বালানির এন্ট্রি,templates/admin/data_reset.html
 %(num)s in total,,कुल %(num)s,,মোট %(num)s জন,,templates/students/index.html
+%(num)s ledger line,%(num)s ledger lines,%(num)s खाता-बही पंक्ति,%(num)s खाता-बही पंक्तियाँ,%(num)sটি খতিয়ানের লাইন,%(num)sটি খতিয়ানের লাইন,templates/admin/data_reset.html
 %(num)s likely duplicate,%(num)s likely duplicates,%(num)s संभावित डुप्लिकेट,%(num)s संभावित डुप्लिकेट,%(num)s টি সম্ভাব্য ডুপ্লিকেট,%(num)s টি সম্ভাব্য ডুপ্লিকেট,templates/fees/held_credit.html
+%(num)s odometer reading,%(num)s odometer readings,%(num)s ओडोमीटर रीडिंग,%(num)s ओडोमीटर रीडिंग,%(num)sটি ওডোমিটার রিডিং,%(num)sটি ওডোমিটার রিডিং,templates/admin/data_reset.html
+%(num)s opening balance or cash count,%(num)s opening balances and cash counts,%(num)s प्रारंभिक शेष या नकद गिनती,%(num)s प्रारंभिक शेष और नकद गिनतियाँ,%(num)sটি প্রারম্ভিক ব্যালান্স বা নগদ গণনা,%(num)sটি প্রারম্ভিক ব্যালান্স ও নগদ গণনা,templates/admin/data_reset.html
+%(num)s other login,%(num)s other logins,%(num)s अन्य लॉगिन,%(num)s अन्य लॉगिन,অন্য %(num)sটি লগইন,অন্য %(num)sটি লগইন,templates/admin/data_reset.html
+%(num)s payment,%(num)s payments,%(num)s भुगतान,%(num)s भुगतान,%(num)sটি পেমেন্ট,%(num)sটি পেমেন্ট,templates/admin/data_reset.html
+%(num)s payment (with its receipt),%(num)s payments (with their receipts),%(num)s भुगतान (रसीद सहित),%(num)s भुगतान (रसीदों सहित),%(num)sটি পেমেন্ট (রসিদ সহ),%(num)sটি পেমেন্ট (রসিদ সহ),templates/admin/data_reset.html
 %(num)s payment with held credit,%(num)s payments with held credit,%(num)s भुगतान में जमा राशि रोकी गई,%(num)s भुगतानों में जमा राशि रोकी गई,%(num)s টি পেমেন্টে জমা আটকে আছে,%(num)s টি পেমেন্টে জমা আটকে আছে,templates/fees/held_credit.html
 %(num)s receipt,%(num)s receipts,%(num)s रसीद,%(num)s रसीदें,%(num)s টি রসিদ,%(num)s টি রসিদ,templates/payments/needs_mode.html templates/reports/daily_summary.html
+%(num)s receipt message,%(num)s receipt messages,%(num)s रसीद संदेश,%(num)s रसीद संदेश,%(num)sটি রসিদের বার্তা,%(num)sটি রসিদের বার্তা,templates/admin/data_reset.html
+%(num)s route (with its stops),%(num)s routes (with their stops),%(num)s रूट (स्टॉप सहित),%(num)s रूट (स्टॉप सहित),%(num)sটি রুট (স্টপ সহ),%(num)sটি রুট (স্টপ সহ),templates/admin/data_reset.html
 %(num)s stop fee saved from %(month)s. Students with their own override were not changed.,%(num)s stop fees saved from %(month)s. Students with their own override were not changed.,"%(month)s से %(num)s स्टॉप फ़ीस सेव हुई। जिन छात्रों की अपनी अलग फ़ीस है, वे नहीं बदले गए।","%(month)s से %(num)s स्टॉप फ़ीस सेव हुईं। जिन छात्रों की अपनी अलग फ़ीस है, वे नहीं बदले गए।","%(month)s থেকে %(num)s টি স্টপ ফি সেভ হয়েছে। যাদের আলাদা নিজস্ব ফি আছে, তাদের বদলানো হয়নি।","%(month)s থেকে %(num)s টি স্টপ ফি সেভ হয়েছে। যাদের আলাদা নিজস্ব ফি আছে, তাদের বদলানো হয়নি।",blueprints/feeadmin.py
-%(num)s student,%(num)s students,%(num)s छात्र,%(num)s छात्र,%(num)s জন ছাত্রছাত্রী,%(num)s জন ছাত্রছাত্রী,services/reports.py templates/reports/collection.html templates/whatsapp/send.html
+%(num)s student,%(num)s students,%(num)s छात्र,%(num)s छात्र,%(num)s জন ছাত্রছাত্রী,%(num)s জন ছাত্রছাত্রী,services/reports.py templates/admin/data_reset.html templates/reports/collection.html templates/whatsapp/send.html
 %(num)s student with an override is on a stop that has no fee yet.,%(num)s students with an override are on stops that have no fee yet.,अलग फ़ीस वाला %(num)s छात्र ऐसे स्टॉप पर है जिसकी फ़ीस अभी तय नहीं है।,अलग फ़ीस वाले %(num)s छात्र ऐसे स्टॉप पर हैं जिनकी फ़ीस अभी तय नहीं है।,আলাদা ফি-র %(num)s জন ছাত্রছাত্রী এমন স্টপে আছে যার ফি এখনও ঠিক হয়নি।,আলাদা ফি-র %(num)s জন ছাত্রছাত্রী এমন স্টপে আছে যেগুলোর ফি এখনও ঠিক হয়নি।,services/stopfees.py
+%(num)s transfer between accounts,%(num)s transfers between accounts,%(num)s खातों के बीच ट्रांसफ़र,%(num)s खातों के बीच ट्रांसफ़र,অ্যাকাউন্টের মধ্যে %(num)sটি ট্রান্সফার,অ্যাকাউন্টের মধ্যে %(num)sটি ট্রান্সফার,templates/admin/data_reset.html
+%(num)s WhatsApp message,%(num)s WhatsApp messages,%(num)s WhatsApp संदेश,%(num)s WhatsApp संदेश,%(num)sটি WhatsApp বার্তা,%(num)sটি WhatsApp বার্তা,templates/admin/data_reset.html
 %(num)s who left,,%(num)s जो छोड़ चुके,,%(num)s জন ছেড়ে দিয়েছে,,templates/students/index.html
 %(num)s without a parent phone,,%(num)s बिना अभिभावक फ़ोन के,,%(num)s জনের অভিভাবকের ফোন নেই,,templates/students/index.html
 %(number)s valid till %(date)s,,"%(number)s, %(date)s तक मान्य",,"%(number)s, %(date)s পর্যন্ত বৈধ",,templates/expenses/detail.html
@@ -180,7 +202,7 @@ Authorised Signature,,अधिकृत हस्ताक्षर,,অনু�
 Awaiting approval,,मंज़ूरी बाकी,,অনুমোদনের অপেক্ষায়,,templates/approvals/index.html
 Back,,वापस,,ফিরে যান,,templates/bulk/import_errors.html
 Backup,,बैकअप,,ব্যাকআপ,,templates/admin/backups.html
-Backups,,बैकअप,,ব্যাকআপ,,nav.py templates/admin/backups.html templates/dashboard.html
+Backups,,बैकअप,,ব্যাকআপ,,nav.py templates/admin/backups.html templates/admin/data_reset.html templates/dashboard.html
 Bal Seva Bus,,बाल सेवा बस,,বাল সেবা বাস,,blueprints/push_pwa.py
 Balance after,,बाद का बैलेंस,,পরের ব্যালান্স,,templates/approvals/index.html templates/payments/view.html
 Balance before,,पहले का बैलेंस,,আগের ব্যালান্স,,templates/payments/view.html
@@ -191,6 +213,11 @@ Bank,,बैंक,,ব্যাংক,,services/ledger.py templates/driver/coll
 Bank Transfer,,बैंक ट्रांसफ़र,,ব্যাংক ট্রান্সফার,,models.py services/ledger.py
 Batch %(batch)s,,बैच %(batch)s,,ব্যাচ %(batch)s,,templates/whatsapp/batch.html
 Batteries,,बैटरी,,ব্যাটারি,,services/expenses.py
+Before: a restore,,इससे पहले: एक रिस्टोर,,এর আগে: একটি রিস্টোর,,templates/admin/data_reset.html
+Before: Clear drivers,,इससे पहले: ड्राइवर हटाएँ,,এর আগে: ড্রাইভার মুছুন,,templates/admin/data_reset.html
+Before: Clear students,,इससे पहले: छात्र हटाएँ,,এর আগে: ছাত্রছাত্রী মুছুন,,templates/admin/data_reset.html
+Before: Clear transactions,,इससे पहले: लेन-देन हटाएँ,,এর আগে: লেনদেন মুছুন,,templates/admin/data_reset.html
+Before: Reset everything,,इससे पहले: सब कुछ रीसेट करें,,এর আগে: সব কিছু রিসেট করুন,,templates/admin/data_reset.html
 Bill,,बिल,,বিল,,templates/dashboard.html templates/driver/fuel_review.html templates/expenses/detail.html templates/fuel/index.html
 Bill approved,,बिल मंज़ूर,,বিল অনুমোদিত,,services/expenses.py
 Bill date,,बिल की तारीख,,বিলের তারিখ,,templates/driver/fuel_review.html
@@ -250,7 +277,6 @@ Change password,,पासवर्ड बदलें,,পাসওয়ার
 Change payment mode,,भुगतान मोड बदलें,,পেমেন্ট মোড বদলান,,templates/payments/view.html
 Changes,,बदलाव,,পরিবর্তন,,templates/admin/audit.html
 Charge,,चार्ज,,চার্জ,,templates/payments/collect.html
-Check,,जाँच,,যাচাই,,templates/fuel/odometer.html
 check %(pct)s%%,,जाँचें %(pct)s%%,,দেখে নিন %(pct)s%%,,templates/driver/_conf.html
 Check fuel fill,,फ़्यूल एंट्री जाँचें,,ফুয়েল এন্ট্রি দেখে নিন,,templates/driver/fuel_review.html
 Check the date and amount,,तारीख और रकम जाँचें,,তারিখ আর টাকার পরিমাণ দেখে নিন,,services/expenses.py
@@ -287,7 +313,11 @@ Choose…,,चुनें…,,বেছে নিন…,,templates/driver/expen
 "Chrome yellow and smoked glass, like the bus itself. Easy to read outdoors.",,बस जैसा पीला रंग और धुंधला शीशा। बाहर धूप में भी आसानी से पढ़ा जा सकता है।,,বাসের মতো হলুদ রং আর ধোঁয়াটে কাচ। বাইরে রোদেও সহজে পড়া যায়।,,blueprints/prefs.py
 Class,,कक्षा,,ক্লাস,,blueprints/students.py services/bulk.py services/reports.py templates/reports/collection.html …
 Class / Division,,कक्षा / सेक्शन,,ক্লাস / সেকশন,,services/receipts.py
+Clear drivers,,ड्राइवर हटाएँ,,ড্রাইভার মুছুন,,templates/admin/data_reset.html
 Clear Glass,,साफ़ शीशा,,স্বচ্ছ কাচ,,blueprints/prefs.py templates/_palette_switch.html
+Clear students,,छात्र हटाएँ,,ছাত্রছাত্রী মুছুন,,templates/admin/data_reset.html
+Clear transactions,,लेन-देन हटाएँ,,লেনদেন মুছুন,,templates/admin/data_reset.html
+"Clear transactions first, then clear drivers.",,"पहले लेन-देन हटाएँ, फिर ड्राइवर हटाएँ।",,"আগে লেনদেন মুছুন, তারপর ড্রাইভার মুছুন।",,templates/admin/data_reset.html
 click a bar to remind parents,,अभिभावकों को याद दिलाने के लिए बार पर क्लिक करें,,অভিভাবকদের মনে করাতে বারে ক্লিক করুন,,templates/dashboard.html
 Click for the monthly statement,,मासिक विवरण के लिए क्लिक करें,,মাসিক বিবরণী দেখতে ক্লিক করুন,,i18n.py
 Close,,बंद करें,,বন্ধ করুন,,templates/base.html
@@ -321,6 +351,7 @@ Confirm: approve & issue receipt,,पुष्टि करें: मंज़�
 Confirmed,,पुष्टि हुई,,নিশ্চিত,,i18n.py
 Cool rain-grey glass with a deep teal; money fills up like a water level.,,बारिश जैसा ठंडा धूसर शीशा और गहरा हरा-नीला; पैसा पानी के स्तर की तरह भरता है।,,বৃষ্টির মতো ঠান্ডা ধূসর কাচ আর গাঢ় সবুজ-নীল; টাকা জলের স্তরের মতো ভরে ওঠে।,,blueprints/prefs.py
 Copied,,कॉपी हो गया,,কপি হয়েছে,,i18n.py
+Copies to Google Drive are not set up on this server; backups stay on the server only.,,इस सर्वर पर Google Drive की कॉपी सेट नहीं है; बैकअप सिर्फ़ सर्वर पर रहते हैं।,,এই সার্ভারে Google Drive-এ কপি চালু করা নেই; ব্যাকআপ শুধু সার্ভারেই থাকে।,,templates/admin/data_reset.html
 Copy WhatsApp text,,WhatsApp टेक्स्ट कॉपी करें,,WhatsApp লেখা কপি করুন,,templates/reports/collection.html
 Correct,,सुधारें,,ঠিক করুন,,templates/expenses/detail.html templates/fuel/odometer.html
 Correct amount,,सही रकम,,সঠিক টাকার পরিমাণ,,templates/expenses/detail.html
@@ -349,8 +380,10 @@ Current password is incorrect.,,मौजूदा पासवर्ड गल�
 custom,,अपना,,নিজস্ব,,templates/accounts/modes.html
 Daily summary,,दैनिक सारांश,,দৈনিক সারাংশ,,nav.py services/daily_summary.py templates/admin/daily_summary.html templates/reports/daily_summary.html
 Daily summary to the owner,,मालिक को दैनिक सारांश,,মালিককে দৈনিক সারাংশ,,services/whatsapp.py
+Danger zone,,ख़तरे का क्षेत्र,,বিপদ অঞ্চল,,templates/admin/data_reset.html
 Dark,,डार्क,,ডার্ক,,templates/_theme_switch.html templates/prefs/appearance.html
 Dashboard,,डैशबोर्ड,,ড্যাশবোর্ড,,nav.py templates/dashboard.html
+Data reset,,डेटा रीसेट,,ডেটা রিসেট,,nav.py templates/admin/data_reset.html
 Data used: %(title)s (%(rows)s rows),,इस्तेमाल हुआ डेटा: %(title)s (%(rows)s पंक्तियाँ),,ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি),,templates/ai/_answer.html
 "Data used: %(title)s (%(rows)s rows, first %(shown)s shown)",,"इस्तेमाल हुआ डेटा: %(title)s (%(rows)s पंक्तियाँ, पहली %(shown)s दिखाई गईं)",,"ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি, প্রথম %(shown)s টি দেখানো হয়েছে)",,templates/ai/_answer.html
 Date,,तारीख,,তারিখ,,blueprints/fuel.py services/accounts.py templates/accounts/index.html templates/dashboard.html …
@@ -360,7 +393,11 @@ Deactivate,,बंद करें,,নিষ্ক্রিয় করুন,
 Deactivate this %(thing)s?,,यह %(thing)s बंद करें?,,এই %(thing)s নিষ্ক্রিয় করবেন?,,templates/masters/list.html
 Default,,डिफ़ॉल्ट,,ডিফল্ট,,templates/prefs/appearance.html
 Default bus,,डिफ़ॉल्ट बस,,ডিফল্ট বাস,,blueprints/masters.py
+"Delete records to start again. Before anything is deleted, a full backup of the app is saved (and a locked copy is sent to Google Drive), so every action here can be undone at the bottom of this page. Only the owner can see this page.",,"नए सिरे से शुरू करने के लिए रिकॉर्ड हटाएँ। कुछ भी हटाने से पहले ऐप का पूरा बैकअप सहेजा जाता है (और एक लॉक की हुई कॉपी Google Drive पर भेजी जाती है), इसलिए यहाँ का हर काम इस पेज के नीचे से वापस लिया जा सकता है। यह पेज सिर्फ़ मालिक देख सकते हैं।",,"নতুন করে শুরু করতে রেকর্ড মুছুন। কিছু মোছার আগে অ্যাপের পুরো ব্যাকআপ রাখা হয় (আর একটি লক করা কপি Google Drive-এ পাঠানো হয়), তাই এখানকার প্রতিটি কাজ এই পাতার নিচ থেকে ফিরিয়ে আনা যায়। এই পাতা শুধু মালিক দেখতে পান।",,templates/admin/data_reset.html
 Deleted in the old app,,पुराने ऐप में हटाया गया,,পুরনো অ্যাপে মুছে ফেলা হয়েছিল,,templates/payments/view.html
+Deletes every money record:,,पैसे का हर रिकॉर्ड हटाता है:,,টাকার প্রতিটি রেকর্ড মুছে দেয়:,,templates/admin/data_reset.html
+"Deletes every student, with everything that belongs only to them: their fee settings, dues, payments, receipts and messages.",,"हर छात्र को हटाता है, उनसे जुड़ी हर चीज़ के साथ: उनकी फ़ीस सेटिंग, बकाया, भुगतान, रसीदें और संदेश।",,"প্রতিটি ছাত্রছাত্রীকে মুছে দেয়, শুধু তাদের যা কিছু আছে তার সঙ্গে: তাদের ফি-র সেটিং, বকেয়া, পেমেন্ট, রসিদ ও বার্তা।",,templates/admin/data_reset.html
+Deletes the driver records and the driver logins. Buses are left with no driver assigned.,,ड्राइवर रिकॉर्ड और ड्राइवर लॉगिन हटाता है। बसों पर कोई ड्राइवर नहीं रहता।,,ড্রাইভারের রেকর্ড ও ড্রাইভার লগইন মুছে দেয়। বাসগুলিতে কোনো ড্রাইভার থাকে না।,,templates/admin/data_reset.html
 Delivered,,पहुँच गया,,পৌঁছেছে,,i18n.py templates/whatsapp/history.html
 deposit slip / UTR,,जमा पर्ची / UTR,,জমার স্লিপ / UTR,,templates/accounts/index.html
 Description,,विवरण,,বিবরণ,,services/accounts.py templates/expenses/_fields.html
@@ -386,6 +423,7 @@ Document / policy no,,दस्तावेज़ / पॉलिसी नं.,,
 Documents expiring,,ख़त्म होने वाले दस्तावेज़,,মেয়াদ ফুরোচ্ছে এমন কাগজপত্র,,templates/dashboard.html
 Does not update a bus document,,बस का कोई दस्तावेज़ अपडेट नहीं करता,,বাসের কোনো কাগজ আপডেট করে না,,templates/expenses/categories.html
 Done,,पूरा,,শেষ,,i18n.py
+Done. A backup of everything before this was saved as %(name)s; restore it below to undo.,,हो गया। इससे पहले की हर चीज़ का बैकअप %(name)s नाम से सहेजा गया है; वापस लेने के लिए उसे नीचे से रिस्टोर करें।,,হয়ে গেছে। এর আগের সব কিছুর ব্যাকআপ %(name)s নামে রাখা হয়েছে; ফিরিয়ে আনতে নিচ থেকে সেটি রিস্টোর করুন।,,blueprints/admin.py
 Download all buses,,सभी बसें डाउनलोड करें,,সব বাস ডাউনলোড করুন,,templates/bulk/index.html
 Download stop list,,स्टॉप सूची डाउनलोड करें,,স্টপ তালিকা ডাউনলোড করুন,,templates/fees/stop_fees.html
 Download this bus,,यह बस डाउनलोड करें,,এই বাস ডাউনলোড করুন,,templates/bulk/index.html
@@ -402,6 +440,7 @@ Driver's note: “%(notes)s”,,ड्राइवर का नोट: “%(not
 Drivers,,ड्राइवर,,ড্রাইভার,,blueprints/masters.py nav.py
 Drivers & buses,,ड्राइवर और बसें,,ড্রাইভার ও বাস,,nav.py
 "Drivers send a reading with a photo at the start and at the end of each day. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong.",,"ड्राइवर हर दिन की शुरुआत और अंत में फ़ोटो के साथ रीडिंग भेजते हैं। चले किमी = अंत - शुरुआत। अगर शुरुआत की रीडिंग पिछली रीडिंग से मेल नहीं खाती तो चेतावनी दिखती है: बस बिना रीडिंग के चली, या कोई रीडिंग ग़लत है।",,"চালকরা প্রতিদিনের শুরু ও শেষে ছবিসহ রিডিং পাঠান। চলা কিমি = শেষ - শুরু। শুরুর রিডিং আগের রিডিংয়ের সঙ্গে না মিললে সতর্কতা দেখানো হয়: বাস রিডিং ছাড়া চলেছে, বা কোনো রিডিং ভুল।",,templates/fuel/odometer.html
+"Drivers still have fuel, odometer, expense or collection records. Clear transactions first. Nothing was changed.",,"ड्राइवरों के ईंधन, ओडोमीटर, खर्च या वसूली के रिकॉर्ड अभी बाकी हैं। पहले लेन-देन हटाएँ। कुछ नहीं बदला गया।",,"ড্রাইভারদের জ্বালানি, ওডোমিটার, খরচ বা আদায়ের রেকর্ড এখনও আছে। আগে লেনদেন মুছুন। কিছুই বদলানো হয়নি।",,blueprints/admin.py
 Drivers: sign in with the username the office gave you. Ask the office if you are locked out.,,ड्राइवर: ऑफ़िस से मिले यूज़रनेम से लॉग इन करें। लॉक हो जाएँ तो ऑफ़िस से पूछें।,,ড্রাইভার: অফিস থেকে পাওয়া ইউজারনেম দিয়ে লগইন করুন। লক হয়ে গেলে অফিসে জানান।,,templates/auth/login.html
 Drop only,,सिर्फ़ छोड़ना,,শুধু নামানো,,i18n.py
 Drop stop,,छोड़ने का स्टॉप,,নামানোর স্টপ,,blueprints/students.py
@@ -418,6 +457,7 @@ e.g. A,,जैसे A,,যেমন A,,blueprints/students.py
 e.g. Bus 2 will run 15 minutes late tomorrow.,,जैसे Bus 2 कल 15 मिनट देर से चलेगी।,,যেমন Bus 2 কাল 15 মিনিট দেরিতে চলবে।,,templates/whatsapp/send.html
 e.g. meter replaced,,जैसे मीटर बदला गया,,যেমন মিটার বদলানো হয়েছে,,templates/fuel/detail.html
 e.g. sibling,,जैसे भाई/बहन,,যেমন ভাইবোন,,templates/students/detail.html
+"Each backup below was saved just before a reset or a restore. Restoring puts the whole app, records and photos, back exactly as it was then. Anything recorded after that is replaced, but it is saved as a new backup first, so a restore can be undone too.",,"नीचे का हर बैकअप किसी रीसेट या रिस्टोर से ठीक पहले सहेजा गया था। रिस्टोर करने पर पूरा ऐप, रिकॉर्ड और फ़ोटो, ठीक वैसा हो जाता है जैसा तब था। उसके बाद दर्ज की गई हर चीज़ बदल जाती है, पर पहले उसे एक नए बैकअप में सहेजा जाता है, इसलिए रिस्टोर भी वापस लिया जा सकता है।",,"নিচের প্রতিটি ব্যাকআপ কোনো রিসেট বা রিস্টোরের ঠিক আগে রাখা হয়েছিল। রিস্টোর করলে পুরো অ্যাপ, রেকর্ড ও ছবি, ঠিক তখনকার মতো হয়ে যায়। তার পরে যা কিছু লেখা হয়েছে তা বদলে যায়, তবে আগে সেটি একটি নতুন ব্যাকআপে রাখা হয়, তাই রিস্টোরও ফিরিয়ে আনা যায়।",,templates/admin/data_reset.html
 Each comes in light and dark.,,हर एक हल्के और गहरे रूप में।,,প্রতিটি হালকা ও গাঢ় দুই রূপে।,,templates/prefs/appearance.html
 "Each message must use a template that Meta has approved (category: <em>Utility</em>). Submit the texts below in WhatsApp Manager, then enter the approved name and language here. Exact steps: %(doc)s. Templates are in English; Hindi and Bangla versions need their own Meta approval.",,"हर मैसेज में ऐसा टेम्पलेट होना चाहिए जिसे Meta ने मंज़ूर किया हो (श्रेणी: <em>Utility</em>)। नीचे दिए टेक्स्ट WhatsApp Manager में जमा करें, फिर मंज़ूर नाम और भाषा यहाँ भरें। पूरे चरण: %(doc)s। टेम्पलेट अंग्रेज़ी में हैं; हिंदी और बांग्ला के लिए Meta से अलग मंज़ूरी लेनी होगी।",,"প্রতিটি মেসেজে Meta-র অনুমোদিত টেমপ্লেট লাগবে (ক্যাটেগরি: <em>Utility</em>)। নিচের লেখাগুলো WhatsApp Manager-এ জমা দিন, তারপর অনুমোদিত নাম আর ভাষা এখানে লিখুন। পুরো ধাপ: %(doc)s। টেমপ্লেট ইংরেজিতে; হিন্দি আর বাংলার জন্য Meta-র আলাদা অনুমোদন লাগবে।",,templates/whatsapp/templates.html
 "Each person turns on notifications once, on their own phone, while signed in (the button below).",,हर व्यक्ति अपने फ़ोन पर लॉग इन करके एक बार सूचनाएँ चालू करे (नीचे का बटन)।,,প্রত্যেকে নিজের ফোনে লগ ইন করে একবার বিজ্ঞপ্তি চালু করবেন (নিচের বোতাম)।,,templates/admin/daily_summary.html
@@ -544,6 +584,7 @@ Goes to the office for approval. The receipt is issued after approval.,,मं�
 "Good evening, %(name)s",,"शुभ संध्या, %(name)s",,"শুভ সন্ধ্যা, %(name)s",,templates/dashboard.html templates/driver/home.html
 "Good morning, %(name)s",,"सुप्रभात, %(name)s",,"সুপ্রভাত, %(name)s",,templates/dashboard.html templates/driver/home.html
 Google Drive copy,,गूगल ड्राइव कॉपी,,গুগল ড্রাইভ কপি,,templates/admin/backups.html
+Google Drive copy not confirmed yet,,Google Drive की कॉपी की अभी पुष्टि नहीं हुई,,Google Drive-এর কপি এখনও নিশ্চিত হয়নি,,templates/admin/data_reset.html
 Held,,रोकी गई,,আটকে রাখা,,i18n.py templates/fees/held_credit.html
 held %(amount)s,,रोकी गई %(amount)s,,আটকে রাখা %(amount)s,,templates/students/detail.html
 Held %(held)s,,रोकी गई %(held)s,,আটকে রাখা %(held)s,,templates/fees/held_credit.html
@@ -568,6 +609,7 @@ Income received,,मिली आय,,পাওয়া আয়,,templates/ac
 Income register,,आय रजिस्टर,,আয়ের খাতা,,blueprints/accounts.py nav.py templates/accounts/_nav.html
 Income register %(start)s - %(end)s,,आय रजिस्टर %(start)s - %(end)s,,আয়ের খাতা %(start)s - %(end)s,,services/accounts.py
 Income vs expenses,,आय बनाम ख़र्च,,আয় বনাম খরচ,,blueprints/accounts.py nav.py templates/accounts/_nav.html
+India time,,भारतीय समय,,ভারতীয় সময়,,templates/admin/data_reset.html
 Install app,,ऐप इंस्टॉल करें,,অ্যাপ ইনস্টল করুন,,templates/base.html
 Insurance,,बीमा,,ইনস্যুরেন্স,,blueprints/masters.py services/dashboard.py services/expenses.py
 Insurance expiry,,बीमा समाप्ति,,ইনস্যুরেন্সের মেয়াদ শেষ,,blueprints/masters.py
@@ -579,6 +621,10 @@ joined this month,,इस महीने जुड़े,,এই মাসে �
 Joining month,,जुड़ने का महीना,,যোগ দেওয়ার মাস,,templates/students/detail.html templates/students/form.html
 k,,k,,k,,i18n.py
 KB,,KB,,KB,,i18n.py
+"Keeps buses, routes and stops, drivers, logins, settings, and the expenses, fuel and transfers.",,"बसें, रूट और स्टॉप, ड्राइवर, लॉगिन, सेटिंग, और खर्च, ईंधन और ट्रांसफ़र बने रहते हैं।",,"বাস, রুট ও স্টপ, ড্রাইভার, লগইন, সেটিং, এবং খরচ, জ্বালানি ও ট্রান্সফার থেকে যায়।",,templates/admin/data_reset.html
+"Keeps buses, students, all money records, the office logins and every superadmin.",,"बसें, छात्र, पैसे के सभी रिकॉर्ड, ऑफ़िस के लॉगिन और हर सुपर एडमिन बने रहते हैं।",,"বাস, ছাত্রছাত্রী, টাকার সব রেকর্ড, অফিসের লগইন এবং প্রত্যেক সুপার অ্যাডমিন থেকে যায়।",,templates/admin/data_reset.html
+"Keeps only your login (%(username)s), the app settings needed to run (domain, keys, backups, daily summary, WhatsApp templates) and the parents who asked for no WhatsApp messages. Payment modes, expense categories and accounts go back to the built-in ones. Receipt numbers start again from 1, and a new, empty academic session for this year is made so the app works straight away. The audit log keeps one entry: this reset.",,"सिर्फ़ आपका लॉगिन (%(username)s), ऐप चलाने के लिए ज़रूरी सेटिंग (डोमेन, कुंजियाँ, बैकअप, दैनिक सारांश, WhatsApp टेम्पलेट) और वे अभिभावक जिन्होंने WhatsApp संदेश न भेजने को कहा है, बने रहते हैं। भुगतान के तरीके, खर्च की श्रेणियाँ और खाते पहले से बने वाले हो जाते हैं। रसीद नंबर फिर 1 से शुरू होते हैं, और इस साल का एक नया, खाली शैक्षणिक सत्र बनता है ताकि ऐप तुरंत काम करे। ऑडिट लॉग में एक ही प्रविष्टि रहती है: यह रीसेट।",,"শুধু আপনার লগইন (%(username)s), অ্যাপ চালাতে দরকারি সেটিং (ডোমেন, কী, ব্যাকআপ, দৈনিক সারাংশ, WhatsApp টেমপ্লেট) এবং যে অভিভাবকরা WhatsApp বার্তা না পাঠাতে বলেছেন, তাঁরা থেকে যান। পেমেন্টের মাধ্যম, খরচের বিভাগ ও অ্যাকাউন্ট আগে থেকে তৈরি অবস্থায় ফিরে যায়। রসিদ নম্বর আবার 1 থেকে শুরু হয়, আর এই বছরের একটি নতুন, খালি শিক্ষাবর্ষ তৈরি হয় যাতে অ্যাপ সঙ্গে সঙ্গে চলে। অডিট লগে একটিই এন্ট্রি থাকে: এই রিসেট।",,templates/admin/data_reset.html
+"Keeps students, buses, routes and stops, stop fees and fee slabs, drivers, logins and settings. Monthly dues of current students are worked out again from their fee settings, with nothing paid. Balances brought over from the old app do not come back.",,"छात्र, बसें, रूट और स्टॉप, स्टॉप फ़ीस और फ़ीस स्लैब, ड्राइवर, लॉगिन और सेटिंग बने रहते हैं। मौजूदा छात्रों का मासिक बकाया उनकी फ़ीस सेटिंग से फिर से निकाला जाता है, बिना किसी भुगतान के। पुराने ऐप से लाया गया बकाया वापस नहीं आता।",,"ছাত্রছাত্রী, বাস, রুট ও স্টপ, স্টপের ফি ও ফি স্ল্যাব, ড্রাইভার, লগইন ও সেটিং থেকে যায়। বর্তমান ছাত্রছাত্রীদের মাসিক বকেয়া তাদের ফি-র সেটিং থেকে আবার হিসাব করা হয়, কোনো পেমেন্ট ছাড়াই। পুরোনো অ্যাপ থেকে আনা বকেয়া আর ফেরে না।",,templates/admin/data_reset.html
 Kept for 14 days,,14 दिन तक रखे जाते हैं,,14 দিন রাখা হয়,,templates/admin/backups.html
 km / L,,km / L,,km / L,,templates/fuel/mileage.html
 Km per litre,,किमी प्रति लीटर,,কিমি প্রতি লিটার,,templates/reports/daily_summary.html
@@ -595,6 +641,7 @@ Last off-site backup: none yet. The off-site copy is not set up on this server.,
 Last run: %(day)s,,पिछली बार: %(day)s,,শেষবার: %(day)s,,templates/admin/daily_summary.html
 Last successful copy: %(when)s,,आख़िरी सफल कॉपी: %(when)s,,শেষ সফল কপি: %(when)s,,templates/admin/backups.html
 Last successful off-site backup: %(when)s.,,आख़िरी सफल ऑफ़-साइट बैकअप: %(when)s।,,শেষ সফল অফ-সাইট ব্যাকআপ: %(when)s।,,templates/dashboard.html
+"Leave this off to carry on from the last receipt number, so no number is given out twice.",,"आख़िरी रसीद नंबर से आगे चलने के लिए इसे बंद रखें, ताकि कोई नंबर दो बार न दिया जाए।",,"শেষ রসিদ নম্বর থেকে চালিয়ে যেতে এটি বন্ধ রাখুন, যাতে কোনো নম্বর দুবার না দেওয়া হয়।",,templates/admin/data_reset.html
 Ledger,,खाता-बही,,লেজার,,templates/students/detail.html
 Left,,छोड़ दिया,,ছেড়ে দিয়েছে,,i18n.py templates/students/_rows.html templates/students/detail.html templates/students/index.html …
 left,,छोड़ दिया,,ছেড়ে দিয়েছে,,templates/payments/_search_results.html
@@ -727,6 +774,7 @@ No questions yet,,अभी कोई सवाल नहीं,,এখনও �
 no reading,,रीडिंग नहीं,,রিডিং নেই,,templates/reports/daily_summary.html
 No readings this month,,इस महीने कोई रीडिंग नहीं,,এই মাসে কোনো রিডিং নেই,,templates/fuel/odometer.html
 No reconciliations yet,,अभी कोई मिलान नहीं,,এখনও কোনো মিলিয়ে দেখা হয়নি,,templates/accounts/index.html
+"No resets yet, so nothing to restore.",,"अभी तक कोई रीसेट नहीं, इसलिए रिस्टोर करने को कुछ नहीं।",,"এখনও কোনো রিসেট হয়নি, তাই রিস্টোর করার কিছু নেই।",,templates/admin/data_reset.html
 No role (cannot log in),,कोई भूमिका नहीं (लॉग इन नहीं कर सकते),,কোনো ভূমিকা নেই (লগইন করতে পারবেন না),,templates/admin/user_form.html
 no role (cannot log in),,कोई भूमिका नहीं (लॉग इन नहीं कर सकते),,কোনো ভূমিকা নেই (লগইন করতে পারবেন না),,templates/admin/users.html
 No rows,,कोई पंक्ति नहीं,,কোনো সারি নেই,,templates/ai/_answer.html
@@ -754,6 +802,7 @@ Not billed,,बिल नहीं बना,,বিল হয়নি,,i18n.py
 Not finished,,अधूरा,,অসম্পূর্ণ,,templates/driver/fuel_list.html
 Not found,,नहीं मिला,,পাওয়া যায়নি,,templates/errors/404.html
 not mapped,,मैप नहीं किया,,ম্যাপ করা হয়নি,,templates/whatsapp/templates.html
+Not possible yet.,,अभी संभव नहीं।,,এখনও সম্ভব নয়।,,templates/admin/data_reset.html
 Not sent,,नहीं भेजा,,পাঠানো হয়নি,,templates/whatsapp/batch.html
 Not sent yet.,,अभी तक नहीं भेजा गया।,,এখনও পাঠানো হয়নি।,,templates/admin/daily_summary.html
 not sent: %(reason)s,,नहीं भेजा: %(reason)s,,পাঠানো হয়নি: %(reason)s,,templates/whatsapp/batch.html templates/whatsapp/history.html
@@ -805,6 +854,7 @@ Old app,,पुराना ऐप,,পুরনো অ্যাপ,,i18n.py
 Older →,,पुराने →,,পুরনো →,,templates/admin/audit.html
 oldest %(oldest_pending)s,,सबसे पुराना %(oldest_pending)s,,সবচেয়ে পুরনো %(oldest_pending)s,,templates/dashboard.html
 On,,चालू,,চালু,,templates/whatsapp/templates.html
+On Google Drive,,Google Drive पर है,,Google Drive-এ আছে,,templates/admin/data_reset.html
 On the server,,सर्वर पर,,সার্ভারে,,templates/admin/backups.html
 "One-off, at most the amount due.",,"एक बार की, ज़्यादा से ज़्यादा बकाया रकम तक।",,"একবারের জন্য, বড়জোর বকেয়ার সমান।",,templates/payments/collect.html
 Only a payment that is entirely held credit can be reversed as a duplicate; use refund or write-off for part of a payment,,सिर्फ़ वही भुगतान डुप्लिकेट मानकर रिवर्स हो सकता है जो पूरा रोकी गई जमा है; भुगतान के एक हिस्से के लिए रिफ़ंड या बट्टे खाते का इस्तेमाल करें,,"শুধু যে পেমেন্ট পুরোটাই আটকে রাখা জমা, সেটাই ডুপ্লিকেট হিসেবে রিভার্স করা যায়; পেমেন্টের একটা অংশের জন্য রিফান্ড বা রাইট-অফ ব্যবহার করুন",,services/heldcredit.py
@@ -1004,8 +1054,12 @@ Report,,रिपोर्ट,,রিপোর্ট,,services/accounts.py
 Reported,,बताई गई,,জানানো,,templates/approvals/index.html
 Reports,,रिपोर्ट,,রিপোর্ট,,nav.py
 Required for cheque and bank transfer,,चेक और बैंक ट्रांसफ़र के लिए ज़रूरी,,চেক আর ব্যাংক ট্রান্সফারে লাগবে,,templates/payments/collect.html
+Reset everything,,सब कुछ रीसेट करें,,সব কিছু রিসেট করুন,,templates/admin/data_reset.html
 Resolved,,निपटाया,,নিষ্পত্তি,,templates/approvals/index.html
 rest of the session,,सत्र के बाकी महीने,,সেশনের বাকি মাস,,templates/students/detail.html
+Restore,,रिस्टोर करें,,রিস্টোর করুন,,templates/admin/data_reset.html
+Restore this backup,,यह बैकअप रिस्टोर करें,,এই ব্যাকআপ রিস্টোর করুন,,templates/admin/data_reset.html
+"Restored %(name)s. What was there just before is saved as %(safety)s, so this can be undone too.",,"%(name)s रिस्टोर हो गया। ठीक पहले जो था वह %(safety)s नाम से सहेजा गया है, इसलिए इसे भी वापस लिया जा सकता है।",,"%(name)s রিস্টোর হয়েছে। ঠিক আগে যা ছিল তা %(safety)s নামে রাখা হয়েছে, তাই এটিও ফিরিয়ে আনা যায়।",,blueprints/admin.py
 Retire,,हटाएँ,,অবসরে পাঠান,,templates/masters/fee_slabs.html
 Retire this slab? Open charges will be re-priced.,,यह स्लैब हटाएँ? खुले चार्ज की नई क़ीमत लगेगी।,,এই স্ল্যাব অবসরে পাঠাবেন? খোলা চার্জের দাম নতুন করে ধরা হবে।,,templates/masters/fee_slabs.html
 Retired,,हटाया गया,,অবসরে,,templates/masters/fee_slabs.html
@@ -1088,12 +1142,14 @@ Skip to content,,सामग्री पर जाएँ,,মূল অংশ�
 Skipped,,छोड़ा गया,,বাদ পড়েছে,,i18n.py
 slab fee,,स्लैब फ़ीस,,স্ল্যাব ফি,,templates/students/detail.html
 Something went wrong,,कुछ गड़बड़ हो गई,,কিছু একটা ভুল হয়েছে,,templates/errors/500.html
+"Something went wrong, so nothing was deleted. The backup %(name)s was kept.",,"कुछ गड़बड़ हुई, इसलिए कुछ नहीं हटाया गया। बैकअप %(name)s रखा गया है।",,"কিছু ভুল হয়েছে, তাই কিছুই মোছা হয়নি। ব্যাকআপ %(name)s রাখা হয়েছে।",,blueprints/admin.py
 Source,,स्रोत,,উৎস,,templates/expenses/index.html templates/payments/index.html templates/payments/view.html templates/students/detail.html
 Spend,,ख़र्च,,খরচ,,blueprints/fuel.py templates/fuel/mileage.html
 Spent,,दिया,,খরচ হয়েছে,,services/accounts.py
 Start of day,,दिन की शुरुआत,,দিনের শুরু,,templates/driver/home.html templates/fuel/odometer.html
 Start of day reading,,दिन की शुरुआत की रीडिंग,,দিনের শুরুর রিডিং,,templates/driver/odometer_new.html
 Start of day reading saved.,,दिन की शुरुआत की रीडिंग सहेजी गई।,,দিনের শুরুর রিডিং সংরক্ষিত হয়েছে।,,blueprints/driver_ops.py
+Start receipt numbers again from 1,,रसीद नंबर फिर से 1 से शुरू करें,,রসিদ নম্বর আবার 1 থেকে শুরু করুন,,templates/admin/data_reset.html
 Starting year (June),,शुरुआती साल (जून),,শুরুর বছর (জুন),,templates/masters/sessions.html
 Status,,स्थिति,,অবস্থা,,services/accounts.py services/reports.py templates/accounts/index.html templates/admin/users.html …
 Status of my submissions,,मेरी भेजी एंट्री की स्थिति,,আমার পাঠানো এন্ট্রির অবস্থা,,templates/ai/_chat.html
@@ -1133,6 +1189,7 @@ system,,सिस्टम,,সিস্টেম,,templates/admin/audit.html
 System follows your phone or computer setting.,,सिस्टम आपके फ़ोन या कंप्यूटर की सेटिंग के अनुसार चलता है।,,সিস্টেম আপনার ফোন বা কম্পিউটারের সেটিং অনুসরণ করে।,,templates/prefs/appearance.html
 "Take it after the last trip, when the bus is parked.",,"आख़िरी ट्रिप के बाद, बस खड़ी होने पर लें।",,"শেষ ট্রিপের পরে, বাস পার্ক করা অবস্থায় নিন।",,templates/driver/odometer_new.html
 Take it before the first trip of the day.,,दिन की पहली ट्रिप से पहले लें।,,দিনের প্রথম ট্রিপের আগে নিন।,,templates/driver/odometer_new.html
+Takes the app back to a fresh install. Deletes:,,ऐप को बिल्कुल नए इंस्टॉल जैसा कर देता है। हटाता है:,,অ্যাপকে একেবারে নতুন ইনস্টলের মতো করে দেয়। মুছে দেয়:,,templates/admin/data_reset.html
 Tank filled full?,,टैंक फ़ुल भरा?,,ট্যাংক ফুল ভরা হয়েছে?,,templates/driver/fuel_review.html
 Tap to open the camera (PDF also accepted),,कैमरा खोलने के लिए टैप करें (PDF भी चलेगा),,ক্যামেরা খুলতে ট্যাপ করুন (PDF-ও চলবে),,templates/driver/expense_new.html templates/driver/fuel_new.html
 Tapping the notification opens the full summary.,,सूचना पर टैप करने से पूरा सारांश खुलता है।,,বিজ্ঞপ্তিতে ট্যাপ করলে পুরো সারাংশ খোলে।,,templates/admin/daily_summary.html
@@ -1149,10 +1206,12 @@ That file is not a valid .xlsx workbook,,यह सही .xlsx फ़ाइल 
 That is already the payment mode,,भुगतान मोड पहले से यही है,,পেমেন্ট মোড আগে থেকেই এটা,,services/payments.py
 That name / number is already in use.,,यह नाम / नंबर पहले से इस्तेमाल में है।,,এই নাম / নম্বর আগে থেকেই ব্যবহার হচ্ছে।,,blueprints/masters.py
 That needed too many steps; please ask something more specific.,,इसमें बहुत ज़्यादा चरण लगे; कृपया थोड़ा और साफ़ सवाल पूछें।,,এতে অনেক বেশি ধাপ লাগল; আর একটু নির্দিষ্ট করে জিজ্ঞেস করুন।,,services/ai.py
+That password is not right. Nothing was changed.,,यह पासवर्ड सही नहीं है। कुछ नहीं बदला गया।,,এই পাসওয়ার্ড ঠিক নয়। কিছুই বদলানো হয়নি।,,blueprints/admin.py
 That username is taken.,,यह यूज़रनेम पहले से लिया हुआ है।,,এই ইউজারনেম আগেই নেওয়া হয়েছে।,,blueprints/admin.py
 The AI service is busy. Try again in a minute.,,AI सेवा व्यस्त है। एक मिनट में फिर कोशिश करें।,,AI সার্ভিস ব্যস্ত। এক মিনিট পরে আবার চেষ্টা করুন।,,services/ai.py
 The AI service returned an error (%(code)s).,,AI सेवा ने गड़बड़ी बताई (%(code)s)।,,AI সার্ভিসে সমস্যা হয়েছে (%(code)s)।,,services/ai.py
 The assistant is not set up.,,असिस्टेंट सेट नहीं है।,,অ্যাসিস্ট্যান্ট চালু করা নেই।,,templates/ai/page.html
+"The backup could not be made, so nothing was deleted (%(error)s).",,"बैकअप नहीं बन सका, इसलिए कुछ नहीं हटाया गया (%(error)s)।",,"ব্যাকআপ তৈরি করা যায়নি, তাই কিছুই মোছা হয়নি (%(error)s)।",,services/datareset.py
 The bill date cannot be in the future,,बिल की तारीख आगे की नहीं हो सकती,,বিলের তারিখ ভবিষ্যতের হতে পারে না,,services/fuel.py
 The expense date cannot be in the future,,ख़र्च की तारीख आगे की नहीं हो सकती,,খরচের তারিখ ভবিষ্যতের হতে পারে না,,services/expenses.py
 The expense stays in the register; a reversal posting undoes it.,,ख़र्च रजिस्टर में बना रहता है; एक रिवर्सल पोस्टिंग उसे उलट देती है।,,খরচ খাতায় থেকে যায়; একটা রিভার্সাল পোস্টিং সেটা উল্টে দেয়।,,templates/expenses/detail.html
@@ -1163,10 +1222,14 @@ The new passwords do not match.,,दोनों नए पासवर्ड �
 "The page could not be shown. Please try again in a moment; if it keeps happening, tell the office.",,"पेज नहीं दिखाया जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें; अगर ऐसा बार-बार हो, तो ऑफ़िस को बताएँ।",,পেজটি দেখানো যায়নি। একটু পরে আবার চেষ্টা করুন; বারবার এমন হলে অফিসকে জানান।,,templates/errors/500.html
 The parent replied STOP; no messages are sent.,,अभिभावक ने STOP लिखा है; कोई मैसेज नहीं भेजा जाता।,,অভিভাবক STOP লিখেছেন; কোনো মেসেজ পাঠানো হয় না।,,templates/students/detail.html
 "The payment is never deleted. A reversal record keeps who, when and why, and the months it settled become due again.",,"भुगतान कभी हटाया नहीं जाता। रिवर्सल रिकॉर्ड में रहता है कि किसने, कब और क्यों किया, और जिन महीनों को इसने चुकाया था वे फिर से बकाया हो जाते हैं।",,"পেমেন্ট কখনও মোছা হয় না। রিভার্সাল রেকর্ডে থাকে কে, কবে আর কেন করেছে, আর যে মাসগুলো এটা মিটিয়েছিল সেগুলো আবার বকেয়া হয়ে যায়।",,templates/payments/view.html
+The restore failed (%(error)s). The database was left as it was; the backup of it is %(name)s.,,रिस्टोर नहीं हो सका (%(error)s)। डेटाबेस जैसा था वैसा ही है; उसका बैकअप %(name)s है।,,রিস্টোর হয়নি (%(error)s)। ডেটাবেস যেমন ছিল তেমনই আছে; তার ব্যাকআপ %(name)s।,,services/datareset.py
 The user must change it at first login.,,यूज़र को पहले लॉगिन पर इसे बदलना होगा।,,ইউজারকে প্রথম লগইনে এটা বদলাতে হবে।,,templates/admin/user_form.html
+"Their payments go too: every payment belongs to a student, so all payments and receipts are deleted, and the cash, bank and UPI balances no longer include those fees.",,"उनके भुगतान भी जाते हैं: हर भुगतान किसी छात्र का होता है, इसलिए सभी भुगतान और रसीदें हट जाती हैं, और नकद, बैंक और UPI शेष में वह फ़ीस नहीं रहती।",,"তাদের পেমেন্টও চলে যায়: প্রতিটি পেমেন্ট কোনো ছাত্রছাত্রীর, তাই সব পেমেন্ট ও রসিদ মুছে যায়, আর নগদ, ব্যাংক ও UPI ব্যালান্সে সেই ফি আর থাকে না।",,templates/admin/data_reset.html
 Theme,,थीम,,থিম,,templates/_theme_switch.html
+These backups stay on the server for 90 days and on Google Drive for good. The nightly backups are on the Backups page.,,ये बैकअप सर्वर पर 90 दिन और Google Drive पर हमेशा रहते हैं। रात के बैकअप बैकअप पेज पर हैं।,,এই ব্যাকআপগুলি সার্ভারে 90 দিন এবং Google Drive-এ চিরকাল থাকে। রাতের ব্যাকআপগুলি ব্যাকআপ পাতায় আছে।,,templates/admin/data_reset.html
 "These payments brought in more than the month they were entered against (mostly from the old app, which ignored the extra). The extra is held, not applied, until you decide. Every action is recorded; nothing is deleted.",,"इन भुगतानों में उस महीने से ज़्यादा पैसा आया जिसके लिए वे दर्ज हुए थे (ज़्यादातर पुराने ऐप से, जो ज़्यादा रकम को नज़रअंदाज़ करता था)। ज़्यादा रकम तब तक रोकी रहती है, लगाई नहीं जाती, जब तक आप तय न करें। हर काम दर्ज होता है; कुछ हटाया नहीं जाता।",,"এই পেমেন্টগুলোয় যে মাসের জন্য লেখা হয়েছিল তার চেয়ে বেশি টাকা এসেছে (বেশিরভাগ পুরনো অ্যাপ থেকে, যা বাড়তি টাকা ধরত না)। আপনি ঠিক না করা পর্যন্ত বাড়তি টাকা আটকে থাকে, বসানো হয় না। প্রতিটি কাজ লেখা থাকে; কিছু মোছা হয় না।",,templates/fees/held_credit.html
 These receipts are held in the <strong>Unclassified receipts</strong> account because their payment mode is not known (from the old app's “Other”). Choose the real mode for each; the books move the money to the right account. Receipt numbers do not change.,,ये रसीदें <strong>बिना श्रेणी की रसीदें</strong> खाते में रखी हैं क्योंकि इनका भुगतान मोड पता नहीं है (पुराने ऐप का “Other”)। हर एक का असली मोड चुनें; हिसाब में पैसा सही खाते में चला जाएगा। रसीद नंबर नहीं बदलते।,,এই রসিদগুলো <strong>শ্রেণিহীন রসিদ</strong> অ্যাকাউন্টে রাখা আছে কারণ এদের পেমেন্ট মোড জানা নেই (পুরনো অ্যাপের “Other”)। প্রতিটির আসল মোড বেছে নিন; হিসাবে টাকা সঠিক অ্যাকাউন্টে চলে যাবে। রসিদ নম্বর বদলায় না।,,templates/payments/needs_mode.html
+"These records still name a driver, and deleting the driver must never delete or orphan them:",,"इन रिकॉर्ड में अभी किसी ड्राइवर का नाम है, और ड्राइवर हटाने से ये कभी न हटने चाहिए न अधूरे छूटने चाहिए:",,"এই রেকর্ডগুলিতে এখনও কোনো ড্রাইভারের নাম আছে, আর ড্রাইভার মুছলে এগুলি কখনো মুছে যাওয়া বা অসম্পূর্ণ থাকা চলবে না:",,templates/admin/data_reset.html
 This account is locked after repeated failed attempts. Try again in about %(num)s minute.,This account is locked after repeated failed attempts. Try again in about %(num)s minutes.,बार-बार गलत कोशिश के बाद यह अकाउंट लॉक हो गया है। लगभग %(num)s मिनट बाद फिर कोशिश करें।,बार-बार गलत कोशिश के बाद यह अकाउंट लॉक हो गया है। लगभग %(num)s मिनट बाद फिर कोशिश करें।,বারবার ভুল চেষ্টার পরে এই অ্যাকাউন্ট লক হয়ে গেছে। প্রায় %(num)s মিনিট পরে আবার চেষ্টা করুন।,বারবার ভুল চেষ্টার পরে এই অ্যাকাউন্ট লক হয়ে গেছে। প্রায় %(num)s মিনিট পরে আবার চেষ্টা করুন।,blueprints/auth.py
 This bill was already sent.,,यह बिल पहले ही भेजा जा चुका है।,,এই বিল আগেই পাঠানো হয়েছে।,,blueprints/driver_ops.py
 "This browser cannot show notifications. On iPhone, first add the app to the Home Screen (Share > Add to Home Screen).",,यह ब्राउज़र नोटिफ़िकेशन नहीं दिखा सकता। iPhone पर पहले ऐप को होम स्क्रीन पर जोड़ें (Share > Add to Home Screen)।,,এই ব্রাউজারে নোটিফিকেশন দেখানো যায় না। iPhone-এ আগে অ্যাপটা হোম স্ক্রিনে যোগ করুন (Share > Add to Home Screen)।,,i18n.py
@@ -1183,11 +1246,13 @@ This student is not on your bus,,यह छात्र आपकी बस म�
 This submission has already been resolved,,इस एंट्री का फ़ैसला पहले ही हो चुका है,,এই এন্ট্রির নিষ্পত্তি আগেই হয়ে গেছে,,services/payments.py
 To,,तक,,পর্যন্ত,,templates/accounts/index.html templates/accounts/report.html templates/fuel/mileage.html templates/payments/index.html
 to approve,,मंज़ूरी बाकी,,অনুমোদন বাকি,,templates/reports/daily_summary.html
+"To confirm, type these words exactly:",,पुष्टि के लिए ये शब्द ठीक ऐसे ही लिखें:,,নিশ্চিত করতে এই শব্দগুলি হুবহু লিখুন:,,templates/admin/data_reset.html
 "To km (exclusive, blank = no limit)",,"km तक (शामिल नहीं, ख़ाली = कोई सीमा नहीं)",,"km পর্যন্ত (বাদে, খালি = কোনো সীমা নেই)",,blueprints/masters.py
 "Today, %(date)s. The message stays in English for now.",,"आज, %(date)s। संदेश अभी अंग्रेज़ी में ही रहेगा।",,"আজ, %(date)s। বার্তাটি আপাতত ইংরেজিতেই থাকবে।",,templates/admin/daily_summary.html
 Toggle,,चालू/बंद,,চালু/বন্ধ,,templates/masters/stops.html
 Toggle menu,,मेनू खोलें/बंद करें,,মেনু খুলুন/বন্ধ করুন,,templates/base.html
 Too many failed attempts from this connection. Wait a few minutes and try again.,,इस कनेक्शन से बहुत सारी गलत कोशिशें हुईं। कुछ मिनट रुककर फिर कोशिश करें।,,এই কানেকশন থেকে অনেকবার ভুল চেষ্টা হয়েছে। কয়েক মিনিট পরে আবার চেষ্টা করুন।,,blueprints/auth.py
+"Too many tries. Wait 15 minutes, then try again.",,"बहुत ज़्यादा कोशिशें। 15 मिनट रुकें, फिर कोशिश करें।",,অনেকবার চেষ্টা হয়েছে। 15 মিনিট অপেক্ষা করে আবার চেষ্টা করুন।,,blueprints/admin.py
 Tools called,,इस्तेमाल हुए टूल,,ব্যবহৃত টুল,,templates/ai/audit.html
 Total,,कुल,,মোট,,blueprints/accounts.py services/accounts.py services/reports.py templates/reports/collection.html
 Total %(total)s,,कुल %(total)s,,মোট %(total)s,,templates/payments/needs_mode.html
@@ -1203,11 +1268,13 @@ Try again,,फिर कोशिश करें,,আবার চেষ্ট�
 Try another bus or clear the search.,,दूसरी बस चुनें या खोज साफ़ करें।,,অন্য বাস বেছে নিন বা খোঁজ মুছে দিন।,,templates/students/_rows.html
 Turn on,,चालू करें,,চালু করুন,,templates/admin/daily_summary.html templates/driver/home.html
 Type %(label)s to confirm,,पुष्टि के लिए %(label)s लिखें,,নিশ্চিত করতে %(label)s লিখুন,,templates/masters/sessions.html
+"Type %(phrase)s exactly, in capital letters, to confirm. Nothing was changed.",,"पुष्टि के लिए %(phrase)s ठीक ऐसे ही, बड़े अक्षरों में लिखें। कुछ नहीं बदला गया।",,"নিশ্চিত করতে %(phrase)s হুবহু, বড় হাতের অক্ষরে লিখুন। কিছুই বদলানো হয়নি।",,blueprints/admin.py
 Type %(sess)s to confirm closing the session.,,सत्र बंद करने की पुष्टि के लिए %(sess)s लिखें।,,সেশন বন্ধ করা নিশ্চিত করতে %(sess)s লিখুন।,,blueprints/masters.py
 "Type a name, admission no or phone…",,"नाम, एडमिशन नं. या फ़ोन लिखें…",,"নাম, ভর্তি নং বা ফোন লিখুন…",,templates/payments/collect.html
 Tyres,,टायर,,টায়ার,,services/expenses.py
 Unbalanced journal entry %(source)s: %(debit)s != %(credit)s,,जर्नल एंट्री %(source)s बराबर नहीं: %(debit)s != %(credit)s,,জার্নাল এন্ট্রি %(source)s মেলেনি: %(debit)s != %(credit)s,,services/ledger.py
 Unclassified receipts,,बिना श्रेणी की रसीदें,,শ্রেণিহীন রসিদ,,services/ledger.py
+Undo: restore a backup,,वापस लें: बैकअप रिस्टोर करें,,ফিরিয়ে আনুন: ব্যাকআপ রিস্টোর করুন,,templates/admin/data_reset.html
 ungrounded: %(ungrounded)s,,बिना आधार: %(ungrounded)s,,ভিত্তিহীন: %(ungrounded)s,,templates/ai/audit.html
 Unknown,,पता नहीं,,জানা নেই,,blueprints/fuel.py templates/fuel/detail.html
 Unknown account %(code)s,,अनजान खाता %(code)s,,অজানা অ্যাকাউন্ট %(code)s,,services/ledger.py
@@ -1290,6 +1357,7 @@ You don't have access to this page,,आपको इस पेज की अन�
 You have been signed out.,,आप लॉग आउट हो गए।,,আপনি লগআউট হয়েছেন।,,blueprints/auth.py
 You're offline,,आप ऑफ़लाइन हैं,,আপনি অফলাইনে আছেন,,blueprints/push_pwa.py
 Your account has not been given a role yet. Ask the administrator to activate it.,,आपके अकाउंट को अभी कोई भूमिका नहीं दी गई है। इसे चालू करने के लिए एडमिन से कहें।,,আপনার অ্যাকাউন্টে এখনও কোনো ভূমিকা দেওয়া হয়নি। চালু করতে অ্যাডমিনকে বলুন।,,blueprints/auth.py
+Your password,,आपका पासवर्ड,,আপনার পাসওয়ার্ড,,templates/admin/data_reset.html
 Your role cannot confirm this.,,आपकी भूमिका इसकी पुष्टि नहीं कर सकती।,,আপনার ভূমিকায় এটা নিশ্চিত করা যায় না।,,templates/ai/_answer.html
 — missing,,— नहीं है,,— নেই,,templates/students/_rows.html
 ₹0 · paid up,,₹0 · पूरा जमा,,₹0 · পুরো জমা,,templates/approvals/index.html

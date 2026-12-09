@@ -15,7 +15,9 @@ STALE_AFTER = timedelta(hours=36)
 KEEP_DAILY = 30
 KEEP_MONTHLY = 12
 DRIVE_FOLDER = "BalSeva-Backups"
-_NAME = re.compile(r"^balseva-backup-(\d{8})-(\d{6})(?:-[\w.-]+)?\.tar\.gz\.age$")
+_NAME = re.compile(r"^balseva-backup-(\d{8})-(\d{6})(?:-([\w.-]+))?\.tar\.gz\.age$")
+SENT_KEY = "offsite_sent"  # names of the last copies that reached Drive (Settings > Data reset shows them)
+KEEP_SENT = 200
 
 
 IST = timezone(timedelta(hours=5, minutes=30))  # India has no daylight saving
@@ -41,8 +43,22 @@ def record(ok: bool, file: str | None = None, detail: str | None = None, at: dat
         data["last_ok_at"], data["last_ok_file"] = data["at"], file
     row.value = json.dumps(data)
     db.session.add(row)
+    if ok and file:
+        sent = db.session.get(AppSetting, SENT_KEY) or AppSetting(key=SENT_KEY)
+        names = [n for n in (json.loads(sent.value) if sent.value else []) if n != file]
+        sent.value = json.dumps((names + [file])[-KEEP_SENT:])
+        db.session.add(sent)
     db.session.commit()
     return data
+
+
+def uploaded_files() -> set[str]:
+    """Names of recent copies that reached Google Drive."""
+    row = db.session.get(AppSetting, SENT_KEY)
+    try:
+        return set(json.loads(row.value)) if row and row.value else set()
+    except ValueError:
+        return set()
 
 
 def status(now: datetime | None = None) -> dict | None:
@@ -61,8 +77,10 @@ def status(now: datetime | None = None) -> dict | None:
 
 def expired(names, keep_daily: int = KEEP_DAILY, keep_monthly: int = KEEP_MONTHLY) -> list[str]:
     """Which Drive copies to delete: keep the newest copy of each of the last `keep_daily` days that have one,
-    and the newest copy of each of the last `keep_monthly` months. Names that are not ours are never touched."""
-    ours = sorted({n for n in names if _NAME.match(n)}, key=lambda n: _NAME.match(n).groups(), reverse=True)
+    and the newest copy of each of the last `keep_monthly` months. Names that are not ours are never touched, and
+    neither are the copies taken before a data reset or restore (label `pre-...`): they are the way to undo one."""
+    ours = sorted({n for n in names if _NAME.match(n) and not (_NAME.match(n).group(3) or "").startswith("pre-")},
+                  key=lambda n: (_NAME.match(n).group(1), _NAME.match(n).group(2), n), reverse=True)
     keep, days, months = set(), [], []
     for n in ours:  # newest first
         day = _NAME.match(n).group(1)

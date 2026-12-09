@@ -80,6 +80,24 @@ Restore on the server from a local archive (writes a safety backup of the curren
 docker compose exec app flask restore /app/backups/<file>.tar.gz --yes
 ```
 
+### Data reset (Settings > Data reset, superadmin only)
+
+The owner can clear transactions, students or drivers, or reset everything, and undo any of them. Each action needs
+the owner's password and a typed English phrase (`DELETE TRANSACTIONS`, `DELETE STUDENTS`, `DELETE DRIVERS`,
+`RESET EVERYTHING`, `RESTORE BACKUP`), at most 5 tries per 15 minutes, and:
+
+1. writes a full backup first (`balseva-backup-<time>-pre-<action>.tar.gz`, same format as `flask backup`, with a
+   `.json` note beside it: who, when, what, row counts). If it cannot be written, nothing is deleted;
+2. writes the archive name to `/app/backups/offsite-request`; on the host `balseva-offsite-request.path` sees it and
+   runs `deploy/offsite-request.sh`, which sends that archive to Google Drive with `deploy/offsite.sh <name>`;
+3. deletes in one database transaction together with its audit-log entry.
+
+Undo is on the same page: **Restore** puts back the database and uploads from one of those backups (taking a
+`pre-restore` backup first, so a restore can itself be undone). `pg_restore` runs as one transaction, so a failed
+restore leaves the database as it was. These archives are kept 90 days on the server (`deploy/backup.sh`) and are never
+deleted from Drive by the retention rule. **Clear drivers** is refused while any fuel entry, odometer reading,
+expense or collection still names a driver (clear transactions first), so no money record is lost or orphaned.
+
 ### Off-site setup (done once, December 2026)
 
 - `rclone` and `age` from Ubuntu's packages.

@@ -2,7 +2,7 @@
 from ..i18n import _
 import json
 
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
@@ -154,3 +154,118 @@ def daily_summary():
                            push_preview=ds.push_body(summary), staff=staff, devices=devices,
                            push_ready=push.keys() is not None, wa_ready=wa.config() is not None,
                            mapped=bool(wa.template("daily_summary").meta_name), last=ds.last_run())
+
+
+# ---------------------------------------------------------------- Settings > Data reset (superadmin only)
+
+def _reset_page(status=200):
+    from ..services import datareset as dr, offsite
+    from ..services.fees import today
+    blockers = dr.driver_blockers()
+    return render_template("admin/data_reset.html", counts={a: dr.counts(a, current_user) for a in dr.ACTIONS},
+                           blockers=blockers, phrases=dr.PHRASES, backups=dr.list_backups(), ist=offsite.india_time,
+                           offsite_on=offsite.status() is not None, today=today()), status
+
+
+def _confirmed(dr, phrase_key):
+    """Password again + the typed phrase. Every try counts towards the rate limit (5 per 15 minutes)."""
+    from ..security import verify_password
+    dr.note_attempt(current_user)
+    db.session.commit()
+    typed = " ".join(request.form.get("phrase", "").split())
+    if not verify_password(current_user.password_hash, request.form.get("password", "")):
+        audit.record("refused", None, f"Data reset ({phrase_key}) refused: wrong password", entity_type="data_reset",
+                     entity_id=phrase_key)
+        db.session.commit()
+        flash(_('That password is not right. Nothing was changed.'), "danger")
+        return False
+    if typed != dr.PHRASES[phrase_key]:
+        flash(_('Type %(phrase)s exactly, in capital letters, to confirm. Nothing was changed.',
+                phrase=dr.PHRASES[phrase_key]), "danger")
+        return False
+    return True
+
+
+@bp.route("/data-reset")
+@require("data.reset")
+def data_reset():
+    """Settings > Data reset: clear transactions, students or drivers, or reset everything; undo by restoring."""
+    return _reset_page()
+
+
+@bp.route("/data-reset/<action>", methods=["POST"])
+@require("data.reset")
+def data_reset_run(action):
+    from ..services import datareset as dr
+    if action not in dr.ACTIONS:
+        abort(404)
+    if dr.too_many_attempts(current_user):
+        flash(_('Too many tries. Wait 15 minutes, then try again.'), "danger")
+        return _reset_page(429)
+    if not _confirmed(dr, action):
+        return redirect(url_for("admin.data_reset"))
+    if action == "drivers" and dr.driver_blockers():
+        flash(_('Drivers still have fuel, odometer, expense or collection records. Clear transactions first. '
+                'Nothing was changed.'), "danger")
+        return redirect(url_for("admin.data_reset"))
+    actor = current_user._get_current_object()
+    restart = action == "everything" or (action == "transactions" and bool(request.form.get("restart_receipts")))
+    before = dr.counts(action, actor)
+    try:
+        backup = dr.take_backup(action, actor, before)
+    except dr.ResetError as exc:
+        audit.record("refused", None, f"Data reset ({action}) aborted: backup failed", entity_type="data_reset",
+                     entity_id=action, after={"error": str(exc)})
+        db.session.commit()
+        flash(str(exc), "danger")
+        return redirect(url_for("admin.data_reset"))
+    try:
+        done, keys = dr.perform(action, actor, restart_receipts=restart)
+        audit.record("reset", None, f"Data reset: {action} by {actor.username}; backup {backup}", actor=actor,
+                     entity_type="data_reset", entity_id=action,
+                     before=before, after={"deleted": done, "backup": backup, "restart_receipts": restart})
+        db.session.commit()
+    except Exception:  # noqa: BLE001 - one transaction: nothing was deleted
+        db.session.rollback()
+        current_app.logger.exception("data reset %s failed", action)
+        flash(_('Something went wrong, so nothing was deleted. The backup %(name)s was kept.', name=backup), "danger")
+        return redirect(url_for("admin.data_reset"))
+    dr.remove_files(keys)
+    flash(_('Done. A backup of everything before this was saved as %(name)s; restore it below to undo.',
+            name=backup), "success")
+    return redirect(url_for("admin.data_reset"))
+
+
+@bp.route("/data-reset/restore", methods=["POST"])
+@require("data.reset")
+def data_reset_restore():
+    from ..services import datareset as dr
+    if dr.too_many_attempts(current_user):
+        flash(_('Too many tries. Wait 15 minutes, then try again.'), "danger")
+        return _reset_page(429)
+    name = request.form.get("backup", "")
+    try:
+        dr.backup_path(name)
+    except dr.ResetError:
+        abort(404)
+    if not _confirmed(dr, "restore"):
+        return redirect(url_for("admin.data_reset"))
+    actor = current_user._get_current_object()
+    uid, username = actor.id, actor.username
+    try:
+        safety, _result = dr.restore(name, actor)
+    except dr.ResetError as exc:
+        flash(str(exc), "danger")
+        return redirect(url_for("admin.data_reset"))
+    # A new database is in place: write the entry with a fresh session (the owner may not exist in it).
+    me = db.session.get(User, uid)
+    audit.record("restore", None, f"Restored {name} by {username}; the state before is in {safety}", actor=me,
+                 entity_type="data_reset", entity_id="restore", after={"restored": name, "backup": safety})
+    db.session.commit()
+    if me is None:
+        from flask_login import logout_user
+        logout_user()
+    flash(_('Restored %(name)s. What was there just before is saved as %(safety)s, so this can be undone too.',
+            name=name, safety=safety), "success")
+    return redirect(url_for("admin.data_reset"))
+
