@@ -13,7 +13,7 @@ root = Blueprint("pwa", __name__)
 
 @root.route("/manifest.webmanifest")
 def manifest():
-    icon = lambda n, s, purpose="any": {"src": url_for("static", filename=f"icons/{n}"), "sizes": s,  # noqa: E731
+    icon = lambda n, s, purpose="any": {"src": url_for("static", filename=f"icons/{n}", v=current_app.config["ASSET_VERSION"]), "sizes": s,  # noqa: E731
                                          "type": "image/png", "purpose": purpose}
     data = {
         "name": _("Bal Seva Bus"), "short_name": "Bal Seva", "id": "/", "start_url": "/?source=pwa", "scope": "/",
@@ -27,6 +27,14 @@ def manifest():
     }
     resp = make_response(jsonify(data))
     resp.headers["Content-Type"] = "application/manifest+json"
+    return resp
+
+
+@root.route("/favicon.ico")
+def favicon():
+    """Browsers and crawlers ask for /favicon.ico without reading the page; pages link the versioned file."""
+    resp = send_from_directory(current_app.static_folder, "icons/favicon.ico", mimetype="image/vnd.microsoft.icon")
+    resp.headers["Cache-Control"] = "public, max-age=86400"
     return resp
 
 

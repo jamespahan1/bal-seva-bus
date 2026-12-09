@@ -12,9 +12,7 @@
   <link rel="stylesheet" href="{{ asset('css/glass.css') }}">
   <link rel="stylesheet" href="{{ asset('css/app.css') }}">
   <link rel="stylesheet" href="{{ asset('css/i18n.css') }}">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='icons/favicon-32.png') }}">
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+  {% include "_icons_head.html" %}
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Bal Seva">
   <script>try { if (localStorage.getItem('sidebar-mini') === '1' && matchMedia('(min-width: 992px)').matches) document.documentElement.classList.add('sidebar-mini'); } catch (e) {}</script>

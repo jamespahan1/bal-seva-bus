@@ -9,9 +9,7 @@
 <link rel="stylesheet" href="{{ asset('css/glass.css') }}">
 <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 <link rel="stylesheet" href="{{ asset('css/i18n.css') }}">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='icons/favicon-32.png') }}">
-<link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+{% include "_icons_head.html" %}
 </head><body>
 <div class="auth-wrap">
   <span class="auth-blob b1" aria-hidden="true"></span><span class="auth-blob b2" aria-hidden="true"></span><span class="auth-blob b3" aria-hidden="true"></span>
