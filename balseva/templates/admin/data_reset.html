@@ -4,28 +4,28 @@
 {% block lede %}<p>{{ _('Delete records to start again. Before anything is deleted, a full backup of the app is saved (and a locked copy is sent to Google Drive), so every action here can be undone at the bottom of this page. Only the owner can see this page.') }}</p>{% endblock %}
 
 {% macro item(key, n) -%}
-  {%- if key == 'payments' %}{{ ngettext('%(num)s payment (with its receipt)', '%(num)s payments (with their receipts)', n) }}
-  {%- elif key == 'charges' %}{{ ngettext('%(num)s fee charge (dues)', '%(num)s fee charges (dues)', n) }}
-  {%- elif key == 'adjustments' %}{{ ngettext('%(num)s discount, waiver or carry-forward', '%(num)s discounts, waivers and carry-forwards', n) }}
-  {%- elif key == 'submissions' %}{{ ngettext('%(num)s driver collection (approvals queue)', '%(num)s driver collections (approvals queue)', n) }}
-  {%- elif key == 'expenses' %}{{ ngettext('%(num)s expense', '%(num)s expenses', n) }}
-  {%- elif key == 'fuel' %}{{ ngettext('%(num)s fuel entry', '%(num)s fuel entries', n) }}
-  {%- elif key == 'odometer' %}{{ ngettext('%(num)s odometer reading', '%(num)s odometer readings', n) }}
-  {%- elif key == 'transfers' %}{{ ngettext('%(num)s transfer between accounts', '%(num)s transfers between accounts', n) }}
-  {%- elif key == 'ledger' %}{{ ngettext('%(num)s ledger line', '%(num)s ledger lines', n) }}
-  {%- elif key == 'openings' %}{{ ngettext('%(num)s opening balance or cash count', '%(num)s opening balances and cash counts', n) }}
-  {%- elif key == 'receipt_messages' %}{{ ngettext('%(num)s receipt message', '%(num)s receipt messages', n) }}
-  {%- elif key == 'photos' %}{{ ngettext('%(num)s bill or odometer photo', '%(num)s bill and odometer photos', n) }}
-  {%- elif key == 'students' %}{{ ngettext('%(num)s student', '%(num)s students', n) }}
-  {%- elif key == 'messages' %}{{ ngettext('%(num)s WhatsApp message', '%(num)s WhatsApp messages', n) }}
-  {%- elif key == 'drivers' %}{{ ngettext('%(num)s driver', '%(num)s drivers', n) }}
-  {%- elif key == 'driver_logins' %}{{ ngettext('%(num)s driver login', '%(num)s driver logins', n) }}
-  {%- elif key == 'buses' %}{{ ngettext('%(num)s bus', '%(num)s buses', n) }}
-  {%- elif key == 'routes' %}{{ ngettext('%(num)s route (with its stops)', '%(num)s routes (with their stops)', n) }}
-  {%- elif key == 'conductors' %}{{ ngettext('%(num)s conductor', '%(num)s conductors', n) }}
-  {%- elif key == 'sessions' %}{{ ngettext('%(num)s academic session', '%(num)s academic sessions', n) }}
-  {%- elif key == 'logins' %}{{ ngettext('%(num)s other login', '%(num)s other logins', n) }}
-  {%- elif key == 'audit' %}{{ ngettext('%(num)s audit log entry', '%(num)s audit log entries', n) }}
+  {%- if key == 'payments' %}{{ ngettext('%(num)s payment (with its receipt)', '%(num)s payments (with their receipts)', n, num=n|inr(false)) }}
+  {%- elif key == 'charges' %}{{ ngettext('%(num)s fee charge (dues)', '%(num)s fee charges (dues)', n, num=n|inr(false)) }}
+  {%- elif key == 'adjustments' %}{{ ngettext('%(num)s discount, waiver or carry-forward', '%(num)s discounts, waivers and carry-forwards', n, num=n|inr(false)) }}
+  {%- elif key == 'submissions' %}{{ ngettext('%(num)s driver collection (approvals queue)', '%(num)s driver collections (approvals queue)', n, num=n|inr(false)) }}
+  {%- elif key == 'expenses' %}{{ ngettext('%(num)s expense', '%(num)s expenses', n, num=n|inr(false)) }}
+  {%- elif key == 'fuel' %}{{ ngettext('%(num)s fuel entry', '%(num)s fuel entries', n, num=n|inr(false)) }}
+  {%- elif key == 'odometer' %}{{ ngettext('%(num)s odometer reading', '%(num)s odometer readings', n, num=n|inr(false)) }}
+  {%- elif key == 'transfers' %}{{ ngettext('%(num)s transfer between accounts', '%(num)s transfers between accounts', n, num=n|inr(false)) }}
+  {%- elif key == 'ledger' %}{{ ngettext('%(num)s ledger line', '%(num)s ledger lines', n, num=n|inr(false)) }}
+  {%- elif key == 'openings' %}{{ ngettext('%(num)s opening balance or cash count', '%(num)s opening balances and cash counts', n, num=n|inr(false)) }}
+  {%- elif key == 'receipt_messages' %}{{ ngettext('%(num)s receipt message', '%(num)s receipt messages', n, num=n|inr(false)) }}
+  {%- elif key == 'photos' %}{{ ngettext('%(num)s bill or odometer photo', '%(num)s bill and odometer photos', n, num=n|inr(false)) }}
+  {%- elif key == 'students' %}{{ ngettext('%(num)s student', '%(num)s students', n, num=n|inr(false)) }}
+  {%- elif key == 'messages' %}{{ ngettext('%(num)s WhatsApp message', '%(num)s WhatsApp messages', n, num=n|inr(false)) }}
+  {%- elif key == 'drivers' %}{{ ngettext('%(num)s driver', '%(num)s drivers', n, num=n|inr(false)) }}
+  {%- elif key == 'driver_logins' %}{{ ngettext('%(num)s driver login', '%(num)s driver logins', n, num=n|inr(false)) }}
+  {%- elif key == 'buses' %}{{ ngettext('%(num)s bus', '%(num)s buses', n, num=n|inr(false)) }}
+  {%- elif key == 'routes' %}{{ ngettext('%(num)s route (with its stops)', '%(num)s routes (with their stops)', n, num=n|inr(false)) }}
+  {%- elif key == 'conductors' %}{{ ngettext('%(num)s conductor', '%(num)s conductors', n, num=n|inr(false)) }}
+  {%- elif key == 'sessions' %}{{ ngettext('%(num)s academic session', '%(num)s academic sessions', n, num=n|inr(false)) }}
+  {%- elif key == 'logins' %}{{ ngettext('%(num)s other login', '%(num)s other logins', n, num=n|inr(false)) }}
+  {%- elif key == 'audit' %}{{ ngettext('%(num)s audit log entry', '%(num)s audit log entries', n, num=n|inr(false)) }}
   {%- endif %}
 {%- endmacro %}
 
@@ -114,7 +114,7 @@
         <div class="dz-b-main">
           <div class="fw-semibold">{% if b.action == 'transactions' %}{{ _('Before: Clear transactions') }}{% elif b.action == 'students' %}{{ _('Before: Clear students') }}{% elif b.action == 'drivers' %}{{ _('Before: Clear drivers') }}{% elif b.action == 'everything' %}{{ _('Before: Reset everything') }}{% else %}{{ _('Before: a restore') }}{% endif %}</div>
           <div class="small text-muted">{{ ist(b.at)|dt if b.at else '' }} · {{ b.by }} · {{ _('%(mb)s MB', mb='%.1f'|format(b.size / 1048576)) }}</div>
-          <div class="small">{% if 'students' in b.counts %}{{ ngettext('%(num)s student', '%(num)s students', b.counts.students) }}, {% endif %}{% if 'payments' in b.counts %}{{ ngettext('%(num)s payment', '%(num)s payments', b.counts.payments) }}{% endif %}</div>
+          <div class="small">{% if 'students' in b.counts %}{{ ngettext('%(num)s student', '%(num)s students', b.counts.students, num=b.counts.students|inr(false)) }}, {% endif %}{% if 'payments' in b.counts %}{{ ngettext('%(num)s payment', '%(num)s payments', b.counts.payments, num=b.counts.payments|inr(false)) }}{% endif %}</div>
           <div class="small text-muted text-break" translate="no">{{ b.name }}</div>
           {% if offsite_on %}<div class="small">{% if b.offsite %}<span class="badge-x b-paid"><i class="bi bi-cloud-check" aria-hidden="true"></i> {{ _('On Google Drive') }}</span>{% else %}<span class="badge-x b-pending"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i> {{ _('Google Drive copy not confirmed yet') }}</span>{% endif %}</div>{% endif %}
         </div>

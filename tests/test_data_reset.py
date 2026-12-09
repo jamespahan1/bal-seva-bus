@@ -124,6 +124,8 @@ def test_page_shows_live_counts(app, db, client, full):
     assert f"{n(Payment)} payments (with their receipts)" in html
     assert f"{n(FeeCharge)} fee charges (dues)" in html
     assert f"{n(JournalLine)} ledger lines" in html
+    from balseva.money import inr
+    assert inr(1087, symbol=False) == "1,087"  # counts use Indian grouping (the demo has fewer than 1,000)
     for phrase in PHRASE.values():
         if phrase != "RESTORE BACKUP":
             assert phrase in html
