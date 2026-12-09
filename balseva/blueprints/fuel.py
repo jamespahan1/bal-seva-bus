@@ -1,6 +1,6 @@
 """Admin: fuel approvals and the mileage report."""
 from ..i18n import _, ldate, lmonth
-from datetime import date
+from datetime import date, timedelta
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, send_file, url_for
 from flask_login import current_user
@@ -114,3 +114,42 @@ def mileage_export(fmt):
         return send_file(table_pdf(t, current_app.config["SCHOOL_NAME"]), as_attachment=True,
                          download_name="fuel-mileage.pdf", mimetype="application/pdf")
     abort(404)
+
+
+@bp.route("/odometer")
+@require("fuel.view")
+def odometer():
+    """Daily odometer readings sent by drivers: km run per day, and days whose start does not match the previous
+    reading (the bus ran without a reading, or a reading is wrong)."""
+    from ..months import parse_month
+    from ..services import odometer as odo
+    month = parse_month(request.args.get("month")) or today().replace(day=1)
+    end = min((month.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1), today())
+    bus_id = request.args.get("bus", type=int)
+    buses = db.session.scalars(select(Bus).where(Bus.active.is_(True)).order_by(Bus.name)).all()
+    report = []
+    for b in buses:
+        if bus_id and b.id != bus_id:
+            continue
+        rows = odo.days(b.id, month, end)
+        report.append({"bus": b, "days": list(reversed(rows)),
+                       "km": sum((d.km for d in rows if d.km is not None), ZERO),
+                       "unrecorded": sum((d.gap_km for d in rows if "ran_unrecorded" in d.flags), ZERO),
+                       "flagged": sum(1 for d in rows if d.flags)})
+    return render_template("fuel/odometer.html", report=report, buses=buses, bus_id=bus_id, month=month)
+
+
+@bp.route("/odometer/<int:reading_id>", methods=["POST"])
+@require("fuel.approve")
+def odometer_correct(reading_id):
+    from ..models import OdometerReading
+    from ..services import odometer as odo
+    row = db.session.get(OdometerReading, reading_id) or abort(404)
+    try:
+        odo.correct(row, request.form.get("km"), request.form.get("reason"), current_user)
+        db.session.commit()
+        flash(_('Reading corrected.'), "success")
+    except odo.OdometerError as exc:
+        db.session.rollback()
+        flash(str(exc), "danger")
+    return redirect(url_for("fuel.odometer", month=row.day.isoformat()[:7], bus=request.form.get("bus") or None))

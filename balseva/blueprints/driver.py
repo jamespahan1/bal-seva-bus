@@ -41,7 +41,9 @@ def home():
     first = today().replace(day=1)
     collected = sum((x.amount for x in db.session.scalars(driver_submissions_query(current_user).where(
         PaymentSubmission.paid_on >= first, PaymentSubmission.status != "rejected"))), ZERO)
-    return render_template("driver/home.html", buses=buses, students=students, balances=balances,
+    from ..services import odometer
+    odo = odometer.today_for_driver([b.id for b in buses])
+    return render_template("driver/home.html", buses=buses, students=students, balances=balances, odo=odo,
                            pending_total=pending_total, subs=subs, collected=collected,
                            dues_count=sum(1 for b in balances.values() if b.net_due > 0))
 

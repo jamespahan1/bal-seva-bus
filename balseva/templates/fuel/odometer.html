@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf, odo_flags %}
+{% block title %}{{ _('Odometer readings') }}{% endblock %}
+{% block lede %}<p>{{ _('Drivers send a reading with a photo at the start and at the end of each day. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong.') }}</p>{% endblock %}
+{% block content %}
+<div class="card-x mb-3"><div class="hd flex-wrap">
+  <form class="d-flex flex-wrap gap-2 align-items-end">
+    <div><label class="form-label" for="om">{{ _('Month') }}</label><input class="form-control form-control-sm" type="month" id="om" name="month" value="{{ month.isoformat()[:7] }}"></div>
+    <div><label class="form-label" for="ob">{{ _('Bus') }}</label><select class="form-select form-select-sm" id="ob" name="bus"><option value="">{{ _('All buses') }}</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if b.id == bus_id }}>{{ b.label }}</option>{% endfor %}</select></div>
+    <button class="btn btn-ghost btn-sm">{{ _('Show') }}</button>
+  </form>
+</div></div>
+{% macro reading(r, b) -%}{% if r %}<span class="text-nowrap">{{ r.km|qty }}</span>
+  {% if r.photo_file_id %}<a class="small text-nowrap" href="{{ url_for('files.view', file_id=r.photo_file_id) }}" target="_blank" rel="noopener"><i class="bi bi-image"></i> {{ _('Photo') }}</a>{% endif %}
+  {% if r.correction_reason %}<div class="small text-muted">{{ _('Corrected: %(reason)s', reason=r.correction_reason) }}</div>{% endif %}
+  {% if can('fuel.approve') %}<details class="small"><summary>{{ _('Correct') }}</summary><form method="post" action="{{ url_for('fuel.odometer_correct', reading_id=r.id) }}" class="d-grid gap-1 mt-1" style="min-width:160px">{{ csrf() }}<input type="hidden" name="bus" value="{{ bus_id or '' }}">
+    <input class="form-control form-control-sm" name="km" inputmode="decimal" value="{{ r.km|qty }}" aria-label="{{ _('Reading (km)') }}" required><input class="form-control form-control-sm" name="reason" placeholder="{{ _('Reason') }}" aria-label="{{ _('Reason') }}" required><button class="btn btn-ghost btn-sm">{{ _('Save') }}</button></form></details>{% endif %}
+{% else %}<span class="text-muted">-</span>{% endif %}{%- endmacro %}
+{% for x in report %}
+<section class="card-x" aria-labelledby="odo{{ x.bus.id }}">
+  <div class="hd"><h2 id="odo{{ x.bus.id }}">{{ x.bus.label }}</h2><span class="sub">{{ _('%(km)s km in %(month)s', km=x.km|qty, month=month|month) }}{% if x.unrecorded %} · <span class="text-danger">{{ _('%(km)s km without a reading', km=x.unrecorded|qty) }}</span>{% endif %}</span></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Date') }}</th><th class="num">{{ _('Km run') }}</th><th>{{ _('Start of day') }}</th><th>{{ _('End of day') }}</th></tr></thead><tbody>
+  {% for d in x.days %}<tr><td><span class="text-nowrap">{{ d.day|ldate('%d %b') }}</span>{% if d.flags %}<div class="d-flex flex-column align-items-start gap-1 mt-1">{{ odo_flags(d) }}</div>{% endif %}</td><td class="num">{{ d.km|qty if d.km is not none else '-' }}</td><td>{{ reading(d.start, x.bus) }}</td><td>{{ reading(d.end, x.bus) }}</td></tr>
+  {% else %}<tr><td colspan="4"><div class="empty"><i class="bi bi-speedometer2"></i>{{ _('No readings this month') }}</div></td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endfor %}
+{% endblock %}

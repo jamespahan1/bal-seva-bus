@@ -32,3 +32,10 @@
 {%- endmacro %}
 
 {% macro csrf() -%}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{%- endmacro %}
+{% macro odo_flags(d) -%}{% if d %}{% for f in d.flags %}
+  {% if f == 'ran_unrecorded' %}<span class="badge-x b-due odo-flag"><i class="bi bi-exclamation-triangle"></i> {{ _('Ran %(km)s km without a reading since %(date)s', km=d.gap_km|qty, date=d.gap_since|ldate('%d %b')) }}</span>
+  {% elif f == 'below_previous' %}<span class="badge-x b-due odo-flag"><i class="bi bi-exclamation-triangle"></i> {{ _('%(km)s km below the reading of %(date)s: check', km=(-d.gap_km)|qty, date=d.gap_since|ldate('%d %b')) }}</span>
+  {% elif f == 'end_below_start' %}<span class="badge-x b-due odo-flag"><i class="bi bi-exclamation-triangle"></i> {{ _('End reading is below the start: check') }}</span>
+  {% elif f == 'no_start' %}<span class="badge-x b-upcoming odo-flag">{{ _('No start reading') }}</span>
+  {% elif f == 'no_end' %}<span class="badge-x b-upcoming odo-flag">{{ _('No end reading') }}</span>{% endif %}
+{% endfor %}{% endif %}{%- endmacro %}

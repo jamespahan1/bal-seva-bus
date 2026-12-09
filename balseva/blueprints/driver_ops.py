@@ -124,3 +124,33 @@ def file(file_id):
     if sf.uploaded_by_id != current_user.id:
         abort(403)
     return send_stored(sf)
+
+
+@bp.route("/odometer", methods=["GET", "POST"])
+@require("driver.portal")
+def odometer_new():
+    """Start / end of day odometer reading: a photo and the number."""
+    from datetime import date
+
+    from ..services import odometer
+    buses = _my_buses()
+    kind = request.values.get("kind") if request.values.get("kind") in odometer.KINDS else "start"
+    if request.method == "POST":
+        bus = _bus_from_form()
+        try:
+            try:
+                day = date.fromisoformat(request.form.get("day") or "")
+            except ValueError:
+                day = None
+            odometer.record(current_user, bus, kind, request.form.get("km"), request.files.get("photo"), day,
+                            client_key=request.form.get("idempotency_key") or None)
+            db.session.commit()
+            flash(_('Start of day reading saved.') if kind == "start" else _('End of day reading saved.'), "success")
+            return redirect(url_for("driver.home"))
+        except (odometer.OdometerError, UploadError) as exc:
+            db.session.rollback()
+            flash(str(exc), "danger")
+    bus_id = request.args.get("bus", type=int)
+    today_rows = odometer.today_for_driver([b.id for b in buses])
+    return render_template("driver/odometer_new.html", buses=buses, kind=kind, bus_id=bus_id, key=uuid.uuid4().hex,
+                           done=today_rows)

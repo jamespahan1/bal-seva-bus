@@ -65,6 +65,26 @@ msgstr ""
 msgid "%(from_session)s is already closed"
 msgstr ""
 
+#: balseva/templates/_macros.html
+#, python-format
+msgid "%(km)s km below the reading of %(date)s: check"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "%(km)s km in %(month)s"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "%(km)s km today"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "%(km)s km without a reading"
+msgstr ""
+
 #: balseva/blueprints/_forms.py
 #, python-format
 msgid "%(label)s cannot be negative"
@@ -488,6 +508,10 @@ msgstr ""
 msgid "Add a payment mode"
 msgstr ""
 
+#: balseva/services/odometer.py
+msgid "Add a photo of the odometer"
+msgstr ""
+
 #: balseva/services/fuel.py
 msgid "Add both the fuel bill photo and the odometer photo"
 msgstr ""
@@ -502,6 +526,10 @@ msgstr ""
 
 #: balseva/templates/accounts/modes.html
 msgid "Add mode"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Add reading"
 msgstr ""
 
 #: balseva/templates/masters/fee_slabs.html
@@ -575,7 +603,8 @@ msgid "All actions"
 msgstr ""
 
 #: balseva/templates/bulk/index.html balseva/templates/expenses/index.html
-#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+#: balseva/templates/fuel/mileage.html balseva/templates/fuel/odometer.html
+#: balseva/templates/payments/index.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/students/index.html
 #: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
@@ -960,10 +989,12 @@ msgstr ""
 #: balseva/templates/accounts/report.html balseva/templates/bulk/index.html
 #: balseva/templates/dashboard.html balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_new.html
 #: balseva/templates/expenses/_fields.html
 #: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
-#: balseva/templates/payments/index.html balseva/templates/payments/view.html
+#: balseva/templates/fuel/odometer.html balseva/templates/payments/index.html
+#: balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html balseva/templates/students/index.html
@@ -1119,6 +1150,10 @@ msgstr ""
 msgid "Charge"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+msgid "Check"
+msgstr ""
+
 #: balseva/templates/driver/fuel_review.html
 msgid "Check fuel fill"
 msgstr ""
@@ -1179,6 +1214,10 @@ msgstr ""
 
 #: balseva/services/payments.py
 msgid "Choose a valid payment mode"
+msgstr ""
+
+#: balseva/services/odometer.py
+msgid "Choose start or end of day"
 msgstr ""
 
 #: balseva/blueprints/accounts.py
@@ -1402,7 +1441,7 @@ msgstr ""
 msgid "Copy WhatsApp text"
 msgstr ""
 
-#: balseva/templates/expenses/detail.html
+#: balseva/templates/expenses/detail.html balseva/templates/fuel/odometer.html
 msgid "Correct"
 msgstr ""
 
@@ -1429,6 +1468,11 @@ msgstr ""
 #: balseva/blueprints/expenses.py
 #, python-format
 msgid "Corrected: #%(id)s reversed and replaced by #%(id2)s."
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "Corrected: %(reason)s"
 msgstr ""
 
 #: balseva/templates/expenses/detail.html
@@ -1531,7 +1575,7 @@ msgstr ""
 #: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
-#: balseva/templates/payments/index.html
+#: balseva/templates/fuel/odometer.html balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html
 #: balseva/templates/reports/daily_summary.html
@@ -1735,6 +1779,13 @@ msgstr ""
 msgid "Drivers & buses"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+msgid ""
+"Drivers send a reading with a photo at the start and at the end of each "
+"day. Km run = end - start. A start that does not match the previous "
+"reading is flagged: the bus ran without a reading, or a reading is wrong."
+msgstr ""
+
 #: balseva/templates/auth/login.html
 msgid ""
 "Drivers: sign in with the username the office gave you. Ask the office if"
@@ -1830,6 +1881,22 @@ msgstr ""
 msgid "Enable notifications"
 msgstr ""
 
+#: balseva/templates/driver/home.html balseva/templates/fuel/odometer.html
+msgid "End of day"
+msgstr ""
+
+#: balseva/templates/driver/odometer_new.html
+msgid "End of day reading"
+msgstr ""
+
+#: balseva/blueprints/driver_ops.py
+msgid "End of day reading saved."
+msgstr ""
+
+#: balseva/templates/_macros.html
+msgid "End reading is below the start: check"
+msgstr ""
+
 #: balseva/services/expenses.py
 msgid "Engine repairs"
 msgstr ""
@@ -1876,6 +1943,10 @@ msgstr ""
 
 #: balseva/services/fuel.py
 msgid "Enter the odometer reading"
+msgstr ""
+
+#: balseva/services/odometer.py
+msgid "Enter the odometer reading in km"
 msgstr ""
 
 #: balseva/blueprints/masters.py
@@ -2263,6 +2334,10 @@ msgstr ""
 msgid "Get it on this phone"
 msgstr ""
 
+#: balseva/services/odometer.py
+msgid "Give a reason for the correction"
+msgstr ""
+
 #: balseva/blueprints/accounts.py
 msgid "Give the new mode a unique short code and a label"
 msgstr ""
@@ -2429,6 +2504,7 @@ msgstr ""
 msgid "Km per litre"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Km run"
 msgstr ""
@@ -2661,7 +2737,7 @@ msgstr ""
 
 #: balseva/blueprints/fuel.py balseva/services/accounts.py
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/mileage.html
-#: balseva/templates/payments/collect.html
+#: balseva/templates/fuel/odometer.html balseva/templates/payments/collect.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/students/detail.html
 msgid "Month"
@@ -2873,6 +2949,7 @@ msgid "No bus assigned yet"
 msgstr ""
 
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_new.html
 msgid "No bus is assigned to you. Ask the office."
 msgstr ""
 
@@ -2901,6 +2978,10 @@ msgstr ""
 
 #: balseva/templates/approvals/index.html
 msgid "No driver collections are waiting for approval."
+msgstr ""
+
+#: balseva/templates/_macros.html
+msgid "No end reading"
 msgstr ""
 
 #: balseva/templates/admin/audit.html
@@ -2966,6 +3047,10 @@ msgstr ""
 msgid "No questions yet"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+msgid "No readings this month"
+msgstr ""
+
 #: balseva/templates/accounts/index.html
 msgid "No reconciliations yet"
 msgstr ""
@@ -2986,6 +3071,10 @@ msgstr ""
 msgid ""
 "No slabs yet. Students without an override have no fee until a slab "
 "covers them."
+msgstr ""
+
+#: balseva/templates/_macros.html
+msgid "No start reading"
 msgstr ""
 
 #: balseva/templates/driver/students.html
@@ -3204,6 +3293,19 @@ msgstr ""
 
 #: balseva/templates/driver/fuel_review.html
 msgid "Odometer photo"
+msgstr ""
+
+#: balseva/nav.py balseva/templates/driver/odometer_new.html
+msgid "Odometer reading"
+msgstr ""
+
+#: balseva/nav.py balseva/templates/fuel/odometer.html
+#: balseva/templates/reports/daily_summary.html
+msgid "Odometer readings"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Odometer today"
 msgstr ""
 
 #: balseva/templates/fees/stop_fees.html
@@ -3618,8 +3720,16 @@ msgstr ""
 msgid "Phone notification (free)"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+msgid "Photo"
+msgstr ""
+
 #: balseva/templates/driver/expense_new.html
 msgid "Photo of the bill"
+msgstr ""
+
+#: balseva/templates/driver/odometer_new.html
+msgid "Photo of the odometer"
 msgstr ""
 
 #: balseva/templates/students/detail.html
@@ -3716,6 +3826,11 @@ msgstr ""
 msgid "Queued"
 msgstr ""
 
+#: balseva/templates/_macros.html
+#, python-format
+msgid "Ran %(km)s km without a reading since %(date)s"
+msgstr ""
+
 #: balseva/templates/fuel/detail.html
 msgid "Rate"
 msgstr ""
@@ -3746,9 +3861,18 @@ msgstr ""
 msgid "Read from photo, confidence %(pct)s%%"
 msgstr ""
 
+#: balseva/templates/driver/odometer_new.html
+#: balseva/templates/fuel/odometer.html
+msgid "Reading (km)"
+msgstr ""
+
+#: balseva/blueprints/fuel.py
+msgid "Reading corrected."
+msgstr ""
+
 #: balseva/templates/expenses/detail.html
-#: balseva/templates/fees/held_credit.html balseva/templates/payments/view.html
-#: balseva/templates/students/detail.html
+#: balseva/templates/fees/held_credit.html balseva/templates/fuel/odometer.html
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
 msgid "Reason"
 msgstr ""
 
@@ -4176,8 +4300,8 @@ msgstr ""
 
 #: balseva/templates/accounts/modes.html
 #: balseva/templates/admin/daily_summary.html
-#: balseva/templates/admin/user_form.html balseva/templates/masters/form.html
-#: balseva/templates/masters/stops.html
+#: balseva/templates/admin/user_form.html balseva/templates/fuel/odometer.html
+#: balseva/templates/masters/form.html balseva/templates/masters/stops.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/students/form.html
 msgid "Save"
@@ -4215,13 +4339,22 @@ msgstr ""
 msgid "Save password"
 msgstr ""
 
+#: balseva/templates/driver/odometer_new.html
+msgid "Save reading"
+msgstr ""
+
 #: balseva/templates/accounts/index.html
 msgid "Save reconciliation"
+msgstr ""
+
+#: balseva/templates/driver/home.html
+msgid "Saved"
 msgstr ""
 
 #: balseva/templates/driver/collect.html
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_new.html
 msgid ""
 "Saved on this phone. It will be sent automatically when you are back "
 "online (see Home)."
@@ -4357,6 +4490,7 @@ msgid "Share via WhatsApp (manual)"
 msgstr ""
 
 #: balseva/templates/accounts/report.html balseva/templates/fuel/mileage.html
+#: balseva/templates/fuel/odometer.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Show"
@@ -4371,6 +4505,7 @@ msgid "Show password"
 msgstr ""
 
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_new.html
 msgid "Show the full km reading clearly"
 msgstr ""
 
@@ -4409,6 +4544,18 @@ msgstr ""
 
 #: balseva/services/accounts.py
 msgid "Spent"
+msgstr ""
+
+#: balseva/templates/driver/home.html balseva/templates/fuel/odometer.html
+msgid "Start of day"
+msgstr ""
+
+#: balseva/templates/driver/odometer_new.html
+msgid "Start of day reading"
+msgstr ""
+
+#: balseva/blueprints/driver_ops.py
+msgid "Start of day reading saved."
 msgstr ""
 
 #: balseva/templates/masters/sessions.html
@@ -4583,6 +4730,14 @@ msgstr ""
 
 #: balseva/templates/prefs/appearance.html
 msgid "System follows your phone or computer setting."
+msgstr ""
+
+#: balseva/templates/driver/odometer_new.html
+msgid "Take it after the last trip, when the bus is parked."
+msgstr ""
+
+#: balseva/templates/driver/odometer_new.html
+msgid "Take it before the first trip of the day."
 msgstr ""
 
 #: balseva/templates/driver/fuel_review.html
@@ -5482,6 +5637,10 @@ msgstr ""
 
 #: balseva/templates/masters/stops.html
 msgid "no default bus"
+msgstr ""
+
+#: balseva/templates/reports/daily_summary.html
+msgid "no end reading yet"
 msgstr ""
 
 #: balseva/templates/fuel/mileage.html

@@ -12,6 +12,10 @@
 %(fees)s fees · %(fuel)s fuel · %(bills)s bills,,%(fees)s फ़ीस · %(fuel)s ईंधन · %(bills)s बिल,,%(fees)s ফি · %(fuel)s জ্বালানি · %(bills)s বিল,,templates/reports/daily_summary.html
 %(field)s is too long,,%(field)s बहुत लंबा है,,%(field)s খুব লম্বা,,services/bulk.py
 %(from_session)s is already closed,,%(from_session)s पहले ही बंद है,,%(from_session)s আগেই বন্ধ হয়ে গেছে,,services/sessions.py
+%(km)s km below the reading of %(date)s: check,,%(date)s की रीडिंग से %(km)s किमी कम: जाँचें,,%(date)s-এর রিডিং থেকে %(km)s কিমি কম: যাচাই করুন,,templates/_macros.html
+%(km)s km in %(month)s,,%(month)s में %(km)s किमी,,%(month)s-এ %(km)s কিমি,,templates/fuel/odometer.html
+%(km)s km today,,आज %(km)s किमी,,আজ %(km)s কিমি,,templates/driver/home.html
+%(km)s km without a reading,,%(km)s किमी बिना रीडिंग के,,%(km)s কিমি রিডিং ছাড়া,,templates/fuel/odometer.html
 %(label)s cannot be negative,,%(label)s माइनस में नहीं हो सकता,,%(label)s মাইনাস হতে পারে না,,blueprints/_forms.py
 %(label)s is required,,%(label)s ज़रूरी है,,%(label)s দিতে হবে,,blueprints/_forms.py
 %(label)s: enter a 10-digit mobile number,,%(label)s: 10 अंकों का मोबाइल नंबर डालें,,%(label)s: 10 সংখ্যার মোবাইল নম্বর দিন,,blueprints/_forms.py
@@ -92,10 +96,12 @@ Add,,जोड़ें,,যোগ করুন,,templates/expenses/categories.h
 Add %(thing)s,,%(thing)s जोड़ें,,%(thing)s যোগ করুন,,templates/masters/form.html templates/masters/list.html
 Add a 10-digit parent mobile to send messages.,,मैसेज भेजने के लिए अभिभावक का 10 अंकों का मोबाइल नंबर डालें।,,মেসেজ পাঠাতে অভিভাবকের 10 সংখ্যার মোবাইল নম্বর দিন।,,templates/students/detail.html
 Add a payment mode,,भुगतान मोड जोड़ें,,পেমেন্ট মোড যোগ করুন,,templates/accounts/modes.html
+Add a photo of the odometer,,ओडोमीटर की फ़ोटो जोड़ें,,ওডোমিটারের ছবি যোগ করুন,,services/odometer.py
 Add both the fuel bill photo and the odometer photo,,फ़्यूल बिल की फ़ोटो और ओडोमीटर की फ़ोटो दोनों डालें,,ফুয়েল বিলের ছবি আর ওডোমিটারের ছবি দুটোই দিন,,services/fuel.py
 Add category,,श्रेणी जोड़ें,,ক্যাটেগরি যোগ করুন,,templates/expenses/categories.html
 Add expense,,ख़र्च जोड़ें,,খরচ যোগ করুন,,templates/expenses/index.html templates/expenses/new.html
 Add mode,,मोड जोड़ें,,মোড যোগ করুন,,templates/accounts/modes.html
+Add reading,,रीडिंग जोड़ें,,রিডিং যোগ করুন,,templates/driver/home.html
 Add slab,,स्लैब जोड़ें,,স্ল্যাব যোগ করুন,,templates/masters/fee_slabs.html
 Add slab / new version,,स्लैब / नया संस्करण जोड़ें,,স্ল্যাব / নতুন সংস্করণ যোগ করুন,,templates/masters/fee_slabs.html
 Add stop,,स्टॉप जोड़ें,,স্টপ যোগ করুন,,templates/masters/stops.html
@@ -115,7 +121,7 @@ Advance credit now,,अब एडवांस जमा,,এখন অগ্র�
 AI audit,,AI ऑडिट,,AI অডিট,,nav.py templates/ai/audit.html
 All,,सभी,,সব,,templates/accounts/report.html templates/dashboard.html templates/driver/students.html templates/fuel/index.html …
 All actions,,सभी काम,,সব কাজ,,templates/admin/audit.html
-All buses,,सभी बसें,,সব বাস,,templates/bulk/index.html templates/expenses/index.html templates/fuel/mileage.html templates/payments/index.html …
+All buses,,सभी बसें,,সব বাস,,templates/bulk/index.html templates/expenses/index.html templates/fuel/mileage.html templates/fuel/odometer.html …
 all buses,,सभी बसें,,সব বাস,,services/reports.py
 All categories,,सभी श्रेणियाँ,,সব ক্যাটেগরি,,templates/expenses/index.html
 All caught up,,सब निपट गया,,সব কাজ শেষ,,templates/approvals/index.html
@@ -244,6 +250,7 @@ Change password,,पासवर्ड बदलें,,পাসওয়ার
 Change payment mode,,भुगतान मोड बदलें,,পেমেন্ট মোড বদলান,,templates/payments/view.html
 Changes,,बदलाव,,পরিবর্তন,,templates/admin/audit.html
 Charge,,चार्ज,,চার্জ,,templates/payments/collect.html
+Check,,जाँच,,যাচাই,,templates/fuel/odometer.html
 check %(pct)s%%,,जाँचें %(pct)s%%,,দেখে নিন %(pct)s%%,,templates/driver/_conf.html
 Check fuel fill,,फ़्यूल एंट्री जाँचें,,ফুয়েল এন্ট্রি দেখে নিন,,templates/driver/fuel_review.html
 Check the date and amount,,तारीख और रकम जाँचें,,তারিখ আর টাকার পরিমাণ দেখে নিন,,services/expenses.py
@@ -261,6 +268,7 @@ Choose a student…,,छात्र चुनें…,,ছাত্রছা�
 Choose a valid %(field)s,,सही %(field)s चुनें,,সঠিক %(field)s বেছে নিন,,blueprints/_forms.py
 Choose a valid payment mode,,सही भुगतान मोड चुनें,,সঠিক পেমেন্ট মোড বেছে নিন,,services/payments.py
 "Choose Cash, Bank or UPI",,"नकद, बैंक या UPI चुनें",,"নগদ, ব্যাংক বা UPI বেছে নিন",,blueprints/accounts.py
+Choose start or end of day,,दिन की शुरुआत या अंत चुनें,,দিনের শুরু বা শেষ বেছে নিন,,services/odometer.py
 Choose the account it posts to,,"यह किस खाते में जाएगा, वह चुनें",,কোন অ্যাকাউন্টে যাবে বেছে নিন,,blueprints/accounts.py
 Choose the account it was paid from,,"किस खाते से भुगतान हुआ, वह चुनें",,কোন অ্যাকাউন্ট থেকে দেওয়া হয়েছে বেছে নিন,,blueprints/fuel.py
 Choose the account it was paid from (cash / bank / UPI),,"किस खाते से भुगतान हुआ, वह चुनें (नकद / बैंक / UPI)",,কোন অ্যাকাউন্ট থেকে দেওয়া হয়েছে বেছে নিন (নগদ / ব্যাংক / UPI),,services/expenses.py
@@ -314,13 +322,14 @@ Confirmed,,पुष्टि हुई,,নিশ্চিত,,i18n.py
 Cool rain-grey glass with a deep teal; money fills up like a water level.,,बारिश जैसा ठंडा धूसर शीशा और गहरा हरा-नीला; पैसा पानी के स्तर की तरह भरता है।,,বৃষ্টির মতো ঠান্ডা ধূসর কাচ আর গাঢ় সবুজ-নীল; টাকা জলের স্তরের মতো ভরে ওঠে।,,blueprints/prefs.py
 Copied,,कॉपी हो गया,,কপি হয়েছে,,i18n.py
 Copy WhatsApp text,,WhatsApp टेक्स्ट कॉपी करें,,WhatsApp লেখা কপি করুন,,templates/reports/collection.html
-Correct,,सुधारें,,ঠিক করুন,,templates/expenses/detail.html
+Correct,,सुधारें,,ঠিক করুন,,templates/expenses/detail.html templates/fuel/odometer.html
 Correct amount,,सही रकम,,সঠিক টাকার পরিমাণ,,templates/expenses/detail.html
 "Correct amount, discount or mode",,"रकम, छूट या मोड सुधारें",,"টাকা, ছাড় বা মোড ঠিক করুন",,templates/approvals/index.html
 Correct mode,,मोड सुधारें,,মোড ঠিক করুন,,templates/payments/view.html
 Correct to,,इसमें बदलें,,এতে বদলান,,templates/payments/needs_mode.html
 Corrected by,,जिससे सुधारा गया,,যেটা দিয়ে ঠিক করা হয়েছে,,templates/expenses/detail.html
 Corrected: #%(id)s reversed and replaced by #%(id2)s.,,सुधार हुआ: #%(id)s रिवर्स हुआ और उसकी जगह #%(id2)s आया।,,ঠিক করা হয়েছে: #%(id)s রিভার্স হয়ে তার জায়গায় #%(id2)s এসেছে।,,blueprints/expenses.py
+Corrected: %(reason)s,,सुधारा गया: %(reason)s,,সংশোধিত: %(reason)s,,templates/fuel/odometer.html
 Corrects,,सुधार किसका,,যেটা ঠিক করছে,,templates/expenses/detail.html
 Cost per km,,प्रति km ख़र्च,,প্রতি km খরচ,,blueprints/fuel.py
 Could not reach the AI service. Try again in a moment.,,AI सेवा से संपर्क नहीं हो पाया। थोड़ी देर में फिर कोशिश करें।,,AI সার্ভিসে যোগাযোগ করা গেল না। একটু পরে আবার চেষ্টা করুন।,,services/ai.py
@@ -392,6 +401,7 @@ driver submission #%(id)s,,ड्राइवर की एंट्री #%(id
 Driver's note: “%(notes)s”,,ड्राइवर का नोट: “%(notes)s”,,ড্রাইভারের নোট: “%(notes)s”,,templates/approvals/index.html
 Drivers,,ड्राइवर,,ড্রাইভার,,blueprints/masters.py nav.py
 Drivers & buses,,ड्राइवर और बसें,,ড্রাইভার ও বাস,,nav.py
+"Drivers send a reading with a photo at the start and at the end of each day. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong.",,"ड्राइवर हर दिन की शुरुआत और अंत में फ़ोटो के साथ रीडिंग भेजते हैं। चले किमी = अंत - शुरुआत। अगर शुरुआत की रीडिंग पिछली रीडिंग से मेल नहीं खाती तो चेतावनी दिखती है: बस बिना रीडिंग के चली, या कोई रीडिंग ग़लत है।",,"চালকরা প্রতিদিনের শুরু ও শেষে ছবিসহ রিডিং পাঠান। চলা কিমি = শেষ - শুরু। শুরুর রিডিং আগের রিডিংয়ের সঙ্গে না মিললে সতর্কতা দেখানো হয়: বাস রিডিং ছাড়া চলেছে, বা কোনো রিডিং ভুল।",,templates/fuel/odometer.html
 Drivers: sign in with the username the office gave you. Ask the office if you are locked out.,,ड्राइवर: ऑफ़िस से मिले यूज़रनेम से लॉग इन करें। लॉक हो जाएँ तो ऑफ़िस से पूछें।,,ড্রাইভার: অফিস থেকে পাওয়া ইউজারনেম দিয়ে লগইন করুন। লক হয়ে গেলে অফিসে জানান।,,templates/auth/login.html
 Drop only,,सिर्फ़ छोड़ना,,শুধু নামানো,,i18n.py
 Drop stop,,छोड़ने का स्टॉप,,নামানোর স্টপ,,blueprints/students.py
@@ -418,6 +428,10 @@ Edit student,,छात्र की जानकारी बदलें,,ছ�
 Effective from,,कब से लागू,,কবে থেকে চালু,,templates/masters/fee_slabs.html
 Effective from (month),,कब से लागू (महीना),,কবে থেকে চালু (মাস),,blueprints/masters.py
 Enable notifications,,नोटिफ़िकेशन चालू करें,,নোটিফিকেশন চালু করুন,,templates/base.html
+End of day,,दिन का अंत,,দিনের শেষ,,templates/driver/home.html templates/fuel/odometer.html
+End of day reading,,दिन के अंत की रीडिंग,,দিনের শেষের রিডিং,,templates/driver/odometer_new.html
+End of day reading saved.,,दिन के अंत की रीडिंग सहेजी गई।,,দিনের শেষের রিডিং সংরক্ষিত হয়েছে।,,blueprints/driver_ops.py
+End reading is below the start: check,,अंत की रीडिंग शुरुआत से कम है: जाँचें,,শেষের রিডিং শুরুর চেয়ে কম: যাচাই করুন,,templates/_macros.html
 Engine repairs,,इंजन मरम्मत,,ইঞ্জিন মেরামত,,services/expenses.py
 Enter a 10-digit Indian mobile number,,10 अंकों का भारतीय मोबाइल नंबर डालें,,১০ সংখ্যার ভারতীয় মোবাইল নম্বর লিখুন,,services/daily_summary.py
 Enter a 10-digit mobile number,,10 अंकों का मोबाइल नंबर डालें,,10 সংখ্যার মোবাইল নম্বর দিন,,services/bulk.py
@@ -430,6 +444,7 @@ Enter the bill date,,बिल की तारीख डालें,,বিল
 Enter the expense date,,ख़र्च की तारीख डालें,,খরচের তারিখ দিন,,services/expenses.py
 Enter the litres filled,,भरे गए लीटर डालें,,কত লিটার ভরা হয়েছে দিন,,services/fuel.py
 Enter the odometer reading,,ओडोमीटर रीडिंग डालें,,ওডোমিটার রিডিং দিন,,services/fuel.py
+Enter the odometer reading in km,,ओडोमीटर रीडिंग किमी में डालें,,ওডোমিটার রিডিং কিমিতে লিখুন,,services/odometer.py
 "Enter the starting year, e.g. 2027.",,"शुरुआती साल डालें, जैसे 2027।",,"শুরুর বছর দিন, যেমন 2027।",,blueprints/masters.py
 "Enter the time as HH:MM, for example 20:00",,"समय HH:MM में डालें, जैसे 20:00",,"সময় HH:MM আকারে লিখুন, যেমন 20:00",,services/daily_summary.py
 Error,,गड़बड़ी,,সমস্যা,,i18n.py
@@ -521,6 +536,7 @@ General (no bus),,सामान्य (कोई बस नहीं),,সা�
 General / unassigned,,सामान्य / किसी बस का नहीं,,সাধারণ / কোনো বাসের নয়,,services/accounts.py
 Get approval alerts,,मंज़ूरी के अलर्ट पाएँ,,অনুমোদনের খবর পান,,templates/driver/home.html
 Get it on this phone,,इस फ़ोन पर पाएँ,,এই ফোনে পান,,templates/admin/daily_summary.html
+Give a reason for the correction,,सुधार का कारण लिखें,,সংশোধনের কারণ লিখুন,,services/odometer.py
 Give the new mode a unique short code and a label,,नए मोड को एक अलग छोटा कोड और नाम दें,,নতুন মোডকে একটা আলাদা ছোট কোড আর নাম দিন,,blueprints/accounts.py
 Go home,,होम पर जाएँ,,হোমে যান,,templates/errors/403.html templates/errors/404.html templates/errors/500.html
 Goes to the office for approval. The receipt is issued after approval.,,मंज़ूरी के लिए ऑफ़िस जाता है। मंज़ूरी के बाद रसीद बनती है।,,অনুমোদনের জন্য অফিসে যায়। অনুমোদনের পরে রসিদ কাটা হয়।,,templates/driver/collect.html
@@ -566,7 +582,7 @@ KB,,KB,,KB,,i18n.py
 Kept for 14 days,,14 दिन तक रखे जाते हैं,,14 দিন রাখা হয়,,templates/admin/backups.html
 km / L,,km / L,,km / L,,templates/fuel/mileage.html
 Km per litre,,किमी प्रति लीटर,,কিমি প্রতি লিটার,,templates/reports/daily_summary.html
-Km run,,चले किमी,,চলা কিমি,,templates/reports/daily_summary.html
+Km run,,चले किमी,,চলা কিমি,,templates/fuel/odometer.html templates/reports/daily_summary.html
 km/litre,,km/लीटर,,km/লিটার,,blueprints/fuel.py
 L,,L,,L,,i18n.py
 Label,,नाम,,নাম,,templates/accounts/modes.html
@@ -680,7 +696,7 @@ No bills yet,,अभी कोई बिल नहीं,,এখনও কোন
 No bus,,कोई बस नहीं,,বাস নেই,,services/dashboard.py services/reports.py
 no bus,,कोई बस नहीं,,বাস নেই,,templates/payments/_search_results.html templates/payments/collect.html
 No bus assigned yet,,अभी कोई बस नहीं दी गई,,এখনও কোনো বাস দেওয়া হয়নি,,templates/driver/home.html
-No bus is assigned to you. Ask the office.,,आपको कोई बस नहीं दी गई है। ऑफ़िस से पूछें।,,আপনাকে কোনো বাস দেওয়া হয়নি। অফিসে জিজ্ঞেস করুন।,,templates/driver/fuel_new.html
+No bus is assigned to you. Ask the office.,,आपको कोई बस नहीं दी गई है। ऑफ़िस से पूछें।,,আপনাকে কোনো বাস দেওয়া হয়নি। অফিসে জিজ্ঞেস করুন।,,templates/driver/fuel_new.html templates/driver/odometer_new.html
 No buses,,कोई बस नहीं,,কোনো বাস নেই,,templates/fuel/mileage.html templates/reports/daily_summary.html
 No charges yet,,अभी कोई चार्ज नहीं,,এখনও কোনো চার্জ নেই,,templates/students/detail.html
 No collections yet this month,,इस महीने अभी कोई वसूली नहीं,,এই মাসে এখনও কোনো আদায় নেই,,templates/dashboard.html
@@ -688,6 +704,8 @@ No copy has reached Google Drive for more than 36 hours. Ask whoever looks after
 no default bus,,कोई डिफ़ॉल्ट बस नहीं,,ডিফল্ট বাস নেই,,templates/masters/stops.html
 No differences (or no stop fees entered yet),,कोई अंतर नहीं (या अभी स्टॉप फ़ीस नहीं भरी गई),,কোনো পার্থক্য নেই (বা এখনও স্টপ ফি দেওয়া হয়নি),,templates/fees/differs.html
 No driver collections are waiting for approval.,,कोई ड्राइवर वसूली मंज़ूरी के लिए बाकी नहीं है।,,কোনো ড্রাইভারের আদায় অনুমোদনের অপেক্ষায় নেই।,,templates/approvals/index.html
+No end reading,,अंत की रीडिंग नहीं,,শেষের রিডিং নেই,,templates/_macros.html
+no end reading yet,,अंत की रीडिंग अभी नहीं,,শেষের রিডিং এখনও নেই,,templates/reports/daily_summary.html
 No entries,,कोई एंट्री नहीं,,কোনো এন্ট্রি নেই,,templates/admin/audit.html
 No expenses,,कोई ख़र्च नहीं,,কোনো খরচ নেই,,templates/expenses/index.html
 No fee configured for %(num)s month: add a slab or an override.,No fee configured for %(num)s months: add a slab or an override.,%(num)s महीने की फ़ीस तय नहीं है: स्लैब या अलग फ़ीस जोड़ें।,%(num)s महीनों की फ़ीस तय नहीं है: स्लैब या अलग फ़ीस जोड़ें।,%(num)s মাসের ফি ঠিক করা নেই: স্ল্যাব বা আলাদা ফি যোগ করুন।,%(num)s মাসের ফি ঠিক করা নেই: স্ল্যাব বা আলাদা ফি যোগ করুন।,templates/students/detail.html
@@ -707,12 +725,14 @@ no phone / opted out / nothing due,,फ़ोन नहीं / मना कि
 No photo,,फ़ोटो नहीं,,ছবি নেই,,templates/fuel/detail.html
 No questions yet,,अभी कोई सवाल नहीं,,এখনও কোনো প্রশ্ন নেই,,templates/ai/audit.html
 no reading,,रीडिंग नहीं,,রিডিং নেই,,templates/reports/daily_summary.html
+No readings this month,,इस महीने कोई रीडिंग नहीं,,এই মাসে কোনো রিডিং নেই,,templates/fuel/odometer.html
 No reconciliations yet,,अभी कोई मिलान नहीं,,এখনও কোনো মিলিয়ে দেখা হয়নি,,templates/accounts/index.html
 No role (cannot log in),,कोई भूमिका नहीं (लॉग इन नहीं कर सकते),,কোনো ভূমিকা নেই (লগইন করতে পারবেন না),,templates/admin/user_form.html
 no role (cannot log in),,कोई भूमिका नहीं (लॉग इन नहीं कर सकते),,কোনো ভূমিকা নেই (লগইন করতে পারবেন না),,templates/admin/users.html
 No rows,,कोई पंक्ति नहीं,,কোনো সারি নেই,,templates/ai/_answer.html
 No sessions yet,,अभी कोई सत्र नहीं,,এখনও কোনো সেশন নেই,,templates/masters/sessions.html
 No slabs yet. Students without an override have no fee until a slab covers them.,,"अभी कोई स्लैब नहीं। जिन छात्रों की अलग फ़ीस नहीं है, उनकी फ़ीस तब तक शून्य रहेगी जब तक कोई स्लैब उन्हें कवर न करे।",,"এখনও কোনো স্ল্যাব নেই। যাদের আলাদা ফি নেই, কোনো স্ল্যাবে না পড়া পর্যন্ত তাদের ফি থাকবে না।",,templates/masters/fee_slabs.html
+No start reading,,शुरुआत की रीडिंग नहीं,,শুরুর রিডিং নেই,,templates/_macros.html
 No stop,,कोई स्टॉप नहीं,,স্টপ নেই,,templates/driver/students.html
 No stops,,कोई स्टॉप नहीं,,কোনো স্টপ নেই,,templates/fees/stop_fees.html
 No stops yet,,अभी कोई स्टॉप नहीं,,এখনও কোনো স্টপ নেই,,templates/masters/stops.html
@@ -769,6 +789,9 @@ Odometer km,,ओडोमीटर km,,ওডোমিটার km,,blueprints/f
 Odometer override,,ओडोमीटर की छूट,,ওডোমিটার ছাড়,,templates/fuel/detail.html
 Odometer override reason,,ओडोमीटर की छूट का कारण,,ওডোমিটার ছাড়ের কারণ,,templates/fuel/detail.html
 Odometer photo,,ओडोमीटर की फ़ोटो,,ওডোমিটারের ছবি,,templates/driver/fuel_review.html
+Odometer reading,,ओडोमीटर रीडिंग,,ওডোমিটার রিডিং,,nav.py templates/driver/odometer_new.html
+Odometer readings,,ओडोमीटर रीडिंग,,ওডোমিটার রিডিং,,nav.py templates/fuel/odometer.html templates/reports/daily_summary.html
+Odometer today,,आज का ओडोमीटर,,আজকের ওডোমিটার,,templates/driver/home.html
 "Off by default. When on, the “Fee slabs” screen appears in the menu.",,डिफ़ॉल्ट रूप से बंद। चालू करने पर मेनू में “फ़ीस स्लैब” स्क्रीन दिखती है।,,ডিফল্টভাবে বন্ধ। চালু করলে মেনুতে “ফি স্ল্যাব” পাতা দেখা যায়।,,templates/fees/stop_fees.html
 Offered,,दिखाया जाए,,দেখানো হয়,,templates/accounts/modes.html
 Office,,ऑफ़िस,,অফিস,,i18n.py
@@ -868,7 +891,9 @@ Permits,,परमिट,,পারমিট,,services/expenses.py
 Ph,,फ़ोन,,ফোন,,services/receipts.py
 Phone,,फ़ोन,,ফোন,,blueprints/masters.py templates/admin/user_form.html
 Phone notification (free),,फ़ोन पर सूचना (मुफ़्त),,ফোনে বিজ্ঞপ্তি (বিনামূল্যে),,templates/admin/daily_summary.html
+Photo,,फ़ोटो,,ছবি,,templates/fuel/odometer.html
 Photo of the bill,,बिल की फ़ोटो,,বিলের ছবি,,templates/driver/expense_new.html
+Photo of the odometer,,ओडोमीटर की फ़ोटो,,ওডোমিটারের ছবি,,templates/driver/odometer_new.html
 Pickup / drop,,पिकअप / छोड़ना,,পিকআপ / নামানো,,templates/students/detail.html
 Pickup and drop,,पिकअप और छोड़ना,,পিকআপ ও নামানো,,i18n.py
 Pickup only,,सिर्फ़ पिकअप,,শুধু পিকআপ,,i18n.py
@@ -894,6 +919,7 @@ Push is not set up on the server,,सर्वर पर पुश सेट न
 Question,,सवाल,,প্রশ্ন,,templates/ai/audit.html
 Queue messages,,मैसेज कतार में डालें,,মেসেজ লাইনে রাখুন,,templates/whatsapp/send.html
 Queued,,कतार में,,লাইনে আছে,,i18n.py templates/whatsapp/batch.html
+Ran %(km)s km without a reading since %(date)s,,%(date)s के बाद %(km)s किमी बिना रीडिंग के चली,,%(date)s-এর পর %(km)s কিমি রিডিং ছাড়া চলেছে,,templates/_macros.html
 Rate,,दर,,দর,,templates/fuel/detail.html
 Rate / litre,,दर / लीटर,,দর / লিটার,,templates/driver/fuel_review.html
 Rate/litre,,दर/लीटर,,দর/লিটার,,templates/fuel/detail.html
@@ -902,7 +928,9 @@ Re-activate this slab? Open charges will be re-priced.,,यह स्लैब �
 Read,,पढ़ा गया,,পড়া হয়েছে,,i18n.py templates/whatsapp/history.html
 read %(pct)s%%,,पढ़ा %(pct)s%%,,পড়া %(pct)s%%,,templates/driver/_conf.html
 "Read from photo, confidence %(pct)s%%",,"फ़ोटो से पढ़ा, भरोसा %(pct)s%%",,"ছবি থেকে পড়া, ভরসা %(pct)s%%",,templates/driver/_conf.html
-Reason,,कारण,,কারণ,,templates/expenses/detail.html templates/fees/held_credit.html templates/payments/view.html templates/students/detail.html
+Reading (km),,रीडिंग (किमी),,রিডিং (কিমি),,templates/driver/odometer_new.html templates/fuel/odometer.html
+Reading corrected.,,रीडिंग सुधारी गई।,,রিডিং সংশোধন করা হয়েছে।,,blueprints/fuel.py
+Reason,,कारण,,কারণ,,templates/expenses/detail.html templates/fees/held_credit.html templates/fuel/odometer.html templates/payments/view.html …
 reason,,कारण,,কারণ,,templates/accounts/index.html templates/ai/_answer.html templates/payments/needs_mode.html
 Reason (e.g. the fee was actually higher),,कारण (जैसे असल में फ़ीस ज़्यादा थी),,কারণ (যেমন আসলে ফি বেশি ছিল),,templates/fees/held_credit.html
 Reason (shown to the driver),,कारण (ड्राइवर को दिखेगा),,কারণ (ড্রাইভার দেখতে পাবেন),,templates/approvals/index.html templates/fuel/detail.html
@@ -1003,7 +1031,7 @@ Row %(n)s: unknown stop ID %(id)s,,पंक्ति %(n)s: अनजान स
 Row %(n)s: unknown student ID %(id)s,,पंक्ति %(n)s: अनजान छात्र ID %(id)s,,সারি %(n)s: অজানা ছাত্র ID %(id)s,,services/bulk.py
 Rs / km,,Rs / km,,Rs / km,,templates/fuel/mileage.html
 Running,,चल रहा है,,চলছে,,i18n.py
-Save,,सेव करें,,সেভ করুন,,templates/accounts/modes.html templates/admin/daily_summary.html templates/admin/user_form.html templates/masters/form.html …
+Save,,सेव करें,,সেভ করুন,,templates/accounts/modes.html templates/admin/daily_summary.html templates/admin/user_form.html templates/fuel/odometer.html …
 Save & issue receipt,,सेव करें और रसीद दें,,সেভ করে রসিদ দিন,,templates/payments/collect.html
 Save anyway,,फिर भी सेव करें,,তবুও সেভ করুন,,templates/payments/collect.html
 Save billing settings,,बिलिंग सेटिंग सेव करें,,বিলিং সেটিং সেভ করুন,,templates/students/detail.html
@@ -1012,8 +1040,10 @@ Save expense,,ख़र्च सेव करें,,খরচ সেভ কর
 Save mapping,,मैपिंग सेव करें,,ম্যাপিং সেভ করুন,,templates/whatsapp/templates.html
 Save opening balances,,शुरुआती बैलेंस सेव करें,,শুরুর ব্যালান্স সেভ করুন,,templates/accounts/index.html
 Save password,,पासवर्ड सेव करें,,পাসওয়ার্ড সেভ করুন,,templates/auth/change_password.html
+Save reading,,रीडिंग सहेजें,,রিডিং সংরক্ষণ করুন,,templates/driver/odometer_new.html
 Save reconciliation,,मिलान सेव करें,,মিলিয়ে দেখা সেভ করুন,,templates/accounts/index.html
-Saved on this phone. It will be sent automatically when you are back online (see Home).,,इस फ़ोन में सेव हुआ। नेटवर्क आते ही अपने-आप भेज दिया जाएगा (होम पर देखें)।,,এই ফোনে সেভ হয়েছে। নেট ফিরলেই নিজে থেকে পাঠানো হবে (হোমে দেখুন)।,,templates/driver/collect.html templates/driver/expense_new.html templates/driver/fuel_new.html
+Saved,,सहेजा गया,,সংরক্ষিত,,templates/driver/home.html
+Saved on this phone. It will be sent automatically when you are back online (see Home).,,इस फ़ोन में सेव हुआ। नेटवर्क आते ही अपने-आप भेज दिया जाएगा (होम पर देखें)।,,এই ফোনে সেভ হয়েছে। নেট ফিরলেই নিজে থেকে পাঠানো হবে (হোমে দেখুন)।,,templates/driver/collect.html templates/driver/expense_new.html templates/driver/fuel_new.html templates/driver/odometer_new.html
 Saved.,,सेव हुआ।,,সেভ হয়েছে।,,blueprints/accounts.py
 Saving…,,सेव हो रहा है…,,সেভ হচ্ছে…,,i18n.py
 Say whether the tank was filled full,,बताएँ कि टैंक फ़ुल भरा या नहीं,,ট্যাংক ফুল ভরা হয়েছে কিনা বলুন,,services/fuel.py
@@ -1047,10 +1077,10 @@ Settings,,सेटिंग्स,,সেটিংস,,nav.py
 Settled,,चुकता,,মেটানো,,i18n.py templates/reports/collection.html
 Share via WhatsApp (manual),,WhatsApp से भेजें (हाथ से),,WhatsApp-এ শেয়ার (হাতে),,templates/payments/view.html templates/students/detail.html
 "short code, e.g. card",,"छोटा कोड, जैसे card",,"ছোট কোড, যেমন card",,templates/accounts/modes.html
-Show,,दिखाएँ,,দেখান,,templates/accounts/report.html templates/fuel/mileage.html templates/reports/collection.html templates/reports/daily_summary.html
+Show,,दिखाएँ,,দেখান,,templates/accounts/report.html templates/fuel/mileage.html templates/fuel/odometer.html templates/reports/collection.html …
 Show inactive,,बंद वाले भी दिखाएँ,,নিষ্ক্রিয়গুলোও দেখান,,templates/masters/list.html
 Show password,,पासवर्ड दिखाएँ,,পাসওয়ার্ড দেখান,,templates/auth/login.html
-Show the full km reading clearly,,पूरी km रीडिंग साफ़ दिखनी चाहिए,,পুরো km রিডিং পরিষ্কার দেখা যেতে হবে,,templates/driver/fuel_new.html
+Show the full km reading clearly,,पूरी km रीडिंग साफ़ दिखनी चाहिए,,পুরো km রিডিং পরিষ্কার দেখা যেতে হবে,,templates/driver/fuel_new.html templates/driver/odometer_new.html
 Sign in,,लॉग इन करें,,লগইন করুন,,templates/auth/_auth_base.html templates/auth/login.html
 Sign out,,लॉग आउट,,লগআউট,,templates/auth/change_password.html templates/base.html
 Size,,आकार,,আকার,,templates/admin/backups.html
@@ -1061,6 +1091,9 @@ Something went wrong,,कुछ गड़बड़ हो गई,,কিছু �
 Source,,स्रोत,,উৎস,,templates/expenses/index.html templates/payments/index.html templates/payments/view.html templates/students/detail.html
 Spend,,ख़र्च,,খরচ,,blueprints/fuel.py templates/fuel/mileage.html
 Spent,,दिया,,খরচ হয়েছে,,services/accounts.py
+Start of day,,दिन की शुरुआत,,দিনের শুরু,,templates/driver/home.html templates/fuel/odometer.html
+Start of day reading,,दिन की शुरुआत की रीडिंग,,দিনের শুরুর রিডিং,,templates/driver/odometer_new.html
+Start of day reading saved.,,दिन की शुरुआत की रीडिंग सहेजी गई।,,দিনের শুরুর রিডিং সংরক্ষিত হয়েছে।,,blueprints/driver_ops.py
 Starting year (June),,शुरुआती साल (जून),,শুরুর বছর (জুন),,templates/masters/sessions.html
 Status,,स्थिति,,অবস্থা,,services/accounts.py services/reports.py templates/accounts/index.html templates/admin/users.html …
 Status of my submissions,,मेरी भेजी एंट्री की स्थिति,,আমার পাঠানো এন্ট্রির অবস্থা,,templates/ai/_chat.html
@@ -1098,6 +1131,8 @@ Super Admin,,सुपर एडमिन,,সুপার অ্যাডমি
 System,,सिस्टम,,সিস্টেম,,templates/_theme_switch.html templates/accounts/index.html templates/prefs/appearance.html
 system,,सिस्टम,,সিস্টেম,,templates/admin/audit.html
 System follows your phone or computer setting.,,सिस्टम आपके फ़ोन या कंप्यूटर की सेटिंग के अनुसार चलता है।,,সিস্টেম আপনার ফোন বা কম্পিউটারের সেটিং অনুসরণ করে।,,templates/prefs/appearance.html
+"Take it after the last trip, when the bus is parked.",,"आख़िरी ट्रिप के बाद, बस खड़ी होने पर लें।",,"শেষ ট্রিপের পরে, বাস পার্ক করা অবস্থায় নিন।",,templates/driver/odometer_new.html
+Take it before the first trip of the day.,,दिन की पहली ट्रिप से पहले लें।,,দিনের প্রথম ট্রিপের আগে নিন।,,templates/driver/odometer_new.html
 Tank filled full?,,टैंक फ़ुल भरा?,,ট্যাংক ফুল ভরা হয়েছে?,,templates/driver/fuel_review.html
 Tap to open the camera (PDF also accepted),,कैमरा खोलने के लिए टैप करें (PDF भी चलेगा),,ক্যামেরা খুলতে ট্যাপ করুন (PDF-ও চলবে),,templates/driver/expense_new.html templates/driver/fuel_new.html
 Tapping the notification opens the full summary.,,सूचना पर टैप करने से पूरा सारांश खुलता है।,,বিজ্ঞপ্তিতে ট্যাপ করলে পুরো সারাংশ খোলে।,,templates/admin/daily_summary.html

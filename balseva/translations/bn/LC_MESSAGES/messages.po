@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 09:18+0530\n"
+"POT-Creation-Date: 2026-12-09 09:30+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -82,6 +82,26 @@ msgstr "%(field)s খুব লম্বা"
 #, python-format
 msgid "%(from_session)s is already closed"
 msgstr "%(from_session)s আগেই বন্ধ হয়ে গেছে"
+
+#: balseva/templates/_macros.html
+#, python-format
+msgid "%(km)s km below the reading of %(date)s: check"
+msgstr "%(date)s-এর রিডিং থেকে %(km)s কিমি কম: যাচাই করুন"
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "%(km)s km in %(month)s"
+msgstr "%(month)s-এ %(km)s কিমি"
+
+#: balseva/templates/driver/home.html
+#, python-format
+msgid "%(km)s km today"
+msgstr "আজ %(km)s কিমি"
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "%(km)s km without a reading"
+msgstr "%(km)s কিমি রিডিং ছাড়া"
 
 #: balseva/blueprints/_forms.py
 #, python-format
@@ -484,6 +504,10 @@ msgstr "মেসেজ পাঠাতে অভিভাবকের 10 সং
 msgid "Add a payment mode"
 msgstr "পেমেন্ট মোড যোগ করুন"
 
+#: balseva/services/odometer.py
+msgid "Add a photo of the odometer"
+msgstr "ওডোমিটারের ছবি যোগ করুন"
+
 #: balseva/services/fuel.py
 msgid "Add both the fuel bill photo and the odometer photo"
 msgstr "ফুয়েল বিলের ছবি আর ওডোমিটারের ছবি দুটোই দিন"
@@ -499,6 +523,10 @@ msgstr "খরচ যোগ করুন"
 #: balseva/templates/accounts/modes.html
 msgid "Add mode"
 msgstr "মোড যোগ করুন"
+
+#: balseva/templates/driver/home.html
+msgid "Add reading"
+msgstr "রিডিং যোগ করুন"
 
 #: balseva/templates/masters/fee_slabs.html
 msgid "Add slab"
@@ -571,7 +599,8 @@ msgid "All actions"
 msgstr "সব কাজ"
 
 #: balseva/templates/bulk/index.html balseva/templates/expenses/index.html
-#: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
+#: balseva/templates/fuel/mileage.html balseva/templates/fuel/odometer.html
+#: balseva/templates/payments/index.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/students/index.html
 #: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
@@ -950,10 +979,12 @@ msgstr "একসাথে এন্ট্রি"
 #: balseva/templates/accounts/report.html balseva/templates/bulk/index.html
 #: balseva/templates/dashboard.html balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_new.html
 #: balseva/templates/expenses/_fields.html
 #: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
-#: balseva/templates/payments/index.html balseva/templates/payments/view.html
+#: balseva/templates/fuel/odometer.html balseva/templates/payments/index.html
+#: balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html balseva/templates/students/index.html
@@ -1109,6 +1140,10 @@ msgstr "পরিবর্তন"
 msgid "Charge"
 msgstr "চার্জ"
 
+#: balseva/templates/fuel/odometer.html
+msgid "Check"
+msgstr "যাচাই"
+
 #: balseva/templates/driver/fuel_review.html
 msgid "Check fuel fill"
 msgstr "ফুয়েল এন্ট্রি দেখে নিন"
@@ -1170,6 +1205,10 @@ msgstr "সঠিক %(field)s বেছে নিন"
 #: balseva/services/payments.py
 msgid "Choose a valid payment mode"
 msgstr "সঠিক পেমেন্ট মোড বেছে নিন"
+
+#: balseva/services/odometer.py
+msgid "Choose start or end of day"
+msgstr "দিনের শুরু বা শেষ বেছে নিন"
 
 #: balseva/blueprints/accounts.py
 msgid "Choose the account it posts to"
@@ -1388,7 +1427,7 @@ msgstr "কপি হয়েছে"
 msgid "Copy WhatsApp text"
 msgstr "WhatsApp লেখা কপি করুন"
 
-#: balseva/templates/expenses/detail.html
+#: balseva/templates/expenses/detail.html balseva/templates/fuel/odometer.html
 msgid "Correct"
 msgstr "ঠিক করুন"
 
@@ -1416,6 +1455,11 @@ msgstr "যেটা দিয়ে ঠিক করা হয়েছে"
 #, python-format
 msgid "Corrected: #%(id)s reversed and replaced by #%(id2)s."
 msgstr "ঠিক করা হয়েছে: #%(id)s রিভার্স হয়ে তার জায়গায় #%(id2)s এসেছে।"
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "Corrected: %(reason)s"
+msgstr "সংশোধিত: %(reason)s"
 
 #: balseva/templates/expenses/detail.html
 msgid "Corrects"
@@ -1515,7 +1559,7 @@ msgstr "ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি, �
 #: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
-#: balseva/templates/payments/index.html
+#: balseva/templates/fuel/odometer.html balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html
 #: balseva/templates/reports/daily_summary.html
@@ -1715,6 +1759,10 @@ msgstr "ড্রাইভার"
 msgid "Drivers & buses"
 msgstr "ড্রাইভার ও বাস"
 
+#: balseva/templates/fuel/odometer.html
+msgid "Drivers send a reading with a photo at the start and at the end of each day. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong."
+msgstr "চালকরা প্রতিদিনের শুরু ও শেষে ছবিসহ রিডিং পাঠান। চলা কিমি = শেষ - শুরু। শুরুর রিডিং আগের রিডিংয়ের সঙ্গে না মিললে সতর্কতা দেখানো হয়: বাস রিডিং ছাড়া চলেছে, বা কোনো রিডিং ভুল।"
+
 #: balseva/templates/auth/login.html
 msgid "Drivers: sign in with the username the office gave you. Ask the office if you are locked out."
 msgstr "ড্রাইভার: অফিস থেকে পাওয়া ইউজারনেম দিয়ে লগইন করুন। লক হয়ে গেলে অফিসে জানান।"
@@ -1802,6 +1850,22 @@ msgstr "কবে থেকে চালু (মাস)"
 msgid "Enable notifications"
 msgstr "নোটিফিকেশন চালু করুন"
 
+#: balseva/templates/driver/home.html balseva/templates/fuel/odometer.html
+msgid "End of day"
+msgstr "দিনের শেষ"
+
+#: balseva/templates/driver/odometer_new.html
+msgid "End of day reading"
+msgstr "দিনের শেষের রিডিং"
+
+#: balseva/blueprints/driver_ops.py
+msgid "End of day reading saved."
+msgstr "দিনের শেষের রিডিং সংরক্ষিত হয়েছে।"
+
+#: balseva/templates/_macros.html
+msgid "End reading is below the start: check"
+msgstr "শেষের রিডিং শুরুর চেয়ে কম: যাচাই করুন"
+
 #: balseva/services/expenses.py
 msgid "Engine repairs"
 msgstr "ইঞ্জিন মেরামত"
@@ -1849,6 +1913,10 @@ msgstr "কত লিটার ভরা হয়েছে দিন"
 #: balseva/services/fuel.py
 msgid "Enter the odometer reading"
 msgstr "ওডোমিটার রিডিং দিন"
+
+#: balseva/services/odometer.py
+msgid "Enter the odometer reading in km"
+msgstr "ওডোমিটার রিডিং কিমিতে লিখুন"
 
 #: balseva/blueprints/masters.py
 msgid "Enter the starting year, e.g. 2027."
@@ -2224,6 +2292,10 @@ msgstr "অনুমোদনের খবর পান"
 msgid "Get it on this phone"
 msgstr "এই ফোনে পান"
 
+#: balseva/services/odometer.py
+msgid "Give a reason for the correction"
+msgstr "সংশোধনের কারণ লিখুন"
+
 #: balseva/blueprints/accounts.py
 msgid "Give the new mode a unique short code and a label"
 msgstr "নতুন মোডকে একটা আলাদা ছোট কোড আর নাম দিন"
@@ -2383,6 +2455,7 @@ msgstr "14 দিন রাখা হয়"
 msgid "Km per litre"
 msgstr "কিমি প্রতি লিটার"
 
+#: balseva/templates/fuel/odometer.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Km run"
 msgstr "চলা কিমি"
@@ -2596,7 +2669,7 @@ msgstr "বর্ষা"
 
 #: balseva/blueprints/fuel.py balseva/services/accounts.py
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/mileage.html
-#: balseva/templates/payments/collect.html
+#: balseva/templates/fuel/odometer.html balseva/templates/payments/collect.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/students/detail.html
 msgid "Month"
@@ -2808,6 +2881,7 @@ msgid "No bus assigned yet"
 msgstr "এখনও কোনো বাস দেওয়া হয়নি"
 
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_new.html
 msgid "No bus is assigned to you. Ask the office."
 msgstr "আপনাকে কোনো বাস দেওয়া হয়নি। অফিসে জিজ্ঞেস করুন।"
 
@@ -2835,6 +2909,10 @@ msgstr "কোনো পার্থক্য নেই (বা এখনও স
 #: balseva/templates/approvals/index.html
 msgid "No driver collections are waiting for approval."
 msgstr "কোনো ড্রাইভারের আদায় অনুমোদনের অপেক্ষায় নেই।"
+
+#: balseva/templates/_macros.html
+msgid "No end reading"
+msgstr "শেষের রিডিং নেই"
 
 #: balseva/templates/admin/audit.html
 msgid "No entries"
@@ -2899,6 +2977,10 @@ msgstr "ছবি নেই"
 msgid "No questions yet"
 msgstr "এখনও কোনো প্রশ্ন নেই"
 
+#: balseva/templates/fuel/odometer.html
+msgid "No readings this month"
+msgstr "এই মাসে কোনো রিডিং নেই"
+
 #: balseva/templates/accounts/index.html
 msgid "No reconciliations yet"
 msgstr "এখনও কোনো মিলিয়ে দেখা হয়নি"
@@ -2918,6 +3000,10 @@ msgstr "এখনও কোনো সেশন নেই"
 #: balseva/templates/masters/fee_slabs.html
 msgid "No slabs yet. Students without an override have no fee until a slab covers them."
 msgstr "এখনও কোনো স্ল্যাব নেই। যাদের আলাদা ফি নেই, কোনো স্ল্যাবে না পড়া পর্যন্ত তাদের ফি থাকবে না।"
+
+#: balseva/templates/_macros.html
+msgid "No start reading"
+msgstr "শুরুর রিডিং নেই"
 
 #: balseva/templates/driver/students.html
 msgid "No stop"
@@ -3130,6 +3216,19 @@ msgstr "ওডোমিটার ছাড়ের কারণ"
 #: balseva/templates/driver/fuel_review.html
 msgid "Odometer photo"
 msgstr "ওডোমিটারের ছবি"
+
+#: balseva/nav.py balseva/templates/driver/odometer_new.html
+msgid "Odometer reading"
+msgstr "ওডোমিটার রিডিং"
+
+#: balseva/nav.py balseva/templates/fuel/odometer.html
+#: balseva/templates/reports/daily_summary.html
+msgid "Odometer readings"
+msgstr "ওডোমিটার রিডিং"
+
+#: balseva/templates/driver/home.html
+msgid "Odometer today"
+msgstr "আজকের ওডোমিটার"
 
 #: balseva/templates/fees/stop_fees.html
 msgid "Off by default. When on, the “Fee slabs” screen appears in the menu."
@@ -3534,9 +3633,17 @@ msgstr "ফোন"
 msgid "Phone notification (free)"
 msgstr "ফোনে বিজ্ঞপ্তি (বিনামূল্যে)"
 
+#: balseva/templates/fuel/odometer.html
+msgid "Photo"
+msgstr "ছবি"
+
 #: balseva/templates/driver/expense_new.html
 msgid "Photo of the bill"
 msgstr "বিলের ছবি"
+
+#: balseva/templates/driver/odometer_new.html
+msgid "Photo of the odometer"
+msgstr "ওডোমিটারের ছবি"
 
 #: balseva/templates/students/detail.html
 msgid "Pickup / drop"
@@ -3632,6 +3739,11 @@ msgstr "মেসেজ লাইনে রাখুন"
 msgid "Queued"
 msgstr "লাইনে আছে"
 
+#: balseva/templates/_macros.html
+#, python-format
+msgid "Ran %(km)s km without a reading since %(date)s"
+msgstr "%(date)s-এর পর %(km)s কিমি রিডিং ছাড়া চলেছে"
+
 #: balseva/templates/fuel/detail.html
 msgid "Rate"
 msgstr "দর"
@@ -3662,9 +3774,18 @@ msgstr "পড়া হয়েছে"
 msgid "Read from photo, confidence %(pct)s%%"
 msgstr "ছবি থেকে পড়া, ভরসা %(pct)s%%"
 
+#: balseva/templates/driver/odometer_new.html
+#: balseva/templates/fuel/odometer.html
+msgid "Reading (km)"
+msgstr "রিডিং (কিমি)"
+
+#: balseva/blueprints/fuel.py
+msgid "Reading corrected."
+msgstr "রিডিং সংশোধন করা হয়েছে।"
+
 #: balseva/templates/expenses/detail.html
-#: balseva/templates/fees/held_credit.html balseva/templates/payments/view.html
-#: balseva/templates/students/detail.html
+#: balseva/templates/fees/held_credit.html balseva/templates/fuel/odometer.html
+#: balseva/templates/payments/view.html balseva/templates/students/detail.html
 msgid "Reason"
 msgstr "কারণ"
 
@@ -4084,8 +4205,8 @@ msgstr "চলছে"
 
 #: balseva/templates/accounts/modes.html
 #: balseva/templates/admin/daily_summary.html
-#: balseva/templates/admin/user_form.html balseva/templates/masters/form.html
-#: balseva/templates/masters/stops.html
+#: balseva/templates/admin/user_form.html balseva/templates/fuel/odometer.html
+#: balseva/templates/masters/form.html balseva/templates/masters/stops.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/students/form.html
 msgid "Save"
@@ -4123,13 +4244,22 @@ msgstr "শুরুর ব্যালান্স সেভ করুন"
 msgid "Save password"
 msgstr "পাসওয়ার্ড সেভ করুন"
 
+#: balseva/templates/driver/odometer_new.html
+msgid "Save reading"
+msgstr "রিডিং সংরক্ষণ করুন"
+
 #: balseva/templates/accounts/index.html
 msgid "Save reconciliation"
 msgstr "মিলিয়ে দেখা সেভ করুন"
 
+#: balseva/templates/driver/home.html
+msgid "Saved"
+msgstr "সংরক্ষিত"
+
 #: balseva/templates/driver/collect.html
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_new.html
 msgid "Saved on this phone. It will be sent automatically when you are back online (see Home)."
 msgstr "এই ফোনে সেভ হয়েছে। নেট ফিরলেই নিজে থেকে পাঠানো হবে (হোমে দেখুন)।"
 
@@ -4263,6 +4393,7 @@ msgid "Share via WhatsApp (manual)"
 msgstr "WhatsApp-এ শেয়ার (হাতে)"
 
 #: balseva/templates/accounts/report.html balseva/templates/fuel/mileage.html
+#: balseva/templates/fuel/odometer.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Show"
@@ -4277,6 +4408,7 @@ msgid "Show password"
 msgstr "পাসওয়ার্ড দেখান"
 
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_new.html
 msgid "Show the full km reading clearly"
 msgstr "পুরো km রিডিং পরিষ্কার দেখা যেতে হবে"
 
@@ -4316,6 +4448,18 @@ msgstr "খরচ"
 #: balseva/services/accounts.py
 msgid "Spent"
 msgstr "খরচ হয়েছে"
+
+#: balseva/templates/driver/home.html balseva/templates/fuel/odometer.html
+msgid "Start of day"
+msgstr "দিনের শুরু"
+
+#: balseva/templates/driver/odometer_new.html
+msgid "Start of day reading"
+msgstr "দিনের শুরুর রিডিং"
+
+#: balseva/blueprints/driver_ops.py
+msgid "Start of day reading saved."
+msgstr "দিনের শুরুর রিডিং সংরক্ষিত হয়েছে।"
 
 #: balseva/templates/masters/sessions.html
 msgid "Starting year (June)"
@@ -4488,6 +4632,14 @@ msgstr "সিস্টেম"
 #: balseva/templates/prefs/appearance.html
 msgid "System follows your phone or computer setting."
 msgstr "সিস্টেম আপনার ফোন বা কম্পিউটারের সেটিং অনুসরণ করে।"
+
+#: balseva/templates/driver/odometer_new.html
+msgid "Take it after the last trip, when the bus is parked."
+msgstr "শেষ ট্রিপের পরে, বাস পার্ক করা অবস্থায় নিন।"
+
+#: balseva/templates/driver/odometer_new.html
+msgid "Take it before the first trip of the day."
+msgstr "দিনের প্রথম ট্রিপের আগে নিন।"
 
 #: balseva/templates/driver/fuel_review.html
 msgid "Tank filled full?"
@@ -5357,6 +5509,10 @@ msgstr "বাস নেই"
 #: balseva/templates/masters/stops.html
 msgid "no default bus"
 msgstr "ডিফল্ট বাস নেই"
+
+#: balseva/templates/reports/daily_summary.html
+msgid "no end reading yet"
+msgstr "শেষের রিডিং এখনও নেই"
 
 #: balseva/templates/fuel/mileage.html
 msgid "no full-to-full yet"

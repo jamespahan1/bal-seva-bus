@@ -12,6 +12,16 @@
   <div class="meter mt-3" role="img" aria-label="{{ _('%(pct)s%% of what is due has come in', pct=((collected / due_all * 100) if due_all else 0)|round|int) }}"><span style="width:{{ ((collected / due_all * 100) if due_all else 0)|round(1) }}%"></span></div>
   <div class="sub">{{ _('%(amount)s collected this month', amount=collected|inr) }}</div>
 </a>
+{% for b in buses %}{% set r = odo.get(b.id, {}) %}
+<div class="card-x odo-card" id="odo-{{ b.id }}"><div class="hd"><h3><i class="bi bi-speedometer2"></i> {{ _('Odometer today') }}{% if buses|length > 1 %} · {{ b.name }}{% endif %}</h3></div>
+  <div class="bd row g-2">
+  {% for kind, label in [('start', _('Start of day')), ('end', _('End of day'))] %}<div class="col-6">
+    {% if r.get(kind) %}<a class="odo-slot done" href="{{ url_for('driver_ops.odometer_new', kind=kind, bus=b.id) }}"><span class="small text-muted">{{ label }}</span><strong>{{ r[kind].km|qty }} km</strong><span class="small"><i class="bi bi-check-circle-fill text-success"></i> {{ _('Saved') }}</span></a>
+    {% else %}<a class="odo-slot" href="{{ url_for('driver_ops.odometer_new', kind=kind, bus=b.id) }}"><span class="small text-muted">{{ label }}</span><strong><i class="bi bi-camera"></i> {{ _('Add reading') }}</strong></a>{% endif %}
+  </div>{% endfor %}
+  {% if r.get('start') and r.get('end') and r['end'].km >= r['start'].km %}<div class="col-12 small text-muted">{{ _('%(km)s km today', km=(r['end'].km - r['start'].km)|qty) }}</div>{% endif %}
+  </div></div>
+{% endfor %}
 <a class="btn btn-brand btn-lg w-100" href="{{ url_for('driver.collect') }}"><i class="bi bi-plus-circle"></i> {{ _('Record a fee collection') }}</a>
 <div class="row g-2"><div class="col-6"><a class="btn btn-ghost btn-lg w-100" href="{{ url_for('driver_ops.fuel_new') }}"><i class="bi bi-fuel-pump"></i> {{ _('Fuel fill') }}</a></div>
   <div class="col-6"><a class="btn btn-ghost btn-lg w-100" href="{{ url_for('driver_ops.expense_new') }}"><i class="bi bi-wrench-adjustable"></i> {{ _('Repair bill') }}</a></div></div>

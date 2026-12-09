@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros.html" import odo_flags %}
 {% block title %}{{ _('Daily summary') }}{% endblock %}
 {% block content %}
 <div class="card-x mb-3"><div class="hd flex-wrap">
@@ -15,10 +16,10 @@
   <div class="col-6 col-lg-3"><div class="card-x stat accent-red"><div class="label">{{ _('Outstanding') }}</div><div class="value">{{ s.outstanding|inr }}</div></div></div>
   <div class="col-6 col-lg-3"><div class="card-x stat accent-violet"><div class="label">{{ _('Waiting for approval') }}</div><div class="value">{{ s.pending }}</div><div class="small text-muted">{{ _('%(fees)s fees · %(fuel)s fuel · %(bills)s bills', fees=s.pending_fees, fuel=s.pending_fuel, bills=s.pending_bills) }}</div></div></div>
 </div>
-<div class="card-x"><div class="hd"><h2>{{ _('Buses') }}</h2><span class="sub">{{ day|ldate }}</span></div>
+<div class="card-x"><div class="hd"><h2>{{ _('Buses') }}</h2><a class="small" href="{{ url_for('fuel.odometer', month=day.isoformat()[:7]) }}">{{ _('Odometer readings') }}</a></div>
   <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Bus') }}</th><th class="num">{{ _('Collected') }}</th><th class="num">{{ _('Km run') }}</th><th class="num">{{ _('Km per litre') }}</th><th class="num">{{ _('Litres') }}</th><th class="num">{{ _('Fuel cost') }}</th><th class="num">{{ _('Receipts') }}</th></tr></thead><tbody>
   {% for b in s.buses if b.bus_id or b.receipts or b.fills %}<tr><td class="text-nowrap">{{ b.name }}</td><td class="num">{{ b.collected|inr }}</td>
-    <td class="num text-nowrap">{{ b.km|qty if b.km is not none else _('no reading') }}</td><td class="num text-nowrap">{% if b.kmpl is not none %}{{ b.kmpl }} <span class="small text-muted">({{ b.kmpl_on|ldate('%d %b') }})</span>{% elif b.bus_id %}{{ _('no reading') }}{% endif %}</td>
+    <td class="num"><span class="text-nowrap">{% if b.km is not none %}{{ b.km|qty }}{% elif b.odo and b.odo.start and not b.odo.end and day >= today %}{{ _('no end reading yet') }}{% elif b.odo and (b.odo.start or b.odo.end) %}-{% else %}{{ _('no reading') }}{% endif %}</span>{% if b.odo and b.odo.flags %}<div class="d-flex flex-column align-items-end gap-1 mt-1">{{ odo_flags(b.odo) }}</div>{% endif %}</td><td class="num text-nowrap">{% if b.kmpl is not none %}{{ b.kmpl }} <span class="small text-muted">({{ b.kmpl_on|ldate('%d %b') }})</span>{% elif b.bus_id %}{{ _('no reading') }}{% endif %}</td>
     <td class="num">{{ b.litres|qty if b.fills else '-' }}</td><td class="num text-nowrap">{{ b.fuel_cost|inr if b.fills else '-' }}{% if b.fills_pending %} <span class="badge-x b-upcoming">{{ _('to approve') }}</span>{% endif %}</td><td class="num">{{ b.receipts }}</td></tr>
   {% else %}<tr><td colspan="7"><div class="empty">{{ _('No buses') }}</div></td></tr>{% endfor %}
   </tbody></table></div></div>

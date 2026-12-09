@@ -70,6 +70,7 @@ ADMIN = [
         Item("conductors", _l("Conductors"), "masters.master_list", {"kind": "conductors"},
              match=_m("masters.master_list", "masters.master_edit"), match_args={"kind": "conductors"}),
         Item("fuel", _l("Fuel"), "fuel.index", match=_m("fuel.index", "fuel.detail"), count="fuel"),
+        Item("odometer", _l("Odometer readings"), "fuel.odometer", match=_m("fuel.odometer")),
     ]),
     Section("messages", _l("Messages"), "bi-chat-dots", [
         Item("wa_send", _l("Send WhatsApp"), "whatsapp.send", match=_m("whatsapp.send", "whatsapp.batch")),
@@ -108,6 +109,7 @@ DRIVER = [
         Item("d_subs", _l("My fee submissions"), "driver.submissions", match=_m("driver.submissions")),
     ]),
     Section("running", _l("Bus running"), "bi-fuel-pump", [
+        Item("d_odo", _l("Odometer reading"), "driver_ops.odometer_new", match=_m("driver_ops.odometer")),
         Item("d_fuel", _l("Fuel fills"), "driver_ops.fuel_list", match=_m("driver_ops.fuel")),
         Item("d_bills", _l("Maintenance bills"), "driver_ops.expense_list", match=_m("driver_ops.expense")),
         Item("d_ai", _l("Ask about my bus"), "ai.page", match=_m("ai.page")),

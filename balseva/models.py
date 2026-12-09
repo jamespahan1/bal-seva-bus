@@ -633,6 +633,34 @@ class FuelEntry(db.Model):
     __table_args__ = (CheckConstraint("status IN ('draft','pending','approved','rejected')", name="status_valid"),)
 
 
+class OdometerReading(db.Model):
+    """The driver's odometer reading at the start and at the end of each day (photo + number).
+    Km run that day = end - start; a start that differs from the previous reading is flagged (services/odometer.py)."""
+    __tablename__ = "odometer_readings"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bus_id: Mapped[int] = mapped_column(ForeignKey("buses.id"), index=True)
+    day: Mapped[date] = mapped_column(Date, index=True)
+    kind: Mapped[str] = mapped_column(String(5))  # start | end
+    km: Mapped[Decimal] = mapped_column(Odo)
+    photo_file_id: Mapped[int | None] = mapped_column(ForeignKey("stored_files.id"))
+    driver_id: Mapped[int | None] = mapped_column(ForeignKey("drivers.id"))
+    submitted_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    corrected_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    correction_reason: Mapped[str | None] = mapped_column(String(255))
+    client_key: Mapped[str | None] = mapped_column(String(64), unique=True)  # offline replay idempotency
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    bus = relationship("Bus")
+    photo_file = relationship("StoredFile")
+    submitted_by = relationship("User", foreign_keys=[submitted_by_id])
+    corrected_by = relationship("User", foreign_keys=[corrected_by_id])
+
+    __table_args__ = (UniqueConstraint("bus_id", "day", "kind", name="uq_odometer_bus_day_kind"),
+                      CheckConstraint("kind IN ('start','end')", name="kind_valid"),
+                      CheckConstraint("km >= 0", name="km_nonneg"))
+
+
 class ExpenseCategory(db.Model):
     __tablename__ = "expense_categories"
     id: Mapped[int] = mapped_column(primary_key=True)

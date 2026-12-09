@@ -7,9 +7,9 @@ default, free) is a Web Push notification to the chosen staff logins that opens 
 uses the official Cloud API with the Meta-approved template "daily_summary" (Meta charges per message).
 `flask run-worker` calls tick() on every pass, which sends once a day at the time set in Settings > Daily summary.
 
-Mileage: the app records odometer readings only on fuel fills (FuelEntry.odometer_km with full_tank). Km run on a
-given day needs a start and an end reading for that day, which nothing records yet, so "Km today" shows "no
-reading". Km per litre is the last full-tank-to-full-tank figure from services.fuel.compute_mileage."""
+Km: drivers send an odometer reading at the start and at the end of each day (services/odometer.py); km run =
+end - start, and a start that does not match the previous reading is flagged (the bus ran without a reading, or a
+reading is wrong). Km per litre is the last full-tank-to-full-tank figure from services.fuel.compute_mileage."""
 from __future__ import annotations
 
 import json
@@ -47,7 +47,8 @@ class BusDay:
     fuel_cost: Decimal = ZERO
     fills: int = 0
     fills_pending: int = 0  # fills of the day still waiting for approval (counted in litres/cost)
-    km: Decimal | None = None  # km run that day: needs a start and end odometer reading (not recorded yet)
+    km: Decimal | None = None  # km run that day: end - start odometer reading
+    odo: object = None  # services.odometer.DayKm for the day (readings and flags)
     kmpl: Decimal | None = None  # last full-tank-to-full-tank mileage up to the day
     kmpl_on: date | None = None
 
@@ -120,6 +121,12 @@ def build(day: date) -> DailySummary:
         if done:
             buses[bus_id].kmpl, buses[bus_id].kmpl_on = done[-1].mileage, done[-1].entry.fill_date
 
+    from .odometer import day_km
+    for bus_id, row in buses.items():
+        if bus_id:
+            row.odo = day_km(bus_id, day)
+            row.km = row.odo.km
+
     out.pending_fees = db.session.query(PaymentSubmission).filter(PaymentSubmission.status == "pending").count()
     out.pending_fuel = db.session.query(FuelEntry).filter(FuelEntry.status == "pending").count()
     out.pending_bills = db.session.query(Expense).filter(Expense.status == "pending").count()
@@ -133,6 +140,23 @@ def _qty(v: Decimal) -> str:
     return f"{v.normalize():f}" if v == v.to_integral() else f"{v.quantize(Decimal('0.01')).normalize():f}"
 
 
+def km_text(b: BusDay) -> str:
+    """Km run, or why there is none, then any warning (a start reading that does not match the previous one)."""
+    from .odometer import flag_text
+    from .fees import today
+    d = b.odo
+    if b.km is not None:
+        text = f"{_qty(b.km)} km"
+    elif d is not None and d.start is not None and d.end is None and d.day >= today():
+        text = "km: no end reading yet"
+    elif d is None or (d.start is None and d.end is None):
+        text = "km no reading"
+    else:
+        text = "km unknown"
+    warn = flag_text(d) if d is not None else []
+    return text + "".join(f" ⚠ {w}" for w in warn)
+
+
 def _bus_line(b: BusDay) -> str:
     parts = [f"{b.name}: {inr(b.collected)}" + (f" ({b.receipts})" if b.receipts else "")]
     if b.fills:
@@ -141,7 +165,7 @@ def _bus_line(b: BusDay) -> str:
     else:
         parts.append("no fuel")
     if b.bus_id:
-        parts.append(f"{_qty(b.km)} km" if b.km is not None else "km no reading")
+        parts.append(km_text(b))
         parts.append(f"{b.kmpl} km/l" if b.kmpl is not None else "km/l no reading")
     return ", ".join(parts)
 
@@ -238,8 +262,7 @@ def push_body(s: DailySummary) -> str:
              f"To approve: {p[3]}"]
     for b in s.buses:
         if b.bus_id:
-            km = f"{_qty(b.km)} km" if b.km is not None else "km no reading"
-            lines.append(f"{b.name}: {inr(b.collected)}, {km}")
+            lines.append(f"{b.name}: {inr(b.collected)}, {km_text(b)}")
     return "\n".join(lines)[:900]
 
 
