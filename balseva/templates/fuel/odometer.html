@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import csrf, odo_flags %}
 {% block title %}{{ _('Odometer readings') }}{% endblock %}
-{% block lede %}<p>{{ _('Drivers send a reading with a photo at the start and at the end of each day. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong.') }}</p>{% endblock %}
+{% block lede %}<p>{{ _('Drivers send a reading at the start and at the end of each day, with a photo of the odometer when they take one. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong.') }}</p>{% endblock %}
 {% block content %}
 <div class="card-x mb-3"><div class="hd flex-wrap">
   <form class="d-flex flex-wrap gap-2 align-items-end">
@@ -11,7 +11,7 @@
   </form>
 </div></div>
 {% macro reading(r, b) -%}{% if r %}<span class="text-nowrap">{{ r.km|qty }}</span>
-  {% if r.photo_file_id %}<a class="small text-nowrap" href="{{ url_for('files.view', file_id=r.photo_file_id) }}" target="_blank" rel="noopener"><i class="bi bi-image"></i> {{ _('Photo') }}</a>{% endif %}
+  {% if r.photo_file_id %}<a class="small text-nowrap" href="{{ url_for('files.view', file_id=r.photo_file_id) }}" target="_blank" rel="noopener"><i class="bi bi-image"></i> {{ _('Photo') }}</a>{% else %}<span class="small text-muted text-nowrap odo-nophoto">{{ _('No photo') }}</span>{% endif %}
   {% if r.driver_edited_at %}<div><span class="badge-x b-upcoming odo-edited" title="{{ _('The driver changed this reading the same day. The old value and photo are in the audit log.') }}"><i class="bi bi-pencil"></i> {{ _('Edited by driver') }}</span></div>{% endif %}
   {% if r.correction_reason %}<div class="small text-muted">{{ _('Corrected: %(reason)s', reason=r.correction_reason) }}</div>{% endif %}
   {% if can('fuel.approve') %}<details class="small"><summary>{{ _('Correct') }}</summary><form method="post" action="{{ url_for('fuel.odometer_correct', reading_id=r.id) }}" class="d-grid gap-1 mt-1" style="min-width:160px">{{ csrf() }}<input type="hidden" name="bus" value="{{ bus_id or '' }}">

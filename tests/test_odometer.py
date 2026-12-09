@@ -47,8 +47,6 @@ def test_driver_sends_start_and_end(world, client, db):
 
 def test_driver_validation_and_scope(world, client, db):
     login(client, "driver1")
-    assert "Add a photo" in client.post("/driver/odometer", data={"kind": "start", "km": "100"}, follow_redirects=True,
-                                        content_type="multipart/form-data").get_data(as_text=True)
     assert "Enter the odometer reading" in _post(client, "start", "abc").get_data(as_text=True)
     assert _post(client, "start", "100", bus=world["bus2"]).status_code == 403  # not this driver's bus
     _post(client, "start", "100", day="2026-11-14")  # sent late from offline: keeps the day it was taken
@@ -261,3 +259,80 @@ def test_india_day(app, monkeypatch):
             return real(2026, 11, 15, 19, 0, tzinfo=__import__("datetime").timezone.utc).astimezone(tz)
     monkeypatch.setattr(odo, "datetime", Fake)
     assert odo.today() == NOV(16)  # 19:00 UTC is 00:30 the next day in India
+
+
+def test_photo_optional_add_and_edit(world, client, db):
+    """Item 20: a reading saves with just the number; a photo is still accepted; bad files are still refused."""
+    login(client, "driver1")
+    r = _post(client, "start", "45000", photo=False)
+    assert r.status_code == 302
+    start = db.session.query(OdometerReading).one()
+    assert start.km == Decimal("45000") and start.photo_file_id is None
+    # an empty file part (the form sent with no photo chosen) is the same as no photo
+    client.post("/driver/odometer", data={"kind": "end", "km": "45050", "photo": (b"", "")},
+                content_type="multipart/form-data")
+    end = db.session.query(OdometerReading).filter_by(kind="end").one()
+    assert end.km == Decimal("45050") and end.photo_file_id is None
+    assert odo.day_km(world["bus1"].id, NOV(15)).km == Decimal("50")
+    # edit without a photo: the number alone
+    page = client.get(f"/driver/odometer/{start.id}/edit").get_data(as_text=True)
+    assert "No photo was saved with this reading." in page and 'capture="environment"' in page
+    client.post(f"/driver/odometer/{start.id}/edit", data={"km": "45010"}, content_type="multipart/form-data")
+    db.session.refresh(start)
+    assert start.km == Decimal("45010") and start.photo_file_id is None
+    # a photo added later on edit is accepted
+    client.post(f"/driver/odometer/{start.id}/edit", data={"km": "45010", "photo": (jpeg(), "o.jpg")},
+                content_type="multipart/form-data")
+    db.session.refresh(start)
+    assert start.photo_file_id
+    # sent again without a photo: the earlier photo stays
+    photo_id = start.photo_file_id
+    _post(client, "start", "45005", photo=False)
+    db.session.refresh(start)
+    assert start.km == Decimal("45005") and start.photo_file_id == photo_id
+    # bad file types are refused as before, on add and on edit, and nothing changes
+    from io import BytesIO
+    r = client.post(f"/driver/odometer/{end.id}/edit", data={"km": "45060", "photo": (BytesIO(b"not an image"), "x.jpg")},
+                    content_type="multipart/form-data", follow_redirects=True)
+    assert "not a supported image" in r.get_data(as_text=True)
+    r = client.post(f"/driver/odometer/{end.id}/edit", data={"km": "45060", "photo": (BytesIO(b"%PDF-1.4 x"), "x.pdf")},
+                    content_type="multipart/form-data", follow_redirects=True)
+    assert "not a PDF" in r.get_data(as_text=True)
+    db.session.refresh(end)
+    assert end.km == Decimal("45050") and end.photo_file_id is None
+    db.session.query(OdometerReading).filter_by(kind="end").delete()
+    db.session.commit()
+    r = client.post("/driver/odometer", data={"kind": "end", "km": "45070", "photo": (BytesIO(b"GIF89a....."), "x.gif")},
+                    content_type="multipart/form-data", follow_redirects=True)
+    assert "not a supported image" in r.get_data(as_text=True)
+    assert db.session.query(OdometerReading).filter_by(kind="end").count() == 0
+
+
+def test_office_list_marks_no_photo_and_summary(world, client, db):
+    _add(db, world["bus1"], 14, "start", "100")
+    _add(db, world["bus1"], 14, "end", "160")
+    _add(db, world["bus1"], 15, "start", "170")
+    db.session.commit()
+    login(client, "office")
+    page = client.get("/fuel/odometer?month=2026-11").get_data(as_text=True)
+    assert page.count("No photo") >= 3
+    d = odo.day_km(world["bus1"].id, NOV(15))
+    assert d.flags == ["ran_unrecorded"] and d.gap_km == Decimal("10")
+    assert odo.day_km(world["bus1"].id, NOV(14)).km == Decimal("60")
+
+
+def test_photo_pick_on_upload_forms(world, client, db):
+    """Item 20: every phone photo field offers the camera and the gallery; only the gallery input has the name."""
+    login(client, "driver1")
+    for url, name in [("/driver/odometer?kind=start", "photo"), ("/driver/fuel/new", "bill_photo"),
+                      ("/driver/fuel/new", "odometer_photo"), ("/driver/expenses/new", "bill_photo")]:
+        page = client.get(url).get_data(as_text=True)
+        assert "Take photo" in page and "Choose from gallery" in page, url
+        assert f'name="{name}"' in page, url
+        assert 'capture="environment" data-pp-camera' in page, url
+    odo_page = client.get("/driver/odometer?kind=start").get_data(as_text=True)
+    assert 'name="photo" accept="image/*" required' not in odo_page and "(optional)" in odo_page
+    login(client, "root")
+    for url, name in [("/expenses/new", "bill"), ("/service/new", "files"), ("/documents/new", "files")]:
+        page = client.get(url).get_data(as_text=True)
+        assert "Take photo" in page and "Choose from gallery" in page and f'name="{name}"' in page, url

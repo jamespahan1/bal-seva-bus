@@ -218,4 +218,43 @@
       if (target) { var next = target.children[idx] && target.children[idx].querySelector('input'); if (next) { next.focus(); next.select(); } }
     }
   });
+  // ---------------------------------------------------------------- Photo fields (macro photo_pick)
+  // "Take photo" (camera) and "Choose from gallery" (library / files). Only the gallery input has the field name;
+  // a camera shot is copied into it (added to the list for a multi-file field) so one field is sent as before.
+  // Status line: file name (or count) and size, like the old single input.
+  document.querySelectorAll('[data-photo-pick]').forEach(function (box) {
+    var main = box.querySelector('input[name]'), cam = box.querySelector('[data-pp-camera]');
+    var status = box.querySelector('[data-pp-status]');
+    if (!main) return;
+    var fieldName = main.name;
+    function show() {
+      var src = box.querySelector('input[name]') || main, fs = src.files || [], bytes = 0;
+      for (var i = 0; i < fs.length; i++) bytes += fs[i].size;
+      box.classList.toggle('has-file', fs.length > 0);
+      if (!status) return;
+      status.textContent = !fs.length ? (status.getAttribute('data-hint') || '')
+        : (fs.length === 1 ? fs[0].name : (L.n_files || '{n} files').replace('{n}', fs.length)) + ' · ' + Math.round(bytes / 1024) + ' ' + (L.kb || 'KB');
+    }
+    main.addEventListener('change', function () {
+      if (cam && cam.name) { cam.removeAttribute('name'); cam.value = ''; main.name = fieldName; }  // see the fallback below
+      show();
+    });
+    if (cam) cam.addEventListener('change', function () {
+      if (!cam.files || !cam.files.length) return;
+      try {
+        var dt = new DataTransfer(), i;
+        if (main.multiple) for (i = 0; i < main.files.length; i++) dt.items.add(main.files[i]);
+        for (i = 0; i < cam.files.length; i++) dt.items.add(cam.files[i]);
+        main.files = dt.files;
+        cam.value = '';
+        main.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (e) {  // no DataTransfer (old browser): send the camera input itself under the field name
+        main.value = ''; main.removeAttribute('name'); cam.name = fieldName;
+        if (main.required) { main.required = false; cam.required = true; }
+        show();
+      }
+    });
+    var form = box.closest('form');
+    if (form) form.addEventListener('reset', function () { setTimeout(show, 0); });
+  });
 })();

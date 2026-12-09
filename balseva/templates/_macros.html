@@ -52,3 +52,17 @@
       <div class="d-flex justify-content-between align-items-center small mt-1"><span class="text-muted">{{ _('Page %(num)s', num=loop.index) }}</span><a href="{{ url_for(endpoint, page_id=p.id, download=1) }}" aria-label="{{ _('Download') }}"><i class="bi bi-download"></i> {{ _('Download') }}</a></div></div>
   {% endfor %}</div>
 {%- endmacro %}
+{#- A photo field with two clear choices on the phone (item 20): "Take photo" opens the camera, "Choose from gallery"
+    opens the photo library / files. Only the gallery input carries the field name; app.js copies a camera shot
+    into it (added to the list when `multiple`), so the server, the offline queue and the size/type checks see one
+    field as before. On a desktop (fine pointer) the camera button is hidden and the other reads "Choose file". -#}
+{% macro photo_pick(id, name, title, hint='', icon='camera', accept='image/*', required=false, multiple=false) -%}
+<div class="photo-drop photo-pick" data-photo-pick>
+  <i class="bi bi-{{ icon }}" aria-hidden="true"></i>
+  <span><strong>{{ title }}</strong><small class="text-muted d-block" data-pp-status data-hint="{{ hint }}">{{ hint }}</small></span>
+  <div class="pp-actions">
+    <label class="btn btn-ghost pp-cam"><i class="bi bi-camera" aria-hidden="true"></i> {{ _('Take photo') }}<input type="file" accept="image/*" capture="environment" data-pp-camera aria-label="{{ _('Take photo') }} · {{ title }}"></label>
+    <label class="btn btn-ghost pp-gal"><i class="bi bi-images pp-touch" aria-hidden="true"></i><i class="bi bi-folder2-open pp-desk" aria-hidden="true"></i> <span class="pp-touch">{{ _('Choose from gallery') }}</span><span class="pp-desk">{{ _('Choose file') }}</span><input id="{{ id }}" type="file" name="{{ name }}" accept="{{ accept }}"{{ ' required' if required }}{{ ' multiple' if multiple }} aria-label="{{ _('Choose from gallery') }} · {{ title }}"></label>
+  </div>
+</div>
+{%- endmacro %}

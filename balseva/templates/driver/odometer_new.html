@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros.html" import photo_pick %}
 {% block title %}{{ _('Odometer reading') }}{% endblock %}
 {% block content %}
 <form method="post" enctype="multipart/form-data" class="card-x" style="max-width:560px" data-once data-offline-queue data-offline-label="{{ _('Odometer reading') }}">
@@ -10,8 +11,7 @@
     {% elif buses %}<input type="hidden" name="bus_id" value="{{ buses[0].id }}"><div><span class="chip"><i class="bi bi-bus-front"></i> {{ buses[0].label }}</span></div>
     {% else %}<div class="alert alert-warning">{{ _('No bus is assigned to you. Ask the office.') }}</div>{% endif %}
     <p class="small text-muted mb-0">{{ _('Take it before the first trip of the day.') if kind == 'start' else _('Take it after the last trip, when the bus is parked.') }}</p>
-    <label class="photo-drop" for="odo-photo"><i class="bi bi-camera"></i><span><strong>{{ _('Photo of the odometer') }}</strong><br><small class="text-muted">{{ _('Show the full km reading clearly') }}</small></span>
-      <input id="odo-photo" type="file" name="photo" accept="image/*" capture="environment" required></label>
+    {{ photo_pick('odo-photo', 'photo', _('Photo of the odometer (optional)'), _('Show the full km reading clearly')) }}
     <div><label class="form-label" for="odo-km">{{ _('Reading (km)') }}</label><input class="form-control form-control-lg" id="odo-km" name="km" inputmode="decimal" autocomplete="off" required placeholder="45210"></div>
     <button class="btn btn-brand btn-lg" {{ 'disabled' if not buses }}><i class="bi bi-check2"></i> {{ _('Save reading') }}</button>
   </div>
@@ -24,10 +24,5 @@
   var d = document.getElementById('odo-day');
   function stamp() { var n = new Date(); d.value = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
   stamp(); document.querySelectorAll('#odo-photo, #odo-km').forEach(function (i) { i.addEventListener('change', stamp); });
-  var inp = document.getElementById('odo-photo');
-  inp.addEventListener('change', function () {
-    var lab = inp.closest('.photo-drop'); lab.classList.toggle('has-file', inp.files.length > 0);
-    var s = lab.querySelector('small'); if (inp.files[0]) s.textContent = inp.files[0].name + ' · ' + Math.round(inp.files[0].size / 1024) + ' ' + window.I18N.kb;
-  });
 })();
 </script>{% endblock %}

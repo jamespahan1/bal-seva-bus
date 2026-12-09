@@ -561,6 +561,24 @@ div.odo-slot.done:hover { background: var(--well-bg); }
 .odo-flag { white-space: normal; height: auto; min-height: 23px; padding-top: 3px; padding-bottom: 3px; max-width: 260px; text-align: start; border-radius: var(--radius-xs); }
 .photo-drop i { font-size: 24px; color: var(--primary-text); }
 .photo-drop.has-file { border-style: solid; border-color: var(--success-line); background: var(--alert-success-bg); }
+/* Photo field with "Take photo" and "Choose from gallery" (macro photo_pick). The box itself is not a button;
+   the file inputs cover their own button. Desktop (fine pointer): one "Choose file" button. */
+.photo-pick { flex-wrap: wrap; cursor: default; }
+.photo-pick:hover { background: var(--well-bg); }
+.photo-pick.has-file:hover { background: var(--alert-success-bg); }
+.photo-pick > span { flex: 1 1 0; overflow-wrap: anywhere; }
+.photo-pick .pp-actions { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.photo-pick .pp-actions .btn { position: relative; overflow: hidden; flex: 1 1 140px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: normal; text-align: center; line-height: 1.2; }
+.photo-pick .pp-actions .btn i { font-size: 18px; color: inherit; }
+.photo-pick .pp-actions input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.photo-pick .pp-actions .btn:focus-within { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.photo-pick:focus-within { outline: none; }
+.photo-pick .pp-desk { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .photo-pick .pp-cam, .photo-pick .pp-touch { display: none !important; }
+  .photo-pick .pp-desk { display: inline; }
+  .photo-pick .pp-actions .btn { flex: 0 1 auto; }
+}
 .thumb { width: 100%; height: 150px; object-fit: cover; border-radius: 14px; border: 1px solid var(--hairline); background: var(--media-bg); overflow: hidden; position: relative; box-shadow: var(--shadow-1); }
 .thumb .cap, .thumb-cap .cap { position: absolute; left: 8px; bottom: 8px; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; color: #fff; background: rgba(13, 13, 13, .66); }
 .thumb-cap { position: relative; display: block; }

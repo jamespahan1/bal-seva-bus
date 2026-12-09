@@ -157,6 +157,7 @@ def js_catalog() -> dict:
         "push_on": _("Notifications are on for this device."),
         "push_failed": _("Could not turn on notifications."),
         "kb": _("KB"),
+        "n_files": _("%(n)s files", n="{n}"),
         "pdf_bill": _("PDF bill"),
         "click_statement": _("Click for the monthly statement"),
         "collected": _("Collected"),

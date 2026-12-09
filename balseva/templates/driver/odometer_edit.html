@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros.html" import photo_pick %}
 {% block title %}{{ _('Fix odometer reading') }}{% endblock %}
 {% block content %}
 <form method="post" enctype="multipart/form-data" class="card-x" style="max-width:560px" data-once>
@@ -9,8 +10,9 @@
     <p class="small text-muted mb-0">{{ _('You can fix or delete this reading until midnight today. After that only the office can change it.') }}</p>
     {% if row.photo_file_id %}<figure class="mb-0"><figcaption class="small text-muted mb-1">{{ _('Saved photo') }}</figcaption>
       <a href="{{ url_for('driver_ops.file', file_id=row.photo_file_id) }}" target="_blank" rel="noopener"><img class="thumb" src="{{ url_for('driver_ops.file', file_id=row.photo_file_id) }}" alt="{{ _('Saved photo') }}"></a></figure>{% endif %}
-    <label class="photo-drop" for="odo-photo"><i class="bi bi-camera"></i><span><strong>{{ _('New photo (optional)') }}</strong><br><small class="text-muted">{{ _('Only if the saved photo is wrong or unclear') }}</small></span>
-      <input id="odo-photo" type="file" name="photo" accept="image/*" capture="environment"></label>
+    {% if row.photo_file_id %}{{ photo_pick('odo-photo', 'photo', _('New photo (optional)'), _('Only if the saved photo is wrong or unclear')) }}
+    {% else %}<p class="small text-muted mb-0">{{ _('No photo was saved with this reading.') }}</p>
+    {{ photo_pick('odo-photo', 'photo', _('Photo of the odometer (optional)'), _('Show the full km reading clearly')) }}{% endif %}
     <div><label class="form-label" for="odo-km">{{ _('Reading (km)') }}</label><input class="form-control form-control-lg" id="odo-km" name="km" inputmode="decimal" autocomplete="off" required value="{{ row.km|qty }}"></div>
     <button class="btn btn-brand btn-lg"><i class="bi bi-check2"></i> {{ _('Save changes') }}</button>
     <a class="btn btn-ghost btn-lg" href="{{ url_for('driver.home') }}">{{ _('Cancel') }}</a>
@@ -21,12 +23,3 @@
   <button class="btn btn-danger-ghost btn-lg w-100" data-confirm="{{ _('Delete this reading?') }}"><i class="bi bi-trash3"></i> {{ _('Delete this reading') }}</button>
 </form>
 {% endblock %}
-{% block scripts %}<script>
-(function () {
-  var inp = document.getElementById('odo-photo');
-  inp.addEventListener('change', function () {
-    var lab = inp.closest('.photo-drop'); lab.classList.toggle('has-file', inp.files.length > 0);
-    var s = lab.querySelector('small'); if (inp.files[0]) s.textContent = inp.files[0].name + ' · ' + Math.round(inp.files[0].size / 1024) + ' ' + window.I18N.kb;
-  });
-})();
-</script>{% endblock %}

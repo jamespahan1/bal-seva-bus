@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 16:33+0530\n"
+"POT-Creation-Date: 2026-12-09 17:36+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -202,6 +202,11 @@ msgstr "%(mode)s से मिला"
 #, python-format
 msgid "%(month)s by mode"
 msgstr "%(month)s — मोड के हिसाब से"
+
+#: balseva/i18n.py
+#, python-format
+msgid "%(n)s files"
+msgstr "%(n)s फ़ाइलें"
 
 #: balseva/templates/sessions/index.html
 #, python-format
@@ -681,6 +686,11 @@ msgstr "ईंधन का खर्च सर्विस एंट्री �
 msgid "A mapping change applies to receipts recorded from now on; use “Change payment mode” on a receipt to move an old one."
 msgstr "मैपिंग बदलने का असर अब से बनने वाली रसीदों पर होगा; पुरानी रसीद बदलने के लिए उस रसीद पर “भुगतान मोड बदलें” इस्तेमाल करें।"
 
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_new.html
+msgid "A photo, or a PDF from the files"
+msgstr "फ़ोटो, या फ़ाइलों से PDF"
+
 #: balseva/services/accounts.py balseva/services/expenses.py
 #: balseva/services/heldcredit.py balseva/services/payments.py
 msgid "A reason is required"
@@ -816,10 +826,6 @@ msgstr "मैसेज भेजने के लिए अभिभावक �
 #: balseva/templates/accounts/modes.html
 msgid "Add a payment mode"
 msgstr "भुगतान मोड जोड़ें"
-
-#: balseva/services/odometer.py
-msgid "Add a photo of the odometer"
-msgstr "ओडोमीटर की फ़ोटो जोड़ें"
 
 #: balseva/services/fuel.py
 msgid "Add both the fuel bill photo and the odometer photo"
@@ -1719,6 +1725,14 @@ msgstr "सही %(field)s चुनें"
 msgid "Choose a valid payment mode"
 msgstr "सही भुगतान मोड चुनें"
 
+#: balseva/templates/_macros.html
+msgid "Choose file"
+msgstr "फ़ाइल चुनें"
+
+#: balseva/templates/_macros.html
+msgid "Choose from gallery"
+msgstr "गैलरी से चुनें"
+
 #: balseva/services/odometer.py
 msgid "Choose start or end of day"
 msgstr "दिन की शुरुआत या अंत चुनें"
@@ -2421,8 +2435,8 @@ msgid "Drivers & buses"
 msgstr "ड्राइवर और बसें"
 
 #: balseva/templates/fuel/odometer.html
-msgid "Drivers send a reading with a photo at the start and at the end of each day. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong."
-msgstr "ड्राइवर हर दिन की शुरुआत और अंत में फ़ोटो के साथ रीडिंग भेजते हैं। चले किमी = अंत - शुरुआत। अगर शुरुआत की रीडिंग पिछली रीडिंग से मेल नहीं खाती तो चेतावनी दिखती है: बस बिना रीडिंग के चली, या कोई रीडिंग ग़लत है।"
+msgid "Drivers send a reading at the start and at the end of each day, with a photo of the odometer when they take one. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong."
+msgstr "ड्राइवर हर दिन की शुरुआत और अंत में रीडिंग भेजते हैं, और फ़ोटो लें तो ओडोमीटर की फ़ोटो भी। चले किमी = अंत - शुरुआत। अगर शुरुआत की रीडिंग पिछली रीडिंग से मेल नहीं खाती तो चेतावनी दिखती है: बस बिना रीडिंग के चली, या कोई रीडिंग ग़लत है।"
 
 #: balseva/blueprints/admin.py
 msgid "Drivers still have fuel, odometer, expense or collection records. Clear transactions first. Nothing was changed."
@@ -3911,9 +3925,13 @@ msgstr "कोई फ़ीस बाकी नहीं"
 msgid "No phone"
 msgstr "फ़ोन नहीं"
 
-#: balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/detail.html balseva/templates/fuel/odometer.html
 msgid "No photo"
 msgstr "फ़ोटो नहीं"
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "No photo was saved with this reading."
+msgstr "इस रीडिंग के साथ कोई फ़ोटो सहेजी नहीं गई।"
 
 #: balseva/templates/ai/audit.html
 msgid "No questions yet"
@@ -4385,7 +4403,7 @@ msgstr "चालू ख़र्च"
 msgid "Opted out (%(num)s)"
 msgstr "मना किया (%(num)s)"
 
-#: balseva/templates/driver/collect.html
+#: balseva/templates/driver/collect.html balseva/templates/expenses/new.html
 msgid "Optional"
 msgstr "ज़रूरी नहीं"
 
@@ -4688,9 +4706,10 @@ msgstr "फ़ोटो"
 msgid "Photo of the bill"
 msgstr "बिल की फ़ोटो"
 
+#: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/driver/odometer_new.html
-msgid "Photo of the odometer"
-msgstr "ओडोमीटर की फ़ोटो"
+msgid "Photo of the odometer (optional)"
+msgstr "ओडोमीटर की फ़ोटो (वैकल्पिक)"
 
 #: balseva/templates/students/detail.html
 msgid "Pickup / drop"
@@ -5639,6 +5658,7 @@ msgid "Show password"
 msgstr "पासवर्ड दिखाएँ"
 
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/driver/odometer_new.html
 msgid "Show the full km reading clearly"
 msgstr "पूरी km रीडिंग साफ़ दिखनी चाहिए"
@@ -5914,6 +5934,10 @@ msgstr "आख़िरी ट्रिप के बाद, बस खड़ी
 msgid "Take it before the first trip of the day."
 msgstr "दिन की पहली ट्रिप से पहले लें।"
 
+#: balseva/templates/_macros.html
+msgid "Take photo"
+msgstr "फ़ोटो खींचें"
+
 #: balseva/templates/admin/data_reset.html
 msgid "Takes the app back to a fresh install. Deletes:"
 msgstr "ऐप को बिल्कुल नए इंस्टॉल जैसा कर देता है। हटाता है:"
@@ -5921,11 +5945,6 @@ msgstr "ऐप को बिल्कुल नए इंस्टॉल जै�
 #: balseva/templates/driver/fuel_review.html
 msgid "Tank filled full?"
 msgstr "टैंक फ़ुल भरा?"
-
-#: balseva/templates/driver/expense_new.html
-#: balseva/templates/driver/fuel_new.html
-msgid "Tap to open the camera (PDF also accepted)"
-msgstr "कैमरा खोलने के लिए टैप करें (PDF भी चलेगा)"
 
 #: balseva/templates/admin/daily_summary.html
 msgid "Tapping the notification opens the full summary."
@@ -6742,6 +6761,10 @@ msgstr "आप %(label)s देख रहे हैं, आने वाला �
 #, python-format
 msgid "You are viewing %(label)s, which is closed. Switch to the current session to make changes."
 msgstr "आप %(label)s देख रहे हैं, जो बंद है। बदलाव के लिए चालू सत्र पर जाएँ।"
+
+#: balseva/templates/maintenance/form.html
+msgid "You can add several: take one photo after another, or choose them together."
+msgstr "कई जोड़ सकते हैं: एक के बाद एक फ़ोटो खींचें, या एक साथ चुनें।"
 
 #: balseva/services/odometer.py
 msgid "You can change a reading only on the day it was taken. Ask the office to correct it."

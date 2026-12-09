@@ -36,6 +36,7 @@
 %(mb)s MB,,%(mb)s MB,,%(mb)s MB,,templates/admin/backups.html templates/admin/data_reset.html
 %(mode)s received,,%(mode)s से मिला,,%(mode)s-এ পাওয়া গেছে,,templates/approvals/index.html
 %(month)s by mode,,%(month)s — मोड के हिसाब से,,%(month)s — মোড অনুযায়ী,,templates/dashboard.html
+%(n)s files,,%(n)s फ़ाइलें,,%(n)sটি ফাইল,,i18n.py
 %(n)s months,,%(n)s महीने,,%(n)s মাস,,templates/sessions/index.html
 %(name)s (deleted),,%(name)s (हटाया गया),,%(name)s (মুছে ফেলা),,models.py
 %(name)s balance,,%(name)s बैलेंस,,%(name)s ব্যালান্স,,templates/accounts/index.html
@@ -118,6 +119,7 @@ A driver sees only the buses assigned to this driver record.,,ड्राइव
 A fee cannot be negative,,फ़ीस माइनस में नहीं हो सकती,,ফি মাইনাস হতে পারে না,,services/stopfees.py
 A fuel expense cannot become a service entry,,ईंधन का खर्च सर्विस एंट्री नहीं बन सकता,,জ্বালানির খরচ সার্ভিস এন্ট্রি হতে পারে না,,services/maintenance.py
 A mapping change applies to receipts recorded from now on; use “Change payment mode” on a receipt to move an old one.,,मैपिंग बदलने का असर अब से बनने वाली रसीदों पर होगा; पुरानी रसीद बदलने के लिए उस रसीद पर “भुगतान मोड बदलें” इस्तेमाल करें।,,ম্যাপিং বদলালে এখন থেকে কাটা রসিদে লাগবে; পুরনো রসিদ সরাতে সেই রসিদে “পেমেন্ট মোড বদলান” ব্যবহার করুন।,,templates/accounts/modes.html
+"A photo, or a PDF from the files",,"फ़ोटो, या फ़ाइलों से PDF",,"ছবি, অথবা ফাইল থেকে PDF",,templates/driver/expense_new.html templates/driver/fuel_new.html
 A reason is required,,कारण लिखना ज़रूरी है,,কারণ লিখতে হবে,,services/accounts.py services/expenses.py services/heldcredit.py services/payments.py
 A reason is required to reject,,अस्वीकार करने के लिए कारण ज़रूरी है,,বাতিল করতে কারণ লিখতে হবে,,services/expenses.py services/fuel.py services/payments.py
 A reason is required to reverse a payment,,भुगतान रिवर्स करने के लिए कारण ज़रूरी है,,পেমেন্ট রিভার্স করতে কারণ লিখতে হবে,,services/payments.py
@@ -146,7 +148,6 @@ Add,,जोड़ें,,যোগ করুন,,templates/documents/bus.html te
 Add %(thing)s,,%(thing)s जोड़ें,,%(thing)s যোগ করুন,,templates/masters/form.html templates/masters/list.html
 Add a 10-digit parent mobile to send messages.,,मैसेज भेजने के लिए अभिभावक का 10 अंकों का मोबाइल नंबर डालें।,,মেসেজ পাঠাতে অভিভাবকের 10 সংখ্যার মোবাইল নম্বর দিন।,,templates/students/detail.html
 Add a payment mode,,भुगतान मोड जोड़ें,,পেমেন্ট মোড যোগ করুন,,templates/accounts/modes.html
-Add a photo of the odometer,,ओडोमीटर की फ़ोटो जोड़ें,,ওডোমিটারের ছবি যোগ করুন,,services/odometer.py
 Add both the fuel bill photo and the odometer photo,,फ़्यूल बिल की फ़ोटो और ओडोमीटर की फ़ोटो दोनों डालें,,ফুয়েল বিলের ছবি আর ওডোমিটারের ছবি দুটোই দিন,,services/fuel.py
 Add category,,श्रेणी जोड़ें,,ক্যাটেগরি যোগ করুন,,templates/expenses/categories.html
 Add document,,दस्तावेज़ जोड़ें,,নথি যোগ করুন,,templates/documents/form.html templates/documents/index.html
@@ -365,6 +366,8 @@ Choose a student…,,छात्र चुनें…,,ছাত্রছা�
 Choose a valid %(field)s,,सही %(field)s चुनें,,সঠিক %(field)s বেছে নিন,,blueprints/_forms.py
 Choose a valid payment mode,,सही भुगतान मोड चुनें,,সঠিক পেমেন্ট মোড বেছে নিন,,services/payments.py
 "Choose Cash, Bank or UPI",,"नकद, बैंक या UPI चुनें",,"নগদ, ব্যাংক বা UPI বেছে নিন",,blueprints/accounts.py
+Choose file,,फ़ाइल चुनें,,ফাইল বেছে নিন,,templates/_macros.html
+Choose from gallery,,गैलरी से चुनें,,গ্যালারি থেকে বেছে নিন,,templates/_macros.html
 Choose start or end of day,,दिन की शुरुआत या अंत चुनें,,দিনের শুরু বা শেষ বেছে নিন,,services/odometer.py
 Choose the account it posts to,,"यह किस खाते में जाएगा, वह चुनें",,কোন অ্যাকাউন্টে যাবে বেছে নিন,,blueprints/accounts.py
 Choose the account it was paid from,,"किस खाते से भुगतान हुआ, वह चुनें",,কোন অ্যাকাউন্ট থেকে দেওয়া হয়েছে বেছে নিন,,blueprints/fuel.py
@@ -530,7 +533,7 @@ driver submission #%(id)s,,ड्राइवर की एंट्री #%(id
 Driver's note: “%(notes)s”,,ड्राइवर का नोट: “%(notes)s”,,ড্রাইভারের নোট: “%(notes)s”,,templates/approvals/index.html
 Drivers,,ड्राइवर,,ড্রাইভার,,blueprints/masters.py nav.py
 Drivers & buses,,ड्राइवर और बसें,,ড্রাইভার ও বাস,,nav.py
-"Drivers send a reading with a photo at the start and at the end of each day. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong.",,"ड्राइवर हर दिन की शुरुआत और अंत में फ़ोटो के साथ रीडिंग भेजते हैं। चले किमी = अंत - शुरुआत। अगर शुरुआत की रीडिंग पिछली रीडिंग से मेल नहीं खाती तो चेतावनी दिखती है: बस बिना रीडिंग के चली, या कोई रीडिंग ग़लत है।",,"চালকরা প্রতিদিনের শুরু ও শেষে ছবিসহ রিডিং পাঠান। চলা কিমি = শেষ - শুরু। শুরুর রিডিং আগের রিডিংয়ের সঙ্গে না মিললে সতর্কতা দেখানো হয়: বাস রিডিং ছাড়া চলেছে, বা কোনো রিডিং ভুল।",,templates/fuel/odometer.html
+"Drivers send a reading at the start and at the end of each day, with a photo of the odometer when they take one. Km run = end - start. A start that does not match the previous reading is flagged: the bus ran without a reading, or a reading is wrong.",,"ड्राइवर हर दिन की शुरुआत और अंत में रीडिंग भेजते हैं, और फ़ोटो लें तो ओडोमीटर की फ़ोटो भी। चले किमी = अंत - शुरुआत। अगर शुरुआत की रीडिंग पिछली रीडिंग से मेल नहीं खाती तो चेतावनी दिखती है: बस बिना रीडिंग के चली, या कोई रीडिंग ग़लत है।",,"চালকরা প্রতিদিনের শুরু ও শেষে রিডিং পাঠান, ছবি তুললে ওডোমিটারের ছবিও। চলা কিমি = শেষ - শুরু। শুরুর রিডিং আগের রিডিংয়ের সঙ্গে না মিললে সতর্কতা দেখানো হয়: বাস রিডিং ছাড়া চলেছে, বা কোনো রিডিং ভুল।",,templates/fuel/odometer.html
 "Drivers still have fuel, odometer, expense or collection records. Clear transactions first. Nothing was changed.",,"ड्राइवरों के ईंधन, ओडोमीटर, खर्च या वसूली के रिकॉर्ड अभी बाकी हैं। पहले लेन-देन हटाएँ। कुछ नहीं बदला गया।",,"ড্রাইভারদের জ্বালানি, ওডোমিটার, খরচ বা আদায়ের রেকর্ড এখনও আছে। আগে লেনদেন মুছুন। কিছুই বদলানো হয়নি।",,blueprints/admin.py
 Drivers: sign in with the username the office gave you. Ask the office if you are locked out.,,ड्राइवर: ऑफ़िस से मिले यूज़रनेम से लॉग इन करें। लॉक हो जाएँ तो ऑफ़िस से पूछें।,,ড্রাইভার: অফিস থেকে পাওয়া ইউজারনেম দিয়ে লগইন করুন। লক হয়ে গেলে অফিসে জানান।,,templates/auth/login.html
 Drop only,,सिर्फ़ छोड़ना,,শুধু নামানো,,i18n.py
@@ -923,7 +926,8 @@ No pending fees,,कोई फ़ीस बाकी नहीं,,কোনো 
 No phone,,फ़ोन नहीं,,ফোন নেই,,templates/driver/students.html
 no phone,,फ़ोन नहीं,,ফোন নেই,,i18n.py templates/payments/collect.html
 no phone / opted out / nothing due,,फ़ोन नहीं / मना किया / कुछ बाकी नहीं,,ফোন নেই / বন্ধ করেছে / কিছু বাকি নেই,,templates/whatsapp/batch.html
-No photo,,फ़ोटो नहीं,,ছবি নেই,,templates/fuel/detail.html
+No photo,,फ़ोटो नहीं,,ছবি নেই,,templates/fuel/detail.html templates/fuel/odometer.html
+No photo was saved with this reading.,,इस रीडिंग के साथ कोई फ़ोटो सहेजी नहीं गई।,,এই রিডিংয়ের সঙ্গে কোনো ছবি সংরক্ষণ করা হয়নি।,,templates/driver/odometer_edit.html
 No questions yet,,अभी कोई सवाल नहीं,,এখনও কোনো প্রশ্ন নেই,,templates/ai/audit.html
 no reading,,रीडिंग नहीं,,রিডিং নেই,,templates/reports/daily_summary.html
 No readings this month,,इस महीने कोई रीडिंग नहीं,,এই মাসে কোনো রিডিং নেই,,templates/fuel/odometer.html
@@ -1049,7 +1053,7 @@ Opens WhatsApp on this device with the text filled in; you press send yourself.,
 Operating expenses,,चालू ख़र्च,,চালানোর খরচ,,services/ledger.py
 opted out,,मना किया,,বন্ধ করেছে,,i18n.py templates/students/detail.html templates/whatsapp/send.html
 Opted out (%(num)s),,मना किया (%(num)s),,বন্ধ করেছে (%(num)s),,templates/whatsapp/history.html
-Optional,,ज़रूरी नहीं,,ঐচ্ছিক,,templates/driver/collect.html
+Optional,,ज़रूरी नहीं,,ঐচ্ছিক,,templates/driver/collect.html templates/expenses/new.html
 Optional for cash,,नकद के लिए ज़रूरी नहीं,,নগদে লাগবে না,,templates/driver/collect.html
 Optional for RC,,RC के लिए ज़रूरी नहीं,,RC-র জন্য ঐচ্ছিক,,templates/documents/form.html
 Order,,क्रम,,ক্রম,,templates/masters/stops.html
@@ -1121,7 +1125,7 @@ Phone,,फ़ोन,,ফোন,,blueprints/masters.py templates/admin/user_form.
 Phone notification (free),,फ़ोन पर सूचना (मुफ़्त),,ফোনে বিজ্ঞপ্তি (বিনামূল্যে),,templates/admin/daily_summary.html
 Photo,,फ़ोटो,,ছবি,,templates/fuel/odometer.html
 Photo of the bill,,बिल की फ़ोटो,,বিলের ছবি,,templates/driver/expense_new.html
-Photo of the odometer,,ओडोमीटर की फ़ोटो,,ওডোমিটারের ছবি,,templates/driver/odometer_new.html
+Photo of the odometer (optional),,ओडोमीटर की फ़ोटो (वैकल्पिक),,ওডোমিটারের ছবি (ঐচ্ছিক),,templates/driver/odometer_edit.html templates/driver/odometer_new.html
 Pickup / drop,,पिकअप / छोड़ना,,পিকআপ / নামানো,,templates/students/detail.html
 Pickup and drop,,पिकअप और छोड़ना,,পিকআপ ও নামানো,,i18n.py
 Pickup only,,सिर्फ़ पिकअप,,শুধু পিকআপ,,i18n.py
@@ -1348,7 +1352,7 @@ Show,,दिखाएँ,,দেখান,,templates/accounts/report.html templa
 Show deleted (%(num)s),,हटाए गए दिखाएँ (%(num)s),,মুছে ফেলা দেখান (%(num)s),,templates/admin/users.html
 Show inactive,,बंद वाले भी दिखाएँ,,নিষ্ক্রিয়গুলোও দেখান,,templates/masters/list.html
 Show password,,पासवर्ड दिखाएँ,,পাসওয়ার্ড দেখান,,templates/auth/login.html
-Show the full km reading clearly,,पूरी km रीडिंग साफ़ दिखनी चाहिए,,পুরো km রিডিং পরিষ্কার দেখা যেতে হবে,,templates/driver/fuel_new.html templates/driver/odometer_new.html
+Show the full km reading clearly,,पूरी km रीडिंग साफ़ दिखनी चाहिए,,পুরো km রিডিং পরিষ্কার দেখা যেতে হবে,,templates/driver/fuel_new.html templates/driver/odometer_edit.html templates/driver/odometer_new.html
 Sign in,,लॉग इन करें,,লগইন করুন,,templates/auth/_auth_base.html templates/auth/login.html
 Sign out,,लॉग आउट,,লগআউট,,templates/auth/change_password.html templates/base.html
 "signs them out everywhere and removes their password and notification devices, so they can never sign in again;",,"उन्हें हर जगह से साइन आउट करता है और उनका पासवर्ड व सूचना वाले डिवाइस हटाता है, ताकि वे फिर कभी साइन इन न कर सकें;",,"সব জায়গা থেকে সাইন আউট করে এবং তাঁর পাসওয়ার্ড ও নোটিফিকেশনের ডিভাইস সরিয়ে দেয়, যাতে তিনি আর কখনো সাইন ইন করতে না পারেন;",,templates/admin/user_delete.html
@@ -1412,9 +1416,9 @@ system,,सिस्टम,,সিস্টেম,,templates/admin/audit.html
 System follows your phone or computer setting.,,सिस्टम आपके फ़ोन या कंप्यूटर की सेटिंग के अनुसार चलता है।,,সিস্টেম আপনার ফোন বা কম্পিউটারের সেটিং অনুসরণ করে।,,templates/prefs/appearance.html
 "Take it after the last trip, when the bus is parked.",,"आख़िरी ट्रिप के बाद, बस खड़ी होने पर लें।",,"শেষ ট্রিপের পরে, বাস পার্ক করা অবস্থায় নিন।",,templates/driver/odometer_new.html
 Take it before the first trip of the day.,,दिन की पहली ट्रिप से पहले लें।,,দিনের প্রথম ট্রিপের আগে নিন।,,templates/driver/odometer_new.html
+Take photo,,फ़ोटो खींचें,,ছবি তুলুন,,templates/_macros.html
 Takes the app back to a fresh install. Deletes:,,ऐप को बिल्कुल नए इंस्टॉल जैसा कर देता है। हटाता है:,,অ্যাপকে একেবারে নতুন ইনস্টলের মতো করে দেয়। মুছে দেয়:,,templates/admin/data_reset.html
 Tank filled full?,,टैंक फ़ुल भरा?,,ট্যাংক ফুল ভরা হয়েছে?,,templates/driver/fuel_review.html
-Tap to open the camera (PDF also accepted),,कैमरा खोलने के लिए टैप करें (PDF भी चलेगा),,ক্যামেরা খুলতে ট্যাপ করুন (PDF-ও চলবে),,templates/driver/expense_new.html templates/driver/fuel_new.html
 Tapping the notification opens the full summary.,,सूचना पर टैप करने से पूरा सारांश खुलता है।,,বিজ্ঞপ্তিতে ট্যাপ করলে পুরো সারাংশ খোলে।,,templates/admin/daily_summary.html
 Template mapping saved.,,टेम्पलेट मैपिंग सेव हुई।,,টেমপ্লেট ম্যাপিং সেভ হয়েছে।,,blueprints/whatsapp.py
 template not mapped,,टेम्पलेट मैप नहीं किया,,টেমপ্লেট ম্যাপ করা হয়নি,,templates/whatsapp/send.html
@@ -1616,6 +1620,7 @@ You are viewing %(label)s (closed). Changes are allowed by the owner.,,आप %(
 "You are viewing %(label)s, a past session. Read-only.",,"आप %(label)s देख रहे हैं, एक पिछला सत्र। केवल देखने के लिए।",,"আপনি %(label)s দেখছেন, একটি আগের সেশন। শুধু দেখার জন্য।",,templates/sessions/_banner.html
 "You are viewing %(label)s, the upcoming session.",,"आप %(label)s देख रहे हैं, आने वाला सत्र।",,"আপনি %(label)s দেখছেন, আসন্ন সেশন।",,templates/sessions/_banner.html
 "You are viewing %(label)s, which is closed. Switch to the current session to make changes.",,"आप %(label)s देख रहे हैं, जो बंद है। बदलाव के लिए चालू सत्र पर जाएँ।",,"আপনি %(label)s দেখছেন, যা বন্ধ। পরিবর্তন করতে চালু সেশনে যান।",,__init__.py
+"You can add several: take one photo after another, or choose them together.",,"कई जोड़ सकते हैं: एक के बाद एक फ़ोटो खींचें, या एक साथ चुनें।",,"একাধিক যোগ করা যায়: একটার পর একটা ছবি তুলুন, অথবা একসঙ্গে বেছে নিন।",,templates/maintenance/form.html
 You can change a reading only on the day it was taken. Ask the office to correct it.,,रीडिंग सिर्फ़ उसी दिन बदली जा सकती है जिस दिन ली गई। सुधार के लिए ऑफ़िस से कहें।,,রিডিং শুধু যেদিন নেওয়া হয়েছে সেদিনই বদলানো যায়। সংশোধনের জন্য অফিসকে বলুন।,,services/odometer.py
 "You can choose several files: one photo per page, or a PDF. Up to 10 MB each; photos are made smaller.",,"आप कई फ़ाइलें चुन सकते हैं: हर पेज की एक फ़ोटो, या एक PDF। हर फ़ाइल 10 MB तक; फ़ोटो छोटी कर दी जाती हैं।",,"একাধিক ফাইল বেছে নিতে পারেন: প্রতি পৃষ্ঠায় একটি ছবি, বা একটি PDF। প্রতিটি 10 MB পর্যন্ত; ছবি ছোট করা হয়।",,templates/documents/form.html
 You can fix or delete this reading until midnight today. After that only the office can change it.,,आज आधी रात तक आप यह रीडिंग ठीक कर सकते हैं या हटा सकते हैं। उसके बाद सिर्फ़ ऑफ़िस इसे बदल सकता है।,,আজ মাঝরাত পর্যন্ত আপনি এই রিডিং ঠিক করতে বা মুছতে পারেন। তার পরে শুধু অফিস এটি বদলাতে পারবে।,,templates/driver/odometer_edit.html

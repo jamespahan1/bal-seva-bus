@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% from "_macros.html" import csrf %}
+{% from "_macros.html" import csrf, photo_pick %}
 {% block title %}{{ _('Add expense') }}{% endblock %}
 {% block content %}
 <form method="post" enctype="multipart/form-data" class="card-x" style="max-width:980px" data-once>{{ csrf() }}
   <div class="hd"><h2>{{ _('New expense') }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('expenses.index') }}">{{ _('Cancel') }}</a></div>
   <div class="bd"><div class="row g-3">{% set v = form %}{% include "expenses/_fields.html" %}
-    <div class="col-12"><label class="form-label">{{ _('Bill photo or PDF') }}</label><input class="form-control" type="file" name="bill" accept="image/*,application/pdf" capture="environment"></div></div></div>
+    <div class="col-12">{{ photo_pick('eBill', 'bill', _('Bill photo or PDF'), _('Optional'), icon='receipt', accept='image/*,application/pdf') }}</div></div></div>
   <div class="hd border-0" style="border-top:1px solid var(--line)"><span class="small text-muted">{{ _('Expenses entered here are approved and posted at once. Never deleted; reverse with a reason.') }}</span><button class="btn btn-brand">{{ _('Save expense') }}</button></div>
 </form>
 {% endblock %}

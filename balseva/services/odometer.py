@@ -1,5 +1,5 @@
-"""Daily odometer readings (item 10): the driver photographs the odometer and types the reading twice a day, at the
-start and at the end of the day.
+"""Daily odometer readings (item 10): the driver types the odometer reading twice a day, at the start and at the
+end of the day, with a photo of the odometer if they take one (optional since item 20).
 
 * Km run on a day = that day's end reading - its start reading.
 * A day's start reading should equal the bus's previous reading (normally the previous day's end). When it is
@@ -71,8 +71,7 @@ def record(driver_user, bus: Bus, kind: str, km, photo_upload, day: date | None 
     if day > today() or day < today() - timedelta(days=BACKDATE_DAYS):
         day = today()
     km = parse_km(km)
-    if photo_upload is None or not getattr(photo_upload, "filename", ""):
-        raise OdometerError(_("Add a photo of the odometer"))
+    has_photo = photo_upload is not None and getattr(photo_upload, "filename", "")
     row = db.session.scalar(select(OdometerReading).where(OdometerReading.bus_id == bus.id,
                                                           OdometerReading.day == day, OdometerReading.kind == kind))
     if row is not None:
@@ -80,14 +79,16 @@ def record(driver_user, bus: Bus, kind: str, km, photo_upload, day: date | None 
         if refusal:
             raise OdometerError(refusal)
     check_order(bus.id, day, kind, km)
-    photo = store_upload(photo_upload, "odometer", allow_pdf=False, user=driver_user)
+    photo = store_upload(photo_upload, "odometer", allow_pdf=False, user=driver_user) if has_photo else None
     before = audit.snapshot(row, AUDIT_FIELDS) if row else None
     if row is None:
         row = OdometerReading(bus_id=bus.id, day=day, kind=kind)
         db.session.add(row)
     else:
         row.driver_edited_at = datetime.utcnow()
-    row.km, row.photo_file_id, row.client_key = km, photo.id, client_key
+    row.km, row.client_key = km, client_key
+    if photo is not None:  # sent again without a photo: the earlier photo stays
+        row.photo_file_id = photo.id
     row.driver_id, row.submitted_by_id = driver_user.driver_id, driver_user.id
     db.session.flush()
     audit.record("update" if before else "create", row,

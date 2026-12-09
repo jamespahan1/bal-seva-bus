@@ -193,6 +193,11 @@ msgstr ""
 msgid "%(month)s by mode"
 msgstr ""
 
+#: balseva/i18n.py
+#, python-format
+msgid "%(n)s files"
+msgstr ""
+
 #: balseva/templates/sessions/index.html
 #, python-format
 msgid "%(n)s months"
@@ -685,6 +690,11 @@ msgid ""
 "payment mode” on a receipt to move an old one."
 msgstr ""
 
+#: balseva/templates/driver/expense_new.html
+#: balseva/templates/driver/fuel_new.html
+msgid "A photo, or a PDF from the files"
+msgstr ""
+
 #: balseva/services/accounts.py balseva/services/expenses.py
 #: balseva/services/heldcredit.py balseva/services/payments.py
 msgid "A reason is required"
@@ -833,10 +843,6 @@ msgstr ""
 
 #: balseva/templates/accounts/modes.html
 msgid "Add a payment mode"
-msgstr ""
-
-#: balseva/services/odometer.py
-msgid "Add a photo of the odometer"
 msgstr ""
 
 #: balseva/services/fuel.py
@@ -1755,6 +1761,14 @@ msgstr ""
 msgid "Choose a valid payment mode"
 msgstr ""
 
+#: balseva/templates/_macros.html
+msgid "Choose file"
+msgstr ""
+
+#: balseva/templates/_macros.html
+msgid "Choose from gallery"
+msgstr ""
+
 #: balseva/services/odometer.py
 msgid "Choose start or end of day"
 msgstr ""
@@ -2482,9 +2496,10 @@ msgstr ""
 
 #: balseva/templates/fuel/odometer.html
 msgid ""
-"Drivers send a reading with a photo at the start and at the end of each "
-"day. Km run = end - start. A start that does not match the previous "
-"reading is flagged: the bus ran without a reading, or a reading is wrong."
+"Drivers send a reading at the start and at the end of each day, with a "
+"photo of the odometer when they take one. Km run = end - start. A start "
+"that does not match the previous reading is flagged: the bus ran without "
+"a reading, or a reading is wrong."
 msgstr ""
 
 #: balseva/blueprints/admin.py
@@ -4051,8 +4066,12 @@ msgstr ""
 msgid "No phone"
 msgstr ""
 
-#: balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/detail.html balseva/templates/fuel/odometer.html
 msgid "No photo"
+msgstr ""
+
+#: balseva/templates/driver/odometer_edit.html
+msgid "No photo was saved with this reading."
 msgstr ""
 
 #: balseva/templates/ai/audit.html
@@ -4544,7 +4563,7 @@ msgstr ""
 msgid "Opted out (%(num)s)"
 msgstr ""
 
-#: balseva/templates/driver/collect.html
+#: balseva/templates/driver/collect.html balseva/templates/expenses/new.html
 msgid "Optional"
 msgstr ""
 
@@ -4847,8 +4866,9 @@ msgstr ""
 msgid "Photo of the bill"
 msgstr ""
 
+#: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/driver/odometer_new.html
-msgid "Photo of the odometer"
+msgid "Photo of the odometer (optional)"
 msgstr ""
 
 #: balseva/templates/students/detail.html
@@ -5817,6 +5837,7 @@ msgid "Show password"
 msgstr ""
 
 #: balseva/templates/driver/fuel_new.html
+#: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/driver/odometer_new.html
 msgid "Show the full km reading clearly"
 msgstr ""
@@ -6098,17 +6119,16 @@ msgstr ""
 msgid "Take it before the first trip of the day."
 msgstr ""
 
+#: balseva/templates/_macros.html
+msgid "Take photo"
+msgstr ""
+
 #: balseva/templates/admin/data_reset.html
 msgid "Takes the app back to a fresh install. Deletes:"
 msgstr ""
 
 #: balseva/templates/driver/fuel_review.html
 msgid "Tank filled full?"
-msgstr ""
-
-#: balseva/templates/driver/expense_new.html
-#: balseva/templates/driver/fuel_new.html
-msgid "Tap to open the camera (PDF also accepted)"
 msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
@@ -6987,6 +7007,12 @@ msgstr ""
 msgid ""
 "You are viewing %(label)s, which is closed. Switch to the current session"
 " to make changes."
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+msgid ""
+"You can add several: take one photo after another, or choose them "
+"together."
 msgstr ""
 
 #: balseva/services/odometer.py

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import csrf, file_pages %}
+{% from "_macros.html" import csrf, file_pages, photo_pick %}
 {% set heading = _('Renew %(doc)s', doc=doc.type_label) if mode == 'renew' else (_('Edit %(doc)s', doc=doc.type_label) if mode == 'edit' else _('Add document')) %}
 {% block title %}{{ heading }}{% endblock %}
 {% block content %}
@@ -18,7 +18,7 @@
       <div class="col-md-6"><label class="form-label" for="dNo">{{ _('Number') }}</label><input class="form-control" id="dNo" name="number" maxlength="60" value="{{ v.get('number', '') }}"></div>
       <div class="col-6 col-md-3"><label class="form-label" for="dIss">{{ _('Issue date') }}</label><input class="form-control" type="date" id="dIss" name="issue_date" value="{{ v.get('issue_date', '') }}" max="{{ today.isoformat() }}"></div>
       <div class="col-6 col-md-3"><label class="form-label" for="dExp">{{ _('Expiry date') }} <span class="text-danger" id="expReq">*</span></label><input class="form-control" type="date" id="dExp" name="expiry_date" value="{{ v.get('expiry_date', '') }}"><div class="form-text small" id="expHint">{{ _('Optional for RC') }}</div></div>
-      <div class="col-12"><label class="form-label" for="dFiles">{{ _('Pages (photos or PDF)') }}</label><input class="form-control" type="file" id="dFiles" name="files" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><div class="form-text small">{{ _('You can choose several files: one photo per page, or a PDF. Up to 10 MB each; photos are made smaller.') }}</div></div>
+      <div class="col-12">{{ photo_pick('dFiles', 'files', _('Pages (photos or PDF)'), '', icon='file-earmark-image', accept='image/jpeg,image/png,image/webp,application/pdf', multiple=true) }}<div class="form-text small">{{ _('You can choose several files: one photo per page, or a PDF. Up to 10 MB each; photos are made smaller.') }}</div></div>
       {% if mode == 'edit' and doc.files %}<div class="col-12"><div class="form-label">{{ _('Pages already saved') }}</div>{{ file_pages(doc.files, 'documents.file') }}
         <div class="d-flex flex-wrap gap-3 mt-2">{% for f in doc.files %}<div class="form-check"><input class="form-check-input" type="checkbox" name="remove_file" value="{{ f.id }}" id="rm{{ f.id }}"><label class="form-check-label small" for="rm{{ f.id }}">{{ _('Remove page %(num)s', num=loop.index) }}</label></div>{% endfor %}</div></div>{% endif %}
       <div class="col-12"><label class="form-label" for="dNotes">{{ _('Notes') }}</label><textarea class="form-control" id="dNotes" name="notes" rows="2">{{ v.get('notes', '') }}</textarea></div>
