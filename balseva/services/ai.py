@@ -49,6 +49,19 @@ is done: call propose_action, then tell the user to confirm on the card shown be
 # Kept out of SYSTEM so the cached prefix (tools + SYSTEM) is the same for every user, day and language.
 CONTEXT = "Today is {today}. The user is a {role}.{language}"
 
+
+def _session_note(user) -> str:
+    """Which session the office is looking at (top-bar switcher): tools default to its dates."""
+    if user.role == "driver":
+        return ""
+    sess = _viewed()
+    if sess is None:
+        return ""
+    state = {"current": "the current session", "upcoming": "an upcoming session (not started)",
+             "past": "a past, closed session"}[sess.state]
+    return (f" The user is viewing session {sess.label}, {state} (June {sess.start_year} to May {sess.start_year + 1};"
+            f" fees June to April). When no dates are given, answer for this session.")
+
 # US$ per million tokens: input, output, cache read, cache write (5-minute TTL = 1.25x input).
 PRICES = {"claude-sonnet-5-5": (2.00, 10.00, 0.10, 2.50), "claude-sonnet-5": (2.00, 10.00, 0.20, 2.50),
           "claude-opus-5-5": (4.00, 20.00, 0.20, 5.00), "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125)}
@@ -92,9 +105,23 @@ def _bus(value):
     return db.session.scalars(q).first()
 
 
+def _viewed():
+    """The session picked in the top bar (default: current). Tools answer for it when no dates are given."""
+    from .sessions import viewed_session
+    return viewed_session()
+
+
 def _session_start():
+    sess = _viewed()
+    if sess is not None:
+        return sess.start_date
     t = today()
     return date(t.year if t.month >= 6 else t.year - 1, 6, 1)
+
+
+def _session_end():
+    sess = _viewed()
+    return min(today(), sess.end_date) if sess is not None else today()
 
 
 def _table(title, columns, rows, summary=None):
@@ -105,7 +132,7 @@ def _table(title, columns, rows, summary=None):
 # ---------------------------------------------------------------- staff tools
 
 def t_collections(user, start_date=None, end_date=None, bus=None, mode=None):
-    start, end = _date(start_date, _session_start()), _date(end_date, today())
+    start, end = _date(start_date, _session_start()), _date(end_date, _session_end())
     q = select(Payment).join(Student).where(Payment.status == "active", Payment.paid_on >= start, Payment.paid_on <= end)
     b = _bus(bus)
     if bus and b is None:
@@ -130,7 +157,7 @@ def t_collections(user, start_date=None, end_date=None, bus=None, mode=None):
 
 
 def t_expenses(user, start_date=None, end_date=None, category=None, bus=None):
-    start, end = _date(start_date, _session_start()), _date(end_date, today())
+    start, end = _date(start_date, _session_start()), _date(end_date, _session_end())
     q = select(Expense).where(Expense.status == "approved", Expense.expense_date >= start, Expense.expense_date <= end)
     if category:
         q = q.join(ExpenseCategory).where(ExpenseCategory.name.ilike(f"%{category}%"))
@@ -152,6 +179,9 @@ def t_expenses(user, start_date=None, end_date=None, category=None, bus=None):
 
 
 def t_unpaid_students(user, bus=None):
+    sess = _viewed()
+    if sess is not None and not sess.is_current:
+        return _unpaid_in_session(sess, bus)
     q = select(Student).where(Student.status == "active")
     b = _bus(bus)
     if bus and b is None:
@@ -171,6 +201,33 @@ def t_unpaid_students(user, bus=None):
     return _table(f"Students with fees due as of {today():%d %b %Y}" + (f", {b.name}" if b else ""),
                   ["Student", "Bus", "Class", "Parent phone", "Due today", "Months"], rows,
                   {"students": len(rows), "total_due": _m(total)})
+
+
+def _unpaid_in_session(sess, bus=None):
+    """A past or upcoming session (picked in the top bar): what was left unpaid in it and what was brought
+    forward to the next session."""
+    from ..models import StudentEnrolment
+    from .fees import balances_for
+    q = select(Student).join(StudentEnrolment, (StudentEnrolment.student_id == Student.id)
+                             & (StudentEnrolment.session_id == sess.id))
+    b = _bus(bus)
+    if bus and b is None:
+        return {"error": f"No bus called {bus}"}
+    if b:
+        q = q.where(StudentEnrolment.bus_id == b.id)
+    students = db.session.scalars(q.order_by(Student.name)).all()
+    bals = balances_for(students, session=sess)
+    rows, unpaid, carried = [], ZERO, ZERO
+    for s in students:
+        bal = bals[s.id]
+        if bal.net_due > 0 or bal.carried > 0:
+            rows.append([s.name, s.bus.name if s.bus else "-", _m(bal.net_due), _m(bal.carried)])
+            unpaid += bal.net_due
+            carried += bal.carried
+    return _table(f"Session {sess.label}: unpaid and brought forward" + (f", {b.name}" if b else ""),
+                  ["Student", "Bus", "Unpaid", "Brought forward to next session"], rows,
+                  {"session": sess.label, "students": len(rows), "total_unpaid": _m(unpaid),
+                   "total_brought_forward": _m(carried)})
 
 
 def t_student_history(user, name):
@@ -480,7 +537,8 @@ def ask(user, question: str) -> Result:
     # context follows it, and the top-level breakpoint caches the growing conversation between rounds.
     system = [{"type": "text", "text": SYSTEM, "cache_control": {"type": "ephemeral"}},
               {"type": "text", "text": CONTEXT.format(today=today().strftime("%d %B %Y"), role=user.role,
-                                                      language=LANGUAGE_NOTE.get(i18n_current(), ""))}]
+                                                      language=LANGUAGE_NOTE.get(i18n_current(), ""))
+               + _session_note(user)}]
     tools = tool_specs(user)
     usage = {"input": 0, "output": 0, "cache_read": 0, "cache_write": 0, "calls": 0}
     try:

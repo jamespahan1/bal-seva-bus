@@ -1,0 +1,22 @@
+{# Top-bar session switcher (office staff). Drivers see a plain chip. #}
+{% set _short = active_session.label|replace('-20', '–') %}
+{% if session_list|length > 0 %}
+<div class="dropdown session-switch">
+  <button class="chip chip-btn {{ 'chip-past' if active_session.state == 'past' else ('chip-upcoming' if active_session.state == 'upcoming') }}" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"
+    aria-label="{{ _('Session %(label)s. Change session', label=_short) }}">
+    <span class="dot" aria-hidden="true"></span><span class="desktop-only">{{ _('Session %(label)s', label=_short) }}</span><span class="mobile-only">{{ active_session.short|replace('-', '–') }}</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+  <div class="dropdown-menu dropdown-menu-end session-menu">
+    <h6 class="dropdown-header">{{ _('View session') }}</h6>
+    {% for s in session_list %}
+    <form method="post" action="{{ url_for('sessions.view') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="session_id" value="{{ s.id }}"><input type="hidden" name="next" value="{{ request.full_path if request.method == 'GET' else '' }}">
+      <button class="dropdown-item {{ 'active' if s.id == active_session.id }}" {{ 'aria-current=true' if s.id == active_session.id }}>
+        <span class="flex-grow-1">{{ s.label|replace('-20', '–') }}</span>
+        {% if s.is_current %}<span class="badge-x b-paid">{{ _('Current') }}</span>{% elif s.is_upcoming %}<span class="badge-x b-upcoming">{{ _('Upcoming') }}</span>{% else %}<span class="badge-x b-muted">{{ _('Closed') }}</span>{% endif %}
+      </button>
+    </form>
+    {% endfor %}
+    {% if can('masters.view') %}<div class="dropdown-divider"></div><a class="dropdown-item" href="{{ url_for('sessions.index') }}"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ _('Manage sessions') }}</a>{% endif %}
+  </div>
+</div>
+{% else %}<span class="chip desktop-only"><span class="dot"></span>{{ _('Session %(label)s', label=_short) }}</span>{% endif %}

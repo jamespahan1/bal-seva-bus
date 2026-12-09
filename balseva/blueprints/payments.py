@@ -84,7 +84,11 @@ def student_search():
 @bp.route("/")
 @require("payments.view")
 def index():
+    from ..services.sessions import viewed_session
+    sess = viewed_session()
     stmt = select(Payment).join(Student)
+    if sess is not None:  # receipts of the session picked in the top bar
+        stmt = stmt.where(Payment.session_id == sess.id)
     start = request.args.get("from")
     end = request.args.get("to")
     mode = request.args.get("mode")

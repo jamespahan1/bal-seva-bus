@@ -182,6 +182,14 @@ def approve(entry: FuelEntry, actor, form, paid_from) -> FuelEntry:
     from .expenses import create_fuel_expense
     if entry.status != "pending":
         raise FuelError(_('Only pending entries can be approved'))
+    from .sessions import SessionLocked, ensure_date_writable
+    try:
+        ensure_date_writable(entry.fill_date if form is None or not form.get("fill_date") else
+                             date.fromisoformat(form.get("fill_date")))
+    except SessionLocked as exc:
+        raise FuelError(str(exc)) from exc
+    except ValueError:
+        pass
     before = audit.snapshot(entry, ["fill_date", "litres", "rate", "amount", "odometer_km", "full_tank", "bill_no"])
     apply_values(entry, form)
     w = warnings(entry)

@@ -14,7 +14,6 @@ from ..money import D
 from ..months import month_start
 from ..permissions import require
 from ..services import audit
-from ..services.sessions import carry_forward, create_session, set_current
 from ._forms import Field, FormError, parse_form
 
 bp = Blueprint("masters", __name__, url_prefix="/masters")
@@ -259,43 +258,3 @@ def fee_slab_toggle(slab_id):
     sync_all()
     db.session.commit()
     return redirect(url_for("masters.fee_slabs"))
-
-
-# ---------------------------------------------------------------- sessions
-
-@bp.route("/sessions", methods=["GET", "POST"])
-@require("masters.view")
-def sessions():
-    if request.method == "POST":
-        from ..permissions import can
-        if not can(current_user, "sessions.manage"):
-            abort(403)
-        action = request.form.get("action")
-        if action == "create":
-            try:
-                year = int(request.form.get("start_year", ""))
-                create_session(year, make_current=bool(request.form.get("make_current")), actor=current_user)
-                db.session.commit()
-                flash(_('Session created.'), "success")
-            except ValueError:
-                flash(_('Enter the starting year, e.g. 2027.'), "danger")
-        elif action == "current":
-            sess = db.session.get(AcademicSession, int(request.form["session_id"])) or abort(404)
-            set_current(sess, current_user)
-            db.session.commit()
-            flash(_('%(sess)s is now the current session.', sess=sess.label), "success")
-        elif action == "carry":
-            sess = db.session.get(AcademicSession, int(request.form["session_id"])) or abort(404)
-            if request.form.get("confirm") != sess.label:
-                flash(_('Type %(sess)s to confirm closing the session.', sess=sess.label), "danger")
-            else:
-                try:
-                    new, stats = carry_forward(sess, current_user)
-                    db.session.commit()
-                    flash(_('%(sess)s closed. %(students)s balances carried to %(new)s (total Rs %(total)s).', sess=sess.label, students=stats['carried_students'], new=new.label, total=stats['carried_total']), "success")
-                except ValueError as exc:
-                    db.session.rollback()
-                    flash(str(exc), "danger")
-        return redirect(url_for("masters.sessions"))
-    rows = db.session.scalars(select(AcademicSession).order_by(AcademicSession.start_year.desc())).all()
-    return render_template("masters/sessions.html", rows=rows)

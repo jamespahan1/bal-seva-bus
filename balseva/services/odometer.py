@@ -173,6 +173,11 @@ def correct(row: OdometerReading, km, reason: str, actor) -> OdometerReading:
     reason = (reason or "").strip()
     if not reason:
         raise OdometerError(_("Give a reason for the correction"))
+    from .sessions import SessionLocked, ensure_date_writable
+    try:
+        ensure_date_writable(row.day)
+    except SessionLocked as exc:
+        raise OdometerError(str(exc)) from exc
     km = parse_km(km)
     before = audit.snapshot(row, ["km"])
     row.km, row.corrected_by_id, row.correction_reason = km, actor.id, reason[:255]

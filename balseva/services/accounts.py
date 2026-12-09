@@ -26,7 +26,16 @@ class AccountsError(ValueError):
     pass
 
 
+def _writable(sess=None, when=None):
+    from .sessions import SessionLocked, ensure_date_writable, ensure_writable
+    try:
+        ensure_writable(sess) if sess is not None else ensure_date_writable(when)
+    except SessionLocked as exc:
+        raise AccountsError(str(exc)) from exc
+
+
 def set_opening(acc: Account, sess: AcademicSession, amount, actor):
+    _writable(sess)
     ob = db.session.scalar(select(OpeningBalance).where(OpeningBalance.account_id == acc.id,
                                                         OpeningBalance.session_id == sess.id))
     before = {"amount": ob.amount} if ob else None
@@ -55,6 +64,7 @@ def make_transfer(actor, from_code, to_code, amount, when: date, reference=None,
         raise AccountsError(_('Money can only move out of Cash, Bank or UPI'))
     if when > today():
         raise AccountsError(_('Date cannot be in the future'))
+    _writable(when=when)
     t = Transfer(transfer_date=when, from_account_id=ledger.account(from_code).id,
                  to_account_id=ledger.account(to_code).id, amount=amount, reference=(reference or "").strip() or None,
                  notes=notes, bus_id=bus_id, created_by_id=actor.id)
@@ -70,6 +80,7 @@ def reverse_transfer(t: Transfer, actor, reason):
         raise AccountsError(_('Already reversed'))
     if not (reason or "").strip():
         raise AccountsError(_('A reason is required'))
+    _writable(when=t.transfer_date)
     t.status, t.reversal_reason = "reversed", reason.strip()[:255]
     db.session.flush()
     ledger.post_transfer_reversal(t)
@@ -77,6 +88,7 @@ def reverse_transfer(t: Transfer, actor, reason):
 
 
 def reconcile(actor, acc: Account, sess: AcademicSession, as_of: date, counted, note=None) -> Reconciliation:
+    _writable(when=as_of)
     system = ledger.balance(acc, sess, as_of)
     r = Reconciliation(account_id=acc.id, as_of=as_of, counted_amount=D(counted), system_balance=system,
                        difference=D(counted) - system, note=note, created_by_id=actor.id)

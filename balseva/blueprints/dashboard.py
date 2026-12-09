@@ -13,8 +13,10 @@ def index():
 
     from ..permissions import can
     from ..services import offsite
+    from ..services.sessions import reminder, viewed_session
     off = offsite.status() if can(current_user, "audit.view") else None
-    return render_template("dashboard.html", s=summary(), offsite=off, ist=offsite.india_time)
+    return render_template("dashboard.html", s=summary(viewed_session()), offsite=off, ist=offsite.india_time,
+                           new_session=reminder())
 
 
 @bp.route("/search")

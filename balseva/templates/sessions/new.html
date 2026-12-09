@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ _('New session %(label)s', label=pv.label) }}{% endblock %}
+{% block lede %}<p>{{ _('Preview: nothing is saved until you confirm at the bottom.') }}</p>{% endblock %}
+{% block content %}
+<form method="post" id="nsForm">{{ csrf() }}
+<div class="card-x">
+  <div class="hd flex-wrap"><h2><i class="bi bi-calendar-plus" aria-hidden="true"></i> {{ _('From %(cur)s to %(next)s', cur=cur_sess.label, next=pv.label) }}</h2></div>
+  <div class="bd d-grid gap-3">
+    <div class="ns-sum">
+      <div><b id="nsKeep">{{ pv.rows|length }}</b><small>{{ _('students continuing') }}</small></div>
+      <div><b id="nsLeave">0</b><small>{{ _('leaving (unticked)') }}</small></div>
+      <div><b>{{ pv.unpaid_total|inr }}</b><small>{{ _('unpaid, brought forward from %(cur)s', cur=cur_sess.short) }}</small></div>
+      <div><b>{{ pv.owing_leavers|length }}</b><small>{{ _('already left but still owing (old dues only)') }}</small></div>
+    </div>
+    <ul class="small mb-0 ps-3">
+      <li>{{ _('Each ticked student keeps their bus, route, stop and fee settings.') }}</li>
+      <li>{{ _("Each student's unpaid balance becomes one opening balance in %(next)s, \"brought forward from %(cur)s\". The %(cur)s months are marked as carried, so nothing is counted twice.", next=pv.short, cur=cur_sess.short) }}</li>
+      <li>{{ _('Unticked students are marked as left. If they still owe money, the balance is still brought forward (old dues only, no new monthly fee).') }}</li>
+      <li>{{ _('Receipts in the new session are numbered %(series)s.', series='BS/' ~ pv.short ~ '/00001') }}</li>
+      {% if not pv.starts_now %}<li><strong>{{ _('Today is before 1 June, so %(next)s is created as upcoming: nothing is billed and no balance moves until you press Start from 1 June.', next=pv.short) }}</strong></li>{% endif %}
+    </ul>
+    <div class="form-check"><input class="form-check-input" type="checkbox" name="promote" value="1" id="nsPromote" checked><label class="form-check-label" for="nsPromote">{{ _('Promote every class by one (you can change any class below)') }}</label></div>
+  </div>
+  <div class="table-wrap"><table class="table-x ns-table">
+    <thead><tr><th><span class="visually-hidden">{{ _('Continues') }}</span><input class="form-check-input" type="checkbox" id="nsAll" checked aria-label="{{ _('Tick or untick everyone') }}"></th><th>{{ _('Student') }}</th><th>{{ _('Bus · route') }}</th><th>{{ _('Class now') }}</th><th>{{ _('Class in %(next)s', next=pv.short) }}</th><th class="num">{{ _('Monthly fee') }}</th><th class="num">{{ _('Brought forward') }}</th></tr></thead>
+    <tbody>
+    {% for r in pv.rows %}{% set ticked = (nxt is none) or (r.student.id in existing) %}
+    <tr class="{{ '' if ticked else 'ns-off' }}">
+      <td><input class="form-check-input ns-keep" type="checkbox" name="keep" value="{{ r.student.id }}" {{ 'checked' if ticked }} aria-label="{{ _('%(name)s continues', name=r.student.name) }}"></td>
+      <td><strong>{{ r.student.name }}</strong>{% if r.student.admission_no %}<span class="sub">{{ r.student.admission_no }}</span>{% endif %}</td>
+      <td>{{ r.student.bus.name if r.student.bus else '-' }}{% if r.student.route %} · {{ r.student.route.name }}{% endif %}{% if r.student.pickup_stop %}<span class="sub">{{ r.student.pickup_stop.name }}</span>{% endif %}</td>
+      <td>{{ r.class_now or '-' }}</td>
+      <td><input class="form-control form-control-sm ns-class" name="class_{{ r.student.id }}" value="{{ r.class_next or '' }}" data-now="{{ r.class_now or '' }}" data-next="{{ r.class_next or '' }}" maxlength="20" aria-label="{{ _('Class of %(name)s in %(next)s', name=r.student.name, next=pv.short) }}"></td>
+      <td class="num">{{ r.fee|inr if r.fee is not none else _('not set') }}</td>
+      <td class="num {{ 'text-danger' if r.unpaid > 0 }}">{{ r.unpaid|inr }}</td>
+    </tr>
+    {% else %}<tr><td colspan="7"><div class="empty">{{ _('No active students in %(cur)s', cur=cur_sess.label) }}</div></td></tr>{% endfor %}
+    </tbody></table></div>
+</div>
+{% if pv.owing_leavers %}
+<div class="card-x mt-3"><div class="hd"><h3>{{ _('Already left, still owing') }}</h3><span class="sub">{{ _('Brought forward for the old dues only; no monthly fee in %(next)s.', next=pv.short) }}</span></div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Student') }}</th><th>{{ _('Bus') }}</th><th class="num">{{ _('Brought forward') }}</th></tr></thead><tbody>
+  {% for r in pv.owing_leavers %}<tr><td>{{ r.student.name }}</td><td>{{ r.student.bus.name if r.student.bus else '-' }}</td><td class="num text-danger">{{ r.unpaid|inr }}</td></tr>{% endfor %}
+  </tbody></table></div></div>
+{% endif %}
+<div class="card-x mt-3"><div class="bd d-grid gap-3">
+  <p class="mb-0 small text-muted">{{ _('Balances shown are estimates for the whole of %(cur)s (all 11 months billed, payments and advances used). The exact amounts are worked out when the session starts.', cur=cur_sess.short) }}</p>
+  <div class="form-check"><input class="form-check-input" type="checkbox" name="confirm" value="1" id="nsConfirm" required><label class="form-check-label" for="nsConfirm">{% if pv.starts_now %}{{ _('I have checked the list. Start %(next)s now; %(cur)s becomes read-only.', next=pv.label, cur=cur_sess.label) }}{% else %}{{ _('I have checked the list. Create %(next)s as upcoming.', next=pv.label) }}{% endif %}</label></div>
+  <div class="d-flex gap-2 flex-wrap"><button class="btn btn-brand">{% if pv.starts_now %}{{ _('Start %(next)s', next=pv.short) }}{% else %}{{ _('Create %(next)s as upcoming', next=pv.short) }}{% endif %}</button>
+    <a class="btn btn-ghost" href="{{ url_for('sessions.index') }}">{{ _('Cancel') }}</a></div>
+</div></div>
+</form>
+<script>
+(function () {
+  var form = document.getElementById('nsForm'), all = document.getElementById('nsAll');
+  function count() {
+    var boxes = form.querySelectorAll('.ns-keep'), on = 0;
+    boxes.forEach(function (b) { if (b.checked) on++; b.closest('tr').classList.toggle('ns-off', !b.checked); });
+    document.getElementById('nsKeep').textContent = on;
+    document.getElementById('nsLeave').textContent = boxes.length - on;
+    all.checked = on === boxes.length; all.indeterminate = on > 0 && on < boxes.length;
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target === all) form.querySelectorAll('.ns-keep').forEach(function (b) { b.checked = all.checked; });
+    if (e.target.id === 'nsPromote') form.querySelectorAll('.ns-class').forEach(function (i) { i.value = e.target.checked ? i.dataset.next : i.dataset.now; });
+    count();
+  });
+  count();
+})();
+</script>
+{% endblock %}

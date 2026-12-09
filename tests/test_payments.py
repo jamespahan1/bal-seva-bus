@@ -148,7 +148,14 @@ def test_carry_forward_moves_outstanding_once(world, db, app):
     # The left student is carried as left, only for the old dues.
     enr = next(e for e in left.enrolments if e.session_id == new.id)
     assert enr.status == "left"
-    record_payment(left, 2000, "cash", paid_on=date(2027, 5, 10))
+    # 2026-27 is closed (read-only): a payment dated in it is refused; paid in June it goes to 2027-28.
+    import pytest
+    from balseva.services.payments import PaymentError
+    with pytest.raises(PaymentError):
+        record_payment(left, 2000, "cash", paid_on=date(2027, 5, 10))
+    app.config["FIXED_TODAY"] = "2027-06-02"
+    p = record_payment(left, 2000, "cash", paid_on=date(2027, 6, 2)).payment
+    assert p.receipt_no == "BS/2027-28/00001"
     assert student_balance(left).due == 0
 
 

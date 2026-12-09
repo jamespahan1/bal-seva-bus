@@ -28,6 +28,11 @@ def _sqlite_pragmas(engine):
         conn.exec_driver_sql("BEGIN IMMEDIATE")
 
 
+# Blueprints whose POSTs change session data; refused while a closed session is being viewed.
+READ_ONLY_IN_PAST = ("students", "payments", "approvals", "bulk", "expenses", "fuel", "accounts", "feeadmin",
+                     "whatsapp", "masters")
+
+
 def create_app(overrides: dict | None = None) -> Flask:
     app = Flask(__name__, instance_path=str(BASE_DIR / "instance"))
     app.config.from_object(Config)
@@ -92,6 +97,20 @@ def create_app(overrides: dict | None = None) -> Flask:
         if request.method == "GET":  # new month -> materialise its charges once
             from .services.fees import ensure_synced
             ensure_synced()
+        elif endpoint.split(".")[0] in READ_ONLY_IN_PAST:
+            # Viewing a closed session: its pages are read-only (no new payments or edits) unless the owner
+            # allowed changes to it. Payments, expenses and corrections are also refused by date in the services.
+            from .services.sessions import viewed_session
+            sess = viewed_session()
+            if sess is not None and sess.read_only:
+                from flask import flash
+                from .i18n import _
+                msg = _("You are viewing %(label)s, which is closed. Switch to the current session to make changes.",
+                        label=sess.label)
+                if request.headers.get("HX-Request"):
+                    return msg, 409
+                flash(msg, "danger")
+                return redirect(request.referrer or url_for("dashboard.index"))
         return None
 
     @app.after_request

@@ -67,11 +67,6 @@ msgstr ""
 msgid "%(field)s is too long"
 msgstr ""
 
-#: balseva/services/sessions.py
-#, python-format
-msgid "%(from_session)s is already closed"
-msgstr ""
-
 #: balseva/templates/_macros.html
 #, python-format
 msgid "%(km)s km below the reading of %(date)s: check"
@@ -92,14 +87,60 @@ msgstr ""
 msgid "%(km)s km without a reading"
 msgstr ""
 
+#: balseva/services/sessions.py
+#, python-format
+msgid "%(label)s can be started from %(day)s"
+msgstr ""
+
 #: balseva/blueprints/_forms.py
 #, python-format
 msgid "%(label)s cannot be negative"
 msgstr ""
 
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid ""
+"%(label)s created as upcoming with %(n)s students. Start it from 1 June; "
+"balances are brought forward then."
+msgstr ""
+
+#: balseva/services/sessions.py
+#, python-format
+msgid "%(label)s has already started"
+msgstr ""
+
+#: balseva/services/sessions.py
+#, python-format
+msgid "%(label)s is already closed"
+msgstr ""
+
+#: balseva/blueprints/students.py
+#, python-format
+msgid "%(label)s is closed: new fee terms must start in an open session."
+msgstr ""
+
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid "%(label)s is read-only again."
+msgstr ""
+
 #: balseva/blueprints/_forms.py
 #, python-format
 msgid "%(label)s is required"
+msgstr ""
+
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid ""
+"%(label)s started: %(c)s balances brought forward from %(old)s (total "
+"%(total)s)."
+msgstr ""
+
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid ""
+"%(label)s started: %(n)s students, %(c)s balances brought forward from "
+"%(old)s (total %(total)s)."
 msgstr ""
 
 #: balseva/blueprints/_forms.py
@@ -127,9 +168,19 @@ msgstr ""
 msgid "%(month)s by mode"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "%(n)s months"
+msgstr ""
+
 #: balseva/templates/accounts/index.html
 #, python-format
 msgid "%(name)s balance"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "%(name)s continues"
 msgstr ""
 
 #: balseva/templates/driver/collect.html
@@ -436,18 +487,6 @@ msgstr ""
 msgid "%(rows)s rows"
 msgstr ""
 
-#: balseva/blueprints/masters.py
-#, python-format
-msgid ""
-"%(sess)s closed. %(students)s balances carried to %(new)s (total Rs "
-"%(total)s)."
-msgstr ""
-
-#: balseva/blueprints/masters.py
-#, python-format
-msgid "%(sess)s is now the current session."
-msgstr ""
-
 #: balseva/templates/accounts/report.html
 #, python-format
 msgid "%(start)s – %(end)s · Session %(label)s"
@@ -520,6 +559,10 @@ msgstr ""
 msgid "1. Photo of the fuel bill"
 msgstr ""
 
+#: balseva/templates/students/detail.html
+msgid "11 months and any balance brought in"
+msgstr ""
+
 #: balseva/templates/driver/fuel_new.html
 msgid "2. Photo of the odometer"
 msgstr ""
@@ -567,6 +610,12 @@ msgstr ""
 msgid "A reference is required for %(m)s"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+msgid ""
+"A session runs from June to May. Fees are charged for 11 months, June to "
+"April; May has no fee."
+msgstr ""
+
 #: balseva/blueprints/masters.py
 msgid "A stop with that name already exists on this route."
 msgstr ""
@@ -596,10 +645,6 @@ msgstr ""
 #: balseva/templates/ai/audit.html
 #, python-format
 msgid "AI usage this month: %(n)s questions, about US$%(usd)s"
-msgstr ""
-
-#: balseva/templates/masters/sessions.html
-msgid "Academic sessions"
 msgstr ""
 
 #: balseva/services/accounts.py balseva/templates/accounts/index.html
@@ -822,6 +867,26 @@ msgstr ""
 msgid "All →"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+msgid "Allow changes to this session"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid ""
+"Allow changes to this session: payments, cancellations and expenses dated"
+" in %(label)s can be recorded again (for a late correction). Every change"
+" is in the audit log. Switch it off when done."
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+msgid "Allow changes…"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+msgid "Already left, still owing"
+msgstr ""
+
 #: balseva/services/accounts.py
 msgid "Already reversed"
 msgstr ""
@@ -1020,6 +1085,11 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "Back to %(label)s"
+msgstr ""
+
 #: balseva/templates/admin/backups.html
 msgid "Backup"
 msgstr ""
@@ -1053,6 +1123,14 @@ msgstr ""
 msgid "Balances are worked out from every posting; nothing is typed in by hand."
 msgstr ""
 
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid ""
+"Balances shown are estimates for the whole of %(cur)s (all 11 months "
+"billed, payments and advances used). The exact amounts are worked out "
+"when the session starts."
+msgstr ""
+
 #: balseva/services/ledger.py balseva/templates/driver/collect.html
 #: balseva/templates/payments/collect.html
 msgid "Bank"
@@ -1069,6 +1147,12 @@ msgstr ""
 
 #: balseva/services/expenses.py
 msgid "Batteries"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+msgid ""
+"Before 1 June it is created as upcoming; from 1 June you start it with "
+"one button. It is never started automatically."
 msgstr ""
 
 #: balseva/templates/admin/data_reset.html
@@ -1138,9 +1222,20 @@ msgstr ""
 msgid "Billed for %(month)s"
 msgstr ""
 
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "Billed in %(label)s"
+msgstr ""
+
 #: balseva/templates/students/form.html
 #, python-format
 msgid "Billing (%(label)s)"
+msgstr ""
+
+#: balseva/blueprints/students.py
+msgid ""
+"Billing months of a closed session cannot be changed; correct the balance"
+" in the current session."
 msgstr ""
 
 #: balseva/blueprints/students.py
@@ -1156,13 +1251,19 @@ msgstr ""
 msgid "Bills"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
+#: balseva/templates/sessions/new.html balseva/templates/students/detail.html
+#: balseva/templates/students/index.html
+msgid "Brought forward"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
 #, python-format
-msgid ""
-"Bills every remaining month of %(label)s, moves each student's "
-"outstanding into %(next)s as an opening balance, brings active students "
-"forward, and closes %(label)s. Students who left are brought forward only"
-" if they still owe money."
+msgid "Brought forward for the old dues only; no monthly fee in %(next)s."
+msgstr ""
+
+#: balseva/services/fees.py
+#, python-format
+msgid "Brought forward from %(label)s"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/bulk/index.html
@@ -1188,8 +1289,8 @@ msgstr ""
 #: balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/reports/daily_summary.html
-#: balseva/templates/students/detail.html balseva/templates/students/index.html
-#: balseva/templates/whatsapp/send.html
+#: balseva/templates/sessions/new.html balseva/templates/students/detail.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
 msgid "Bus"
 msgstr ""
 
@@ -1214,7 +1315,7 @@ msgstr ""
 msgid "Bus running"
 msgstr ""
 
-#: balseva/templates/students/index.html
+#: balseva/templates/sessions/new.html balseva/templates/students/index.html
 msgid "Bus · route"
 msgstr ""
 
@@ -1253,10 +1354,15 @@ msgstr ""
 msgid "Call parent"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Can be started from %(day)s"
+msgstr ""
+
 #: balseva/templates/admin/user_form.html
 #: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/expenses/new.html balseva/templates/masters/form.html
-#: balseva/templates/students/form.html
+#: balseva/templates/sessions/new.html balseva/templates/students/form.html
 msgid "Cancel"
 msgstr ""
 
@@ -1343,6 +1449,17 @@ msgstr ""
 msgid "Changes"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+msgid "Changes allowed"
+msgstr ""
+
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid ""
+"Changes to %(label)s are allowed. Switch it off again when the correction"
+" is done."
+msgstr ""
+
 #: balseva/templates/payments/collect.html
 msgid "Charge"
 msgstr ""
@@ -1357,6 +1474,10 @@ msgstr ""
 
 #: balseva/templates/driver/fuel_review.html
 msgid "Check the details"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+msgid "Check the students and balances, then start it."
 msgstr ""
 
 #: balseva/templates/fuel/index.html
@@ -1492,6 +1613,20 @@ msgstr ""
 msgid "Class / Division"
 msgstr ""
 
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Class in %(next)s"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+msgid "Class now"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Class of %(name)s in %(next)s"
+msgstr ""
+
 #: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
 msgid "Clear Glass"
 msgstr ""
@@ -1520,15 +1655,8 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
-msgid "Close & carry forward…"
-msgstr ""
-
-#: balseva/templates/masters/sessions.html
-msgid "Close session"
-msgstr ""
-
-#: balseva/i18n.py balseva/templates/masters/sessions.html
+#: balseva/i18n.py balseva/templates/sessions/_switch.html
+#: balseva/templates/sessions/index.html
 msgid "Closed"
 msgstr ""
 
@@ -1638,6 +1766,10 @@ msgstr ""
 msgid "Confirmed"
 msgstr ""
 
+#: balseva/templates/sessions/new.html
+msgid "Continues"
+msgstr ""
+
 #: balseva/blueprints/prefs.py
 msgid "Cool rain-grey glass with a deep teal; money fills up like a water level."
 msgstr ""
@@ -1718,11 +1850,13 @@ msgstr ""
 msgid "Counter"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
-msgid "Create"
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Create %(next)s as upcoming"
 msgstr ""
 
-#: balseva/services/payments.py
+#: balseva/blueprints/sessions.py balseva/services/payments.py
+#: balseva/services/sessions.py
 msgid "Create an academic session first"
 msgstr ""
 
@@ -1733,7 +1867,8 @@ msgid ""
 "corrected values."
 msgstr ""
 
-#: balseva/i18n.py balseva/templates/masters/sessions.html
+#: balseva/i18n.py balseva/templates/sessions/_switch.html
+#: balseva/templates/sessions/index.html
 msgid "Current"
 msgstr ""
 
@@ -2136,8 +2271,25 @@ msgid ""
 " in (the button below)."
 msgstr ""
 
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid ""
+"Each student's unpaid balance becomes one opening balance in %(next)s, "
+"\"brought forward from %(cur)s\". The %(cur)s months are marked as "
+"carried, so nothing is counted twice."
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+msgid "Each ticked student keeps their bus, route, stop and fee settings."
+msgstr ""
+
 #: balseva/templates/driver/home.html balseva/templates/students/detail.html
 msgid "Edit"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Edit %(label)s"
 msgstr ""
 
 #: balseva/templates/admin/user_form.html
@@ -2152,6 +2304,10 @@ msgstr ""
 
 #: balseva/templates/students/form.html
 msgid "Edit student"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+msgid "Edit students"
 msgstr ""
 
 #: balseva/templates/fuel/odometer.html
@@ -2244,10 +2400,6 @@ msgstr ""
 
 #: balseva/services/odometer.py
 msgid "Enter the odometer reading in km"
-msgstr ""
-
-#: balseva/blueprints/masters.py
-msgid "Enter the starting year, e.g. 2027."
 msgstr ""
 
 #: balseva/services/daily_summary.py
@@ -2376,7 +2528,7 @@ msgstr ""
 msgid "Fee month(s) settled"
 msgstr ""
 
-#: balseva/templates/payments/view.html
+#: balseva/templates/payments/view.html balseva/templates/sessions/index.html
 msgid "Fee months"
 msgstr ""
 
@@ -2486,6 +2638,11 @@ msgstr ""
 #: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
 #: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
 msgid "From"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "From %(cur)s to %(next)s"
 msgstr ""
 
 #: balseva/blueprints/masters.py
@@ -2643,6 +2800,10 @@ msgstr ""
 msgid "Get it on this phone"
 msgstr ""
 
+#: balseva/blueprints/sessions.py
+msgid "Give a reason (for the audit log)."
+msgstr ""
+
 #: balseva/services/odometer.py
 msgid "Give a reason for the correction"
 msgstr ""
@@ -2721,6 +2882,10 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+msgid "How sessions work"
+msgstr ""
+
 #: balseva/services/ai.py
 msgid ""
 "I couldn't match every amount in my answer to the data, so I'm not "
@@ -2729,6 +2894,16 @@ msgstr ""
 
 #: balseva/services/ai.py
 msgid "I don't have that data."
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "I have checked the list. Create %(next)s as upcoming."
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "I have checked the list. Start %(next)s now; %(cur)s becomes read-only."
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/masters/list.html
@@ -2805,8 +2980,25 @@ msgstr ""
 msgid "Invalid username or password."
 msgstr ""
 
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid ""
+"It starts on %(day)s; nothing is billed and no balance is brought forward"
+" until the owner starts it."
+msgstr ""
+
 #: balseva/templates/students/detail.html balseva/templates/students/form.html
 msgid "Joining month"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "June has started: session %(label)s is not started yet."
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "June is here: session %(label)s has not been started."
 msgstr ""
 
 #: balseva/i18n.py
@@ -2909,6 +3101,10 @@ msgstr ""
 msgid "Last successful off-site backup: %(when)s."
 msgstr ""
 
+#: balseva/templates/sessions/_banner.html
+msgid "Late corrections are recorded in the audit log."
+msgstr ""
+
 #: balseva/templates/admin/data_reset.html
 msgid ""
 "Leave this off to carry on from the last receipt number, so no number is "
@@ -2997,12 +3193,13 @@ msgstr ""
 msgid "Maintenance bills"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
-msgid "Make current"
+#: balseva/templates/sessions/_banner.html
+#: balseva/templates/sessions/index.html
+msgid "Make read-only"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
-msgid "Make it the current session"
+#: balseva/templates/sessions/_switch.html
+msgid "Manage sessions"
 msgstr ""
 
 #: balseva/i18n.py
@@ -3109,6 +3306,7 @@ msgstr ""
 #: balseva/blueprints/masters.py balseva/services/reports.py
 #: balseva/templates/masters/fee_slabs.html
 #: balseva/templates/reports/collection.html
+#: balseva/templates/sessions/new.html
 msgid "Monthly fee"
 msgstr ""
 
@@ -3131,10 +3329,6 @@ msgstr ""
 
 #: balseva/templates/dashboard.html
 msgid "Monthly statement"
-msgstr ""
-
-#: balseva/templates/masters/sessions.html
-msgid "Months"
 msgstr ""
 
 #: balseva/templates/students/detail.html
@@ -3262,8 +3456,9 @@ msgstr ""
 msgid "New photo (optional)"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
-msgid "New session"
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "New session %(label)s"
 msgstr ""
 
 #: balseva/templates/students/form.html
@@ -3281,6 +3476,11 @@ msgstr ""
 #: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 msgid "No"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "No active students in %(cur)s"
 msgstr ""
 
 #: balseva/templates/fuel/mileage.html
@@ -3378,6 +3578,10 @@ msgstr ""
 msgid "No messages"
 msgstr ""
 
+#: balseva/templates/sessions/_banner.html
+msgid "No new payments or edits."
+msgstr ""
+
 #: balseva/templates/payments/view.html
 msgid "No parent mobile: WhatsApp not available"
 msgstr ""
@@ -3426,7 +3630,7 @@ msgstr ""
 msgid "No rows"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
+#: balseva/templates/sessions/index.html
 msgid "No sessions yet"
 msgstr ""
 
@@ -3551,6 +3755,10 @@ msgstr ""
 #: balseva/blueprints/masters.py balseva/blueprints/students.py
 #: balseva/templates/masters/fee_slabs.html
 msgid "Notes"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+msgid "Nothing changes until you start it."
 msgstr ""
 
 #: balseva/templates/students/detail.html
@@ -3725,6 +3933,10 @@ msgstr ""
 
 #: balseva/templates/payments/collect.html
 msgid "One-off, at most the amount due."
+msgstr ""
+
+#: balseva/services/sessions.py
+msgid "Only a closed session can be locked or opened for changes."
 msgstr ""
 
 #: balseva/services/heldcredit.py
@@ -4159,12 +4371,20 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Preview %(label)s"
+msgstr ""
+
 #: balseva/templates/whatsapp/send.html
 msgid "Preview (first recipient)"
 msgstr ""
 
-#: balseva/services/fees.py balseva/services/heldcredit.py
-#: balseva/services/payments.py balseva/services/receipts.py
+#: balseva/templates/sessions/new.html
+msgid "Preview: nothing is saved until you confirm at the bottom."
+msgstr ""
+
+#: balseva/services/heldcredit.py balseva/services/receipts.py
 #: balseva/templates/payments/collect.html
 msgid "Previous balance"
 msgstr ""
@@ -4175,6 +4395,10 @@ msgstr ""
 
 #: balseva/templates/accounts/report.html
 msgid "Print"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+msgid "Promote every class by one (you can change any class below)"
 msgstr ""
 
 #: balseva/templates/ai/_answer.html
@@ -4236,6 +4460,10 @@ msgstr ""
 msgid "Read from photo, confidence %(pct)s%%"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+msgid "Read-only"
+msgstr ""
+
 #: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/driver/odometer_new.html
 #: balseva/templates/fuel/odometer.html
@@ -4248,7 +4476,8 @@ msgstr ""
 
 #: balseva/templates/expenses/detail.html
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/odometer.html
-#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+#: balseva/templates/payments/view.html balseva/templates/sessions/index.html
+#: balseva/templates/students/detail.html
 msgid "Reason"
 msgstr ""
 
@@ -4322,7 +4551,7 @@ msgstr ""
 msgid "Receipt queued for WhatsApp."
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
+#: balseva/templates/sessions/index.html
 msgid "Receipt series"
 msgstr ""
 
@@ -4333,6 +4562,11 @@ msgstr ""
 #: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html
 msgid "Receipts"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Receipts in the new session are numbered %(series)s."
 msgstr ""
 
 #: balseva/services/accounts.py
@@ -4853,27 +5087,57 @@ msgstr ""
 
 #: balseva/services/accounts.py balseva/services/receipts.py
 #: balseva/templates/accounts/report.html
-#: balseva/templates/masters/sessions.html
 #: balseva/templates/reports/collection.html
-#: balseva/templates/students/detail.html
+#: balseva/templates/sessions/index.html balseva/templates/students/detail.html
 msgid "Session"
 msgstr ""
 
-#: balseva/templates/base.html
+#: balseva/templates/sessions/_switch.html
 #, python-format
 msgid "Session %(label)s"
 msgstr ""
 
-#: balseva/blueprints/masters.py
-msgid "Session created."
+#: balseva/blueprints/sessions.py balseva/services/sessions.py
+#, python-format
+msgid "Session %(label)s already exists"
 msgstr ""
 
-#: balseva/nav.py
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Session %(label)s has not started; nothing is due yet."
+msgstr ""
+
+#: balseva/services/sessions.py
+#, python-format
+msgid ""
+"Session %(label)s is closed. Changes are switched off; the owner can "
+"allow them in Settings > Sessions."
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Session %(label)s, as it ended (fees June to April)."
+msgstr ""
+
+#: balseva/templates/sessions/_switch.html
+#, python-format
+msgid "Session %(label)s. Change session"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid ""
+"Session %(next)s (June %(y)s – May %(y2)s). You will see a preview first:"
+" students continuing, their classes, and each unpaid balance brought "
+"forward from %(cur)s."
+msgstr ""
+
+#: balseva/nav.py balseva/templates/sessions/index.html
 msgid "Sessions"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
-msgid "Sessions (June – April)"
+#: balseva/templates/sessions/index.html
+msgid "Sessions (June – May)"
 msgstr ""
 
 #: balseva/blueprints/admin.py balseva/blueprints/feeadmin.py
@@ -4956,6 +5220,27 @@ msgstr ""
 msgid "Spent"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Start %(label)s"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid ""
+"Start %(label)s now? Unpaid balances of %(old)s are brought forward and "
+"%(old)s becomes read-only."
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Start %(next)s"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+msgid "Start a new session"
+msgstr ""
+
 #: balseva/templates/driver/home.html balseva/templates/fuel/odometer.html
 msgid "Start of day"
 msgstr ""
@@ -4980,8 +5265,8 @@ msgstr ""
 msgid "Start receipt numbers again from 1"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
-msgid "Starting year (June)"
+#: balseva/templates/dashboard.html
+msgid "Start the new session"
 msgstr ""
 
 #: balseva/services/accounts.py balseva/services/reports.py
@@ -4989,12 +5274,11 @@ msgstr ""
 #: balseva/templates/ai/audit.html balseva/templates/dashboard.html
 #: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
 #: balseva/templates/masters/fee_slabs.html balseva/templates/masters/list.html
-#: balseva/templates/masters/sessions.html balseva/templates/masters/stops.html
-#: balseva/templates/payments/collect.html
+#: balseva/templates/masters/stops.html balseva/templates/payments/collect.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/reports/collection.html
-#: balseva/templates/students/detail.html balseva/templates/students/index.html
-#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/sessions/index.html balseva/templates/students/detail.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/batch.html
 #: balseva/templates/whatsapp/history.html
 msgid "Status"
 msgstr ""
@@ -5058,7 +5342,8 @@ msgstr ""
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
-#: balseva/templates/students/index.html balseva/templates/whatsapp/batch.html
+#: balseva/templates/sessions/new.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/batch.html
 #: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
 msgid "Student"
 msgstr ""
@@ -5299,6 +5584,10 @@ msgstr ""
 msgid "The office has corrected this reading. Ask the office to change it."
 msgstr ""
 
+#: balseva/templates/dashboard.html
+msgid "The owner starts it from Settings > Sessions."
+msgstr ""
+
 #: balseva/templates/errors/500.html
 msgid ""
 "The page could not be shown. Please try again in a moment; if it keeps "
@@ -5438,6 +5727,14 @@ msgstr ""
 msgid "This submission has already been resolved"
 msgstr ""
 
+#: balseva/templates/sessions/new.html
+msgid "Tick or untick everyone"
+msgstr ""
+
+#: balseva/blueprints/sessions.py
+msgid "Tick the box to confirm."
+msgstr ""
+
 #: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
 #: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
 msgid "To"
@@ -5449,6 +5746,13 @@ msgstr ""
 
 #: balseva/blueprints/masters.py
 msgid "To km (exclusive, blank = no limit)"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid ""
+"Today is before 1 June, so %(next)s is created as upcoming: nothing is "
+"billed and no balance moves until you press Start from 1 June."
 msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
@@ -5533,21 +5837,11 @@ msgstr ""
 msgid "Turn on"
 msgstr ""
 
-#: balseva/templates/masters/sessions.html
-#, python-format
-msgid "Type %(label)s to confirm"
-msgstr ""
-
 #: balseva/blueprints/admin.py
 #, python-format
 msgid ""
 "Type %(phrase)s exactly, in capital letters, to confirm. Nothing was "
 "changed."
-msgstr ""
-
-#: balseva/blueprints/masters.py
-#, python-format
-msgid "Type %(sess)s to confirm closing the session."
 msgstr ""
 
 #: balseva/templates/payments/collect.html
@@ -5611,12 +5905,30 @@ msgstr ""
 msgid "Unmatched"
 msgstr ""
 
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+msgid "Unpaid"
+msgstr ""
+
+#: balseva/templates/sessions/index.html
+msgid ""
+"Unpaid fees are brought forward once, as an opening balance in the new "
+"session; the old months are marked as carried, so nothing is counted "
+"twice."
+msgstr ""
+
 #: balseva/services/uploads.py
 #, python-format
 msgid "Unsupported image type %(fmt)s"
 msgstr ""
 
-#: balseva/i18n.py balseva/templates/students/index.html
+#: balseva/templates/sessions/new.html
+msgid ""
+"Unticked students are marked as left. If they still owe money, the "
+"balance is still brought forward (old dues only, no new monthly fee)."
+msgstr ""
+
+#: balseva/i18n.py balseva/templates/sessions/_switch.html
+#: balseva/templates/sessions/index.html balseva/templates/students/index.html
 msgid "Upcoming"
 msgstr ""
 
@@ -5690,6 +6002,12 @@ msgstr ""
 msgid "Use the downloaded template (first column must be 'Student ID')"
 msgstr ""
 
+#: balseva/templates/sessions/index.html
+msgid ""
+"Use the session chip at the top to look at any session. Past sessions are"
+" read-only."
+msgstr ""
+
 #: balseva/templates/accounts/index.html
 msgid "Use “Owner drawings” for cash handed to the owner."
 msgstr ""
@@ -5756,6 +6074,10 @@ msgstr ""
 
 #: balseva/templates/fuel/detail.html
 msgid "View PDF bill"
+msgstr ""
+
+#: balseva/templates/sessions/_switch.html
+msgid "View session"
 msgstr ""
 
 #: balseva/i18n.py
@@ -5894,6 +6216,28 @@ msgstr ""
 msgid "Yes, full tank"
 msgstr ""
 
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "You are viewing %(label)s (closed). Changes are allowed by the owner."
+msgstr ""
+
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "You are viewing %(label)s, a past session. Read-only."
+msgstr ""
+
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "You are viewing %(label)s, the upcoming session."
+msgstr ""
+
+#: balseva/__init__.py
+#, python-format
+msgid ""
+"You are viewing %(label)s, which is closed. Switch to the current session"
+" to make changes."
+msgstr ""
+
 #: balseva/services/odometer.py
 msgid ""
 "You can change a reading only on the day it was taken. Ask the office to "
@@ -5952,6 +6296,10 @@ msgstr ""
 
 #: balseva/services/reports.py
 msgid "all buses"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+msgid "already left but still owing (old dues only)"
 msgstr ""
 
 #: balseva/templates/students/detail.html
@@ -6103,6 +6451,10 @@ msgstr ""
 msgid "km/litre"
 msgstr ""
 
+#: balseva/templates/sessions/new.html
+msgid "leaving (unticked)"
+msgstr ""
+
 #: balseva/templates/payments/_search_results.html
 msgid "left"
 msgstr ""
@@ -6133,6 +6485,10 @@ msgstr ""
 
 #: balseva/templates/students/detail.html
 msgid "missing"
+msgstr ""
+
+#: balseva/templates/students/detail.html
+msgid "moved to the next session as its opening balance"
 msgstr ""
 
 #: balseva/templates/fees/stop_fees.html
@@ -6200,6 +6556,10 @@ msgstr ""
 msgid "none"
 msgstr ""
 
+#: balseva/templates/students/detail.html
+msgid "not brought forward"
+msgstr ""
+
 #: balseva/templates/whatsapp/templates.html
 msgid "not mapped"
 msgstr ""
@@ -6215,6 +6575,7 @@ msgid "not sent: no phone"
 msgstr ""
 
 #: balseva/templates/expenses/detail.html balseva/templates/fees/stop_fees.html
+#: balseva/templates/sessions/new.html
 msgid "not set"
 msgstr ""
 
@@ -6302,6 +6663,10 @@ msgstr ""
 msgid "stop: %(km)s km"
 msgstr ""
 
+#: balseva/templates/sessions/new.html
+msgid "students continuing"
+msgstr ""
+
 #: balseva/templates/admin/audit.html
 msgid "system"
 msgstr ""
@@ -6317,6 +6682,11 @@ msgstr ""
 #: balseva/templates/ai/audit.html
 #, python-format
 msgid "ungrounded: %(ungrounded)s"
+msgstr ""
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "unpaid, brought forward from %(cur)s"
 msgstr ""
 
 #: balseva/templates/admin/audit.html

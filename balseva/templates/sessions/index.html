@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ _('Sessions') }}{% endblock %}
+{% block lede %}<p>{{ _('A session runs from June to May. Fees are charged for 11 months, June to April; May has no fee.') }}</p>{% endblock %}
+{% block content %}
+{% if reminder and can('sessions.owner') %}
+<div class="alert alert-info" role="status"><i class="bi bi-calendar-plus" aria-hidden="true"></i><div>
+  <strong>{{ _('June has started: session %(label)s is not started yet.', label=reminder.label) }}</strong>
+  {{ _('Nothing changes until you start it.') }}</div></div>
+{% endif %}
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card-x">
+    <div class="hd"><h2><i class="bi bi-calendar3 text-success" aria-hidden="true"></i> {{ _('Sessions (June – May)') }}</h2></div>
+    <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Session') }}</th><th>{{ _('Fee months') }}</th><th>{{ _('Receipt series') }}</th><th>{{ _('Status') }}</th><th></th></tr></thead><tbody>
+    {% for s in rows %}<tr>
+      <td class="text-nowrap"><strong>{{ s.label }}</strong></td>
+      <td>{{ s.months[0]|month }} – {{ s.months[-1]|month }} <span class="sub">{{ _('%(n)s months', n=s.months|length) }}</span></td>
+      <td class="text-nowrap"><code>BS/{{ s.short }}/…</code></td>
+      <td>{% if s.is_current %}<span class="badge-x b-paid">{{ _('Current') }}</span>{% elif s.is_upcoming %}<span class="badge-x b-upcoming">{{ _('Upcoming') }}</span>{% else %}<span class="badge-x b-muted">{{ _('Closed') }}</span>{% endif %}
+        {% if s.is_closed and s.allow_changes %} <span class="badge-x b-pending">{{ _('Changes allowed') }}</span>{% elif s.is_closed %} <span class="badge-x b-muted"><i class="bi bi-lock" aria-hidden="true"></i> {{ _('Read-only') }}</span>{% endif %}</td>
+      <td class="text-end text-nowrap">
+        {% if s.is_upcoming and can('sessions.owner') %}
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('sessions.new') }}">{{ _('Edit students') }}</a>
+          {% if can_start and nxt and nxt.id == s.id %}<form class="d-inline" method="post" action="{{ url_for('sessions.start', session_id=s.id) }}" onsubmit="return confirm(this.dataset.msg)" data-msg="{{ _('Start %(label)s now? Unpaid balances of %(old)s are brought forward and %(old)s becomes read-only.', label=s.label, old=cur_sess.label if cur_sess else '') }}">{{ csrf() }}<button class="btn btn-brand btn-sm">{{ _('Start %(label)s', label=s.short) }}</button></form>
+          {% else %}<span class="sub">{{ _('Can be started from %(day)s', day=s.start_date|d) }}</span>{% endif %}
+        {% endif %}
+        {% if s.is_closed and can('sessions.owner') and not s.allow_changes %}
+          <button class="btn btn-ghost btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#allow{{ s.id }}" aria-expanded="false" aria-controls="allow{{ s.id }}">{{ _('Allow changes…') }}</button>
+        {% elif s.is_closed and can('sessions.owner') %}
+          <form class="d-inline" method="post" action="{{ url_for('sessions.allow_changes', session_id=s.id) }}">{{ csrf() }}<input type="hidden" name="allow" value="0"><button class="btn btn-ghost btn-sm">{{ _('Make read-only') }}</button></form>
+        {% endif %}
+      </td></tr>
+      {% if s.is_closed and can('sessions.owner') and not s.allow_changes %}<tr class="collapse" id="allow{{ s.id }}"><td colspan="5">
+        <form method="post" action="{{ url_for('sessions.allow_changes', session_id=s.id) }}" class="d-flex flex-wrap gap-2 align-items-end p-2">{{ csrf() }}<input type="hidden" name="allow" value="1">
+          <div class="small text-muted" style="max-width:520px">{{ _('Allow changes to this session: payments, cancellations and expenses dated in %(label)s can be recorded again (for a late correction). Every change is in the audit log. Switch it off when done.', label=s.label) }}</div>
+          <div><label class="form-label" for="reason{{ s.id }}">{{ _('Reason') }}</label><input class="form-control form-control-sm" id="reason{{ s.id }}" name="reason" required maxlength="200"></div>
+          <button class="btn btn-danger-ghost btn-sm">{{ _('Allow changes to this session') }}</button></form></td></tr>{% endif %}
+    {% else %}<tr><td colspan="5"><div class="empty">{{ _('No sessions yet') }}</div></td></tr>{% endfor %}
+    </tbody></table></div></div></div>
+  <div class="col-lg-4">
+    {% if cur_sess and can('sessions.owner') and (nxt is none or nxt.is_upcoming) %}
+    <div class="card-x"><div class="hd"><h3>{{ _('Start a new session') }}</h3></div>
+      <div class="bd d-grid gap-3">
+        <p class="mb-0 small">{{ _('Session %(next)s (June %(y)s – May %(y2)s). You will see a preview first: students continuing, their classes, and each unpaid balance brought forward from %(cur)s.', next=(cur_sess.start_year + 1) ~ '-' ~ (cur_sess.start_year + 2), y=cur_sess.start_year + 1, y2=cur_sess.start_year + 2, cur=cur_sess.short) }}</p>
+        <p class="mb-0 small text-muted">{{ _('Before 1 June it is created as upcoming; from 1 June you start it with one button. It is never started automatically.') }}</p>
+        <a class="btn btn-brand" href="{{ url_for('sessions.new') }}"><i class="bi bi-calendar-plus" aria-hidden="true"></i> {{ _('Preview %(label)s', label=(cur_sess.start_year + 1) ~ '-' ~ ((cur_sess.start_year + 2)|string)[-2:]) if nxt is none else _('Edit %(label)s', label=nxt.short) }}</a>
+      </div></div>
+    {% endif %}
+    <div class="card-x mt-3"><div class="hd"><h3>{{ _('How sessions work') }}</h3></div>
+      <div class="bd small d-grid gap-2">
+        <p class="mb-0">{{ _('Use the session chip at the top to look at any session. Past sessions are read-only.') }}</p>
+        <p class="mb-0">{{ _('Unpaid fees are brought forward once, as an opening balance in the new session; the old months are marked as carried, so nothing is counted twice.') }}</p>
+      </div></div>
+  </div>
+</div>
+{% endblock %}

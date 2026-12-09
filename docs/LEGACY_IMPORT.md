@@ -40,3 +40,9 @@ Legacy receipt numbers use the series `BSL/<session>/NNNN`, numbered per session
 - Carry-forward:
   - the old formula equals the next session's opening balance for every carried student
   - the total of closed charges equals the opening balances plus the uncarried amounts
+
+## Past sessions (item 16)
+`flask import-legacy <file> --session 2025-2026` imports one session's rows. A file's CURRENT_SESSION never
+overrides a newer current session in the database, closed sessions are never reopened, and an older session is
+linked to the next session's opening balances already in the database (no double counting). See
+[SESSIONS.md](SESSIONS.md).

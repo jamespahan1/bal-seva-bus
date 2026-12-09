@@ -28,7 +28,11 @@ def _ctx():
 @require("expenses.view")
 def index():
     status = request.args.get("status", "")
-    q = select(Expense).order_by(Expense.expense_date.desc(), Expense.id.desc())
+    from ..services.sessions import viewed_session
+    s0, s1 = ledger.session_range(viewed_session())
+    # Expenses of the session picked in the top bar (June to May); pending ones always show.
+    q = (select(Expense).where((Expense.status == "pending") | ((Expense.expense_date >= s0) & (Expense.expense_date <= s1)))
+         .order_by(Expense.expense_date.desc(), Expense.id.desc()))
     if status:
         q = q.where(Expense.status == status)
     if request.args.get("bus", type=int):

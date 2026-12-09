@@ -18,7 +18,8 @@ bp = Blueprint("accounts", __name__, url_prefix="/accounts")
 
 
 def _session():
-    return db.session.get(AcademicSession, request.values.get("session", type=int) or 0) or current_session()
+    from ..services.sessions import viewed_session
+    return db.session.get(AcademicSession, request.values.get("session", type=int) or 0) or viewed_session()
 
 
 def _period(sess):

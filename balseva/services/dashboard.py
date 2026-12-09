@@ -15,15 +15,28 @@ def _next_month(m: date) -> date:
     return date(m.year + (m.month == 12), m.month % 12 + 1, 1)
 
 
-def summary() -> dict:
-    sess = current_session()
-    month = current_month()
-    students = db.session.scalars(select(Student).options(selectinload(Student.enrolments),
-                                                          selectinload(Student.fee_rates), selectinload(Student.bus))).all()
-    active = [s for s in students if s.status == "active"]
+def summary(sess=None) -> dict:
+    """Dashboard figures for one session (the one picked with the session switcher, default the current one).
+    A past session shows its last month (April) and its own students, payments and dues."""
+    from ..models import StudentEnrolment
+    from .sessions import default_month
+    sess = sess or current_session()
+    month = default_month(sess) if sess else current_month()
+    stmt = select(Student).options(selectinload(Student.enrolments), selectinload(Student.fee_rates),
+                                   selectinload(Student.bus))
+    if sess is not None:
+        stmt = stmt.where(Student.id.in_(select(StudentEnrolment.student_id).where(StudentEnrolment.session_id == sess.id)))
+    students = db.session.scalars(stmt).all()
+
+    def _enr(st):
+        return next((e for e in st.enrolments if sess is not None and e.session_id == sess.id), None)
+    if sess is not None and not sess.is_current:  # active in that session
+        active = [s for s in students if (_enr(s) and _enr(s).status == "active")]
+    else:
+        active = [s for s in students if s.status == "active"]
     outstanding = upcoming = credit = held = ZERO
     by_bus = {}
-    balances = balances_for(students)
+    balances = balances_for(students, session=sess)
     for s in students:
         b = balances[s.id]
         outstanding += b.due
@@ -42,7 +55,7 @@ def summary() -> dict:
     # fee expected from current students (an outline: "upcoming", never counted as collected or due).
     from .fees import chargeable_months, rate_for
     expected = {}
-    if sess:
+    if sess and not sess.is_closed:
         for st in students:
             for enr in st.enrolments:
                 if enr.session_id != sess.id:
@@ -66,7 +79,8 @@ def summary() -> dict:
     from . import accounts as acc, ledger
     month_end = _next_month(month) - timedelta(days=1)
     m = acc.summary(month, month_end)
-    sess_sum = acc.summary(ledger.session_range(sess)[0], today()) if sess else {"income": 0, "expenses": 0, "net": 0}
+    sess_sum = (acc.summary(ledger.session_range(sess)[0], min(today(), ledger.session_range(sess)[1])) if sess
+                else {"income": 0, "expenses": 0, "net": 0})
     fuel_ids = [c.id for c in db.session.scalars(select(ExpenseCategory).where(ExpenseCategory.is_fuel.is_(True)))]
     fuel_spend = D(db.session.scalar(select(func.coalesce(func.sum(JournalLine.debit - JournalLine.credit), 0))
                                      .join(JournalEntry).where(JournalLine.category_id.in_(fuel_ids or [-1]),
@@ -131,10 +145,12 @@ def summary() -> dict:
         "month_expenses": m["expenses"], "month_net": m["net"], "fuel_spend": fuel_spend,
         "session_net": sess_sum["net"], "session_income": sess_sum["income"], "session_expenses": sess_sum["expenses"],
         "expense_trend": expense_trend,
-        "recent_fuel": db.session.scalars(select(FuelEntry).where(FuelEntry.status != "draft")
+        "recent_fuel": db.session.scalars(_in_session(select(FuelEntry).where(FuelEntry.status != "draft"),
+                                                      FuelEntry.fill_date, sess)
                                           .order_by(FuelEntry.created_at.desc()).limit(6)).all(),
         # Newest payments by payment date (an imported or late-entered old payment does not jump to the top).
-        "recent": db.session.scalars(select(Payment).order_by(Payment.paid_on.desc(), Payment.id.desc()).limit(8)).all(),
+        "recent": db.session.scalars((select(Payment).where(Payment.session_id == sess.id) if sess else select(Payment))
+                                     .order_by(Payment.paid_on.desc(), Payment.id.desc()).limit(8)).all(),
         "trend": trend, "by_bus": sorted(((k[0], float(v), k[1]) for k, v in by_bus.items()), key=lambda x: -x[1]),
         "expiring": sorted(expiring, key=lambda x: x[2]),
         "prev_month": prev, "collections_delta": _delta(month_total, prev_total),
@@ -149,6 +165,14 @@ def summary() -> dict:
     out["pending"] = out["fee_pending"] + fuel_pending + expense_pending
     out["waiting"] = _waiting()
     return out
+
+
+def _in_session(stmt, column, sess):
+    if sess is None:
+        return stmt
+    from . import ledger
+    start, end = ledger.session_range(sess)
+    return stmt.where(column >= start, column <= end)
 
 
 def _waiting(limit=4):

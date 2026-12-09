@@ -88,4 +88,15 @@ def register_filters(app):
         return {"now_local": _dt.now(), "can": lambda perm: can(current_user, perm), "ROLE_LABELS": ROLE_LABELS, "pending_count": pending, "fuel_pending": fuel_pending,
                 "expense_pending": expense_pending, "held_count": held_count, "slabs_on": slabs_on,
                 "school_name": app.config["SCHOOL_NAME"], "today": today(),
-                "active_session": current_session() if current_user.is_authenticated else None}
+                **_session_ctx()}
+
+    def _session_ctx():
+        """The session switcher: the session being viewed (default: current) and the list to switch between."""
+        from .services.fees import current_session
+        if not current_user.is_authenticated or current_user.role in (None, "driver"):
+            return {"active_session": current_session() if current_user.is_authenticated else None,
+                    "current_session_row": None, "session_list": []}
+        from .services.sessions import all_sessions, viewed_session
+        rows = all_sessions()
+        return {"active_session": viewed_session(), "current_session_row": next((r for r in rows if r.is_current), None),
+                "session_list": rows}

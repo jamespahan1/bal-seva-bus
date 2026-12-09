@@ -8,3 +8,5 @@ def register_blueprints(app):
     app.register_blueprint(push_pwa.root)
     from . import prefs
     app.register_blueprint(prefs.bp)
+    from . import sessions
+    app.register_blueprint(sessions.bp)

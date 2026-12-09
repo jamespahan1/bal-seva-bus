@@ -2,9 +2,9 @@
 {% block title %}{{ _('Students') }}{% endblock %}
 {% block lede %}<p>{% set _n = students|length %}{% set _np = students|selectattr('parent_phone', 'none')|list|length %}{{ (_('%(num)s active', num=_n) if status == 'active' else (_('%(num)s who left', num=_n) if status == 'left' else _('%(num)s in total', num=_n))) }} · {{ _('%(num)s without a parent phone', num=_np) }}</p>{% endblock %}
 {% block head_actions %}<div class="actions">
-  {% if can('whatsapp.send') %}<a class="btn btn-ghost" href="{{ url_for('whatsapp.send', bus=bus_id or '', due=1) }}"><i class="bi bi-whatsapp"></i> {{ _('Remind parents with dues') }}</a>{% endif %}
-  {% if can('bulk.edit') %}<a class="btn btn-ghost" href="{{ url_for('bulk.index') }}"><i class="bi bi-table"></i> {{ _('Bulk entry') }}</a>{% endif %}
-  {% if can('students.edit') %}<a class="btn btn-brand" href="{{ url_for('students.edit') }}"><i class="bi bi-person-plus"></i> {{ _('Add student') }}</a>{% endif %}</div>{% endblock %}
+  {% if can('whatsapp.send') and not (sess and sess.is_closed) %}<a class="btn btn-ghost" href="{{ url_for('whatsapp.send', bus=bus_id or '', due=1) }}"><i class="bi bi-whatsapp"></i> {{ _('Remind parents with dues') }}</a>{% endif %}
+  {% if can('bulk.edit') and not (sess and sess.is_closed) %}<a class="btn btn-ghost" href="{{ url_for('bulk.index') }}"><i class="bi bi-table"></i> {{ _('Bulk entry') }}</a>{% endif %}
+  {% if can('students.edit') and not (sess and sess.is_closed) %}<a class="btn btn-brand" href="{{ url_for('students.edit') }}"><i class="bi bi-person-plus"></i> {{ _('Add student') }}</a>{% endif %}</div>{% endblock %}
 {% block content %}
 <div class="card-x">
   <div class="hd flex-wrap">
@@ -15,7 +15,7 @@
     </form>
   </div>
   <div class="table-wrap"><table class="table-x">
-    <thead><tr><th>{{ _('Student') }}</th><th>{{ _('Class') }}</th><th>{{ _('Bus · route') }}</th><th>{{ _('Parent') }}</th><th class="num">{{ _('Due today') }}</th><th class="num">{{ _('Upcoming') }}</th><th>{{ _('Status') }}</th></tr></thead>
+    <thead><tr><th>{{ _('Student') }}</th><th>{{ _('Class') }}</th><th>{{ _('Bus · route') }}</th><th>{{ _('Parent') }}</th>{% if sess and sess.is_closed %}<th class="num">{{ _('Unpaid') }}</th><th class="num">{{ _('Brought forward') }}</th>{% else %}<th class="num">{{ _('Due today') }}</th><th class="num">{{ _('Upcoming') }}</th>{% endif %}<th>{{ _('Status') }}</th></tr></thead>
     <tbody id="rows">{% include "students/_rows.html" %}</tbody>
   </table></div>
 </div>

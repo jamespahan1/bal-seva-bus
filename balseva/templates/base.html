@@ -78,7 +78,7 @@
       <div class="ms-auto d-flex align-items-center gap-2">
         {% if can('dashboard.view') %}<a class="icon-btn mobile-only" href="{{ url_for('students.index') }}" aria-label="{{ _('Search students and receipts') }}"><i class="bi bi-search"></i></a>{% endif %}
         <button class="btn btn-ghost btn-sm d-none" id="installBtn" type="button"><i class="bi bi-download"></i> <span class="desktop-only">{{ _('Install app') }}</span></button>
-        {% if active_session %}<span class="chip desktop-only"><span class="dot"></span>{{ _('Session %(label)s', label=active_session.label|replace('-20', '–')) }}</span>{% endif %}
+        {% if active_session %}{% include "sessions/_switch.html" %}{% endif %}
         {% if can('ai.use') or can('ai.driver') %}<button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="{{ _('Ask the assistant') }}" aria-label="{{ _('Ask the assistant') }}"><i class="bi bi-stars"></i></button>{% endif %}
         <button class="icon-btn desktop-only" type="button" id="themeQuick" title="{{ _('Light or dark') }}" aria-label="{{ _('Light or dark') }}"><i class="bi bi-circle-half"></i></button>
         <div class="dropdown">
@@ -100,6 +100,7 @@
       </div>
     </header>
     <main class="content" id="main" tabindex="-1">
+      {% if session_list and active_session and not active_session.is_current %}{% include "sessions/_banner.html" %}{% endif %}
       {% block page_head %}<div class="page-head"><div>{% block eyebrow %}{% endblock %}<h2>{{ self.title() }}</h2>{% block lede %}{% endblock %}</div>{% block head_actions %}{% endblock %}</div>{% endblock %}
       {% block content %}{% endblock %}
     </main>

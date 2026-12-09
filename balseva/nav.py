@@ -91,7 +91,7 @@ ADMIN = [
     ]),
     Section("settings", _l("Settings"), "bi-gear", [
         Item("appearance", _l("Appearance"), "prefs.appearance", match=_m("prefs.appearance")),
-        Item("sessions", _l("Sessions"), "masters.sessions", match=_m("masters.sessions")),
+        Item("sessions", _l("Sessions"), "sessions.index", match=_m("sessions.index", "sessions.new")),
         Item("users", _l("Users & roles"), "admin.users", match=_m("admin.user"), perm="users.manage"),
         Item("audit", _l("Audit log"), "admin.audit_log", match=_m("admin.audit_log"), perm="audit.view"),
         Item("backups", _l("Backups"), "admin.backups", match=_m("admin.backups"), perm="audit.view"),

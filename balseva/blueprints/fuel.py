@@ -12,7 +12,8 @@ from ..money import ZERO
 from ..permissions import require
 from ..services import fuel, ledger
 from ..services.accounts import Table, table_pdf, table_xlsx
-from ..services.fees import current_session, today
+from ..services.fees import today
+from ..services.sessions import viewed_session as current_session
 
 bp = Blueprint("fuel", __name__, url_prefix="/fuel")
 
@@ -21,7 +22,11 @@ bp = Blueprint("fuel", __name__, url_prefix="/fuel")
 @require("fuel.view")
 def index():
     status = request.args.get("status", "pending")
+    from ..services.sessions import viewed_session
+    s0, s1 = ledger.session_range(viewed_session())
     q = select(FuelEntry).where(FuelEntry.status != "draft").order_by(FuelEntry.created_at.desc())
+    if status != "pending":  # fills of the session picked in the top bar; pending ones always show
+        q = q.where(FuelEntry.fill_date >= s0, FuelEntry.fill_date <= s1)
     if status in ("pending", "approved", "rejected"):
         q = q.where(FuelEntry.status == status)
     rows = db.session.scalars(q.limit(300)).all()
@@ -123,7 +128,9 @@ def odometer():
     reading (the bus ran without a reading, or a reading is wrong)."""
     from ..months import parse_month
     from ..services import odometer as odo
-    month = parse_month(request.args.get("month")) or today().replace(day=1)
+    from ..services.sessions import default_month
+    month = parse_month(request.args.get("month")) or (today().replace(day=1) if current_session().is_current
+                                                       else default_month(current_session()))
     end = min((month.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1), today())
     bus_id = request.args.get("bus", type=int)
     buses = db.session.scalars(select(Bus).where(Bus.active.is_(True)).order_by(Bus.name)).all()

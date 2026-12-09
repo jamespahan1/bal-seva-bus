@@ -16,8 +16,8 @@ from ..models import TRIP_TYPES, Bus, Payment, Route, Stop, Student, StudentEnro
 from ..months import parse_month
 from ..permissions import require
 from ..services import audit
-from ..services.fees import (balances_for, current_session, enrolment_for, ledger, set_fee_terms, student_balance,
-                             sync_student)
+from ..services.fees import (balances_for, enrolment_for, ledger, set_fee_terms, student_balance, sync_student)
+from ..services.sessions import SessionLocked, ensure_writable, viewed_session as current_session
 from ._forms import Field, FormError, parse_form
 
 bp = Blueprint("students", __name__, url_prefix="/students")
@@ -63,22 +63,27 @@ def index():
     q = request.args.get("q", "").strip()
     bus_id = request.args.get("bus", type=int)
     status = request.args.get("status", "active")
+    sess = current_session()  # the session picked in the top bar
     stmt = select(Student).options(selectinload(Student.bus), selectinload(Student.route),
                                    selectinload(Student.enrolments), selectinload(Student.fee_rates))
+    if sess is not None:  # students enrolled in that session; status is their status in it
+        stmt = stmt.join(StudentEnrolment, (StudentEnrolment.student_id == Student.id)
+                         & (StudentEnrolment.session_id == sess.id))
     if q:
         like = f"%{q}%"
         stmt = stmt.where(or_(Student.name.ilike(like), Student.admission_no.ilike(like),
                               Student.parent_phone.ilike(like), Student.parent_name.ilike(like)))
     if bus_id:
-        stmt = stmt.where(Student.bus_id == bus_id)
+        stmt = stmt.where((StudentEnrolment.bus_id if sess is not None else Student.bus_id) == bus_id)
     if status in ("active", "left"):
-        stmt = stmt.where(Student.status == status)
-    students = db.session.scalars(stmt.order_by(Student.name)).all()
-    balances = balances_for(students)
+        stmt = stmt.where((StudentEnrolment.status if sess is not None else Student.status) == status)
+    students = db.session.scalars(stmt.order_by(Student.name)).unique().all()
+    balances = balances_for(students, session=sess)
+    enrolments = {s.id: enrolment_for(s, sess) for s in students} if sess is not None else {}
     buses = db.session.scalars(select(Bus).order_by(Bus.name)).all()
     template = "students/_rows.html" if request.headers.get("HX-Request") else "students/index.html"
     return render_template(template, students=students, balances=balances, buses=buses, q=q, bus_id=bus_id,
-                           status=status)
+                           status=status, sess=sess, enrolments=enrolments)
 
 
 def _sync_current_enrolment(student: Student, join_month: date | None = None):
@@ -86,6 +91,8 @@ def _sync_current_enrolment(student: Student, join_month: date | None = None):
     if sess is None:
         return None
     enr = enrolment_for(student, sess)
+    if enr is None and sess.is_closed:
+        return None  # never add a student to a closed session
     if enr is None:
         enr = StudentEnrolment(student=student, session=sess, join_month=join_month or sess.start_date,
                                status=student.status)
@@ -143,10 +150,16 @@ def edit(student_id=None):
 def detail(student_id):
     student = db.session.get(Student, student_id) or abort(404)
     rows = ledger(student)
-    balance = student_balance(student)
-    payments = db.session.scalars(select(Payment).where(Payment.student_id == student.id)
-                                  .order_by(Payment.paid_on.desc(), Payment.id.desc())).all()
     sess = current_session()
+    if sess is not None and not sess.is_current:  # a past or upcoming session: only its rows and figures
+        rows = [r for r in rows if r.session_label == sess.label]
+        balance = student_balance(student, session=sess)
+    else:
+        balance = student_balance(student)
+    pstmt = select(Payment).where(Payment.student_id == student.id)
+    if sess is not None and not sess.is_current:
+        pstmt = pstmt.where(Payment.session_id == sess.id)
+    payments = db.session.scalars(pstmt.order_by(Payment.paid_on.desc(), Payment.id.desc())).all()
     enrolment = enrolment_for(student, sess) if sess else None
     from ..models import WhatsAppMessage
     from ..services import whatsapp as wa
@@ -167,6 +180,15 @@ def billing(student_id):
     """Join month, fee-till month, paused months, left/rejoin for the current session."""
     student = db.session.get(Student, student_id) or abort(404)
     sess = current_session()
+    try:
+        ensure_writable(sess)
+    except SessionLocked as exc:
+        flash(str(exc), "danger")
+        return redirect(url_for("students.detail", student_id=student.id))
+    if sess.is_closed:
+        flash(_("Billing months of a closed session cannot be changed; correct the balance in the current session."),
+              "danger")
+        return redirect(url_for("students.detail", student_id=student.id))
     enr = enrolment_for(student, sess) or _sync_current_enrolment(student)
     db.session.flush()
     before = {"join": enr.join_month, "end": enr.end_month, "status": enr.status, "left": enr.left_month,
@@ -192,10 +214,12 @@ def billing(student_id):
             flash(_('Choose the last month the student used the bus (left month).'), "danger")
             return redirect(url_for("students.detail", student_id=student.id))
         enr.status, enr.left_month, enr.left_month_inferred = "left", left, False
-        student.status = "left"
+        if sess.is_current:
+            student.status = "left"
     else:
         enr.status, enr.left_month = "active", None
-        student.status = "active"
+        if sess.is_current:
+            student.status = "active"
     db.session.flush()
     sync_student(student)
     audit.record("update", enr, f"Billing settings for student #{student.id} ({sess.label})", before=before,
@@ -213,6 +237,11 @@ def fee_terms(student_id):
     eff = parse_month(request.form.get("effective_from"))
     if eff is None:
         flash(_('Choose the month the new terms start.'), "danger")
+        return redirect(url_for("students.detail", student_id=student.id))
+    from ..services.sessions import session_of
+    eff_sess = session_of(eff)
+    if eff_sess is not None and eff_sess.is_closed:
+        flash(_("%(label)s is closed: new fee terms must start in an open session.", label=eff_sess.label), "danger")
         return redirect(url_for("students.detail", student_id=student.id))
     try:
         set_fee_terms(student, eff, request.form.get("monthly_fee") or None, request.form.get("monthly_discount") or 0,

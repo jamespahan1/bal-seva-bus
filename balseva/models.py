@@ -152,7 +152,32 @@ class AcademicSession(db.Model):
     label: Mapped[str] = mapped_column(String(16), unique=True)
     is_current: Mapped[bool] = mapped_column(Boolean, default=False)
     is_closed: Mapped[bool] = mapped_column(Boolean, default=False)
+    # Created ahead of time (e.g. in May) and not started yet: no billing, balances not brought forward.
+    is_upcoming: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    # Owner-only switch: a closed session normally refuses new payments and edits.
+    allow_changes: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    started_at: Mapped[datetime | None] = mapped_column(DateTime)
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    @property
+    def state(self) -> str:
+        """'current' | 'upcoming' | 'past'."""
+        if self.is_current:
+            return "current"
+        if self.is_upcoming:
+            return "upcoming"
+        return "past"
+
+    @property
+    def read_only(self) -> bool:
+        """Closed sessions refuse payments and edits unless the owner allowed changes."""
+        return bool(self.is_closed and not self.allow_changes)
+
+    @property
+    def end_date(self) -> date:
+        """Last day of the session year (31 May): May has no fee but belongs to the session."""
+        return date(self.start_year + 1, 5, 31)
 
     @classmethod
     def build(cls, start_year: int, **kw):
@@ -299,6 +324,8 @@ class StudentEnrolment(db.Model):
     route_id: Mapped[int | None] = mapped_column(ForeignKey("routes.id"))
     join_month: Mapped[date] = mapped_column(Date)
     end_month: Mapped[date | None] = mapped_column(Date)  # "fee till" month, NULL = April
+    # Class in this session (NULL = not recorded; the student's current class is shown instead).
+    class_name: Mapped[str | None] = mapped_column(String(20))
     status: Mapped[str] = mapped_column(String(10), default="active")  # active | left
     # Last billable month for a student who left. NULL with status=left means no monthly billing
     # (e.g. carried forward only for an old balance).

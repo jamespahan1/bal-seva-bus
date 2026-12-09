@@ -58,6 +58,16 @@ def _validate(expense: Expense):
         raise ExpenseError(_('The expense date cannot be in the future'))
     if expense.category_id is None:
         raise ExpenseError(_('Choose a category'))
+    _writable(expense.expense_date)
+
+
+def _writable(d):
+    """Expenses dated in a closed session are refused unless the owner allowed changes to it."""
+    from .sessions import SessionLocked, ensure_date_writable
+    try:
+        ensure_date_writable(d)
+    except SessionLocked as exc:
+        raise ExpenseError(str(exc)) from exc
 
 
 def fill(expense: Expense, form, allow_account=True):
@@ -111,6 +121,7 @@ def create_by_admin(actor, form, bill_file=None) -> Expense:
 def approve(e: Expense, actor, form=None):
     if e.status != "pending":
         raise ExpenseError(_('Only pending expenses can be approved'))
+    _writable(e.expense_date)
     before = audit.snapshot(e, ["amount", "category_id", "expense_date", "paid_from_account_id", "bus_id"])
     if form is not None and form.get("amount"):
         fill(e, form)  # admin correction while approving
@@ -166,6 +177,7 @@ def reverse(e: Expense, actor, reason: str):
     """Cancel an approved expense. It stays in the register; a reversal posting undoes it."""
     if e.status != "approved":
         raise ExpenseError(_('Only approved expenses can be reversed'))
+    _writable(e.expense_date)
     if not (reason or "").strip():
         raise ExpenseError(_('A reason is required'))
     if e.fuel_entry_id and e.source == "fuel":

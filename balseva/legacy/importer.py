@@ -74,7 +74,18 @@ class Report:
         return "\n".join(self.lines)
 
 
-def read_rows(path) -> list[dict]:
+def read_rows(path, only_session: str | None = None) -> list[dict]:
+    """Rows of a transfer file. only_session keeps that session's rows plus the rows without a session
+    (users, current session, diesel): the old app exports every session in one file."""
+    rows = _read_rows(path)
+    if only_session:
+        if only_session not in {r.get("Session") for r in rows}:
+            raise ValueError(f"Session {only_session} is not in this file")
+        rows = [r for r in rows if not r.get("Session") or r.get("Session") == only_session]
+    return rows
+
+
+def _read_rows(path) -> list[dict]:
     with open(path, encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
         if "RecordType" not in (reader.fieldnames or []):
@@ -121,8 +132,9 @@ def _phone(value):
 
 
 class Importer:
-    def __init__(self, path, actor=None):
-        self.rows = read_rows(path)
+    def __init__(self, path, actor=None, only_session=None):
+        self.rows = read_rows(path, only_session)
+        self.only_session = only_session
         self.by_type = defaultdict(list)
         for r in self.rows:
             self.by_type[r["RecordType"]].append(r)
@@ -136,6 +148,13 @@ class Importer:
         self.unbillable_payments = 0
         self.uncarried_created: list[tuple[str, Decimal]] = []
         self.uncarried_zero = 0
+        self.new_students: set[str] = set()  # legacy Ids created by this run (only these get details overwritten)
+        self.current_label: str | None = None  # the session that is current after the import
+        self.db_next: AcademicSession | None = None  # next session already in the database, not in the file
+        self.due_before = ZERO
+        self.open_before = ZERO  # unpaid on the file's sessions before the run
+        self.uncarried_new_total = ZERO  # opening balances this run created for students the old app did not carry
+        self.past_only = False  # every session in the file is older than the database's current session
 
     # ------------------------------------------------------------ helpers
     def _session_rows(self, rtype, label):
@@ -164,8 +183,21 @@ class Importer:
     # ------------------------------------------------------------ import steps
     def run(self) -> Report:
         labels = sorted({r["Session"] for r in self.rows if r.get("Session")}, key=_start_year)
-        current = next((r["CurrentSession"] for r in self.by_type["CURRENT_SESSION"] if r.get("CurrentSession")),
-                       labels[-1] if labels else None)
+        file_current = next((r["CurrentSession"] for r in self.by_type["CURRENT_SESSION"] if r.get("CurrentSession")),
+                            labels[-1] if labels else None)
+        # The file's CurrentSession is only the session selected in the old app when it exported (the old app
+        # exports every session whatever is selected). A newer current session already in the database wins:
+        # importing an older session's file never makes it current or reopens a closed session.
+        db_current = db.session.scalar(select(AcademicSession).where(AcademicSession.is_current.is_(True)))
+        current = file_current
+        if db_current is not None and (current is None or db_current.start_year >= _start_year(current)):
+            current = db_current.label
+        if current not in labels and (db_current is None or db_current.label != current):
+            current = labels[-1] if labels else None  # the file's current session was filtered out
+        self.current_label = current
+        self.past_only = bool(labels) and db_current is not None and _start_year(labels[-1]) < db_current.start_year
+        self.due_before = _total_due()
+        self.open_before = _open_on(labels)
         for label in labels:
             sess = db.session.scalar(select(AcademicSession).where(AcademicSession.label == label))
             if sess is None:
@@ -174,8 +206,17 @@ class Importer:
                 self.report.created["sessions"] += 1
             self.sessions[label] = sess
         db.session.flush()
+        if labels:
+            nxt_year = _start_year(labels[-1]) + 1
+            self.db_next = db.session.scalar(select(AcademicSession).where(AcademicSession.start_year == nxt_year,
+                                                                          AcademicSession.is_upcoming.is_(False)))
         for label, sess in self.sessions.items():
-            sess.is_current = label == current
+            if label == current:
+                sess.is_current = True
+            elif sess.is_current:
+                sess.is_current = False
+        if current not in self.sessions and db_current is not None:
+            db_current.is_current = True
         self._import_users()
         self._import_buses_routes(labels)
         db.session.flush()
@@ -189,8 +230,13 @@ class Importer:
         db.session.flush()
         for prev, nxt in zip(labels, labels[1:]):
             self._carry_forward(prev, nxt)
+        if labels and self.db_next is not None and self.db_next.label not in self.sessions:
+            self._carry_forward(labels[-1], None)  # link to the next session already in the database
         for label, sess in self.sessions.items():
-            sess.is_closed = _start_year(label) < _start_year(current)
+            if _start_year(label) < _start_year(current):
+                if not sess.is_closed:
+                    sess.closed_at = datetime.now()
+                sess.is_closed = True  # never reopened by an import
         db.session.flush()
         self._import_diesel()
         from ..services import ledger
@@ -293,12 +339,15 @@ class Importer:
                 student = Student(legacy_id=lid, name=r["Name"], status="active")
                 db.session.add(student)
                 self.report.created["students"] += 1
-            # later sessions overwrite the current details
-            student.name = r["Name"]
-            student.bus, student.route, student.pickup_stop = bus, route, stop
-            student.trip_type = r.get("TripType") if r.get("TripType") in ("Pickup - Drop", "Pickup Only",
-                                                                         "Drop Only") else "Pickup - Drop"
-            student.status = "left" if left else "active"
+                self.new_students.add(lid)
+            if lid in self.new_students:
+                # Within this import later sessions overwrite the current details. A student who was already in
+                # the database keeps the details the office has (an older session's file never overwrites them).
+                student.name = r["Name"]
+                student.bus, student.route, student.pickup_stop = bus, route, stop
+                student.trip_type = r.get("TripType") if r.get("TripType") in ("Pickup - Drop", "Pickup Only",
+                                                                             "Drop Only") else "Pickup - Drop"
+                student.status = "left" if left else "active"
             for attr, col in (("class_name", "Class"), ("admission_no", "CardNumber"), ("parent_phone", "Phone")):
                 if r.get(col) and not getattr(student, attr):
                     setattr(student, attr, r[col])
@@ -317,7 +366,10 @@ class Importer:
                 db.session.add(enr)
                 db.session.flush()
                 self.report.created["enrolments"] += 1
+            if not enr.class_name and r.get("Class"):
+                enr.class_name = r["Class"][:20]  # the class in that session
             self.enrolments[(label, old.student_key(r))] = enr
+            self._adopt_placeholder(old.student_key(r), student)
             fee = old.monthly_fee(r)
             if not any(fr.effective_from == sess.start_date for fr in student.fee_rates):
                 rate = StudentFeeRate(student_id=student.id, effective_from=sess.start_date, monthly_fee=fee,
@@ -327,6 +379,24 @@ class Importer:
             ob = old.num(r.get("OpeningBalance"))
             if ob > 0:
                 self._make_charge(enr, "opening", sess.start_date, ob, source="legacy-opening")
+
+    def _adopt_placeholder(self, key: str, student: Student):
+        """A deleted payment imported earlier for a student who was not in that file got a placeholder student.
+        Now that the real student is here (an older session's file), the payment moves to them and the empty
+        placeholder goes."""
+        lid = "orphan-" + hashlib.sha1(key.encode()).hexdigest()[:12]
+        ph = db.session.scalar(select(Student).where(Student.legacy_id == lid))
+        if ph is None or ph.id == student.id:
+            return
+        pays = db.session.scalars(select(Payment).where(Payment.student_id == ph.id)).all()
+        if any(p.status != "reversed" or p.allocations for p in pays):
+            return
+        for p in pays:
+            p.student_id = student.id
+        db.session.flush()
+        if not db.session.scalar(select(StudentEnrolment.id).where(StudentEnrolment.student_id == ph.id).limit(1)):
+            db.session.delete(ph)
+            self.report.created["placeholders_merged"] += 1
 
     def _payment_months(self, label):
         months = defaultdict(set)
@@ -439,9 +509,33 @@ class Importer:
         if amount - take > 0:
             payment.credit_hold = True  # over-settlement the old app ignored: keep, but do not auto-apply
 
+    def _db_next_openings(self, nxt: AcademicSession) -> dict[str, tuple[StudentEnrolment, Decimal]]:
+        """Next session already in the database (an older session's file imported after the newer one):
+        legacy student Id -> (enrolment, opening balance found there)."""
+        out = {}
+        for enr in db.session.scalars(select(StudentEnrolment).where(StudentEnrolment.session_id == nxt.id)):
+            lid = enr.student.legacy_id
+            if not lid:
+                continue
+            opening = sum((c.amount for c in self._charges(enr.student)
+                           if c.enrolment_id == enr.id and c.kind == "opening" and not c.void), ZERO)
+            out[lid] = (enr, opening)
+        return out
+
     def _carry_forward(self, prev_label, next_label):
-        prev, nxt = self.sessions[prev_label], self.sessions[next_label]
-        next_by_id = {r.get("Id"): r for r in self._session_rows("STUDENT", next_label)}
+        """Close the previous session's charges with carry_forward adjustments equal to the next session's opening
+        balance (the old app's computeCarryForward), so the same debt is never counted in both sessions.
+        next_label None = the next session is already in the database (not in this file)."""
+        prev = self.sessions[prev_label]
+        nxt = self.sessions[next_label] if next_label else self.db_next
+        next_label = nxt.label
+        if next_label in self.sessions:
+            next_by_id = {r.get("Id"): r for r in self._session_rows("STUDENT", next_label)}
+            next_amount = {i: old.num(r.get("OpeningBalance")) for i, r in next_by_id.items()}
+        else:
+            found = self._db_next_openings(nxt)
+            next_by_id = {i: e for i, (e, _a) in found.items()}
+            next_amount = {i: a for i, (_e, a) in found.items()}
         old_prev = old.OldSession(self._session_rows("STUDENT", prev_label), self._session_rows("PAYMENT", prev_label))
         for r in self._session_rows("STUDENT", prev_label):
             enr = self.enrolments[(prev_label, old.student_key(r))]
@@ -450,7 +544,7 @@ class Importer:
                           for c in charges if c.enrolment_id == enr.id for a in c.adjustments)
             nrow = next_by_id.get(r.get("Id"))
             if nrow is not None:
-                amount = old.num(nrow.get("OpeningBalance"))
+                amount = next_amount[r.get("Id")]
             else:
                 amount = old_prev.carry_forward(old.student_key(r))
                 if amount <= 0:
@@ -470,6 +564,7 @@ class Importer:
                                          " Carried into the next session for old dues only (not carried by the "
                                          "old app; owner decision). Switch to active to bill monthly.").strip()
                     self.report.created["uncarried_students_carried"] += 1
+                    self.uncarried_new_total += amount
                 self._make_charge(new_enr, "opening", nxt.start_date, amount, source="legacy-uncarried")
             if already or amount <= 0:
                 continue
@@ -487,11 +582,23 @@ class Importer:
                                             f"{next_label} opening balance for one student by {remaining}")
 
 
+def _open_on(labels) -> Decimal:
+    ids = list(db.session.scalars(select(AcademicSession.id).where(AcademicSession.label.in_(labels or ["-"]))))
+    return sum((c.outstanding for c in db.session.scalars(select(FeeCharge).where(
+        FeeCharge.session_id.in_(ids or [-1]), FeeCharge.void.is_(False)))), ZERO)
+
+
+def _total_due() -> Decimal:
+    """Everything owed today across all students (the figure that must not double when a past session is added)."""
+    from ..services.fees import balances_for
+    return sum((b.due for b in balances_for(db.session.scalars(select(Student)).all()).values()), ZERO)
+
+
 # ---------------------------------------------------------------- verification
 
-def verify(path, importer: Importer | None = None) -> Report:
+def verify(path, importer: Importer | None = None, only_session=None) -> Report:
     """Recompute everything from the CSV with the OLD formulas and compare with the database."""
-    rows = read_rows(path)
+    rows = read_rows(path, only_session or (importer.only_session if importer else None))
     by_type = defaultdict(list)
     for r in rows:
         by_type[r["RecordType"]].append(r)
@@ -500,6 +607,9 @@ def verify(path, importer: Importer | None = None) -> Report:
     labels = sorted({r["Session"] for r in rows if r.get("Session")}, key=_start_year)
     sessions = {s.label: s for s in db.session.scalars(select(AcademicSession))}
     legacy_payments = {p.legacy_key: p for p in db.session.scalars(select(Payment).where(Payment.source == "legacy"))}
+    # Payments of the sessions in this file (the database may hold other sessions' legacy payments too).
+    file_ids = {sessions[lab].id for lab in labels if lab in sessions}
+    file_payments = {k: p for k, p in legacy_payments.items() if p.session_id in file_ids}
 
     rep.line("== Row counts per RecordType and session (export -> database)")
     counts = Counter((r["RecordType"], r.get("Session") or "-") for r in rows)
@@ -524,8 +634,10 @@ def verify(path, importer: Importer | None = None) -> Report:
         elif rtype == "DIESEL":
             got = db.session.scalar(select(func.count(FuelEntry.id)).where(FuelEntry.legacy_key.like("diesel-%")))
         elif rtype == "CURRENT_SESSION":
+            # The file's session, or a newer current session that was already in the database.
             cur = next((s for s in sessions.values() if s.is_current), None)
-            got = 1 if cur and cur.label == by_type["CURRENT_SESSION"][0].get("CurrentSession") else 0
+            want = by_type["CURRENT_SESSION"][0].get("CurrentSession")
+            got = 1 if cur and want and (cur.label == want or cur.start_year > _start_year(want)) else 0
         else:
             rep.line(f"  [SKIP] {rtype} {label}: {n} row(s) not imported in this milestone"
                      + (f" (total {fmt_m(sum((old.num(r.get('Amount')) for r in by_type[rtype]), ZERO))})"
@@ -544,12 +656,12 @@ def verify(path, importer: Importer | None = None) -> Report:
                   sum((p.discount for p in dbp if p.status == "active"), ZERO), fmt_m)
     all_src = by_type["PAYMENT"]
     rep.check("All sessions amount", sum((old.num(r["Amount"]) for r in all_src), ZERO),
-              sum((p.amount for p in legacy_payments.values() if p.status == "active"), ZERO), fmt_m)
+              sum((p.amount for p in file_payments.values() if p.status == "active"), ZERO), fmt_m)
 
     rep.line("")
     rep.line("== Mode split (count)")
     src_modes = Counter(MODE_MAP.get(r.get("Mode", "").lower(), "other") for r in all_src)
-    db_modes = Counter(p.mode for p in legacy_payments.values() if p.status == "active")
+    db_modes = Counter(p.mode for p in file_payments.values() if p.status == "active")
     for mode in sorted(set(src_modes) | set(db_modes)):
         rep.check(f"mode {mode}", src_modes[mode], db_modes[mode])
 
@@ -642,7 +754,7 @@ def verify(path, importer: Importer | None = None) -> Report:
     rep.check("previous-balance remaining, all sessions (old formula)", prev_rem_old, prev_rem_new, fmt_m)
     for k, n in explain.items():
         rep.line(f"  [INFO] explained difference - {k}: {n} rows, {fmt_m(explain_amt[k])} more due than the old app showed")
-    db_held = sum((p.unallocated for p in legacy_payments.values() if p.credit_hold and p.status == "active"), ZERO)
+    db_held = sum((p.unallocated for p in file_payments.values() if p.credit_hold and p.status == "active"), ZERO)
     rep.check("over-settlement the old app ignored, kept as HELD credit", held_total, db_held, fmt_m)
     rep.line(f"  [INFO] held credit is on {held_students} student-session rows; owner decides refund / apply / write-off")
 
@@ -676,6 +788,8 @@ def verify(path, importer: Importer | None = None) -> Report:
             got_n = db.session.scalar(select(func.count(FeeCharge.id)).where(
                 FeeCharge.session_id == nsess.id, FeeCharge.rate_source == "legacy-uncarried"))
             rep.check("uncarried students carried (count)", len(owed), got_n)
+
+    _verify_db_link(rep, by_type, labels, sessions, importer, fmt_m)
 
     if by_type["DIESEL"]:
         rep.line("")
@@ -724,8 +838,50 @@ def verify(path, importer: Importer | None = None) -> Report:
     return rep
 
 
-def import_legacy(path, actor=None, commit=True) -> tuple[Report, Report]:
-    importer = Importer(path, actor)
+def _verify_db_link(rep: Report, by_type, labels, sessions, importer, fmt_m):
+    """The file's last session was followed by a session already in the database (e.g. 2025-26 imported after
+    2026-27): its unpaid balances are already the next session's opening balances, so they must be closed by
+    carry-forward and today's total due must not grow by them (no double counting)."""
+    if not labels:
+        return
+    last = sessions.get(labels[-1])
+    nxt = db.session.scalar(select(AcademicSession).where(AcademicSession.start_year == last.start_year + 1,
+                                                          AcademicSession.is_upcoming.is_(False))) if last else None
+    if nxt is None or nxt.label in labels:
+        return
+    rep.line("")
+    rep.line(f"== No double counting: {last.label} (this file) -> {nxt.label} (already in the database)")
+    prows = [r for r in by_type["STUDENT"] if r.get("Session") == last.label]
+    osess = old.OldSession(prows, [r for r in by_type["PAYMENT"] if r.get("Session") == last.label])
+    ids = {r.get("Id") for r in prows}
+    openings = {}
+    for enr in db.session.scalars(select(StudentEnrolment).where(StudentEnrolment.session_id == nxt.id)):
+        if enr.student.legacy_id in ids:
+            openings[enr.student.legacy_id] = sum((c.amount for c in _charges_for(enr.student_id)
+                                                   if c.enrolment_id == enr.id and c.kind == "opening" and not c.void),
+                                                  ZERO)
+    matched = sum(1 for r in prows if r.get("Id") in openings
+                  and osess.carry_forward(old.student_key(r)) == openings[r.get("Id")])
+    with_next = sum(1 for r in prows if r.get("Id") in openings)
+    rep.check(f"{last.label} students in {nxt.label}: old computeCarryForward equals the {nxt.label} opening balance",
+              with_next, matched)
+    cf = D(db.session.scalar(select(func.coalesce(func.sum(FeeAdjustment.amount), 0)).join(FeeCharge).where(
+        FeeCharge.session_id == last.id, FeeAdjustment.kind == "carry_forward", FeeAdjustment.reversed_at.is_(None))))
+    rep.check(f"{last.label} charges closed by carry-forward = {nxt.label} opening balances of these students",
+              sum(openings.values(), ZERO), cf, fmt_m)
+    left_open = sum((c.outstanding for c in db.session.scalars(select(FeeCharge).where(
+        FeeCharge.session_id == last.id, FeeCharge.void.is_(False)))), ZERO)
+    rep.line(f"  [INFO] {last.label} still unpaid after carry-forward (not in any {nxt.label} opening balance): "
+             f"{fmt_m(left_open)}")
+    if importer is not None:
+        rep.line(f"  [INFO] today's total due: before {fmt_m(importer.due_before)}, after {fmt_m(_total_due())}")
+        rep.check(f"today's total due grew only by balances not already in {nxt.label} (no double counting)",
+                  importer.due_before + importer.uncarried_new_total + (_open_on(labels) - importer.open_before),
+                  _total_due(), fmt_m)
+
+
+def import_legacy(path, actor=None, commit=True, only_session=None) -> tuple[Report, Report]:
+    importer = Importer(path, actor, only_session)
     run_report = importer.run()
     db.session.flush()
     rep = verify(path, importer)

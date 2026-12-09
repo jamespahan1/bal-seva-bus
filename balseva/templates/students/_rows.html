@@ -1,13 +1,15 @@
-{% for s in students %}{% set b = balances[s.id] %}
+{% set past = sess and sess.is_closed %}
+{% for s in students %}{% set b = balances[s.id] %}{% set e = enrolments.get(s.id) if enrolments else none %}{% set st_status = e.status if e else s.status %}
 <tr>
   <td><a class="d-flex align-items-center gap-2 text-reset" href="{{ url_for('students.detail', student_id=s.id) }}"><span class="avatar sm c{{ (s.id % 4) + 1 if s.id % 4 else '' }}">{{ s.name|initials }}</span>
     <span><strong>{{ s.name }}</strong>{% if s.admission_no %}<span class="sub">{{ s.admission_no }}</span>{% endif %}</span></a></td>
-  <td>{{ s.class_division }}</td>
-  <td>{{ s.bus.name if s.bus else '-' }}{% if s.route %} · {{ s.route.name }}{% endif %}</td>
+  <td>{{ e.class_name if e and e.class_name and not (sess and sess.is_current) else s.class_division }}</td>
+  {% set eb = e.bus if e and e.bus and not (sess and sess.is_current) else s.bus %}{% set er = e.route if e and e.route and not (sess and sess.is_current) else s.route %}
+  <td>{{ eb.name if eb else '-' }}{% if er %} · {{ er.name }}{% endif %}</td>
   <td>{% if s.parent_phone %}<a href="tel:{{ s.parent_phone }}">{{ s.parent_phone }}</a>{% if s.parent_name %}<span class="sub">{{ s.parent_name }}</span>{% endif %}{% else %}<span class="text-muted">{{ _('— missing') }}</span>{% endif %}</td>
   <td class="num {{ 'text-danger' if b.net_due > 0 }}">{{ b.net_due|inr }}</td>
-  <td class="num text-muted">{{ b.upcoming|inr }}</td>
-  <td>{% if s.status == 'left' %}<span class="badge-x b-left">{{ _('Left') }}</span>{% elif b.net_due > 0 %}<span class="badge-x b-due">{{ _('Due') }}</span>{% else %}<span class="badge-x b-paid">{{ _('Paid up') }}</span>{% endif %}
+  <td class="num text-muted">{{ (b.carried if past else b.upcoming)|inr }}</td>
+  <td>{% if st_status == 'left' %}<span class="badge-x b-left">{{ _('Left') }}</span>{% elif past and b.net_due <= 0 and b.carried > 0 %}<span class="badge-x b-carried">{{ _('Brought forward') }}</span>{% elif b.net_due > 0 %}<span class="badge-x b-due">{{ _('Due') }}</span>{% else %}<span class="badge-x b-paid">{{ _('Paid up') }}</span>{% endif %}
     {% if b.credit > 0 %} <span class="badge-x b-upcoming">{{ _('Advance %(credit)s', credit=b.credit|inr) }}</span>{% endif %}{% if b.held_credit > 0 %} <span class="badge-x b-pending">{{ _('Held %(held_credit)s', held_credit=b.held_credit|inr) }}</span>{% endif %}</td>
 </tr>
 {% else %}<tr><td colspan="7"><div class="empty"><i class="bi bi-people"></i><b>{{ _('No students match') }}</b><p>{{ _('Try another bus or clear the search.') }}</p></div></td></tr>{% endfor %}

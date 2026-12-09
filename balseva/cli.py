@@ -36,11 +36,14 @@ def register_cli(app):
     @app.cli.command("import-legacy")
     @click.argument("csv_path", type=click.Path(exists=True, dir_okay=False))
     @click.option("--dry-run", is_flag=True, help="Import and verify, then roll back.")
-    def import_legacy_cmd(csv_path, dry_run):
+    @click.option("--session", "only_session", default=None,
+                  help="Import only this session's rows (e.g. 2025-2026). A session older than the current one is "
+                       "loaded closed and linked to the next session's opening balances (no double counting).")
+    def import_legacy_cmd(csv_path, dry_run, only_session):
         """Import the old app's transfer CSV and verify it against the old formulas."""
         from .legacy.importer import VerificationFailed, import_legacy
         try:
-            run, rep = import_legacy(csv_path, commit=not dry_run)
+            run, rep = import_legacy(csv_path, commit=not dry_run, only_session=only_session)
         except VerificationFailed as exc:
             rep = exc.args[0]
             click.echo(rep.text())

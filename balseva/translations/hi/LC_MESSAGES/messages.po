@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 12:06+0530\n"
+"POT-Creation-Date: 2026-12-09 13:41+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -83,11 +83,6 @@ msgstr "%(fees)s फ़ीस · %(fuel)s ईंधन · %(bills)s बिल"
 msgid "%(field)s is too long"
 msgstr "%(field)s बहुत लंबा है"
 
-#: balseva/services/sessions.py
-#, python-format
-msgid "%(from_session)s is already closed"
-msgstr "%(from_session)s पहले ही बंद है"
-
 #: balseva/templates/_macros.html
 #, python-format
 msgid "%(km)s km below the reading of %(date)s: check"
@@ -108,15 +103,55 @@ msgstr "आज %(km)s किमी"
 msgid "%(km)s km without a reading"
 msgstr "%(km)s किमी बिना रीडिंग के"
 
+#: balseva/services/sessions.py
+#, python-format
+msgid "%(label)s can be started from %(day)s"
+msgstr "%(label)s को %(day)s से शुरू किया जा सकता है"
+
 #: balseva/blueprints/_forms.py
 #, python-format
 msgid "%(label)s cannot be negative"
 msgstr "%(label)s माइनस में नहीं हो सकता"
 
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid "%(label)s created as upcoming with %(n)s students. Start it from 1 June; balances are brought forward then."
+msgstr "%(label)s आने वाले सत्र के रूप में %(n)s छात्रों के साथ बना। इसे 1 जून से शुरू करें; बकाया तभी आगे लाया जाएगा।"
+
+#: balseva/services/sessions.py
+#, python-format
+msgid "%(label)s has already started"
+msgstr "%(label)s पहले ही शुरू हो चुका है"
+
+#: balseva/services/sessions.py
+#, python-format
+msgid "%(label)s is already closed"
+msgstr "%(label)s पहले ही बंद है"
+
+#: balseva/blueprints/students.py
+#, python-format
+msgid "%(label)s is closed: new fee terms must start in an open session."
+msgstr "%(label)s बंद है: नई फ़ीस शर्तें किसी खुले सत्र में शुरू होनी चाहिए।"
+
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid "%(label)s is read-only again."
+msgstr "%(label)s फिर से केवल देखने के लिए है।"
+
 #: balseva/blueprints/_forms.py
 #, python-format
 msgid "%(label)s is required"
 msgstr "%(label)s ज़रूरी है"
+
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid "%(label)s started: %(c)s balances brought forward from %(old)s (total %(total)s)."
+msgstr "%(label)s शुरू हुआ: %(old)s से %(c)s बकाया आगे लाए गए (कुल %(total)s)।"
+
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid "%(label)s started: %(n)s students, %(c)s balances brought forward from %(old)s (total %(total)s)."
+msgstr "%(label)s शुरू हुआ: %(n)s छात्र, %(old)s से %(c)s बकाया आगे लाए गए (कुल %(total)s)।"
 
 #: balseva/blueprints/_forms.py
 #, python-format
@@ -143,10 +178,20 @@ msgstr "%(mode)s से मिला"
 msgid "%(month)s by mode"
 msgstr "%(month)s — मोड के हिसाब से"
 
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "%(n)s months"
+msgstr "%(n)s महीने"
+
 #: balseva/templates/accounts/index.html
 #, python-format
 msgid "%(name)s balance"
 msgstr "%(name)s बैलेंस"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "%(name)s continues"
+msgstr "%(name)s जारी रहेगा"
 
 #: balseva/templates/driver/collect.html
 #: balseva/templates/payments/collect.html
@@ -446,16 +491,6 @@ msgstr "%(problem)s। फिर भी मंज़ूर करने के �
 msgid "%(rows)s rows"
 msgstr "%(rows)s पंक्तियाँ"
 
-#: balseva/blueprints/masters.py
-#, python-format
-msgid "%(sess)s closed. %(students)s balances carried to %(new)s (total Rs %(total)s)."
-msgstr "%(sess)s बंद हुआ। %(students)s बैलेंस %(new)s में आगे ले जाए गए (कुल Rs %(total)s)।"
-
-#: balseva/blueprints/masters.py
-#, python-format
-msgid "%(sess)s is now the current session."
-msgstr "%(sess)s अब चालू सत्र है।"
-
 #: balseva/templates/accounts/report.html
 #, python-format
 msgid "%(start)s – %(end)s · Session %(label)s"
@@ -526,6 +561,10 @@ msgstr "1 महीना %(month_fee)s"
 msgid "1. Photo of the fuel bill"
 msgstr "1. फ़्यूल बिल की फ़ोटो"
 
+#: balseva/templates/students/detail.html
+msgid "11 months and any balance brought in"
+msgstr "11 महीने और आगे लाया गया कोई बकाया"
+
 #: balseva/templates/driver/fuel_new.html
 msgid "2. Photo of the odometer"
 msgstr "2. ओडोमीटर की फ़ोटो"
@@ -569,6 +608,10 @@ msgstr "सेव करते ही रसीद नंबर बनेगा�
 msgid "A reference is required for %(m)s"
 msgstr "%(m)s के लिए रेफ़रेंस ज़रूरी है"
 
+#: balseva/templates/sessions/index.html
+msgid "A session runs from June to May. Fees are charged for 11 months, June to April; May has no fee."
+msgstr "सत्र जून से मई तक चलता है। फ़ीस 11 महीने ली जाती है, जून से अप्रैल; मई की कोई फ़ीस नहीं।"
+
 #: balseva/blueprints/masters.py
 msgid "A stop with that name already exists on this route."
 msgstr "इस रूट पर इस नाम का स्टॉप पहले से है।"
@@ -593,10 +636,6 @@ msgstr "AI ऑडिट"
 #, python-format
 msgid "AI usage this month: %(n)s questions, about US$%(usd)s"
 msgstr "इस महीने AI का उपयोग: %(n)s सवाल, लगभग US$%(usd)s"
-
-#: balseva/templates/masters/sessions.html
-msgid "Academic sessions"
-msgstr "शैक्षणिक सत्र"
 
 #: balseva/services/accounts.py balseva/templates/accounts/index.html
 msgid "Account"
@@ -816,6 +855,23 @@ msgstr "पहले सभी पंक्तियाँ जाँची ज�
 msgid "All →"
 msgstr "सभी →"
 
+#: balseva/templates/sessions/index.html
+msgid "Allow changes to this session"
+msgstr "इस सत्र में बदलाव की अनुमति दें"
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Allow changes to this session: payments, cancellations and expenses dated in %(label)s can be recorded again (for a late correction). Every change is in the audit log. Switch it off when done."
+msgstr "इस सत्र में बदलाव की अनुमति: %(label)s की तारीख वाले भुगतान, रद्दीकरण और खर्च फिर से दर्ज किए जा सकते हैं (देर से सुधार के लिए)। हर बदलाव ऑडिट लॉग में रहता है। काम होने पर इसे बंद करें।"
+
+#: balseva/templates/sessions/index.html
+msgid "Allow changes…"
+msgstr "बदलाव की अनुमति…"
+
+#: balseva/templates/sessions/new.html
+msgid "Already left, still owing"
+msgstr "छोड़ चुके, पर बकाया है"
+
 #: balseva/services/accounts.py
 msgid "Already reversed"
 msgstr "पहले ही रिवर्स हो चुका"
@@ -1012,6 +1068,11 @@ msgstr "मंज़ूरी बाकी"
 msgid "Back"
 msgstr "वापस"
 
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "Back to %(label)s"
+msgstr "%(label)s पर लौटें"
+
 #: balseva/templates/admin/backups.html
 msgid "Backup"
 msgstr "बैकअप"
@@ -1045,6 +1106,11 @@ msgstr "बैलेंस और ट्रांसफर"
 msgid "Balances are worked out from every posting; nothing is typed in by hand."
 msgstr "बैलेंस हर पोस्टिंग से निकाले जाते हैं; कुछ भी हाथ से नहीं भरा जाता।"
 
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Balances shown are estimates for the whole of %(cur)s (all 11 months billed, payments and advances used). The exact amounts are worked out when the session starts."
+msgstr "दिखाए गए बकाया पूरे %(cur)s के अनुमान हैं (सभी 11 महीने बिल किए गए, भुगतान और अग्रिम घटाए गए)। सही राशि सत्र शुरू होने पर निकाली जाती है।"
+
 #: balseva/services/ledger.py balseva/templates/driver/collect.html
 #: balseva/templates/payments/collect.html
 msgid "Bank"
@@ -1062,6 +1128,10 @@ msgstr "बैच %(batch)s"
 #: balseva/services/expenses.py
 msgid "Batteries"
 msgstr "बैटरी"
+
+#: balseva/templates/sessions/index.html
+msgid "Before 1 June it is created as upcoming; from 1 June you start it with one button. It is never started automatically."
+msgstr "1 जून से पहले यह आने वाले सत्र के रूप में बनता है; 1 जून से आप इसे एक बटन से शुरू करते हैं। यह कभी अपने-आप शुरू नहीं होता।"
 
 #: balseva/templates/admin/data_reset.html
 msgid "Before: Clear drivers"
@@ -1130,10 +1200,19 @@ msgstr "बिल %(billed)s | जमा %(paid)s | बाकी %(pending)s (%(
 msgid "Billed for %(month)s"
 msgstr "%(month)s का बिल"
 
+#: balseva/templates/students/detail.html
+#, python-format
+msgid "Billed in %(label)s"
+msgstr "%(label)s में बिल"
+
 #: balseva/templates/students/form.html
 #, python-format
 msgid "Billing (%(label)s)"
 msgstr "बिलिंग (%(label)s)"
+
+#: balseva/blueprints/students.py
+msgid "Billing months of a closed session cannot be changed; correct the balance in the current session."
+msgstr "बंद सत्र के बिलिंग महीने नहीं बदले जा सकते; बकाया चालू सत्र में ठीक करें।"
 
 #: balseva/blueprints/students.py
 msgid "Billing settings saved; charges updated."
@@ -1148,10 +1227,20 @@ msgstr "बिलिंग · %(label)s"
 msgid "Bills"
 msgstr "बिल"
 
-#: balseva/templates/masters/sessions.html
+#: balseva/templates/sessions/new.html balseva/templates/students/detail.html
+#: balseva/templates/students/index.html
+msgid "Brought forward"
+msgstr "आगे लाया गया"
+
+#: balseva/templates/sessions/new.html
 #, python-format
-msgid "Bills every remaining month of %(label)s, moves each student's outstanding into %(next)s as an opening balance, brings active students forward, and closes %(label)s. Students who left are brought forward only if they still owe money."
-msgstr "%(label)s के बचे हुए सभी महीनों का बिल बनाता है, हर छात्र का बकाया %(next)s में शुरुआती बैलेंस के रूप में ले जाता है, सक्रिय छात्रों को आगे ले जाता है और %(label)s बंद करता है। छोड़ चुके छात्र सिर्फ़ तभी आगे जाते हैं जब उन पर पैसा बाकी हो।"
+msgid "Brought forward for the old dues only; no monthly fee in %(next)s."
+msgstr "केवल पुराने बकाये के लिए आगे लाया गया; %(next)s में कोई मासिक फ़ीस नहीं।"
+
+#: balseva/services/fees.py
+#, python-format
+msgid "Brought forward from %(label)s"
+msgstr "%(label)s से आगे लाया गया"
 
 #: balseva/nav.py balseva/templates/bulk/index.html
 msgid "Bulk details entry"
@@ -1176,8 +1265,8 @@ msgstr "एक साथ एंट्री"
 #: balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/reports/daily_summary.html
-#: balseva/templates/students/detail.html balseva/templates/students/index.html
-#: balseva/templates/whatsapp/send.html
+#: balseva/templates/sessions/new.html balseva/templates/students/detail.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
 msgid "Bus"
 msgstr "बस"
 
@@ -1202,7 +1291,7 @@ msgstr "बस का नाम / कोड"
 msgid "Bus running"
 msgstr "बस का काम"
 
-#: balseva/templates/students/index.html
+#: balseva/templates/sessions/new.html balseva/templates/students/index.html
 msgid "Bus · route"
 msgstr "बस · रूट"
 
@@ -1241,10 +1330,15 @@ msgstr "भुगतान माध्यम अनुसार"
 msgid "Call parent"
 msgstr "अभिभावक को कॉल करें"
 
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Can be started from %(day)s"
+msgstr "%(day)s से शुरू किया जा सकता है"
+
 #: balseva/templates/admin/user_form.html
 #: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/expenses/new.html balseva/templates/masters/form.html
-#: balseva/templates/students/form.html
+#: balseva/templates/sessions/new.html balseva/templates/students/form.html
 msgid "Cancel"
 msgstr "रद्द करें"
 
@@ -1331,6 +1425,15 @@ msgstr "रीडिंग बदलें या नई फ़ोटो जो�
 msgid "Changes"
 msgstr "बदलाव"
 
+#: balseva/templates/sessions/index.html
+msgid "Changes allowed"
+msgstr "बदलाव की अनुमति है"
+
+#: balseva/blueprints/sessions.py
+#, python-format
+msgid "Changes to %(label)s are allowed. Switch it off again when the correction is done."
+msgstr "%(label)s में बदलाव की अनुमति है। सुधार होने पर इसे फिर बंद करें।"
+
 #: balseva/templates/payments/collect.html
 msgid "Charge"
 msgstr "चार्ज"
@@ -1346,6 +1449,10 @@ msgstr "तारीख और रकम जाँचें"
 #: balseva/templates/driver/fuel_review.html
 msgid "Check the details"
 msgstr "जानकारी जाँचें"
+
+#: balseva/templates/dashboard.html
+msgid "Check the students and balances, then start it."
+msgstr "छात्र और बकाया जाँचें, फिर इसे शुरू करें।"
 
 #: balseva/templates/fuel/index.html
 msgid "Checks"
@@ -1476,6 +1583,20 @@ msgstr "कक्षा"
 msgid "Class / Division"
 msgstr "कक्षा / सेक्शन"
 
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Class in %(next)s"
+msgstr "%(next)s में कक्षा"
+
+#: balseva/templates/sessions/new.html
+msgid "Class now"
+msgstr "अभी कक्षा"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Class of %(name)s in %(next)s"
+msgstr "%(next)s में %(name)s की कक्षा"
+
 #: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
 msgid "Clear Glass"
 msgstr "साफ़ शीशा"
@@ -1504,15 +1625,8 @@ msgstr "मासिक विवरण के लिए क्लिक कर�
 msgid "Close"
 msgstr "बंद करें"
 
-#: balseva/templates/masters/sessions.html
-msgid "Close & carry forward…"
-msgstr "बंद करें और आगे ले जाएँ…"
-
-#: balseva/templates/masters/sessions.html
-msgid "Close session"
-msgstr "सत्र बंद करें"
-
-#: balseva/i18n.py balseva/templates/masters/sessions.html
+#: balseva/i18n.py balseva/templates/sessions/_switch.html
+#: balseva/templates/sessions/index.html
 msgid "Closed"
 msgstr "बंद"
 
@@ -1622,6 +1736,10 @@ msgstr "पुष्टि करें: मंज़ूर करें और 
 msgid "Confirmed"
 msgstr "पुष्टि हुई"
 
+#: balseva/templates/sessions/new.html
+msgid "Continues"
+msgstr "जारी"
+
 #: balseva/blueprints/prefs.py
 msgid "Cool rain-grey glass with a deep teal; money fills up like a water level."
 msgstr "बारिश जैसा ठंडा धूसर शीशा और गहरा हरा-नीला; पैसा पानी के स्तर की तरह भरता है।"
@@ -1700,11 +1818,13 @@ msgstr "गिना गया / स्टेटमेंट"
 msgid "Counter"
 msgstr "काउंटर"
 
-#: balseva/templates/masters/sessions.html
-msgid "Create"
-msgstr "बनाएँ"
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Create %(next)s as upcoming"
+msgstr "%(next)s को आने वाले सत्र के रूप में बनाएँ"
 
-#: balseva/services/payments.py
+#: balseva/blueprints/sessions.py balseva/services/payments.py
+#: balseva/services/sessions.py
 msgid "Create an academic session first"
 msgstr "पहले एक शैक्षणिक सत्र बनाएँ"
 
@@ -1713,7 +1833,8 @@ msgstr "पहले एक शैक्षणिक सत्र बनाए�
 msgid "Creates a reversal of #%(id)s and a new approved expense with the corrected values."
 msgstr "#%(id)s का रिवर्सल और सुधारे गए मानों के साथ एक नया मंज़ूर ख़र्च बनाता है।"
 
-#: balseva/i18n.py balseva/templates/masters/sessions.html
+#: balseva/i18n.py balseva/templates/sessions/_switch.html
+#: balseva/templates/sessions/index.html
 msgid "Current"
 msgstr "चालू"
 
@@ -2085,9 +2206,23 @@ msgstr "हर मैसेज में ऐसा टेम्पलेट ह�
 msgid "Each person turns on notifications once, on their own phone, while signed in (the button below)."
 msgstr "हर व्यक्ति अपने फ़ोन पर लॉग इन करके एक बार सूचनाएँ चालू करे (नीचे का बटन)।"
 
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Each student's unpaid balance becomes one opening balance in %(next)s, \"brought forward from %(cur)s\". The %(cur)s months are marked as carried, so nothing is counted twice."
+msgstr "हर छात्र का बकाया %(next)s में एक शुरुआती बकाया बनता है, \"%(cur)s से आगे लाया गया\"। %(cur)s के महीने आगे ले जाए गए दिखते हैं, इसलिए कुछ भी दो बार नहीं गिना जाता।"
+
+#: balseva/templates/sessions/new.html
+msgid "Each ticked student keeps their bus, route, stop and fee settings."
+msgstr "हर चुने गए छात्र की बस, रूट, स्टॉप और फ़ीस सेटिंग वही रहती है।"
+
 #: balseva/templates/driver/home.html balseva/templates/students/detail.html
 msgid "Edit"
 msgstr "बदलें"
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Edit %(label)s"
+msgstr "%(label)s बदलें"
 
 #: balseva/templates/admin/user_form.html
 #, python-format
@@ -2102,6 +2237,10 @@ msgstr "%(thing)s बदलें"
 #: balseva/templates/students/form.html
 msgid "Edit student"
 msgstr "छात्र की जानकारी बदलें"
+
+#: balseva/templates/sessions/index.html
+msgid "Edit students"
+msgstr "छात्र बदलें"
 
 #: balseva/templates/fuel/odometer.html
 msgid "Edited by driver"
@@ -2194,10 +2333,6 @@ msgstr "ओडोमीटर रीडिंग डालें"
 #: balseva/services/odometer.py
 msgid "Enter the odometer reading in km"
 msgstr "ओडोमीटर रीडिंग किमी में डालें"
-
-#: balseva/blueprints/masters.py
-msgid "Enter the starting year, e.g. 2027."
-msgstr "शुरुआती साल डालें, जैसे 2027।"
 
 #: balseva/services/daily_summary.py
 msgid "Enter the time as HH:MM, for example 20:00"
@@ -2318,7 +2453,7 @@ msgstr "फ़ीस आय"
 msgid "Fee month(s) settled"
 msgstr "चुकता फ़ीस महीने"
 
-#: balseva/templates/payments/view.html
+#: balseva/templates/payments/view.html balseva/templates/sessions/index.html
 msgid "Fee months"
 msgstr "फ़ीस के महीने"
 
@@ -2425,6 +2560,11 @@ msgstr "फ़ोल्डर %(folder)s"
 #: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
 msgid "From"
 msgstr "से"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "From %(cur)s to %(next)s"
+msgstr "%(cur)s से %(next)s"
 
 #: balseva/blueprints/masters.py
 msgid "From km (inclusive)"
@@ -2581,6 +2721,10 @@ msgstr "मंज़ूरी के अलर्ट पाएँ"
 msgid "Get it on this phone"
 msgstr "इस फ़ोन पर पाएँ"
 
+#: balseva/blueprints/sessions.py
+msgid "Give a reason (for the audit log)."
+msgstr "कारण लिखें (ऑडिट लॉग के लिए)।"
+
 #: balseva/services/odometer.py
 msgid "Give a reason for the correction"
 msgstr "सुधार का कारण लिखें"
@@ -2659,6 +2803,10 @@ msgstr "बंद वाले छिपाएँ"
 msgid "Home"
 msgstr "होम"
 
+#: balseva/templates/sessions/index.html
+msgid "How sessions work"
+msgstr "सत्र कैसे काम करते हैं"
+
 #: balseva/services/ai.py
 msgid "I couldn't match every amount in my answer to the data, so I'm not showing it. The data I looked up is below."
 msgstr "मेरे जवाब की हर रकम डेटा से मेल नहीं खाई, इसलिए जवाब नहीं दिखा रहा। जो डेटा देखा, वह नीचे है।"
@@ -2666,6 +2814,16 @@ msgstr "मेरे जवाब की हर रकम डेटा से �
 #: balseva/services/ai.py
 msgid "I don't have that data."
 msgstr "मेरे पास यह डेटा नहीं है।"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "I have checked the list. Create %(next)s as upcoming."
+msgstr "मैंने सूची जाँच ली है। %(next)s को आने वाले सत्र के रूप में बनाएँ।"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "I have checked the list. Start %(next)s now; %(cur)s becomes read-only."
+msgstr "मैंने सूची जाँच ली है। %(next)s अभी शुरू करें; %(cur)s केवल देखने के लिए हो जाएगा।"
 
 #: balseva/i18n.py balseva/templates/masters/list.html
 #: balseva/templates/masters/stops.html
@@ -2736,9 +2894,24 @@ msgstr "स्टोरेज की कुंजी सही नहीं ह�
 msgid "Invalid username or password."
 msgstr "यूज़रनेम या पासवर्ड गलत है।"
 
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "It starts on %(day)s; nothing is billed and no balance is brought forward until the owner starts it."
+msgstr "यह %(day)s को शुरू होता है; मालिक के शुरू करने तक न कोई बिल बनता है, न बकाया आगे आता है।"
+
 #: balseva/templates/students/detail.html balseva/templates/students/form.html
 msgid "Joining month"
 msgstr "जुड़ने का महीना"
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "June has started: session %(label)s is not started yet."
+msgstr "जून शुरू हो गया है: सत्र %(label)s अभी शुरू नहीं हुआ।"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "June is here: session %(label)s has not been started."
+msgstr "जून आ गया है: सत्र %(label)s शुरू नहीं किया गया है।"
 
 #: balseva/i18n.py
 msgid "KB"
@@ -2823,6 +2996,10 @@ msgstr "आख़िरी सफल कॉपी: %(when)s"
 msgid "Last successful off-site backup: %(when)s."
 msgstr "आख़िरी सफल ऑफ़-साइट बैकअप: %(when)s।"
 
+#: balseva/templates/sessions/_banner.html
+msgid "Late corrections are recorded in the audit log."
+msgstr "देर से किए गए सुधार ऑडिट लॉग में दर्ज होते हैं।"
+
 #: balseva/templates/admin/data_reset.html
 msgid "Leave this off to carry on from the last receipt number, so no number is given out twice."
 msgstr "आख़िरी रसीद नंबर से आगे चलने के लिए इसे बंद रखें, ताकि कोई नंबर दो बार न दिया जाए।"
@@ -2905,13 +3082,14 @@ msgstr "रखरखाव का बिल"
 msgid "Maintenance bills"
 msgstr "रखरखाव के बिल"
 
-#: balseva/templates/masters/sessions.html
-msgid "Make current"
-msgstr "चालू सत्र बनाएँ"
+#: balseva/templates/sessions/_banner.html
+#: balseva/templates/sessions/index.html
+msgid "Make read-only"
+msgstr "केवल देखने योग्य बनाएँ"
 
-#: balseva/templates/masters/sessions.html
-msgid "Make it the current session"
-msgstr "इसे चालू सत्र बनाएँ"
+#: balseva/templates/sessions/_switch.html
+msgid "Manage sessions"
+msgstr "सत्र प्रबंधित करें"
 
 #: balseva/i18n.py
 msgid "Matched"
@@ -3004,6 +3182,7 @@ msgstr "मासिक ख़र्च"
 #: balseva/blueprints/masters.py balseva/services/reports.py
 #: balseva/templates/masters/fee_slabs.html
 #: balseva/templates/reports/collection.html
+#: balseva/templates/sessions/new.html
 msgid "Monthly fee"
 msgstr "मासिक फ़ीस"
 
@@ -3027,10 +3206,6 @@ msgstr "मासिक आय बनाम ख़र्च %(session)s"
 #: balseva/templates/dashboard.html
 msgid "Monthly statement"
 msgstr "मासिक विवरण"
-
-#: balseva/templates/masters/sessions.html
-msgid "Months"
-msgstr "महीने"
 
 #: balseva/templates/students/detail.html
 #, python-format
@@ -3157,9 +3332,10 @@ msgstr "नया पासवर्ड (ख़ाली = वही रहे�
 msgid "New photo (optional)"
 msgstr "नई फ़ोटो (ज़रूरी नहीं)"
 
-#: balseva/templates/masters/sessions.html
-msgid "New session"
-msgstr "नया सत्र"
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "New session %(label)s"
+msgstr "नया सत्र %(label)s"
 
 #: balseva/templates/students/form.html
 msgid "New student"
@@ -3177,6 +3353,11 @@ msgstr "अगला दिन"
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 msgid "No"
 msgstr "नहीं"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "No active students in %(cur)s"
+msgstr "%(cur)s में कोई सक्रिय छात्र नहीं"
 
 #: balseva/templates/fuel/mileage.html
 msgid "No approved fuel entries in this period"
@@ -3271,6 +3452,10 @@ msgstr "जाँचने के लिए कोई रोकी गई जम
 msgid "No messages"
 msgstr "कोई मैसेज नहीं"
 
+#: balseva/templates/sessions/_banner.html
+msgid "No new payments or edits."
+msgstr "कोई नया भुगतान या बदलाव नहीं।"
+
 #: balseva/templates/payments/view.html
 msgid "No parent mobile: WhatsApp not available"
 msgstr "अभिभावक का मोबाइल नहीं: WhatsApp नहीं भेज सकते"
@@ -3319,7 +3504,7 @@ msgstr "कोई भूमिका नहीं (लॉग इन नहीं
 msgid "No rows"
 msgstr "कोई पंक्ति नहीं"
 
-#: balseva/templates/masters/sessions.html
+#: balseva/templates/sessions/index.html
 msgid "No sessions yet"
 msgstr "अभी कोई सत्र नहीं"
 
@@ -3443,6 +3628,10 @@ msgstr "नोट (ज़रूरी नहीं)"
 #: balseva/templates/masters/fee_slabs.html
 msgid "Notes"
 msgstr "नोट"
+
+#: balseva/templates/sessions/index.html
+msgid "Nothing changes until you start it."
+msgstr "जब तक आप इसे शुरू नहीं करते, कुछ नहीं बदलता।"
 
 #: balseva/templates/students/detail.html
 msgid "Nothing due today"
@@ -3611,6 +3800,10 @@ msgstr "सर्वर पर"
 #: balseva/templates/payments/collect.html
 msgid "One-off, at most the amount due."
 msgstr "एक बार की, ज़्यादा से ज़्यादा बकाया रकम तक।"
+
+#: balseva/services/sessions.py
+msgid "Only a closed session can be locked or opened for changes."
+msgstr "केवल बंद सत्र को ही लॉक या बदलाव के लिए खोला जा सकता है।"
 
 #: balseva/services/heldcredit.py
 msgid "Only a payment that is entirely held credit can be reversed as a duplicate; use refund or write-off for part of a payment"
@@ -4035,12 +4228,20 @@ msgstr "पिछला बैलेंस"
 msgid "Preview"
 msgstr "पूर्वावलोकन"
 
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Preview %(label)s"
+msgstr "%(label)s का पूर्वावलोकन"
+
 #: balseva/templates/whatsapp/send.html
 msgid "Preview (first recipient)"
 msgstr "पूर्वावलोकन (पहला पाने वाला)"
 
-#: balseva/services/fees.py balseva/services/heldcredit.py
-#: balseva/services/payments.py balseva/services/receipts.py
+#: balseva/templates/sessions/new.html
+msgid "Preview: nothing is saved until you confirm at the bottom."
+msgstr "पूर्वावलोकन: नीचे पुष्टि करने तक कुछ भी सहेजा नहीं जाता।"
+
+#: balseva/services/heldcredit.py balseva/services/receipts.py
 #: balseva/templates/payments/collect.html
 msgid "Previous balance"
 msgstr "पिछला बकाया"
@@ -4052,6 +4253,10 @@ msgstr "पिछला दिन"
 #: balseva/templates/accounts/report.html
 msgid "Print"
 msgstr "प्रिंट"
+
+#: balseva/templates/sessions/new.html
+msgid "Promote every class by one (you can change any class below)"
+msgstr "हर कक्षा एक आगे बढ़ाएँ (नीचे कोई भी कक्षा बदल सकते हैं)"
 
 #: balseva/templates/ai/_answer.html
 msgid "Proposed action: needs your confirmation"
@@ -4112,6 +4317,10 @@ msgstr "पढ़ा गया"
 msgid "Read from photo, confidence %(pct)s%%"
 msgstr "फ़ोटो से पढ़ा, भरोसा %(pct)s%%"
 
+#: balseva/templates/sessions/index.html
+msgid "Read-only"
+msgstr "केवल देखने के लिए"
+
 #: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/driver/odometer_new.html
 #: balseva/templates/fuel/odometer.html
@@ -4124,7 +4333,8 @@ msgstr "रीडिंग सुधारी गई।"
 
 #: balseva/templates/expenses/detail.html
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/odometer.html
-#: balseva/templates/payments/view.html balseva/templates/students/detail.html
+#: balseva/templates/payments/view.html balseva/templates/sessions/index.html
+#: balseva/templates/students/detail.html
 msgid "Reason"
 msgstr "कारण"
 
@@ -4194,7 +4404,7 @@ msgstr "रसीद का पूर्वावलोकन"
 msgid "Receipt queued for WhatsApp."
 msgstr "रसीद WhatsApp के लिए कतार में डाली गई।"
 
-#: balseva/templates/masters/sessions.html
+#: balseva/templates/sessions/index.html
 msgid "Receipt series"
 msgstr "रसीद सीरीज़"
 
@@ -4206,6 +4416,11 @@ msgstr "रसीद भेजना (PDF)"
 #: balseva/templates/students/detail.html
 msgid "Receipts"
 msgstr "रसीदें"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Receipts in the new session are numbered %(series)s."
+msgstr "नए सत्र की रसीदें %(series)s से क्रमांकित होंगी।"
 
 #: balseva/services/accounts.py
 msgid "Receivable (not income)"
@@ -4717,28 +4932,53 @@ msgstr "सर्विसिंग"
 
 #: balseva/services/accounts.py balseva/services/receipts.py
 #: balseva/templates/accounts/report.html
-#: balseva/templates/masters/sessions.html
 #: balseva/templates/reports/collection.html
-#: balseva/templates/students/detail.html
+#: balseva/templates/sessions/index.html balseva/templates/students/detail.html
 msgid "Session"
 msgstr "सत्र"
 
-#: balseva/templates/base.html
+#: balseva/templates/sessions/_switch.html
 #, python-format
 msgid "Session %(label)s"
 msgstr "सत्र %(label)s"
 
-#: balseva/blueprints/masters.py
-msgid "Session created."
-msgstr "सत्र बन गया।"
+#: balseva/blueprints/sessions.py balseva/services/sessions.py
+#, python-format
+msgid "Session %(label)s already exists"
+msgstr "सत्र %(label)s पहले से है"
 
-#: balseva/nav.py
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Session %(label)s has not started; nothing is due yet."
+msgstr "सत्र %(label)s शुरू नहीं हुआ है; अभी कुछ बकाया नहीं।"
+
+#: balseva/services/sessions.py
+#, python-format
+msgid "Session %(label)s is closed. Changes are switched off; the owner can allow them in Settings > Sessions."
+msgstr "सत्र %(label)s बंद है। बदलाव बंद हैं; मालिक सेटिंग्स > सत्र में इनकी अनुमति दे सकते हैं।"
+
+#: balseva/templates/dashboard.html
+#, python-format
+msgid "Session %(label)s, as it ended (fees June to April)."
+msgstr "सत्र %(label)s, जैसा समाप्त हुआ (फ़ीस जून से अप्रैल)।"
+
+#: balseva/templates/sessions/_switch.html
+#, python-format
+msgid "Session %(label)s. Change session"
+msgstr "सत्र %(label)s. सत्र बदलें"
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Session %(next)s (June %(y)s – May %(y2)s). You will see a preview first: students continuing, their classes, and each unpaid balance brought forward from %(cur)s."
+msgstr "सत्र %(next)s (जून %(y)s – मई %(y2)s)। पहले पूर्वावलोकन दिखेगा: जारी रहने वाले छात्र, उनकी कक्षाएँ, और %(cur)s से आगे लाया जाने वाला हर बकाया।"
+
+#: balseva/nav.py balseva/templates/sessions/index.html
 msgid "Sessions"
 msgstr "सत्र"
 
-#: balseva/templates/masters/sessions.html
-msgid "Sessions (June – April)"
-msgstr "सत्र (जून – अप्रैल)"
+#: balseva/templates/sessions/index.html
+msgid "Sessions (June – May)"
+msgstr "सत्र (जून – मई)"
 
 #: balseva/blueprints/admin.py balseva/blueprints/feeadmin.py
 msgid "Setting saved."
@@ -4818,6 +5058,25 @@ msgstr "ख़र्च"
 msgid "Spent"
 msgstr "दिया"
 
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Start %(label)s"
+msgstr "%(label)s शुरू करें"
+
+#: balseva/templates/sessions/index.html
+#, python-format
+msgid "Start %(label)s now? Unpaid balances of %(old)s are brought forward and %(old)s becomes read-only."
+msgstr "%(label)s अभी शुरू करें? %(old)s के बकाया आगे लाए जाएँगे और %(old)s केवल देखने के लिए हो जाएगा।"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Start %(next)s"
+msgstr "%(next)s शुरू करें"
+
+#: balseva/templates/sessions/index.html
+msgid "Start a new session"
+msgstr "नया सत्र शुरू करें"
+
 #: balseva/templates/driver/home.html balseva/templates/fuel/odometer.html
 msgid "Start of day"
 msgstr "दिन की शुरुआत"
@@ -4842,21 +5101,20 @@ msgstr "दिन की शुरुआत की रीडिंग बदल 
 msgid "Start receipt numbers again from 1"
 msgstr "रसीद नंबर फिर से 1 से शुरू करें"
 
-#: balseva/templates/masters/sessions.html
-msgid "Starting year (June)"
-msgstr "शुरुआती साल (जून)"
+#: balseva/templates/dashboard.html
+msgid "Start the new session"
+msgstr "नया सत्र शुरू करें"
 
 #: balseva/services/accounts.py balseva/services/reports.py
 #: balseva/templates/accounts/index.html balseva/templates/admin/users.html
 #: balseva/templates/ai/audit.html balseva/templates/dashboard.html
 #: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
 #: balseva/templates/masters/fee_slabs.html balseva/templates/masters/list.html
-#: balseva/templates/masters/sessions.html balseva/templates/masters/stops.html
-#: balseva/templates/payments/collect.html
+#: balseva/templates/masters/stops.html balseva/templates/payments/collect.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/reports/collection.html
-#: balseva/templates/students/detail.html balseva/templates/students/index.html
-#: balseva/templates/whatsapp/batch.html
+#: balseva/templates/sessions/index.html balseva/templates/students/detail.html
+#: balseva/templates/students/index.html balseva/templates/whatsapp/batch.html
 #: balseva/templates/whatsapp/history.html
 msgid "Status"
 msgstr "स्थिति"
@@ -4920,7 +5178,8 @@ msgstr "स्टॉप · %(name)s"
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
-#: balseva/templates/students/index.html balseva/templates/whatsapp/batch.html
+#: balseva/templates/sessions/new.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/batch.html
 #: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
 msgid "Student"
 msgstr "छात्र"
@@ -5155,6 +5414,10 @@ msgstr "दोनों नए पासवर्ड मेल नहीं ख�
 msgid "The office has corrected this reading. Ask the office to change it."
 msgstr "ऑफ़िस ने यह रीडिंग सुधार दी है। बदलने के लिए ऑफ़िस से कहें।"
 
+#: balseva/templates/dashboard.html
+msgid "The owner starts it from Settings > Sessions."
+msgstr "मालिक इसे सेटिंग्स > सत्र से शुरू करते हैं।"
+
 #: balseva/templates/errors/500.html
 msgid "The page could not be shown. Please try again in a moment; if it keeps happening, tell the office."
 msgstr "पेज नहीं दिखाया जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें; अगर ऐसा बार-बार हो, तो ऑफ़िस को बताएँ।"
@@ -5265,6 +5528,14 @@ msgstr "यह छात्र आपकी बस में नहीं है
 msgid "This submission has already been resolved"
 msgstr "इस एंट्री का फ़ैसला पहले ही हो चुका है"
 
+#: balseva/templates/sessions/new.html
+msgid "Tick or untick everyone"
+msgstr "सबको चुनें या हटाएँ"
+
+#: balseva/blueprints/sessions.py
+msgid "Tick the box to confirm."
+msgstr "पुष्टि के लिए बॉक्स पर टिक करें।"
+
 #: balseva/templates/accounts/index.html balseva/templates/accounts/report.html
 #: balseva/templates/fuel/mileage.html balseva/templates/payments/index.html
 msgid "To"
@@ -5277,6 +5548,11 @@ msgstr "पुष्टि के लिए ये शब्द ठीक ऐस
 #: balseva/blueprints/masters.py
 msgid "To km (exclusive, blank = no limit)"
 msgstr "km तक (शामिल नहीं, ख़ाली = कोई सीमा नहीं)"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "Today is before 1 June, so %(next)s is created as upcoming: nothing is billed and no balance moves until you press Start from 1 June."
+msgstr "आज 1 जून से पहले है, इसलिए %(next)s आने वाले सत्र के रूप में बनेगा: 1 जून से आपके 'शुरू करें' दबाने तक न बिल बनेगा, न बकाया आगे जाएगा।"
 
 #: balseva/templates/admin/daily_summary.html
 #, python-format
@@ -5358,20 +5634,10 @@ msgstr "दूसरी बस चुनें या खोज साफ़ क
 msgid "Turn on"
 msgstr "चालू करें"
 
-#: balseva/templates/masters/sessions.html
-#, python-format
-msgid "Type %(label)s to confirm"
-msgstr "पुष्टि के लिए %(label)s लिखें"
-
 #: balseva/blueprints/admin.py
 #, python-format
 msgid "Type %(phrase)s exactly, in capital letters, to confirm. Nothing was changed."
 msgstr "पुष्टि के लिए %(phrase)s ठीक ऐसे ही, बड़े अक्षरों में लिखें। कुछ नहीं बदला गया।"
-
-#: balseva/blueprints/masters.py
-#, python-format
-msgid "Type %(sess)s to confirm closing the session."
-msgstr "सत्र बंद करने की पुष्टि के लिए %(sess)s लिखें।"
 
 #: balseva/templates/payments/collect.html
 msgid "Type a name, admission no or phone…"
@@ -5434,12 +5700,25 @@ msgstr "अनजान टेम्पलेट %(key)s"
 msgid "Unmatched"
 msgstr "मेल नहीं खाया"
 
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
+msgid "Unpaid"
+msgstr "बकाया"
+
+#: balseva/templates/sessions/index.html
+msgid "Unpaid fees are brought forward once, as an opening balance in the new session; the old months are marked as carried, so nothing is counted twice."
+msgstr "बकाया फ़ीस एक बार नए सत्र में शुरुआती बकाया के रूप में आगे लाई जाती है; पुराने महीने आगे ले जाए गए दिखते हैं, इसलिए कुछ भी दो बार नहीं गिना जाता।"
+
 #: balseva/services/uploads.py
 #, python-format
 msgid "Unsupported image type %(fmt)s"
 msgstr "यह फ़ोटो प्रकार नहीं चलता: %(fmt)s"
 
-#: balseva/i18n.py balseva/templates/students/index.html
+#: balseva/templates/sessions/new.html
+msgid "Unticked students are marked as left. If they still owe money, the balance is still brought forward (old dues only, no new monthly fee)."
+msgstr "जिन छात्रों से टिक हटाया गया वे 'छोड़ चुके' माने जाते हैं। अगर उन पर बकाया है, तो वह फिर भी आगे लाया जाता है (केवल पुराना बकाया, कोई नई मासिक फ़ीस नहीं)।"
+
+#: balseva/i18n.py balseva/templates/sessions/_switch.html
+#: balseva/templates/sessions/index.html balseva/templates/students/index.html
 msgid "Upcoming"
 msgstr "आने वाला"
 
@@ -5513,6 +5792,10 @@ msgstr "डाउनलोड किया हुआ स्टॉप फ़ी�
 msgid "Use the downloaded template (first column must be 'Student ID')"
 msgstr "डाउनलोड किया हुआ टेम्पलेट इस्तेमाल करें (पहला कॉलम 'Student ID' होना चाहिए)"
 
+#: balseva/templates/sessions/index.html
+msgid "Use the session chip at the top to look at any session. Past sessions are read-only."
+msgstr "कोई भी सत्र देखने के लिए ऊपर सत्र चिप का उपयोग करें। पिछले सत्र केवल देखने के लिए हैं।"
+
 #: balseva/templates/accounts/index.html
 msgid "Use “Owner drawings” for cash handed to the owner."
 msgstr "मालिक को दिए नकद के लिए “मालिक को दिए पैसे” इस्तेमाल करें।"
@@ -5578,6 +5861,10 @@ msgstr "दुकानदार / विवरण"
 #: balseva/templates/fuel/detail.html
 msgid "View PDF bill"
 msgstr "PDF बिल देखें"
+
+#: balseva/templates/sessions/_switch.html
+msgid "View session"
+msgstr "सत्र देखें"
 
 #: balseva/i18n.py
 msgid "Void"
@@ -5709,6 +5996,26 @@ msgstr "हाँ"
 msgid "Yes, full tank"
 msgstr "हाँ, फ़ुल टैंक"
 
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "You are viewing %(label)s (closed). Changes are allowed by the owner."
+msgstr "आप %(label)s (बंद) देख रहे हैं। मालिक ने बदलाव की अनुमति दी है।"
+
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "You are viewing %(label)s, a past session. Read-only."
+msgstr "आप %(label)s देख रहे हैं, एक पिछला सत्र। केवल देखने के लिए।"
+
+#: balseva/templates/sessions/_banner.html
+#, python-format
+msgid "You are viewing %(label)s, the upcoming session."
+msgstr "आप %(label)s देख रहे हैं, आने वाला सत्र।"
+
+#: balseva/__init__.py
+#, python-format
+msgid "You are viewing %(label)s, which is closed. Switch to the current session to make changes."
+msgstr "आप %(label)s देख रहे हैं, जो बंद है। बदलाव के लिए चालू सत्र पर जाएँ।"
+
 #: balseva/services/odometer.py
 msgid "You can change a reading only on the day it was taken. Ask the office to correct it."
 msgstr "रीडिंग सिर्फ़ उसी दिन बदली जा सकती है जिस दिन ली गई। सुधार के लिए ऑफ़िस से कहें।"
@@ -5762,6 +6069,10 @@ msgstr "एडवांस जमा %(amount)s"
 #: balseva/services/reports.py
 msgid "all buses"
 msgstr "सभी बसें"
+
+#: balseva/templates/sessions/new.html
+msgid "already left but still owing (old dues only)"
+msgstr "छोड़ चुके पर बकाया (केवल पुराना बकाया)"
 
 #: balseva/templates/students/detail.html
 msgid "applied to next charges"
@@ -5912,6 +6223,10 @@ msgstr "km / L"
 msgid "km/litre"
 msgstr "km/लीटर"
 
+#: balseva/templates/sessions/new.html
+msgid "leaving (unticked)"
+msgstr "छोड़ रहे हैं (टिक हटाया)"
+
 #: balseva/templates/payments/_search_results.html
 msgid "left"
 msgstr "छोड़ दिया"
@@ -5943,6 +6258,10 @@ msgstr "मैप किया"
 #: balseva/templates/students/detail.html
 msgid "missing"
 msgstr "नहीं है"
+
+#: balseva/templates/students/detail.html
+msgid "moved to the next session as its opening balance"
+msgstr "अगले सत्र में शुरुआती बकाया के रूप में गया"
 
 #: balseva/templates/fees/stop_fees.html
 msgid "moves down."
@@ -6009,6 +6328,10 @@ msgstr "सही नंबर नहीं"
 msgid "none"
 msgstr "कोई नहीं"
 
+#: balseva/templates/students/detail.html
+msgid "not brought forward"
+msgstr "आगे नहीं लाया गया"
+
 #: balseva/templates/whatsapp/templates.html
 msgid "not mapped"
 msgstr "मैप नहीं किया"
@@ -6024,6 +6347,7 @@ msgid "not sent: no phone"
 msgstr "नहीं भेजा: फ़ोन नहीं"
 
 #: balseva/templates/expenses/detail.html balseva/templates/fees/stop_fees.html
+#: balseva/templates/sessions/new.html
 msgid "not set"
 msgstr "तय नहीं"
 
@@ -6111,6 +6435,10 @@ msgstr "स्लैब फ़ीस"
 msgid "stop: %(km)s km"
 msgstr "स्टॉप: %(km)s km"
 
+#: balseva/templates/sessions/new.html
+msgid "students continuing"
+msgstr "जारी रहने वाले छात्र"
+
 #: balseva/templates/admin/audit.html
 msgid "system"
 msgstr "सिस्टम"
@@ -6127,6 +6455,11 @@ msgstr "मंज़ूरी बाकी"
 #, python-format
 msgid "ungrounded: %(ungrounded)s"
 msgstr "बिना आधार: %(ungrounded)s"
+
+#: balseva/templates/sessions/new.html
+#, python-format
+msgid "unpaid, brought forward from %(cur)s"
+msgstr "बकाया, %(cur)s से आगे लाया गया"
 
 #: balseva/templates/admin/audit.html
 msgid "values"
@@ -6152,7 +6485,4 @@ msgstr "← नए"
 #, python-format
 msgid "− %(amount)s/month"
 msgstr "− %(amount)s/महीना"
-
-#~ msgid "Check"
-#~ msgstr "जाँच"
 

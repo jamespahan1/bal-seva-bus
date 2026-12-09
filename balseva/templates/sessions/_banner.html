@@ -1,0 +1,21 @@
+{# Shown on every page while the office views a session that is not the current one. #}
+{% set s = active_session %}
+<div class="session-banner {{ 'is-upcoming' if s.state == 'upcoming' else ('is-open' if s.allow_changes else 'is-past') }}" role="status">
+  <i class="bi {{ 'bi-calendar-plus' if s.state == 'upcoming' else ('bi-unlock' if s.allow_changes else 'bi-lock') }}" aria-hidden="true"></i>
+  <div class="flex-grow-1">
+    {% if s.state == 'upcoming' %}
+      <strong>{{ _('You are viewing %(label)s, the upcoming session.', label=s.label) }}</strong>
+      {{ _('It starts on %(day)s; nothing is billed and no balance is brought forward until the owner starts it.', day=s.start_date|d) }}
+    {% elif s.allow_changes %}
+      <strong>{{ _('You are viewing %(label)s (closed). Changes are allowed by the owner.', label=s.label) }}</strong>
+      {{ _('Late corrections are recorded in the audit log.') }}
+    {% else %}
+      <strong>{{ _('You are viewing %(label)s, a past session. Read-only.', label=s.label) }}</strong>
+      {{ _('No new payments or edits.') }}
+    {% endif %}
+  </div>
+  <div class="session-banner-actions">
+    {% if s.allow_changes and can('sessions.owner') %}<form method="post" action="{{ url_for('sessions.allow_changes', session_id=s.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="allow" value="0"><button class="btn btn-ghost btn-sm">{{ _('Make read-only') }}</button></form>{% endif %}
+    {% if current_session_row %}<form method="post" action="{{ url_for('sessions.view') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="session_id" value="{{ current_session_row.id }}"><input type="hidden" name="next" value="{{ request.full_path }}"><button class="btn btn-brand btn-sm">{{ _('Back to %(label)s', label=current_session_row.label|replace('-20', '–')) }}</button></form>{% endif %}
+  </div>
+</div>

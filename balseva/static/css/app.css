@@ -185,3 +185,43 @@ body.is-offline .offline-banner { display: block; }
 .dz-backup .dz-confirm { flex: 0 1 360px; }
 .dz-backup .dz-confirm[open] { flex-basis: 100%; }
 @media (max-width: 575.98px) { .dz-form .btn { justify-self: stretch; } }
+
+/* ---- Session switcher (top bar) and the banner shown while viewing another session ---- */
+.session-switch .chip-btn { cursor: pointer; min-height: 32px; }
+.session-switch .chip-btn:hover { background: var(--control-bg-hover); }
+.session-switch .chip-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.session-switch .chip-btn .bi-chevron-down { font-size: 11px; color: var(--text-3); }
+.session-switch .chip-past { color: var(--text); border-color: var(--neutral-line); background: var(--neutral-soft); }
+.session-switch .chip-past .dot { background: var(--neutral); }
+.session-switch .chip-upcoming { border-color: var(--info-line); background: var(--info-soft); }
+.session-switch .chip-upcoming .dot { background: var(--info-fill); }
+.session-menu { min-width: 240px; }
+.session-menu form { margin: 0; }
+.session-menu .dropdown-item { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.session-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding: 12px 16px;
+  border-radius: var(--radius); border: 1px solid var(--neutral-line); background: var(--neutral-soft); color: var(--text); font-size: 14px; }
+.session-banner > .bi { font-size: 18px; color: var(--neutral); }
+.session-banner.is-open { border-color: var(--warning-line); background: var(--alert-warning-bg); }
+.session-banner.is-open > .bi { color: var(--warning); }
+.session-banner.is-upcoming { border-color: var(--info-line); background: var(--alert-info-bg); }
+.session-banner.is-upcoming > .bi { color: var(--info); }
+.session-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.session-banner-actions form { margin: 0; }
+@media (max-width: 991.98px) {
+  .session-switch .chip-btn { height: 40px; padding: 0 10px; gap: 6px; }
+  .session-banner { padding: 12px; }
+  .session-banner-actions { width: 100%; }
+  .session-banner-actions .btn { min-height: 44px; }
+}
+/* Settings > Sessions: new-session preview */
+.ns-table td, .ns-table th { vertical-align: middle; }
+.ns-table input.ns-class { width: 84px; min-height: 36px; }
+.ns-table tr.ns-off td { color: var(--text-3); }
+.ns-table tr.ns-off td:not(:first-child) { text-decoration: line-through; text-decoration-color: var(--text-3); }
+.ns-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.ns-sum div { padding: 12px 14px; border-radius: var(--radius); background: var(--well-bg); border: 1px solid var(--hairline); }
+.ns-sum b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.ns-sum small { color: var(--text-2); }
+@media (max-width: 991.98px) {
+  .ns-table input[type=checkbox] { width: 24px; height: 24px; }
+}

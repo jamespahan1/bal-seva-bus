@@ -5,7 +5,7 @@
 <div class="row g-3 mb-3">
   <div class="col-lg-4"><div class="card-x h-100">
     <div class="hd"><h2>{{ student.name }} <span class="badge-x b-{{ student.status }}">{{ status_label(student.status) }}</span></h2>
-      {% if can('students.edit') %}<a class="btn btn-ghost btn-sm" href="{{ url_for('students.edit', student_id=student.id) }}"><i class="bi bi-pencil"></i> {{ _('Edit') }}</a>{% endif %}</div>
+      {% if can('students.edit') and not (session and session.read_only) %}<a class="btn btn-ghost btn-sm" href="{{ url_for('students.edit', student_id=student.id) }}"><i class="bi bi-pencil"></i> {{ _('Edit') }}</a>{% endif %}</div>
     <div class="bd"><dl class="kv">
       <dt>{{ _('Admission no') }}</dt><dd>{{ student.admission_no or '-' }}</dd>
       <dt>{{ _('Class') }}</dt><dd>{{ student.class_division }}</dd>
@@ -18,11 +18,13 @@
       <dt>{{ _('Distance') }}</dt><dd>{{ (student.distance_km ~ ' km') if student.distance_km is not none else (_('stop: %(km)s km', km=student.pickup_stop.distance_km) if student.pickup_stop and student.pickup_stop.distance_km is not none else '-') }}</dd>
     </dl>{% if student.notes %}<div class="small text-muted mt-2">{{ student.notes }}</div>{% endif %}</div></div></div>
   <div class="col-lg-8"><div class="row g-3">
-    {% for label, value, sub, accent in [(_('Due as of today'), balance.due|inr, _('incl. previous balance %(amount)s', amount=balance.previous_balance|inr), 'accent-red'), (_('Upcoming (not yet due)'), balance.upcoming|inr, _('rest of the session'), 'accent-cyan'), (_('Advance credit'), balance.credit|inr, _('held %(amount)s', amount=balance.held_credit|inr) if balance.held_credit else _('applied to next charges'), ''), (_('Net payable now'), balance.net_due|inr, _('due minus credit'), 'accent-amber')] %}
+    {% if session and session.is_closed %}{% set tiles = [(_('Billed in %(label)s', label=session.short), balance.billed|inr, _('11 months and any balance brought in'), ''), (_('Brought forward'), balance.carried|inr, _('moved to the next session as its opening balance'), 'accent-cyan'), (_('Unpaid'), balance.due|inr, _('not brought forward'), 'accent-red'), (_('Advance credit'), balance.credit|inr, _('held %(amount)s', amount=balance.held_credit|inr) if balance.held_credit else _('applied to next charges'), '')] %}
+    {% else %}{% set tiles = [(_('Due as of today'), balance.due|inr, _('incl. previous balance %(amount)s', amount=balance.previous_balance|inr), 'accent-red'), (_('Upcoming (not yet due)'), balance.upcoming|inr, _('rest of the session'), 'accent-cyan'), (_('Advance credit'), balance.credit|inr, _('held %(amount)s', amount=balance.held_credit|inr) if balance.held_credit else _('applied to next charges'), ''), (_('Net payable now'), balance.net_due|inr, _('due minus credit'), 'accent-amber')] %}{% endif %}
+    {% for label, value, sub, accent in tiles %}
     <div class="col-6 col-md-3"><div class="card-x stat {{ accent }}"><div class="label">{{ label }}</div><div class="value" style="font-size:1.3rem">{{ value }}</div><div class="sub">{{ sub }}</div></div></div>
     {% endfor %}
     <div class="col-12 d-flex gap-2 flex-wrap">
-      {% if can('payments.collect') %}<a class="btn btn-brand" href="{{ url_for('payments.collect', student_id=student.id) }}"><i class="bi bi-cash-coin"></i> {{ _('Collect fee') }}</a>{% endif %}
+      {% if can('payments.collect') and not (session and session.read_only) %}<a class="btn btn-brand" href="{{ url_for('payments.collect', student_id=student.id) }}"><i class="bi bi-cash-coin"></i> {{ _('Collect fee') }}</a>{% endif %}
       {% if balance.missing_fee_months %}<span class="alert alert-warning py-1 px-2 m-0 small">{{ ngettext('No fee configured for %(num)s month: add a slab or an override.', 'No fee configured for %(num)s months: add a slab or an override.', balance.missing_fee_months) }}</span>{% endif %}
     </div>
   </div></div>
@@ -54,7 +56,7 @@
         {% if wa.manual %}<a class="btn btn-ghost btn-sm" href="{{ wa.manual }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> {{ _('Share via WhatsApp (manual)') }}</a><div class="form-text small">{{ _('Opens WhatsApp on this device with the text filled in; you press send yourself.') }}</div>{% endif %}
         {% if wa.messages %}<div class="small-caps mt-3 mb-1">{{ _('Recent messages') }}</div>{% for m in wa.messages %}<div class="d-flex justify-content-between small border-bottom py-1" style="border-color:var(--line)!important"><span>{{ m.created_at|d }} · {{ m.template_key or _('reply') }}</span><span class="badge-x b-{{ m.status }}">{{ status_label(m.status) }}</span></div>{% endfor %}<a class="small" href="{{ url_for('whatsapp.history', q=student.name) }}">{{ _('All messages →') }}</a>{% endif %}
       </div></div>
-    {% if enrolment and can('students.edit') %}
+    {% if enrolment and can('students.edit') and not (session and session.is_closed) %}
     <form method="post" action="{{ url_for('students.billing', student_id=student.id) }}" class="card-x">{{ csrf() }}
       <div class="hd"><h3>{{ _('Billing · %(label)s', label=session.label) }}</h3></div>
       <div class="bd d-grid gap-2">
@@ -71,7 +73,7 @@
     {% endif %}
     <div class="card-x"><div class="hd"><h3>{{ _('Fee history') }}</h3></div>
       <div class="bd p-0">{% for r in student.fee_rates|reverse %}<div class="px-3 py-2 border-bottom" style="border-color:var(--line)!important"><div class="d-flex justify-content-between"><strong>{{ r.effective_from|month }}</strong><span>{{ (r.monthly_fee|inr) if r.monthly_fee is not none else _('slab fee') }}{% if r.monthly_discount %} {{ _('− %(amount)s/month', amount=r.monthly_discount|inr) }}{% endif %}</span></div><div class="small text-muted">{{ r.reason or '' }}{% if r.created_by %} · {{ r.created_by.name }}{% endif %}</div></div>{% else %}<div class="empty py-3">{{ _('Using slab fee by distance') }}</div>{% endfor %}</div>
-      {% if can('fees.edit') %}
+      {% if can('fees.edit') and not (session and session.is_closed) %}
       <form method="post" action="{{ url_for('students.fee_terms', student_id=student.id) }}" class="bd border-top" style="border-color:var(--line)!important">{{ csrf() }}
         <div class="small-caps mb-2">{{ _('New fee terms') }}</div>
         <div class="row g-2">

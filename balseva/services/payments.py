@@ -17,7 +17,7 @@ from ..models import (AcademicSession, JournalEntry, Payment, PaymentReversal,
 from ..money import D, ZERO
 from . import audit
 from .fees import (_charge_order, _charges_for, add_adjustment, apply_credit, current_month, current_session,
-                   session_for_date, student_balance, sync_student, today)
+                   opening_label, session_for_date, student_balance, sync_student, today)
 
 
 class PaymentError(ValueError):
@@ -67,6 +67,15 @@ def new_receipt_no(session: AcademicSession, legacy=False) -> str:
 
 # ---------------------------------------------------------------- recording
 
+def _writable(session: AcademicSession | None):
+    """A closed session takes no new payments or corrections unless the owner allowed changes."""
+    from .sessions import SessionLocked, ensure_writable
+    try:
+        ensure_writable(session)
+    except SessionLocked as exc:
+        raise PaymentError(str(exc)) from exc
+
+
 def payment_signature(student_id, amount, discount, mode, reference, paid_on) -> str:
     return "|".join([str(student_id), str(D(amount)), str(D(discount)), mode or "",
                      (reference or "").strip().lower(), paid_on.isoformat()])
@@ -108,6 +117,7 @@ def record_payment(student: Student, amount, mode: str, paid_on: date | None = N
     session = session_for_date(paid_on) or current_session()
     if session is None:
         raise PaymentError(_('Create an academic session first'))
+    _writable(session)
 
     _lock_student(student)
     sync_student(student)
@@ -174,6 +184,8 @@ def reverse_payment(payment: Payment, reason: str, actor=None, legacy=False, rev
         raise PaymentError(_('This payment is already reversed'))
     if not (reason or "").strip():
         raise PaymentError(_('A reason is required to reverse a payment'))
+    if not legacy:
+        _writable(payment.session)
     before = audit.snapshot(payment, ["status", "amount"])
     now = utcnow()
     for alloc in payment.allocations:
@@ -289,6 +301,7 @@ def change_mode(payment: Payment, new_mode: str, reason: str, actor, reference: 
     from . import ledger
     if payment.status != "active":
         raise PaymentError(_('Only an active payment can be corrected'))
+    _writable(payment.session)
     m = ledger.mode(new_mode)
     if m is None or (not m.selectable and new_mode != "other"):
         raise PaymentError(_('Choose a valid payment mode'))
@@ -320,7 +333,7 @@ def payment_months(payment: Payment) -> list[str]:
     for alloc in sorted([a for a in payment.allocations if a.released_at is None],
                         key=lambda a: _charge_order(a.charge)):
         c = alloc.charge
-        labels.append(_("Previous balance") if c.kind == "opening" else lmonth(c.period, short=True))
+        labels.append(opening_label(c.session) if c.kind == "opening" else lmonth(c.period, short=True))
     return labels
 
 

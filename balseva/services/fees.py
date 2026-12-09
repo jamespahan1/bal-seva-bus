@@ -43,7 +43,8 @@ def current_month() -> date:
 def current_session() -> AcademicSession | None:
     sess = db.session.scalar(select(AcademicSession).where(AcademicSession.is_current.is_(True)))
     if sess is None:
-        sess = db.session.scalar(select(AcademicSession).order_by(AcademicSession.start_year.desc()))
+        sess = db.session.scalar(select(AcademicSession).where(AcademicSession.is_upcoming.is_(False))
+                                 .order_by(AcademicSession.start_year.desc()))
     return sess
 
 
@@ -182,7 +183,7 @@ def sync_enrolment(enrolment: StudentEnrolment, as_of: date | None = None, slabs
     """Bring the monthly charges of one enrolment in line with its billing rules,
     up to the as_of month. Returns warnings (e.g. no fee configured)."""
     warnings = []
-    if enrolment.session.is_closed:
+    if enrolment.session.is_closed or enrolment.session.is_upcoming:  # nothing is billed before the owner starts it
         return warnings
     as_of = month_start(as_of or current_month())
     student = enrolment.student
@@ -314,28 +315,58 @@ class Balance:
     held_credit: Decimal = ZERO  # credit on hold pending a decision (e.g. legacy over-settlement)
     previous_balance: Decimal = ZERO  # outstanding on opening-balance charges
     missing_fee_months: int = 0
+    billed: Decimal = ZERO  # session view only: billed in the session (months + brought-forward balance)
+    carried: Decimal = ZERO  # session view only: closed by bringing it forward into the next session
 
     @property
     def net_due(self) -> Decimal:
         return max(ZERO, self.due - self.credit)
 
 
-def student_balance(student: Student, as_of: date | None = None, charges=None, slabs=None, payments=None) -> Balance:
-    as_of = month_start(as_of or current_month())
-    if charges is None:
-        charges = _charges_for(student.id)
+def session_as_of(session: AcademicSession) -> date:
+    """Dues of one session count up to this month: this month while it runs, April once it is over (May has no
+    fee), and nothing before it starts (the month before June)."""
+    now = current_month()
+    if now < session.start_date:
+        return date(session.start_year, 5, 1)
+    return min(now, session.end_month)
+
+
+def student_balance(student: Student, as_of: date | None = None, charges=None, slabs=None, payments=None,
+                    session: AcademicSession | None = None) -> Balance:
+    """Balance as of a month. With `session`, only that session's charges, payments and months count (the
+    session switcher); without it, everything the student owes today across sessions."""
+    if session is not None:
+        as_of = month_start(as_of or session_as_of(session))
+        if charges is None:
+            charges = _charges_for(student.id)
+        charges = [c for c in charges if c.session_id == session.id]
+        if payments is None:
+            payments = db.session.scalars(
+                select(Payment).where(Payment.student_id == student.id, Payment.status == "active")
+                .options(selectinload(Payment.allocations), selectinload(Payment.settlements))
+                .order_by(Payment.paid_on, Payment.id)).all()
+        payments = [p for p in payments if p.session_id == session.id]
+        enrolments = [e for e in student.enrolments if e.session_id == session.id and not e.session.is_closed]
+    else:
+        as_of = month_start(as_of or current_month())
+        if charges is None:
+            charges = _charges_for(student.id)
+        enrolments = [e for e in student.enrolments if not e.session.is_closed and not e.session.is_upcoming]
     bal = Balance()
     for c in charges:
         if c.void:
             continue
+        if session is not None:
+            bal.billed += c.amount
+            bal.carried += sum((a.amount for a in c.adjustments if a.kind == "carry_forward" and a.reversed_at is None),
+                               ZERO)
         if c.kind == "opening" or c.period <= as_of:  # an old balance is due at once
             bal.due += c.outstanding
             if c.kind == "opening":
                 bal.previous_balance += c.outstanding
     by_period = {(c.enrolment_id, c.period): c for c in charges if c.kind == "monthly" and not c.void}
-    for enrolment in student.enrolments:
-        if enrolment.session.is_closed:
-            continue
+    for enrolment in enrolments:
         for month in chargeable_months(enrolment):
             if month <= as_of:
                 continue
@@ -352,7 +383,7 @@ def student_balance(student: Student, as_of: date | None = None, charges=None, s
     return bal
 
 
-def balances_for(students, as_of: date | None = None) -> dict[int, Balance]:
+def balances_for(students, as_of: date | None = None, session: AcademicSession | None = None) -> dict[int, Balance]:
     """student_balance() for many students with a fixed number of queries (no per-student N+1):
     charges, payments, fee terms, enrolments and stop fees are loaded in bulk first."""
     students = list(students)
@@ -376,7 +407,8 @@ def balances_for(students, as_of: date | None = None) -> dict[int, Balance]:
                                 .order_by(Payment.paid_on, Payment.id)):
         payments[p.student_id].append(p)
     slabs = db.session.scalars(select(FeeSlab).where(FeeSlab.active.is_(True))).all()
-    return {s.id: student_balance(s, as_of, charges=charges[s.id], slabs=slabs, payments=payments[s.id])
+    return {s.id: student_balance(s, as_of, charges=charges[s.id], slabs=slabs, payments=payments[s.id],
+                                  session=session)
             for s in students}
 
 
@@ -415,20 +447,26 @@ def ledger(student: Student, as_of: date | None = None) -> list[LedgerRow]:
         else:
             status = "partial" if paid + disc > 0 else "due"
         receipts = sorted({a.payment.receipt_no for a in c.allocations if a.released_at is None})
-        label = _("Previous balance") if c.kind == "opening" else lmonth(c.period)
+        label = opening_label(c.session) if c.kind == "opening" else lmonth(c.period)
         rows.append(LedgerRow(label, c.period, c.kind, c.session.label, c.amount, paid, disc, carried,
                               c.outstanding, status, receipts))
     for enrolment in student.enrolments:
         if enrolment.session.is_closed:
             continue
         for month in chargeable_months(enrolment):
-            if month > as_of and (enrolment.id, month, "monthly") not in seen:
+            if month > as_of and (enrolment.id, month, "monthly") not in seen:  # upcoming sessions too (projected)
                 rate = rate_for(student, month)
                 if rate is not None:
                     rows.append(LedgerRow(lmonth(month), month, "monthly", enrolment.session.label,
                                           rate.net, ZERO, ZERO, ZERO, rate.net, "upcoming"))
     rows.sort(key=lambda r: (r.period, 0 if r.kind == "opening" else 1))
     return rows
+
+
+def opening_label(session: AcademicSession) -> str:
+    """An opening charge is the unpaid balance of the session before it."""
+    from ..months import session_short
+    return _("Brought forward from %(label)s", label=session_short(session.start_year - 1))
 
 
 def enrolment_for(student: Student, session: AcademicSession) -> StudentEnrolment | None:

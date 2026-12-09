@@ -5,17 +5,18 @@ from ..extensions import db
 from ..models import AcademicSession, Bus, Driver
 from ..months import month_label, parse_month
 from ..permissions import require
-from ..services.fees import current_month, current_session
+
 from ..services.reports import collection_statement, statement_pdf, statement_text, statement_xlsx
 
 bp = Blueprint("reports", __name__, url_prefix="/reports")
 
 
 def _params():
-    sess = db.session.get(AcademicSession, request.args.get("session", type=int) or 0) or current_session()
+    from ..services.sessions import default_month, viewed_session
+    sess = db.session.get(AcademicSession, request.args.get("session", type=int) or 0) or viewed_session()
     month = parse_month(request.args.get("month"))
-    if month not in sess.months:
-        month = current_month() if current_month() in sess.months else sess.months[0]
+    if month not in sess.months:  # this month while the session runs, April in May (no fee) or once it is over
+        month = default_month(sess)
     return sess, month, request.args.get("bus", type=int), request.args.get("driver", type=int)
 
 

@@ -9,11 +9,13 @@
 {%- endmacro %}
 <div class="page-head">
   <div><h2>{% set _first = (current_user.name or current_user.username).split()[0] %}{{ _('Good morning, %(name)s', name=_first) if hour < 12 else (_('Good afternoon, %(name)s', name=_first) if hour < 17 else _('Good evening, %(name)s', name=_first)) }}</h2>
-    <p>{{ today|ldate('%A, %d %B') }} · {{ _('Dues count months up to %(month)s; later months are shown as upcoming.', month=s.month|month) }}</p></div>
+    <p>{% if s.session and s.session.is_closed %}{{ _('Session %(label)s, as it ended (fees June to April).', label=s.session.label) }}{% elif s.session and s.session.is_upcoming %}{{ _('Session %(label)s has not started; nothing is due yet.', label=s.session.label) }}{% else %}{{ today|ldate('%A, %d %B') }} · {{ _('Dues count months up to %(month)s; later months are shown as upcoming.', month=s.month|month) }}{% endif %}</p></div>
   <div class="actions"><a class="btn btn-ghost" href="{{ url_for('reports.collection') }}"><i class="bi bi-file-earmark-text"></i> {{ _('Monthly statement') }}</a>
-    {% if can('payments.collect') %}<a class="btn btn-brand" href="{{ url_for('payments.collect') }}"><i class="bi bi-plus-lg"></i> {{ _('Collect fee') }}</a>{% endif %}</div>
+    {% if can('payments.collect') and not (active_session and active_session.read_only) %}<a class="btn btn-brand" href="{{ url_for('payments.collect') }}"><i class="bi bi-plus-lg"></i> {{ _('Collect fee') }}</a>{% endif %}</div>
 </div>
 
+{% if new_session %}<div class="alert alert-info" role="status" id="new-session-reminder"><i class="bi bi-calendar-plus" aria-hidden="true"></i><div><strong>{{ _('June is here: session %(label)s has not been started.', label=new_session.label) }}</strong>
+  {% if can('sessions.owner') %}{{ _('Check the students and balances, then start it.') }} <a href="{{ url_for('sessions.index') if new_session.upcoming else url_for('sessions.new') }}">{{ _('Start the new session') }}</a>{% else %}{{ _('The owner starts it from Settings > Sessions.') }}{% endif %}</div></div>{% endif %}
 {% if offsite and offsite.stale %}<div class="alert alert-warning" role="status" id="offsite-warning"><i class="bi bi-cloud-slash"></i><div><strong>{{ _('The Google Drive backup is out of date.') }}</strong> {{ _('Last successful off-site backup: %(when)s.', when=ist(offsite.last_ok_at)|dt if offsite.last_ok_at else _('never')) }} <a href="{{ url_for('admin.backups') }}">{{ _('Backups') }}</a></div></div>{% endif %}
 {% set month_due = s.month_total + s.outstanding %}
 <div class="dash-grid dash-main">
