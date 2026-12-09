@@ -32,6 +32,21 @@ msgstr ""
 msgid "%(change)s vs %(month)s"
 msgstr ""
 
+#: balseva/templates/maintenance/_due.html
+#, python-format
+msgid "%(date)s (%(num)s days ago)"
+msgstr ""
+
+#: balseva/templates/maintenance/_due.html
+#, python-format
+msgid "%(date)s (in %(num)s days)"
+msgstr ""
+
+#: balseva/templates/maintenance/_due.html
+#, python-format
+msgid "%(date)s (today)"
+msgstr ""
+
 #: balseva/templates/dashboard.html
 #, python-format
 msgid "%(drivers)s active drivers"
@@ -75,6 +90,16 @@ msgstr ""
 #: balseva/templates/fuel/odometer.html
 #, python-format
 msgid "%(km)s km in %(month)s"
+msgstr ""
+
+#: balseva/templates/maintenance/_due.html
+#, python-format
+msgid "%(km)s km over"
+msgstr ""
+
+#: balseva/templates/maintenance/_due.html
+#, python-format
+msgid "%(km)s km to go"
 msgstr ""
 
 #: balseva/templates/driver/home.html
@@ -246,6 +271,14 @@ msgid_plural "%(num)s audit log entries"
 msgstr[0] ""
 msgstr[1] ""
 
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/index.html
+#, python-format
+msgid "%(num)s bill"
+msgid_plural "%(num)s bills"
+msgstr[0] ""
+msgstr[1] ""
+
 #: balseva/templates/admin/data_reset.html
 #, python-format
 msgid "%(num)s bill or odometer photo"
@@ -278,6 +311,13 @@ msgstr[1] ""
 #, python-format
 msgid "%(num)s discount, waiver or carry-forward"
 msgid_plural "%(num)s discounts, waivers and carry-forwards"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/documents/index.html
+#, python-format
+msgid "%(num)s document"
+msgid_plural "%(num)s documents"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -363,6 +403,13 @@ msgid_plural "%(num)s other logins"
 msgstr[0] ""
 msgstr[1] ""
 
+#: balseva/templates/documents/bus.html balseva/templates/documents/detail.html
+#, python-format
+msgid "%(num)s page"
+msgid_plural "%(num)s pages"
+msgstr[0] ""
+msgstr[1] ""
+
 #: balseva/templates/admin/data_reset.html
 #, python-format
 msgid "%(num)s payment"
@@ -381,6 +428,13 @@ msgstr[1] ""
 #, python-format
 msgid "%(num)s payment with held credit"
 msgid_plural "%(num)s payments with held credit"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/documents/bus.html
+#, python-format
+msgid "%(num)s previous version"
+msgid_plural "%(num)s previous versions"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -403,6 +457,13 @@ msgstr[1] ""
 #, python-format
 msgid "%(num)s route (with its stops)"
 msgid_plural "%(num)s routes (with their stops)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s service & maintenance entry"
+msgid_plural "%(num)s service & maintenance entries"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -437,6 +498,13 @@ msgstr[1] ""
 #, python-format
 msgid "%(num)s transfer between accounts"
 msgid_plural "%(num)s transfers between accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: balseva/templates/admin/data_reset.html
+#, python-format
+msgid "%(num)s vehicle document (with its pages)"
+msgid_plural "%(num)s vehicle documents (with their pages)"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -567,8 +635,19 @@ msgstr ""
 msgid "2. Photo of the odometer"
 msgstr ""
 
+#: balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
+msgid "7 days or 500 km"
+msgstr ""
+
 #: balseva/services/payments.py
 msgid "A cheque number / bank reference is required for this mode"
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+msgid ""
+"A date, a km reading, or both. The dashboard and the daily summary remind"
+" you 7 days or 500 km before."
 msgstr ""
 
 #: balseva/templates/admin/user_form.html
@@ -577,6 +656,10 @@ msgstr ""
 
 #: balseva/services/stopfees.py
 msgid "A fee cannot be negative"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "A fuel expense cannot become a service entry"
 msgstr ""
 
 #: balseva/templates/accounts/modes.html
@@ -608,6 +691,12 @@ msgstr ""
 #: balseva/services/payments.py
 #, python-format
 msgid "A reference is required for %(m)s"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid ""
+"A repair or service bill? Add it to the bus’s service log. The expense is"
+" linked, not copied."
 msgstr ""
 
 #: balseva/templates/sessions/index.html
@@ -696,6 +785,7 @@ msgstr ""
 msgid "Active total %(total)s"
 msgstr ""
 
+#: balseva/templates/documents/bus.html
 #: balseva/templates/expenses/categories.html
 msgid "Add"
 msgstr ""
@@ -732,6 +822,10 @@ msgstr ""
 msgid "Add category"
 msgstr ""
 
+#: balseva/templates/documents/form.html balseva/templates/documents/index.html
+msgid "Add document"
+msgstr ""
+
 #: balseva/templates/expenses/index.html balseva/templates/expenses/new.html
 msgid "Add expense"
 msgstr ""
@@ -740,8 +834,17 @@ msgstr ""
 msgid "Add mode"
 msgstr ""
 
+#: balseva/templates/documents/bus.html
+msgid "Add other document"
+msgstr ""
+
 #: balseva/templates/driver/home.html
 msgid "Add reading"
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+#: balseva/templates/maintenance/index.html
+msgid "Add service"
 msgstr ""
 
 #: balseva/templates/masters/fee_slabs.html
@@ -770,6 +873,10 @@ msgstr ""
 
 #: balseva/templates/students/detail.html
 msgid "Add version"
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+msgid "Added"
 msgstr ""
 
 #: balseva/permissions.py
@@ -818,8 +925,10 @@ msgstr ""
 msgid "All appearance settings"
 msgstr ""
 
-#: balseva/templates/bulk/index.html balseva/templates/expenses/index.html
-#: balseva/templates/fuel/mileage.html balseva/templates/fuel/odometer.html
+#: balseva/templates/bulk/index.html balseva/templates/documents/index.html
+#: balseva/templates/expenses/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/fuel/odometer.html
+#: balseva/templates/maintenance/index.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/students/index.html
@@ -835,7 +944,7 @@ msgstr ""
 msgid "All caught up"
 msgstr ""
 
-#: balseva/templates/dashboard.html
+#: balseva/templates/dashboard.html balseva/templates/documents/index.html
 msgid "All documents"
 msgstr ""
 
@@ -861,6 +970,14 @@ msgstr ""
 
 #: balseva/templates/bulk/index.html
 msgid "All rows are validated first; nothing is saved if any row has an error."
+msgstr ""
+
+#: balseva/templates/maintenance/index.html
+msgid "All sessions"
+msgstr ""
+
+#: balseva/templates/maintenance/index.html
+msgid "All types"
 msgstr ""
 
 #: balseva/templates/driver/home.html
@@ -897,6 +1014,7 @@ msgstr ""
 #: balseva/templates/expenses/index.html
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/maintenance/index.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html balseva/templates/students/detail.html
@@ -906,6 +1024,7 @@ msgstr ""
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_review.html
 #: balseva/templates/expenses/_fields.html
+#: balseva/templates/maintenance/form.html
 msgid "Amount Rs"
 msgstr ""
 
@@ -937,6 +1056,12 @@ msgstr ""
 msgid "Amount received"
 msgstr ""
 
+#: balseva/templates/maintenance/form.html
+msgid ""
+"An entry with an amount is added to Expenses (category Maintenance) "
+"automatically."
+msgstr ""
+
 #: balseva/templates/whatsapp/send.html
 msgid "Announcement text"
 msgstr ""
@@ -957,7 +1082,8 @@ msgstr ""
 msgid "Any message"
 msgstr ""
 
-#: balseva/templates/expenses/index.html balseva/templates/payments/index.html
+#: balseva/templates/documents/index.html balseva/templates/expenses/index.html
+#: balseva/templates/payments/index.html
 #: balseva/templates/whatsapp/history.html
 msgid "Any status"
 msgstr ""
@@ -1054,10 +1180,6 @@ msgid "Ask the assistant"
 msgstr ""
 
 #: balseva/blueprints/masters.py
-msgid "Assigned conductor"
-msgstr ""
-
-#: balseva/blueprints/masters.py
 msgid "Assigned driver"
 msgstr ""
 
@@ -1067,6 +1189,16 @@ msgstr ""
 
 #: balseva/templates/auth/change_password.html
 msgid "At least 10 characters, letters and numbers."
+msgstr ""
+
+#: balseva/services/maintenance.py
+#, python-format
+msgid "At most %(num)s bills per entry"
+msgstr ""
+
+#: balseva/services/documents.py
+#, python-format
+msgid "At most %(num)s pages per document"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/admin/audit.html
@@ -1149,6 +1281,10 @@ msgstr ""
 msgid "Batteries"
 msgstr ""
 
+#: balseva/models.py
+msgid "Battery"
+msgstr ""
+
 #: balseva/templates/sessions/index.html
 msgid ""
 "Before 1 June it is created as upcoming; from 1 June you start it with "
@@ -1180,6 +1316,12 @@ msgstr ""
 msgid "Bill"
 msgstr ""
 
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/form.html
+#, python-format
+msgid "Bill %(num)s"
+msgstr ""
+
 #: balseva/templates/expenses/detail.html
 msgid "Bill PDF"
 msgstr ""
@@ -1198,6 +1340,10 @@ msgstr ""
 
 #: balseva/templates/expenses/new.html
 msgid "Bill photo or PDF"
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+msgid "Bill photos or PDF"
 msgstr ""
 
 #: balseva/services/expenses.py
@@ -1251,8 +1397,20 @@ msgstr ""
 msgid "Bills"
 msgstr ""
 
-#: balseva/templates/sessions/new.html balseva/templates/students/detail.html
-#: balseva/templates/students/index.html
+#: balseva/templates/maintenance/form.html
+msgid "Bills already saved"
+msgstr ""
+
+#: balseva/models.py
+msgid "Body work"
+msgstr ""
+
+#: balseva/models.py
+msgid "Brakes"
+msgstr ""
+
+#: balseva/templates/sessions/new.html balseva/templates/students/_rows.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
 msgid "Brought forward"
 msgstr ""
 
@@ -1279,14 +1437,19 @@ msgstr ""
 #: balseva/services/bulk.py balseva/services/receipts.py
 #: balseva/services/reports.py balseva/services/stopfees.py
 #: balseva/templates/accounts/report.html balseva/templates/bulk/index.html
-#: balseva/templates/dashboard.html balseva/templates/driver/expense_new.html
+#: balseva/templates/dashboard.html balseva/templates/documents/form.html
+#: balseva/templates/documents/index.html
+#: balseva/templates/driver/expense_new.html
 #: balseva/templates/driver/fuel_new.html
 #: balseva/templates/driver/odometer_new.html
 #: balseva/templates/expenses/_fields.html
 #: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
-#: balseva/templates/fuel/odometer.html balseva/templates/payments/index.html
-#: balseva/templates/payments/view.html
+#: balseva/templates/fuel/odometer.html
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/form.html
+#: balseva/templates/maintenance/index.html
+#: balseva/templates/payments/index.html balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/reports/daily_summary.html
 #: balseva/templates/sessions/new.html balseva/templates/students/detail.html
@@ -1359,10 +1522,11 @@ msgstr ""
 msgid "Can be started from %(day)s"
 msgstr ""
 
-#: balseva/templates/admin/user_form.html
+#: balseva/templates/admin/user_form.html balseva/templates/documents/form.html
 #: balseva/templates/driver/odometer_edit.html
-#: balseva/templates/expenses/new.html balseva/templates/masters/form.html
-#: balseva/templates/sessions/new.html balseva/templates/students/form.html
+#: balseva/templates/expenses/new.html balseva/templates/maintenance/form.html
+#: balseva/templates/masters/form.html balseva/templates/sessions/new.html
+#: balseva/templates/students/form.html
 msgid "Cancel"
 msgstr ""
 
@@ -1460,6 +1624,12 @@ msgid ""
 " is done."
 msgstr ""
 
+#: balseva/templates/maintenance/form.html
+msgid ""
+"Changing the amount, date, bus or paid-from account reverses the old "
+"expense and posts the corrected one. Removing the amount reverses it."
+msgstr ""
+
 #: balseva/templates/payments/collect.html
 msgid "Charge"
 msgstr ""
@@ -1468,12 +1638,37 @@ msgstr ""
 msgid "Check fuel fill"
 msgstr ""
 
+#: balseva/services/documents.py
+#, python-format
+msgid "Check the %(field)s"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "Check the amount"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "Check the date"
+msgstr ""
+
 #: balseva/services/expenses.py
 msgid "Check the date and amount"
 msgstr ""
 
 #: balseva/templates/driver/fuel_review.html
 msgid "Check the details"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "Check the next service date"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "Check the next service km"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "Check the odometer reading"
 msgstr ""
 
 #: balseva/templates/dashboard.html
@@ -1542,7 +1737,7 @@ msgstr ""
 msgid "Choose the account it was paid from"
 msgstr ""
 
-#: balseva/services/expenses.py
+#: balseva/services/expenses.py balseva/services/maintenance.py
 msgid "Choose the account it was paid from (cash / bank / UPI)"
 msgstr ""
 
@@ -1554,10 +1749,18 @@ msgstr ""
 msgid "Choose the account the refund is paid from"
 msgstr ""
 
+#: balseva/blueprints/documents.py balseva/services/maintenance.py
+msgid "Choose the bus"
+msgstr ""
+
 #: balseva/templates/prefs/appearance.html
 msgid ""
 "Choose the colours and whether the app is light or dark. Saved for your "
 "login on every device."
+msgstr ""
+
+#: balseva/services/documents.py
+msgid "Choose the document type"
 msgstr ""
 
 #: balseva/blueprints/feeadmin.py
@@ -1580,6 +1783,10 @@ msgstr ""
 msgid "Choose the month the new terms start."
 msgstr ""
 
+#: balseva/services/maintenance.py
+msgid "Choose the type of work"
+msgstr ""
+
 #: balseva/services/accounts.py
 msgid "Choose two different accounts"
 msgstr ""
@@ -1592,8 +1799,10 @@ msgstr ""
 msgid "Choose who gets the notification"
 msgstr ""
 
+#: balseva/templates/documents/form.html
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/expenses/_fields.html
+#: balseva/templates/maintenance/form.html
 msgid "Choose…"
 msgstr ""
 
@@ -1744,14 +1953,6 @@ msgstr ""
 
 #: balseva/services/receipts.py
 msgid "Computer-generated receipt. Please keep it for your records."
-msgstr ""
-
-#: balseva/blueprints/masters.py
-msgid "Conductor"
-msgstr ""
-
-#: balseva/blueprints/masters.py balseva/nav.py
-msgid "Conductors"
 msgstr ""
 
 #: balseva/templates/ai/_answer.html
@@ -1933,7 +2134,11 @@ msgstr ""
 #: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
-#: balseva/templates/fuel/odometer.html balseva/templates/payments/index.html
+#: balseva/templates/fuel/odometer.html
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/form.html
+#: balseva/templates/maintenance/index.html
+#: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html
 #: balseva/templates/reports/daily_summary.html
@@ -1962,7 +2167,8 @@ msgstr ""
 msgid "Default bus"
 msgstr ""
 
-#: balseva/templates/driver/home.html
+#: balseva/templates/documents/detail.html balseva/templates/driver/home.html
+#: balseva/templates/maintenance/detail.html
 msgid "Delete"
 msgstr ""
 
@@ -1987,8 +2193,22 @@ msgstr ""
 msgid "Delete this reading?"
 msgstr ""
 
+#: balseva/templates/maintenance/detail.html
+msgid "Delete this service entry? Its expense will be reversed."
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+msgid ""
+"Delete this version? If it is the current one, the previous version "
+"becomes current again."
+msgstr ""
+
 #: balseva/templates/payments/view.html
 msgid "Deleted in the old app"
+msgstr ""
+
+#: balseva/blueprints/documents.py
+msgid "Deleted. The previous version is current again."
 msgstr ""
 
 #: balseva/templates/admin/data_reset.html
@@ -2017,6 +2237,7 @@ msgstr ""
 
 #: balseva/templates/driver/expense_new.html
 #: balseva/templates/expenses/detail.html
+#: balseva/templates/masters/_bus_tabs.html
 msgid "Details"
 msgstr ""
 
@@ -2091,6 +2312,7 @@ msgstr ""
 msgid "Division"
 msgstr ""
 
+#: balseva/templates/documents/form.html balseva/templates/documents/index.html
 #: balseva/templates/expenses/detail.html
 msgid "Document"
 msgstr ""
@@ -2099,7 +2321,23 @@ msgstr ""
 msgid "Document / policy no"
 msgstr ""
 
+#: balseva/blueprints/documents.py
+msgid "Document deleted."
+msgstr ""
+
+#: balseva/blueprints/documents.py
+msgid "Document saved."
+msgstr ""
+
+#: balseva/nav.py balseva/templates/documents/bus.html
+#: balseva/templates/documents/index.html
+#: balseva/templates/masters/_bus_tabs.html balseva/templates/masters/list.html
+#: balseva/templates/reports/daily_summary.html
+msgid "Documents"
+msgstr ""
+
 #: balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
 msgid "Documents expiring"
 msgstr ""
 
@@ -2116,6 +2354,10 @@ msgstr ""
 msgid ""
 "Done. A backup of everything before this was saved as %(name)s; restore "
 "it below to undo."
+msgstr ""
+
+#: balseva/templates/_macros.html
+msgid "Download"
 msgstr ""
 
 #: balseva/templates/bulk/index.html
@@ -2221,6 +2463,10 @@ msgstr ""
 msgid "Due as of today"
 msgstr ""
 
+#: balseva/templates/maintenance/_due.html
+msgid "Due soon"
+msgstr ""
+
 #: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
 msgid "Due today"
 msgstr ""
@@ -2283,8 +2529,15 @@ msgstr ""
 msgid "Each ticked student keeps their bus, route, stop and fee settings."
 msgstr ""
 
-#: balseva/templates/driver/home.html balseva/templates/students/detail.html
+#: balseva/templates/documents/detail.html balseva/templates/driver/home.html
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/students/detail.html
 msgid "Edit"
+msgstr ""
+
+#: balseva/templates/documents/form.html
+#, python-format
+msgid "Edit %(doc)s"
 msgstr ""
 
 #: balseva/templates/sessions/index.html
@@ -2300,6 +2553,11 @@ msgstr ""
 #: balseva/templates/masters/form.html
 #, python-format
 msgid "Edit %(thing)s"
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+#, python-format
+msgid "Edit service entry #%(id)s"
 msgstr ""
 
 #: balseva/templates/students/form.html
@@ -2386,12 +2644,24 @@ msgstr ""
 msgid "Enter the bill date"
 msgstr ""
 
+#: balseva/services/maintenance.py
+msgid "Enter the date"
+msgstr ""
+
 #: balseva/services/expenses.py
 msgid "Enter the expense date"
 msgstr ""
 
+#: balseva/services/documents.py
+msgid "Enter the expiry date"
+msgstr ""
+
 #: balseva/services/fuel.py
 msgid "Enter the litres filled"
+msgstr ""
+
+#: balseva/services/documents.py
+msgid "Enter the name of the document"
 msgstr ""
 
 #: balseva/services/fuel.py
@@ -2404,6 +2674,10 @@ msgstr ""
 
 #: balseva/services/daily_summary.py
 msgid "Enter the time as HH:MM, for example 20:00"
+msgstr ""
+
+#: balseva/templates/maintenance/detail.html
+msgid "Entered"
 msgstr ""
 
 #: balseva/i18n.py
@@ -2435,7 +2709,9 @@ msgstr ""
 msgid "Excel round trip"
 msgstr ""
 
-#: balseva/templates/fuel/detail.html
+#: balseva/templates/documents/detail.html balseva/templates/fuel/detail.html
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/index.html
 msgid "Expense"
 msgstr ""
 
@@ -2455,6 +2731,14 @@ msgstr ""
 
 #: balseva/templates/expenses/categories.html
 msgid "Expense categories"
+msgstr ""
+
+#: balseva/templates/maintenance/detail.html
+msgid "Expense history"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "Expense not found"
 msgstr ""
 
 #: balseva/blueprints/accounts.py balseva/nav.py
@@ -2490,13 +2774,32 @@ msgstr ""
 msgid "Expenses paid"
 msgstr ""
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/_macros.html
+#: balseva/templates/documents/index.html
 msgid "Expired"
 msgstr ""
 
 #: balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
 #, python-format
 msgid "Expired %(date)s"
+msgstr ""
+
+#: balseva/templates/_macros.html
+msgid "Expiring"
+msgstr ""
+
+#: balseva/templates/documents/index.html
+msgid "Expiring in 30 days"
+msgstr ""
+
+#: balseva/templates/documents/index.html
+msgid "Expiry"
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+#: balseva/templates/documents/form.html
+msgid "Expiry date"
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/admin/backups.html
@@ -2588,7 +2891,9 @@ msgstr ""
 msgid "Fills"
 msgstr ""
 
-#: balseva/templates/admin/audit.html balseva/templates/expenses/index.html
+#: balseva/templates/admin/audit.html balseva/templates/documents/index.html
+#: balseva/templates/expenses/index.html
+#: balseva/templates/maintenance/index.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/whatsapp/history.html balseva/templates/whatsapp/send.html
 msgid "Filter"
@@ -2598,20 +2903,16 @@ msgstr ""
 msgid "Find a student"
 msgstr ""
 
-#: balseva/blueprints/masters.py balseva/services/dashboard.py
+#: balseva/blueprints/masters.py
 msgid "Fitness"
 msgstr ""
 
-#: balseva/blueprints/masters.py
-msgid "Fitness certificate no"
+#: balseva/models.py
+msgid "Fitness certificate"
 msgstr ""
 
 #: balseva/services/expenses.py
 msgid "Fitness certificates"
-msgstr ""
-
-#: balseva/blueprints/masters.py
-msgid "Fitness expiry"
 msgstr ""
 
 #: balseva/templates/driver/odometer_edit.html
@@ -2643,6 +2944,11 @@ msgstr ""
 #: balseva/templates/sessions/new.html
 #, python-format
 msgid "From %(cur)s to %(next)s"
+msgstr ""
+
+#: balseva/services/documents.py
+#, python-format
+msgid "From expense #%(id)s"
 msgstr ""
 
 #: balseva/blueprints/masters.py
@@ -2777,6 +3083,15 @@ msgstr ""
 
 #: balseva/templates/driver/expense_new.html
 msgid "Garage / shop"
+msgstr ""
+
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/form.html
+msgid "Garage / vendor"
+msgstr ""
+
+#: balseva/templates/maintenance/index.html
+msgid "Garage / work done"
 msgstr ""
 
 #: balseva/services/accounts.py balseva/templates/expenses/detail.html
@@ -2955,17 +3270,12 @@ msgstr ""
 msgid "Install app"
 msgstr ""
 
-#: balseva/blueprints/masters.py balseva/services/dashboard.py
-#: balseva/services/expenses.py
+#: balseva/blueprints/masters.py balseva/models.py balseva/services/expenses.py
 msgid "Insurance"
 msgstr ""
 
-#: balseva/blueprints/masters.py
-msgid "Insurance expiry"
-msgstr ""
-
-#: balseva/blueprints/masters.py
-msgid "Insurance policy no"
+#: balseva/templates/masters/form.html
+msgid "Insurance, permit, fitness, PUC, RC and road tax are kept in Documents."
 msgstr ""
 
 #: balseva/services/push.py
@@ -2980,11 +3290,20 @@ msgstr ""
 msgid "Invalid username or password."
 msgstr ""
 
+#: balseva/templates/documents/detail.html
+#: balseva/templates/documents/form.html
+msgid "Issue date"
+msgstr ""
+
 #: balseva/templates/sessions/_banner.html
 #, python-format
 msgid ""
 "It starts on %(day)s; nothing is billed and no balance is brought forward"
 " until the owner starts it."
+msgstr ""
+
+#: balseva/blueprints/maintenance.py
+msgid "Its expense is in Expenses."
 msgstr ""
 
 #: balseva/templates/students/detail.html balseva/templates/students/form.html
@@ -3031,10 +3350,10 @@ msgstr ""
 
 #: balseva/templates/admin/data_reset.html
 msgid ""
-"Keeps students, buses, routes and stops, stop fees and fee slabs, "
-"drivers, logins and settings. Monthly dues of current students are worked"
-" out again from their fee settings, with nothing paid. Balances brought "
-"over from the old app do not come back."
+"Keeps students, buses and their documents, routes and stops, stop fees "
+"and fee slabs, drivers, logins and settings. Monthly dues of current "
+"students are worked out again from their fee settings, with nothing paid."
+" Balances brought over from the old app do not come back."
 msgstr ""
 
 #: balseva/templates/admin/backups.html
@@ -3089,6 +3408,11 @@ msgstr ""
 #: balseva/templates/admin/daily_summary.html
 #, python-format
 msgid "Last run: %(day)s"
+msgstr ""
+
+#: balseva/templates/maintenance/index.html
+#, python-format
+msgid "Last service %(date)s"
 msgstr ""
 
 #: balseva/templates/admin/backups.html
@@ -3157,6 +3481,11 @@ msgid ""
 "see)."
 msgstr ""
 
+#: balseva/services/maintenance.py
+#, python-format
+msgid "Listed when due within %(days)s days or %(km)s km, or overdue"
+msgstr ""
+
 #: balseva/blueprints/fuel.py balseva/templates/driver/fuel_review.html
 #: balseva/templates/fuel/detail.html balseva/templates/fuel/index.html
 #: balseva/templates/fuel/mileage.html
@@ -3177,6 +3506,13 @@ msgstr ""
 msgid "Made at"
 msgstr ""
 
+#: balseva/templates/maintenance/form.html
+#, python-format
+msgid ""
+"Made from expense #%(id)s (%(amount)s, %(date)s). The expense is linked, "
+"not copied: no second expense is created."
+msgstr ""
+
 #: balseva/templates/base.html
 msgid "Main menu"
 msgstr ""
@@ -3191,6 +3527,10 @@ msgstr ""
 
 #: balseva/nav.py
 msgid "Maintenance bills"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Make a service entry"
 msgstr ""
 
 #: balseva/templates/sessions/_banner.html
@@ -3340,6 +3680,10 @@ msgstr ""
 msgid "More than the due is kept as advance credit."
 msgstr ""
 
+#: balseva/templates/documents/detail.html
+msgid "Moved from the bus record"
+msgstr ""
+
 #: balseva/templates/driver/expense_list.html
 msgid "My bills"
 msgstr ""
@@ -3359,6 +3703,10 @@ msgstr ""
 #: balseva/blueprints/masters.py balseva/templates/admin/users.html
 #: balseva/templates/expenses/categories.html
 msgid "Name"
+msgstr ""
+
+#: balseva/templates/documents/form.html
+msgid "Name of the document"
 msgstr ""
 
 #: balseva/templates/students/index.html
@@ -3473,6 +3821,24 @@ msgstr ""
 msgid "Next day"
 msgstr ""
 
+#: balseva/templates/maintenance/_due.html
+#: balseva/templates/maintenance/index.html
+msgid "Next service"
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+msgid "Next service at km"
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+msgid "Next service date"
+msgstr ""
+
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/form.html
+msgid "Next service due"
+msgstr ""
+
 #: balseva/blueprints/fuel.py balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 msgid "No"
@@ -3481,6 +3847,10 @@ msgstr ""
 #: balseva/templates/sessions/new.html
 #, python-format
 msgid "No active students in %(cur)s"
+msgstr ""
+
+#: balseva/templates/maintenance/detail.html
+msgid "No amount, no expense"
 msgstr ""
 
 #: balseva/templates/fuel/mileage.html
@@ -3535,6 +3905,10 @@ msgstr ""
 msgid "No differences (or no stop fees entered yet)"
 msgstr ""
 
+#: balseva/templates/documents/index.html
+msgid "No documents match"
+msgstr ""
+
 #: balseva/templates/approvals/index.html
 msgid "No driver collections are waiting for approval."
 msgstr ""
@@ -3551,6 +3925,11 @@ msgstr ""
 msgid "No expenses"
 msgstr ""
 
+#: balseva/templates/documents/bus.html balseva/templates/documents/detail.html
+#: balseva/templates/documents/index.html
+msgid "No expiry"
+msgstr ""
+
 #: balseva/templates/students/detail.html
 #, python-format
 msgid "No fee configured for %(num)s month: add a slab or an override."
@@ -3560,6 +3939,10 @@ msgstr[1] ""
 
 #: balseva/i18n.py
 msgid "No fee set"
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+msgid "No file uploaded yet."
 msgstr ""
 
 #: balseva/templates/driver/fuel_list.html
@@ -3580,6 +3963,10 @@ msgstr ""
 
 #: balseva/templates/sessions/_banner.html
 msgid "No new payments or edits."
+msgstr ""
+
+#: balseva/templates/documents/bus.html balseva/templates/documents/detail.html
+msgid "No number"
 msgstr ""
 
 #: balseva/templates/payments/view.html
@@ -3628,6 +4015,10 @@ msgstr ""
 
 #: balseva/templates/ai/_answer.html
 msgid "No rows"
+msgstr ""
+
+#: balseva/templates/maintenance/index.html
+msgid "No service entries yet"
 msgstr ""
 
 #: balseva/templates/sessions/index.html
@@ -3680,6 +4071,10 @@ msgstr ""
 msgid "No, partial"
 msgstr ""
 
+#: balseva/templates/documents/detail.html
+msgid "None yet. Renewing keeps the old document here."
+msgstr ""
+
 #: balseva/templates/fuel/detail.html
 msgid "Not a duplicate because…"
 msgstr ""
@@ -3697,6 +4092,10 @@ msgstr ""
 #: balseva/services/stopfees.py
 #, python-format
 msgid "Not a valid fee: %(raw)s"
+msgstr ""
+
+#: balseva/templates/documents/bus.html balseva/templates/documents/index.html
+msgid "Not added yet"
 msgstr ""
 
 #: balseva/templates/errors/403.html
@@ -3753,6 +4152,8 @@ msgid "Note (optional)"
 msgstr ""
 
 #: balseva/blueprints/masters.py balseva/blueprints/students.py
+#: balseva/templates/documents/detail.html
+#: balseva/templates/documents/form.html
 #: balseva/templates/masters/fee_slabs.html
 msgid "Notes"
 msgstr ""
@@ -3822,6 +4223,8 @@ msgstr[1] ""
 msgid "Notifications were not allowed."
 msgstr ""
 
+#: balseva/templates/documents/detail.html
+#: balseva/templates/documents/form.html balseva/templates/documents/index.html
 #: balseva/templates/whatsapp/batch.html
 #: balseva/templates/whatsapp/history.html
 msgid "Number"
@@ -3843,6 +4246,8 @@ msgstr ""
 
 #: balseva/templates/driver/fuel_review.html balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/index.html
 msgid "Odometer"
 msgstr ""
 
@@ -3872,6 +4277,10 @@ msgstr ""
 
 #: balseva/nav.py balseva/templates/driver/odometer_new.html
 msgid "Odometer reading"
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+msgid "Odometer reading (km)"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/fuel/odometer.html
@@ -3909,6 +4318,10 @@ msgstr ""
 
 #: balseva/templates/base.html
 msgid "Offline: entries are saved on this phone and sent when you're back online"
+msgstr ""
+
+#: balseva/models.py
+msgid "Oil change"
 msgstr ""
 
 #: balseva/i18n.py
@@ -3949,6 +4362,10 @@ msgstr ""
 msgid "Only an active payment can be corrected"
 msgstr ""
 
+#: balseva/services/maintenance.py
+msgid "Only an approved expense can become a service entry"
+msgstr ""
+
 #: balseva/services/expenses.py
 msgid "Only approved expenses can be reversed"
 msgstr ""
@@ -3977,13 +4394,22 @@ msgstr ""
 msgid "Only pending expenses can be rejected"
 msgstr ""
 
+#: balseva/services/documents.py
+msgid "Only the current version can be renewed"
+msgstr ""
+
 #: balseva/templates/whatsapp/send.html
 msgid "Only with fees due today"
 msgstr ""
 
-#: balseva/i18n.py balseva/templates/expenses/index.html
-#: balseva/templates/fuel/index.html
+#: balseva/i18n.py balseva/templates/documents/bus.html
+#: balseva/templates/documents/index.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/index.html balseva/templates/maintenance/index.html
 msgid "Open"
+msgstr ""
+
+#: balseva/templates/masters/form.html
+msgid "Open documents"
 msgstr ""
 
 #: balseva/templates/fuel/detail.html
@@ -3992,6 +4418,14 @@ msgstr ""
 
 #: balseva/templates/payments/collect.html
 msgid "Open months"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Open service entry"
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+msgid "Open the current one"
 msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
@@ -4044,6 +4478,10 @@ msgstr ""
 msgid "Optional"
 msgstr ""
 
+#: balseva/templates/documents/form.html
+msgid "Optional for RC"
+msgstr ""
+
 #: balseva/templates/driver/collect.html
 msgid "Optional for cash"
 msgstr ""
@@ -4094,6 +4532,10 @@ msgstr ""
 msgid "Outstanding notice"
 msgstr ""
 
+#: balseva/templates/maintenance/_due.html
+msgid "Overdue"
+msgstr ""
+
 #: balseva/services/stopfees.py
 msgid "Override since"
 msgstr ""
@@ -4106,6 +4548,10 @@ msgstr ""
 msgid "Owner's mobile number"
 msgstr ""
 
+#: balseva/templates/_macros.html balseva/templates/maintenance/detail.html
+msgid "PDF"
+msgstr ""
+
 #: balseva/i18n.py
 msgid "PDF bill"
 msgstr ""
@@ -4114,17 +4560,13 @@ msgstr ""
 msgid "PDF receipt"
 msgstr ""
 
-#: balseva/blueprints/masters.py balseva/services/dashboard.py
-#: balseva/services/expenses.py
+#: balseva/blueprints/masters.py balseva/models.py balseva/services/expenses.py
 msgid "PUC"
 msgstr ""
 
-#: balseva/blueprints/masters.py
-msgid "PUC expiry"
-msgstr ""
-
-#: balseva/blueprints/masters.py
-msgid "PUC no"
+#: balseva/templates/_macros.html balseva/templates/documents/detail.html
+#, python-format
+msgid "Page %(num)s"
 msgstr ""
 
 #: balseva/templates/admin/audit.html
@@ -4134,6 +4576,18 @@ msgstr ""
 
 #: balseva/templates/errors/404.html
 msgid "Page not found"
+msgstr ""
+
+#: balseva/templates/documents/index.html
+msgid "Pages"
+msgstr ""
+
+#: balseva/templates/documents/form.html
+msgid "Pages (photos or PDF)"
+msgstr ""
+
+#: balseva/templates/documents/form.html
+msgid "Pages already saved"
 msgstr ""
 
 #: balseva/i18n.py balseva/services/reports.py
@@ -4148,8 +4602,12 @@ msgstr ""
 
 #: balseva/services/accounts.py balseva/templates/expenses/_fields.html
 #: balseva/templates/expenses/detail.html balseva/templates/expenses/index.html
-#: balseva/templates/fuel/detail.html
+#: balseva/templates/fuel/detail.html balseva/templates/maintenance/detail.html
 msgid "Paid from"
+msgstr ""
+
+#: balseva/templates/maintenance/form.html
+msgid "Paid from (payment mode)"
 msgstr ""
 
 #: balseva/templates/approvals/index.html
@@ -4279,16 +4737,12 @@ msgstr ""
 msgid "Pending fees on Bus 1"
 msgstr ""
 
-#: balseva/blueprints/masters.py balseva/services/dashboard.py
+#: balseva/blueprints/masters.py
 msgid "Permit"
 msgstr ""
 
-#: balseva/blueprints/masters.py
-msgid "Permit expiry"
-msgstr ""
-
-#: balseva/blueprints/masters.py
-msgid "Permit no"
+#: balseva/models.py
+msgid "Permit / school bus permit"
 msgstr ""
 
 #: balseva/services/expenses.py
@@ -4393,6 +4847,14 @@ msgstr ""
 msgid "Previous day"
 msgstr ""
 
+#: balseva/templates/documents/detail.html
+msgid "Previous version"
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+msgid "Previous versions"
+msgstr ""
+
 #: balseva/templates/accounts/report.html
 msgid "Print"
 msgstr ""
@@ -4423,6 +4885,10 @@ msgstr ""
 
 #: balseva/i18n.py balseva/templates/whatsapp/batch.html
 msgid "Queued"
+msgstr ""
+
+#: balseva/models.py
+msgid "RC (registration)"
 msgstr ""
 
 #: balseva/templates/_macros.html
@@ -4710,6 +5176,10 @@ msgstr ""
 msgid "Registration no"
 msgstr ""
 
+#: balseva/models.py
+msgid "Regular service"
+msgstr ""
+
 #: balseva/templates/approvals/index.html
 #: balseva/templates/expenses/detail.html balseva/templates/fuel/detail.html
 msgid "Reject"
@@ -4755,12 +5225,40 @@ msgstr ""
 msgid "Remind pending parents"
 msgstr ""
 
+#: balseva/templates/documents/form.html
+#, python-format
+msgid "Remove page %(num)s"
+msgstr ""
+
 #: balseva/templates/accounts/modes.html
 msgid "Rename"
 msgstr ""
 
 #: balseva/templates/accounts/modes.html
 msgid "Rename an account"
+msgstr ""
+
+#: balseva/templates/documents/bus.html balseva/templates/documents/detail.html
+msgid "Renew"
+msgstr ""
+
+#: balseva/templates/documents/form.html
+#, python-format
+msgid "Renew %(doc)s"
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+msgid ""
+"Renew when you get the new document: the old one is kept below as a "
+"previous version. Edit only corrects mistakes."
+msgstr ""
+
+#: balseva/blueprints/documents.py
+msgid "Renewed. The old document is kept as a previous version."
+msgstr ""
+
+#: balseva/models.py
+msgid "Repair"
 msgstr ""
 
 #: balseva/templates/driver/expense_new.html
@@ -4846,12 +5344,17 @@ msgid "Reverse receipt %(receipt)s as a duplicate?"
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/expenses/detail.html
+#: balseva/templates/maintenance/index.html
 #: balseva/templates/payments/index.html
 msgid "Reversed"
 msgstr ""
 
 #: balseva/services/accounts.py
 msgid "Reversed expenses are listed for the record but not counted."
+msgstr ""
+
+#: balseva/templates/maintenance/detail.html
+msgid "Reversed from Expenses"
 msgstr ""
 
 #: balseva/templates/dashboard.html balseva/templates/expenses/index.html
@@ -4865,6 +5368,10 @@ msgstr ""
 
 #: balseva/templates/fuel/detail.html
 msgid "Reviewed"
+msgstr ""
+
+#: balseva/models.py
+msgid "Road tax"
 msgstr ""
 
 #: balseva/templates/admin/user_form.html balseva/templates/admin/users.html
@@ -4929,7 +5436,8 @@ msgstr ""
 
 #: balseva/templates/accounts/modes.html
 #: balseva/templates/admin/daily_summary.html
-#: balseva/templates/admin/user_form.html balseva/templates/fuel/odometer.html
+#: balseva/templates/admin/user_form.html balseva/templates/documents/form.html
+#: balseva/templates/fuel/odometer.html balseva/templates/maintenance/form.html
 #: balseva/templates/masters/form.html balseva/templates/masters/stops.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/students/form.html
@@ -4978,6 +5486,10 @@ msgstr ""
 
 #: balseva/templates/accounts/index.html
 msgid "Save reconciliation"
+msgstr ""
+
+#: balseva/templates/documents/form.html
+msgid "Save renewal"
 msgstr ""
 
 #: balseva/templates/driver/home.html
@@ -5081,12 +5593,46 @@ msgstr ""
 msgid "Sent for office approval (#%(id)s). It becomes official once verified."
 msgstr ""
 
+#: balseva/i18n.py
+msgid "Service"
+msgstr ""
+
+#: balseva/nav.py balseva/templates/dashboard.html
+#: balseva/templates/maintenance/index.html
+#: balseva/templates/masters/_bus_tabs.html
+#: balseva/templates/reports/daily_summary.html
+msgid "Service & maintenance"
+msgstr ""
+
+#: balseva/templates/dashboard.html
+#: balseva/templates/reports/daily_summary.html
+msgid "Service due"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid "Service entry"
+msgstr ""
+
+#: balseva/templates/maintenance/detail.html
+#, python-format
+msgid "Service entry #%(id)s"
+msgstr ""
+
+#: balseva/blueprints/maintenance.py
+msgid "Service entry deleted. Its expense was reversed."
+msgstr ""
+
+#: balseva/blueprints/maintenance.py
+msgid "Service entry saved."
+msgstr ""
+
 #: balseva/services/expenses.py
 msgid "Servicing"
 msgstr ""
 
 #: balseva/services/accounts.py balseva/services/receipts.py
 #: balseva/templates/accounts/report.html
+#: balseva/templates/maintenance/index.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/sessions/index.html balseva/templates/students/detail.html
 msgid "Session"
@@ -5132,12 +5678,20 @@ msgid ""
 "forward from %(cur)s."
 msgstr ""
 
+#: balseva/templates/maintenance/index.html
+msgid "Session in the top bar"
+msgstr ""
+
 #: balseva/nav.py balseva/templates/sessions/index.html
 msgid "Sessions"
 msgstr ""
 
 #: balseva/templates/sessions/index.html
 msgid "Sessions (June – May)"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "Set the bus on the expense first (Correct), then make the service entry"
 msgstr ""
 
 #: balseva/blueprints/admin.py balseva/blueprints/feeadmin.py
@@ -5220,6 +5774,11 @@ msgstr ""
 msgid "Spent"
 msgstr ""
 
+#: balseva/templates/maintenance/index.html
+#, python-format
+msgid "Spent %(total)s"
+msgstr ""
+
 #: balseva/templates/sessions/index.html
 #, python-format
 msgid "Start %(label)s"
@@ -5272,9 +5831,10 @@ msgstr ""
 #: balseva/services/accounts.py balseva/services/reports.py
 #: balseva/templates/accounts/index.html balseva/templates/admin/users.html
 #: balseva/templates/ai/audit.html balseva/templates/dashboard.html
-#: balseva/templates/expenses/index.html balseva/templates/fuel/index.html
-#: balseva/templates/masters/fee_slabs.html balseva/templates/masters/list.html
-#: balseva/templates/masters/stops.html balseva/templates/payments/collect.html
+#: balseva/templates/documents/index.html balseva/templates/expenses/index.html
+#: balseva/templates/fuel/index.html balseva/templates/masters/fee_slabs.html
+#: balseva/templates/masters/list.html balseva/templates/masters/stops.html
+#: balseva/templates/payments/collect.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/sessions/index.html balseva/templates/students/detail.html
@@ -5547,6 +6107,17 @@ msgstr ""
 msgid "The bill date cannot be in the future"
 msgstr ""
 
+#: balseva/templates/documents/form.html
+#, python-format
+msgid ""
+"The current document (%(number)s, valid till %(date)s) will be kept as a "
+"previous version."
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "The date cannot be in the future"
+msgstr ""
+
 #: balseva/templates/fuel/odometer.html
 msgid ""
 "The driver changed this reading the same day. The old value and photo are"
@@ -5564,8 +6135,16 @@ msgstr ""
 msgid "The expense date cannot be in the future"
 msgstr ""
 
+#: balseva/services/maintenance.py
+msgid "The expense is for another bus"
+msgstr ""
+
 #: balseva/templates/expenses/detail.html
 msgid "The expense stays in the register; a reversal posting undoes it."
+msgstr ""
+
+#: balseva/services/documents.py
+msgid "The expiry date is before the issue date"
 msgstr ""
 
 #: balseva/services/uploads.py
@@ -5576,8 +6155,20 @@ msgstr ""
 msgid "The file is larger than 10 MB"
 msgstr ""
 
+#: balseva/services/documents.py
+msgid "The issue date cannot be in the future"
+msgstr ""
+
 #: balseva/blueprints/auth.py
 msgid "The new passwords do not match."
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "The next service date must be after the service date"
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "The next service km must be more than the odometer reading"
 msgstr ""
 
 #: balseva/services/odometer.py
@@ -5682,6 +6273,16 @@ msgid ""
 "the Home Screen (Share > Add to Home Screen)."
 msgstr ""
 
+#: balseva/services/documents.py
+msgid ""
+"This bus already has this document. Open it and choose Renew to add the "
+"new one."
+msgstr ""
+
+#: balseva/services/documents.py
+msgid "This document was deleted"
+msgstr ""
+
 #: balseva/services/fuel.py
 msgid "This entry cannot be changed any more"
 msgstr ""
@@ -5689,6 +6290,30 @@ msgstr ""
 #: balseva/templates/driver/fuel_review.html
 #, python-format
 msgid "This entry is <strong>%(status)s</strong>."
+msgstr ""
+
+#: balseva/services/maintenance.py
+msgid "This entry was deleted"
+msgstr ""
+
+#: balseva/templates/expenses/detail.html
+msgid ""
+"This expense comes from a service entry. To change or cancel it, edit or "
+"delete the service entry."
+msgstr ""
+
+#: balseva/services/expenses.py
+#, python-format
+msgid "This expense comes from service entry #%(id)s. Edit or delete it there."
+msgstr ""
+
+#: balseva/services/maintenance.py
+#, python-format
+msgid "This expense is already linked to service entry #%(id)s"
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+msgid "This is a previous version."
 msgstr ""
 
 #: balseva/templates/approvals/index.html
@@ -5837,6 +6462,11 @@ msgstr ""
 msgid "Turn on"
 msgstr ""
 
+#: balseva/templates/maintenance/form.html
+#: balseva/templates/maintenance/index.html
+msgid "Type"
+msgstr ""
+
 #: balseva/blueprints/admin.py
 #, python-format
 msgid ""
@@ -5848,7 +6478,7 @@ msgstr ""
 msgid "Type a name, admission no or phone…"
 msgstr ""
 
-#: balseva/services/expenses.py
+#: balseva/models.py balseva/services/expenses.py
 msgid "Tyres"
 msgstr ""
 
@@ -6045,6 +6675,10 @@ msgstr ""
 msgid "Using slab fee by distance"
 msgstr ""
 
+#: balseva/templates/_macros.html balseva/templates/documents/index.html
+msgid "Valid"
+msgstr ""
+
 #: balseva/services/fuel.py
 msgid "Values cannot be negative"
 msgstr ""
@@ -6070,6 +6704,10 @@ msgstr ""
 
 #: balseva/templates/expenses/index.html
 msgid "Vendor / details"
+msgstr ""
+
+#: balseva/templates/documents/detail.html
+msgid "View"
 msgstr ""
 
 #: balseva/templates/fuel/detail.html
@@ -6189,6 +6827,11 @@ msgstr ""
 msgid "Who gets it"
 msgstr ""
 
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/form.html
+msgid "Work done / parts"
+msgstr ""
+
 #: balseva/templates/fees/held_credit.html
 msgid "Write off"
 msgstr ""
@@ -6242,6 +6885,12 @@ msgstr ""
 msgid ""
 "You can change a reading only on the day it was taken. Ask the office to "
 "correct it."
+msgstr ""
+
+#: balseva/templates/documents/form.html
+msgid ""
+"You can choose several files: one photo per page, or a PDF. Up to 10 MB "
+"each; photos are made smaller."
 msgstr ""
 
 #: balseva/templates/driver/odometer_edit.html
@@ -6310,6 +6959,13 @@ msgstr ""
 msgid "approved expenses"
 msgstr ""
 
+#: balseva/templates/maintenance/_due.html
+#: balseva/templates/maintenance/detail.html
+#: balseva/templates/maintenance/index.html
+#, python-format
+msgid "at %(km)s km"
+msgstr ""
+
 #: balseva/templates/students/detail.html
 msgid "blank = slab"
 msgstr ""
@@ -6366,6 +7022,10 @@ msgstr ""
 msgid "date not set"
 msgstr ""
 
+#: balseva/templates/expenses/detail.html
+msgid "deleted"
+msgstr ""
+
 #: balseva/templates/accounts/index.html
 msgid "deposit slip / UTR"
 msgstr ""
@@ -6391,12 +7051,24 @@ msgstr ""
 msgid "e.g. Bus 2 will run 15 minutes late tomorrow."
 msgstr ""
 
+#: balseva/templates/documents/form.html
+msgid "e.g. Speed governor certificate"
+msgstr ""
+
 #: balseva/templates/fuel/detail.html
 msgid "e.g. meter replaced"
 msgstr ""
 
 #: balseva/templates/students/detail.html
 msgid "e.g. sibling"
+msgstr ""
+
+#: balseva/templates/reports/daily_summary.html
+msgid "expired or within 30 days"
+msgstr ""
+
+#: balseva/services/documents.py
+msgid "expiry date"
 msgstr ""
 
 #: balseva/templates/accounts/report.html
@@ -6433,6 +7105,10 @@ msgstr ""
 #: balseva/templates/accounts/index.html
 #, python-format
 msgid "income %(income)s − expenses %(expenses)s"
+msgstr ""
+
+#: balseva/services/documents.py
+msgid "issue date"
 msgstr ""
 
 #: balseva/templates/dashboard.html
@@ -6530,6 +7206,10 @@ msgstr ""
 
 #: balseva/templates/fuel/mileage.html
 msgid "no full-to-full yet"
+msgstr ""
+
+#: balseva/templates/maintenance/_due.html
+msgid "no odometer reading yet"
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/payments/collect.html
@@ -6634,6 +7314,10 @@ msgstr ""
 msgid "reference (if needed)"
 msgstr ""
 
+#: balseva/templates/maintenance/form.html
+msgid "remove"
+msgstr ""
+
 #: balseva/templates/students/detail.html
 msgid "reply"
 msgstr ""
@@ -6687,6 +7371,11 @@ msgstr ""
 #: balseva/templates/sessions/new.html
 #, python-format
 msgid "unpaid, brought forward from %(cur)s"
+msgstr ""
+
+#: balseva/templates/documents/bus.html
+#, python-format
+msgid "valid till %(date)s"
 msgstr ""
 
 #: balseva/templates/admin/audit.html

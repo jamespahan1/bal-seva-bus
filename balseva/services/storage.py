@@ -48,8 +48,19 @@ class LocalStorage(Storage):
         return self._path(key).exists()
 
 
-def get_storage() -> Storage:
+# Vehicle documents (RC, insurance, permit, ...) are kept in their own folder, apart from receipts, fuel and expense
+# bills: UPLOAD_DIR/documents/ instead of UPLOAD_DIR/files/. Both are inside UPLOAD_DIR, so backups and the restore
+# (services/backup.py) carry them.
+AREAS = {"files": "files", "documents": "documents"}
+DOCUMENT_KINDS = frozenset({"vehicle_doc"})
+
+
+def area_for(kind: str | None) -> str:
+    return "documents" if kind in DOCUMENT_KINDS else "files"
+
+
+def get_storage(area: str = "files") -> Storage:
     backend = current_app.config.get("STORAGE_BACKEND", "local")
     if backend == "local":
-        return LocalStorage(os.path.join(current_app.config["UPLOAD_DIR"], "files"))
+        return LocalStorage(os.path.join(current_app.config["UPLOAD_DIR"], AREAS[area]))
     raise RuntimeError(f"Unknown STORAGE_BACKEND {backend!r} (S3 backend is a later milestone)")

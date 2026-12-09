@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% set heading = _('Edit service entry #%(id)s', id=entry.id) if entry else _('Add service') %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" class="card-x" style="max-width: 980px" data-once>{{ csrf() }}
+  {% if linked %}<input type="hidden" name="expense" value="{{ linked.id }}">{% endif %}
+  <div class="hd"><h2>{{ heading }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('maintenance.detail', entry_id=entry.id) if entry else url_for('maintenance.index') }}">{{ _('Cancel') }}</a></div>
+  <div class="bd">
+    {% if linked %}<p class="small"><i class="bi bi-link-45deg"></i> {{ _('Made from expense #%(id)s (%(amount)s, %(date)s). The expense is linked, not copied: no second expense is created.', id=linked.id, amount=linked.amount|inr, date=linked.expense_date|d) }}</p>
+    {% elif entry %}<p class="small text-muted">{{ _('Changing the amount, date, bus or paid-from account reverses the old expense and posts the corrected one. Removing the amount reverses it.') }}</p>
+    {% else %}<p class="small text-muted">{{ _('An entry with an amount is added to Expenses (category Maintenance) automatically.') }}</p>{% endif %}
+    <div class="row g-3">
+      <div class="col-md-4"><label class="form-label" for="sBus">{{ _('Bus') }} <span class="text-danger">*</span></label><select class="form-select" id="sBus" name="bus_id" required {{ 'disabled' if linked }}><option value="">{{ _('Choose…') }}</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if v.get('bus_id')|string == b.id|string }}>{{ b.label }}</option>{% endfor %}</select>{% if linked %}<input type="hidden" name="bus_id" value="{{ v.get('bus_id') }}">{% endif %}</div>
+      <div class="col-6 col-md-4"><label class="form-label" for="sDate">{{ _('Date') }} <span class="text-danger">*</span></label><input class="form-control" type="date" id="sDate" name="service_date" value="{{ v.get('service_date', '') }}" max="{{ today.isoformat() }}" required {{ 'readonly' if linked }}></div>
+      <div class="col-6 col-md-4"><label class="form-label" for="sType">{{ _('Type') }} <span class="text-danger">*</span></label><select class="form-select" id="sType" name="service_type" required><option value="">{{ _('Choose…') }}</option>{% for t, l in types %}<option value="{{ t }}" {{ 'selected' if v.get('service_type') == t }}>{{ l }}</option>{% endfor %}</select></div>
+      <div class="col-md-6"><label class="form-label" for="sGar">{{ _('Garage / vendor') }}</label><input class="form-control" id="sGar" name="garage" maxlength="120" value="{{ v.get('garage', '') }}"></div>
+      <div class="col-md-6"><label class="form-label" for="sOdo">{{ _('Odometer reading (km)') }}</label><input class="form-control" type="number" inputmode="numeric" step="0.1" min="0" id="sOdo" name="odometer_km" value="{{ v.get('odometer_km', '') }}"></div>
+      <div class="col-12"><label class="form-label" for="sWork">{{ _('Work done / parts') }}</label><textarea class="form-control" id="sWork" name="work_done" rows="2">{{ v.get('work_done', '') }}</textarea></div>
+      {% if not linked %}
+      <div class="col-6 col-md-4"><label class="form-label" for="sAmt">{{ _('Amount Rs') }}</label><input class="form-control" type="number" step="0.01" min="0" inputmode="decimal" id="sAmt" name="amount" value="{{ v.get('amount', '') }}"></div>
+      <div class="col-6 col-md-4"><label class="form-label" for="sPaid">{{ _('Paid from (payment mode)') }}</label><select class="form-select" id="sPaid" name="paid_from">{% for a in accounts %}<option value="{{ a.code }}" {{ 'selected' if v.get('paid_from') == a.code }}>{{ a.name|tr }}</option>{% endfor %}</select></div>
+      {% endif %}
+      <div class="col-md-4"><label class="form-label" for="sFiles">{{ _('Bill photos or PDF') }}</label><input class="form-control" type="file" id="sFiles" name="files" accept="image/jpeg,image/png,image/webp,application/pdf" multiple></div>
+      {% if entry and entry.files %}<div class="col-12"><div class="form-label">{{ _('Bills already saved') }}</div><div class="d-flex flex-wrap gap-3">{% for f in entry.files %}<div class="form-check"><input class="form-check-input" type="checkbox" name="remove_file" value="{{ f.id }}" id="rm{{ f.id }}"><label class="form-check-label small" for="rm{{ f.id }}"><a href="{{ url_for('files.view', file_id=f.file_id) }}" target="_blank" rel="noopener">{{ _('Bill %(num)s', num=loop.index) }}</a> · {{ _('remove') }}</label></div>{% endfor %}</div></div>{% endif %}
+      <div class="col-12"><h3 class="h6 mb-0 mt-2">{{ _('Next service due') }}</h3><div class="form-text small mt-0">{{ _('A date, a km reading, or both. The dashboard and the daily summary remind you 7 days or 500 km before.') }}</div></div>
+      <div class="col-6 col-md-4"><label class="form-label" for="sNd">{{ _('Next service date') }}</label><input class="form-control" type="date" id="sNd" name="next_due_date" value="{{ v.get('next_due_date', '') }}"></div>
+      <div class="col-6 col-md-4"><label class="form-label" for="sNk">{{ _('Next service at km') }}</label><input class="form-control" type="number" inputmode="numeric" step="1" min="0" id="sNk" name="next_due_km" value="{{ v.get('next_due_km', '') }}"></div>
+    </div>
+  </div>
+  <div class="hd" style="border-top:1px solid var(--hairline)"><span></span><button class="btn btn-brand" type="submit"><i class="bi bi-check2"></i> {{ _('Save') }}</button></div>
+</form>
+{% endblock %}

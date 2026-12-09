@@ -120,13 +120,18 @@ def test_reject_and_correct(world, db):
         exp.reverse(pending, admin, "x")
 
 
-def test_insurance_expense_updates_bus_expiry(world, db):
+def test_insurance_expense_renews_hub_document(world, db):
+    from balseva.services import documents
+    admin_expense(world, 25000, "Insurance", document_no="POL-100", document_expiry="2026-12-01")
+    first = documents.current_of(world["bus1"].id, "insurance")
+    assert first.expiry_date == date(2026, 12, 1) and first.number == "POL-100" and first.source == "expense"
     e = admin_expense(world, 25000, "Insurance", document_no="POL-123", document_expiry="2027-11-01")
-    bus = world["bus1"]
-    assert bus.insurance_expiry == date(2027, 11, 1) and bus.insurance_no == "POL-123"
+    doc = documents.current_of(world["bus1"].id, "insurance")
+    assert doc.expiry_date == date(2027, 11, 1) and doc.number == "POL-123" and doc.expense_id == e.id
+    assert [p.id for p in documents.history(doc)] == [first.id]  # the old one is a previous version
     from balseva.models import AuditLog
-    assert db.session.scalar(db.select(AuditLog).where(AuditLog.entity_type == "buses",
-                                                       AuditLog.summary.like("%insurance%")))
+    assert db.session.scalar(db.select(AuditLog).where(AuditLog.entity_type == "vehicle_documents",
+                                                       AuditLog.summary.like("%insurance renewed%")))
 
 
 def test_net_surplus_excludes_outstanding_fees(world, db):

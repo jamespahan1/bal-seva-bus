@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_macros.html" import doc_status with context %}
+{% block title %}{{ _('Documents') }} · {{ bus.name }}{% endblock %}
+{% block content %}
+{% include "masters/_bus_tabs.html" %}
+<div class="card-x">
+  <div class="hd flex-wrap"><div><h2>{{ bus.label }}</h2><span class="sub">{{ _('Documents') }}</span></div>
+    {% if can('documents.edit') %}<a class="btn btn-brand btn-sm" href="{{ url_for('documents.new', bus=bus.id, type='other') }}"><i class="bi bi-plus-lg"></i> {{ _('Add other document') }}</a>{% endif %}</div>
+  <div class="bd pt-0">
+  {% for t in standard + ('other',) %}{% set label = dict(doc_types)[t] %}
+    {% for d in by_type.get(t, []) %}{% set st = status_of(d) %}{% set prev = history[d.id] %}
+    <div class="doc-card"><span class="doc-ico"><i class="bi {{ icons[t] }}"></i></span>
+      <div class="grow"><div class="fw-semibold">{{ d.type_label }}</div>
+        <div class="small text-muted">{{ d.number or _('No number') }} · {% if d.expiry_date %}{{ _('valid till %(date)s', date=d.expiry_date|d) }}{% else %}{{ _('No expiry') }}{% endif %} · {{ ngettext('%(num)s page', '%(num)s pages', d.files|length) }}{% if prev %} · {{ ngettext('%(num)s previous version', '%(num)s previous versions', prev|length) }}{% endif %}</div>
+        <div class="mt-1">{{ doc_status(st, d) }}</div></div>
+      <div class="acts"><a class="btn btn-ghost btn-sm" href="{{ url_for('documents.detail', doc_id=d.id) }}">{{ _('Open') }}</a>
+        {% if can('documents.edit') %}<a class="btn btn-ghost btn-sm" href="{{ url_for('documents.renew', doc_id=d.id) }}"><i class="bi bi-arrow-repeat"></i> {{ _('Renew') }}</a>{% endif %}</div></div>
+    {% else %}{% if t != 'other' %}
+    <div class="doc-card"><span class="doc-ico"><i class="bi {{ icons[t] }}"></i></span>
+      <div class="grow"><div class="fw-semibold">{{ label }}</div><div class="small text-muted">{{ _('Not added yet') }}</div></div>
+      {% if can('documents.edit') %}<div class="acts"><a class="btn btn-ghost btn-sm" href="{{ url_for('documents.new', bus=bus.id, type=t) }}"><i class="bi bi-plus"></i> {{ _('Add') }}</a></div>{% endif %}</div>
+    {% endif %}{% endfor %}
+  {% endfor %}
+  </div>
+</div>
+{% endblock %}

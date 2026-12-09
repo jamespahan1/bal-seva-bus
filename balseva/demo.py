@@ -3,7 +3,7 @@ import random
 from datetime import date, timedelta
 
 from .extensions import db
-from .models import Bus, Conductor, Driver, FeeSlab, Route, Stop, Student, User
+from .models import Bus, Driver, VehicleDocument, FeeSlab, Route, Stop, Student, User
 from .money import D
 from .security import hash_password
 from .services.fees import current_month, sync_student, today
@@ -28,20 +28,30 @@ def seed(start_year=None):
     ])
     drivers = [Driver(name=f"Driver {n} Demo", phone=f"98{rnd.randint(10000000, 99999999)}",
                       license_no=f"MH14-DEMO-{n}", license_expiry=t + timedelta(days=200 * n)) for n in (1, 2, 3)]
-    conductors = [Conductor(name=f"Conductor {n} Demo", phone=f"97{rnd.randint(10000000, 99999999)}") for n in (1, 2)]
-    db.session.add_all(drivers + conductors)
+    db.session.add_all(drivers)
     db.session.flush()
     buses = []
     for i, name in enumerate(["Bus 1", "Bus 2", "Bus 3"]):
-        bus = Bus(name=name, registration_no=f"MH14DM{1001 + i}", capacity=32 + 8 * i, driver_id=drivers[i].id,
-                  conductor_id=conductors[i % 2].id, insurance_no=f"INS-DEMO-{i}",
-                  insurance_expiry=t + timedelta(days=[20, 140, 300][i]), permit_no=f"PRM-DEMO-{i}",
-                  permit_expiry=t + timedelta(days=[90, -3, 250][i]), fitness_no=f"FIT-DEMO-{i}",
-                  fitness_expiry=t + timedelta(days=[180, 60, 400][i]), puc_no=f"PUC-DEMO-{i}",
-                  puc_expiry=t + timedelta(days=[12, 75, 95][i]))
+        bus = Bus(name=name, registration_no=f"MH14DM{1001 + i}", capacity=32 + 8 * i, driver_id=drivers[i].id)
         buses.append(bus)
     db.session.add_all(buses)
     db.session.flush()
+    # Vehicle documents (the hub): current versions, plus one earlier insurance kept as a previous version.
+    for i, bus in enumerate(buses):
+        for doc_type, prefix, days in (("rc", f"MH14DM{1001 + i}", None), ("insurance", "INS", [20, 140, 300][i]),
+                                       ("permit", "PRM", [90, -3, 250][i]), ("fitness", "FIT", [180, 60, 400][i]),
+                                       ("puc", "PUC", [12, 75, 95][i]), ("road_tax", "TAX", [200, 230, 260][i])):
+            db.session.add(VehicleDocument(bus_id=bus.id, doc_type=doc_type, is_current=True, source="office",
+                                           number=prefix if doc_type == "rc" else f"{prefix}-DEMO-{i}",
+                                           issue_date=t - timedelta(days=365 - (days or 0)) if days else date(2019, 4, 2),
+                                           expiry_date=t + timedelta(days=days) if days is not None else None))
+    db.session.flush()
+    old = VehicleDocument(bus_id=buses[0].id, doc_type="insurance", is_current=False, source="office",
+                          number="INS-DEMO-OLD", issue_date=t - timedelta(days=710), expiry_date=t - timedelta(days=345))
+    db.session.add(old)
+    db.session.flush()
+    old.superseded_by_id = db.session.scalar(db.select(VehicleDocument.id).where(
+        VehicleDocument.bus_id == buses[0].id, VehicleDocument.doc_type == "insurance", VehicleDocument.is_current.is_(True)))
     stops_by_bus = []
     for i, bus in enumerate(buses):
         route = Route(name=f"Route {chr(65 + i)}", bus_id=bus.id)
@@ -192,3 +202,15 @@ def seed_m2():
     db.session.flush()
     exp.submit_by_driver(drv, bus, {"expense_date": t.isoformat(), "amount": "1850", "vendor": "Demo Auto Works",
                                     "category_id": str(cats["Maintenance"].id), "description": "Brake pads"}, None)
+    # Service & maintenance log: each entry with an amount posts its own expense.
+    from .services import maintenance
+    for bi, (days_ago, kind, amt, work, due_days) in enumerate([(40, "regular", 6800, "Engine oil, oil and air filters", 50),
+                                                                 (25, "tyres", 21000, "Two rear tyres replaced", None),
+                                                                 (70, "regular", 7200, "Full service, coolant top-up", 5)]):
+        odo_now = maintenance.current_km(buses[bi].id)[0] or D(40000)
+        maintenance.create({"bus_id": str(buses[bi].id), "service_date": (t - timedelta(days=days_ago)).isoformat(),
+                            "service_type": kind, "garage": "Demo Motors Wakad", "work_done": work, "amount": str(amt),
+                            "paid_from": "bank" if amt > 10000 else "cash",
+                            "odometer_km": str(int(odo_now) - 900),
+                            "next_due_date": (t + timedelta(days=due_days)).isoformat() if due_days else "",
+                            "next_due_km": str(int(odo_now) + (350 if bi == 0 else 4100)) if due_days else ""}, [], admin)

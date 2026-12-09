@@ -2,10 +2,12 @@
 {% from "_macros.html" import field, csrf %}
 {% block title %}{{ _('Edit %(thing)s', thing=_(cfg.singular)|lower) if item else _('Add %(thing)s', thing=_(cfg.singular)|lower) }}{% endblock %}
 {% block content %}
+{% if kind == 'buses' and item %}{% with bus = item %}{% include "masters/_bus_tabs.html" %}{% endwith %}{% endif %}
 <form method="post" class="card-x" style="max-width: 980px" data-once>
   {{ csrf() }}
   <div class="hd"><h2>{{ _('Edit %(thing)s', thing=_(cfg.singular)|lower) if item else _('New %(thing)s', thing=_(cfg.singular)|lower) }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('masters.master_list', kind=kind) }}">{{ _('Cancel') }}</a></div>
-  <div class="bd"><div class="row g-3">{% for f in cfg.fields %}{{ field(f, values) }}{% endfor %}</div></div>
+  <div class="bd"><div class="row g-3">{% for f in cfg.fields %}{{ field(f, values) }}{% endfor %}</div>
+    {% if kind == 'buses' and can('documents.view') %}<p class="small text-muted mt-3 mb-0"><i class="bi bi-folder2-open"></i> {{ _('Insurance, permit, fitness, PUC, RC and road tax are kept in Documents.') }}{% if item %} <a href="{{ url_for('documents.bus', bus_id=item.id) }}">{{ _('Open documents') }}</a>{% endif %}</p>{% endif %}</div>
   <div class="hd border-0 border-top" style="border-top:1px solid var(--line)!important"><span class="text-muted small">{{ _('Records are never deleted; deactivate instead.') }}</span><button class="btn btn-brand" type="submit"><i class="bi bi-check2"></i> {{ _('Save') }}</button></div>
 </form>
 {% endblock %}

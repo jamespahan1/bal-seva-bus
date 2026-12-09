@@ -13,7 +13,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from ..extensions import db
 from ..models import StoredFile
-from .storage import get_storage
+from .storage import area_for, get_storage
 
 MAX_BYTES = 10 * 1024 * 1024
 MAX_SIDE = 2000
@@ -56,7 +56,7 @@ def store_upload(fileobj, kind: str, allow_pdf: bool = False, user=None, filenam
         stored, content_type, ext = out.getvalue(), "image/jpeg", "jpg"
         width, height = img.size
     key = f"{kind}/{datetime.now():%Y/%m}/{uuid.uuid4().hex}.{ext}"
-    get_storage().save(key, stored)
+    get_storage(area_for(kind)).save(key, stored)
     sf = StoredFile(storage_key=key, original_name=(filename or getattr(fileobj, "filename", None) or "")[:255] or None,
                     content_type=content_type, size=len(stored), sha256=digest, kind=kind, width=width,
                     height=height, uploaded_by_id=user.id if user else None)
@@ -66,4 +66,4 @@ def store_upload(fileobj, kind: str, allow_pdf: bool = False, user=None, filenam
 
 
 def read_file(sf: StoredFile) -> bytes:
-    return get_storage().read(sf.storage_key)
+    return get_storage(area_for(sf.kind)).read(sf.storage_key)

@@ -32,8 +32,10 @@ from ..models import (AcademicSession, Account, AiAction, AiAudit, AppSetting, A
                       CreditSettlement, Driver, Expense, ExpenseCategory, FeeAdjustment, FeeCharge, FeeSlab, FuelEntry,
                       Job, JournalEntry, JournalLine, LoginAttempt, OdometerReading, OpeningBalance, Payment,
                       PaymentAllocation, PaymentMode, PaymentReversal, PaymentSubmission, PushSubscription,
-                      ReceiptCounter, Reconciliation, Route, Stop, StopFee, StoredFile, Student, StudentEnrolment,
-                      StudentFeeRate, StudentPause, Transfer, User, WhatsAppMessage, WhatsAppTemplate, utcnow)
+                      ReceiptCounter, Reconciliation, Route, ServiceEntry, ServiceEntryFile, Stop, StopFee, StoredFile,
+                      Student, StudentEnrolment, StudentFeeRate, StudentPause, Transfer, User, VehicleDocument,
+                      VehicleDocumentFile, WhatsAppMessage, WhatsAppTemplate, utcnow)
+from .storage import DOCUMENT_KINDS
 
 ACTIONS = ("transactions", "students", "drivers", "everything")
 # Typed by the owner to confirm. Always English, whatever the page language, so it reads the same everywhere.
@@ -78,11 +80,12 @@ def counts(action: str, actor: User | None = None) -> dict:
         c["expenses"] = _count(Expense)
         c["fuel"] = _count(FuelEntry)
         c["odometer"] = _count(OdometerReading)
+        c["service"] = _count(ServiceEntry)
         c["transfers"] = _count(Transfer)
         c["ledger"] = _count(JournalLine)
         c["openings"] = _count(OpeningBalance) + _count(Reconciliation)
         c["receipt_messages"] = _count(WhatsAppMessage, WhatsAppMessage.payment_id.is_not(None))
-        c["photos"] = _count(StoredFile)
+        c["photos"] = _count(StoredFile, StoredFile.kind.not_in(DOCUMENT_KINDS))
     elif action == "students":
         c["students"] = _count(Student)
         c["payments"] = _count(Payment)
@@ -104,6 +107,8 @@ def counts(action: str, actor: User | None = None) -> dict:
         c["expenses"] = _count(Expense)
         c["fuel"] = _count(FuelEntry)
         c["odometer"] = _count(OdometerReading)
+        c["service"] = _count(ServiceEntry)
+        c["documents"] = _count(VehicleDocument)
         c["buses"] = _count(Bus)
         c["routes"] = _count(Route)
         c["drivers"] = _count(Driver)
@@ -185,14 +190,21 @@ def _clear_transactions(restart_receipts: bool) -> tuple[dict, list[str]]:
     # The rest of the ledger: expenses, fuel bills and transfers.
     c["ledger"] += _del(JournalLine)
     c["ledger_entries"] += _del(JournalEntry)
-    db.session.execute(update(Expense).values(corrects_expense_id=None).execution_options(synchronize_session=False))
+    db.session.execute(update(Expense).values(corrects_expense_id=None, service_entry_id=None)
+                       .execution_options(synchronize_session=False))
+    # Vehicle documents are not transactions and stay; only their link to a (deleted) renewal expense goes.
+    db.session.execute(update(VehicleDocument).values(expense_id=None).execution_options(synchronize_session=False))
     c["expenses"] = _del(Expense)
+    _del(ServiceEntryFile)
+    c["service"] = _del(ServiceEntry)
     c["fuel"] = _del(FuelEntry)
     c["odometer"] = _del(OdometerReading)
     c["transfers"] = _del(Transfer)
     c["openings"] = _del(OpeningBalance) + _del(Reconciliation)
-    keys = _file_keys()  # every stored file is a fuel bill, odometer photo or expense bill
-    c["photos"] = _del(StoredFile)
+    # Every stored file except vehicle documents is a fuel bill, odometer photo, expense or service bill.
+    not_docs = StoredFile.kind.not_in(DOCUMENT_KINDS)
+    keys = _file_keys(not_docs)
+    c["photos"] = _del(StoredFile, not_docs)
     if restart_receipts:
         c["receipt_counters"] = _del(ReceiptCounter)
     _del(AppSetting, AppSetting.key.in_(KEEP_SETTINGS_DROPPED))  # dues are worked out again on the next page
@@ -264,6 +276,11 @@ def _reset_everything(actor: User) -> tuple[dict, list[str]]:
     db.session.execute(update(User).values(driver_id=None).execution_options(synchronize_session=False))
     db.session.execute(update(Bus).values(driver_id=None, conductor_id=None)
                        .execution_options(synchronize_session=False))
+    keys += _file_keys(StoredFile.kind.in_(DOCUMENT_KINDS))
+    _del(VehicleDocumentFile)
+    db.session.execute(update(VehicleDocument).values(superseded_by_id=None).execution_options(synchronize_session=False))
+    c["documents"] = _del(VehicleDocument)
+    _del(StoredFile)
     c["stop_fees"] = _del(StopFee)
     db.session.execute(update(Route).values(bus_id=None).execution_options(synchronize_session=False))
     c["stops"] = _del(Stop)
@@ -313,12 +330,11 @@ def perform(action: str, actor: User, restart_receipts: bool = False) -> tuple[d
 
 def remove_files(keys: list[str]) -> int:
     """After the commit: delete uploaded photo bytes whose rows are gone (best effort; they are in the backup)."""
-    from .storage import get_storage
-    st = get_storage()
+    from .storage import area_for, get_storage
     n = 0
     for key in keys:
         try:
-            path = st._path(key)
+            path = get_storage(area_for(key.split("/", 1)[0]))._path(key)
             if path.exists():
                 path.unlink()
                 n += 1

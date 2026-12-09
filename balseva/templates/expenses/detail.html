@@ -14,6 +14,7 @@
       {% if e.reversal_reason %}<dt>{{ _('Reversed') }}</dt><dd>{{ e.reversal_reason }} · {{ e.reversed_by.name if e.reversed_by }} · {{ e.reversed_at|dt }}</dd>{% endif %}
       {% if e.corrects %}<dt>{{ _('Corrects') }}</dt><dd><a href="{{ url_for('expenses.detail', expense_id=e.corrects.id) }}">#{{ e.corrects.id }}</a></dd>{% endif %}
       {% if corrected_by %}<dt>{{ _('Corrected by') }}</dt><dd><a href="{{ url_for('expenses.detail', expense_id=corrected_by.id) }}">#{{ corrected_by.id }}</a></dd>{% endif %}
+      {% if e.service_entry %}<dt>{{ _('Service entry') }}</dt><dd><a href="{{ url_for('maintenance.detail', entry_id=e.service_entry.id) if not e.service_entry.deleted_at else '#' }}">#{{ e.service_entry.id }} · {{ e.service_entry.type_label }}</a>{% if e.service_entry.deleted_at %} <span class="text-muted">({{ _('deleted') }})</span>{% endif %}</dd>{% endif %}
       {% if e.fuel_entry %}<dt>{{ _('Fuel entry') }}</dt><dd><a href="{{ url_for('fuel.detail', entry_id=e.fuel_entry.id) }}">#{{ e.fuel_entry.id }}</a></dd>{% endif %}
     </dl>
     {% if e.bill_file %}<div class="mt-3">{% if e.bill_file.content_type == 'application/pdf' %}<a class="btn btn-ghost btn-sm" target="_blank" href="{{ url_for('files.view', file_id=e.bill_file_id) }}"><i class="bi bi-file-earmark-pdf"></i> {{ _('Bill PDF') }}</a>{% else %}<img class="thumb-lg" src="{{ url_for('files.view', file_id=e.bill_file_id) }}" alt="{{ _('Bill') }}">{% endif %}</div>{% endif %}
@@ -26,7 +27,11 @@
       <div class="bd"><div class="row g-2">{% set v = {'expense_date': e.expense_date.isoformat(), 'category_id': e.category_id, 'amount': e.amount, 'bus_id': e.bus_id, 'driver_id': e.driver_id, 'vendor': e.vendor or '', 'description': e.description or '', 'paid_from': 'cash'} %}{% include "expenses/_fields.html" %}</div>
       <button class="btn btn-success-x mt-3"><i class="bi bi-check2-circle"></i> {{ _('Approve & post') }}</button></div></form>
     <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="reject"><div class="bd"><label class="form-label">{{ _('Reject with reason') }}</label><div class="input-group"><input class="form-control" name="reason" required><button class="btn btn-danger-ghost">{{ _('Reject') }}</button></div></div></form>
+    {% elif e.status == 'approved' and e.service_entry_id %}
+    <div class="card-x"><div class="bd small"><i class="bi bi-wrench-adjustable"></i> {{ _('This expense comes from a service entry. To change or cancel it, edit or delete the service entry.') }}
+      {% if not e.service_entry.deleted_at %}<div class="mt-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('maintenance.detail', entry_id=e.service_entry_id) }}">{{ _('Open service entry') }}</a></div>{% endif %}</div></div>
     {% elif e.status == 'approved' %}
+    {% if can('service.edit') and e.bus_id and not e.fuel_entry_id and not e.category.is_fuel %}<div class="card-x"><div class="bd"><p class="small text-muted mb-2">{{ _('A repair or service bill? Add it to the bus’s service log. The expense is linked, not copied.') }}</p><a class="btn btn-ghost btn-sm" href="{{ url_for('maintenance.new', expense=e.id) }}"><i class="bi bi-wrench-adjustable"></i> {{ _('Make a service entry') }}</a></div></div>{% endif %}
     <form method="post" class="card-x">{{ csrf() }}<input type="hidden" name="action" value="correct"><div class="hd"><h3>{{ _('Correct') }}</h3></div>
       <div class="bd"><p class="small text-muted">{{ _('Creates a reversal of #%(id)s and a new approved expense with the corrected values.', id=e.id) }}</p>
         <div class="row g-2"><div class="col-6"><label class="form-label">{{ _('Correct amount') }}</label><input class="form-control" name="amount" type="number" step="0.01" value="{{ e.amount }}"></div>

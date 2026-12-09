@@ -225,3 +225,15 @@ body.is-offline .offline-banner { display: block; }
 @media (max-width: 991.98px) {
   .ns-table input[type=checkbox] { width: 24px; height: 24px; }
 }
+/* Document hub and service bills: pages as a grid of thumbnails / PDF tiles (item 17, 18) */
+.doc-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.doc-page .thumb { height: 140px; }
+.doc-pdf { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 140px; border-radius: 14px; border: 1px solid var(--hairline); background: var(--media-bg); color: var(--text-2); text-decoration: none; font-weight: 600; }
+.doc-pdf i { font-size: 2rem; }
+.doc-card { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+.doc-card:last-child { border-bottom: 0; }
+.doc-card .grow { flex: 1; min-width: 0; }
+.doc-card .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.version-list { list-style: none; padding: 0; margin: 0; }
+.version-list > li { padding: 12px 0; border-top: 1px solid var(--hairline); }
+@media (max-width: 575.98px) { .doc-card { flex-wrap: wrap; } .doc-card .acts { width: 100%; justify-content: flex-start; } .doc-card .acts .btn { min-height: 44px; } }

@@ -1,0 +1,5 @@
+{# One next-service line. Needs `d` (services.maintenance.Due). #}
+<span class="badge-x {{ {'overdue': 'b-due', 'soon': 'b-pending', 'later': 'b-muted'}[d.state] }}">{% if d.state == 'overdue' %}{{ _('Overdue') }}{% elif d.state == 'soon' %}{{ _('Due soon') }}{% else %}{{ _('Next service') }}{% endif %}</span>
+<span class="small">{% if d.entry.next_due_date %}{% if d.days_left < 0 %}{{ _('%(date)s (%(num)s days ago)', date=d.entry.next_due_date|d, num=-d.days_left) }}{% elif d.days_left == 0 %}{{ _('%(date)s (today)', date=d.entry.next_due_date|d) }}{% else %}{{ _('%(date)s (in %(num)s days)', date=d.entry.next_due_date|d, num=d.days_left) }}{% endif %}{% endif %}
+{% if d.entry.next_due_date and d.entry.next_due_km is not none %} · {% endif %}
+{% if d.entry.next_due_km is not none %}{{ _('at %(km)s km', km=d.entry.next_due_km|qty) }}{% if d.km_left is not none %} ({% if d.km_left < 0 %}{{ _('%(km)s km over', km=(-d.km_left)|qty) }}{% else %}{{ _('%(km)s km to go', km=d.km_left|qty) }}{% endif %}){% else %} <span class="text-muted">({{ _('no odometer reading yet') }})</span>{% endif %}{% endif %}</span>

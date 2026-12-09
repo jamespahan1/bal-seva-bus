@@ -23,4 +23,13 @@
     <td class="num">{{ b.litres|qty if b.fills else '-' }}</td><td class="num text-nowrap">{{ b.fuel_cost|inr if b.fills else '-' }}{% if b.fills_pending %} <span class="badge-x b-upcoming">{{ _('to approve') }}</span>{% endif %}</td><td class="num">{{ b.receipts }}</td></tr>
   {% else %}<tr><td colspan="7"><div class="empty">{{ _('No buses') }}</div></td></tr>{% endfor %}
   </tbody></table></div></div>
+{% if s.documents or s.service_due %}
+<div class="row g-3 mt-0">
+  {% if s.documents %}<div class="col-lg-6"><div class="card-x"><div class="hd"><h2>{{ _('Documents expiring') }}</h2><span class="sub">{{ _('expired or within 30 days') }}</span>{% if can('documents.view') %}<a class="right" href="{{ url_for('documents.index', status='expiring') }}">{{ _('Documents') }}</a>{% endif %}</div>
+    <ul class="list-x">{% for a in s.documents %}<li><span class="doc-ico"><i class="bi bi-file-earmark-text"></i></span><div><div class="t">{{ a.doc.type_label }} · {{ a.doc.bus.name }}</div><div class="s">{{ a.doc.number or '' }}</div></div>
+      <span class="end badge-x {{ 'b-due' if a.state == 'expired' else 'b-pending' }}">{{ _('Expired %(date)s', date=a.doc.expiry_date|ldate('%d %b')) if a.state == 'expired' else a.doc.expiry_date|ldate('%d %b') }}</span></li>{% endfor %}</ul></div></div>{% endif %}
+  {% if s.service_due %}<div class="col-lg-6"><div class="card-x"><div class="hd"><h2>{{ _('Service due') }}</h2><span class="sub">{{ _('7 days or 500 km') }}</span><a class="right" href="{{ url_for('maintenance.index') }}">{{ _('Service & maintenance') }}</a></div>
+    <ul class="list-x">{% for d in s.service_due %}<li><span class="doc-ico"><i class="bi bi-wrench-adjustable"></i></span><div><div class="t">{{ d.entry.bus.name }}</div><div class="s">{% include "maintenance/_due.html" %}</div></div></li>{% endfor %}</ul></div></div>{% endif %}
+</div>
+{% endif %}
 {% endblock %}

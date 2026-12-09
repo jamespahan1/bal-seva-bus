@@ -5,7 +5,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
 from ..extensions import db
-from ..i18n import N_, _, ldate
+from ..i18n import _, ldate
 from ..models import Bus, Driver, Payment, PaymentSubmission, Student, mode_label
 from ..money import ZERO, D
 from .fees import balances_for, current_month, current_session, today
@@ -96,17 +96,14 @@ def summary(sess=None) -> dict:
             expense_trend.append(float(acc.summary(mm, _next_month(mm) - timedelta(days=1))["expenses"]))
     soon = today() + timedelta(days=30)
     expiring = []  # (title, subtitle, date, state, icon) state: expired | soon (<=14 days) | later
-    icons = {"Insurance": "bi-shield-check", "Permit": "bi-file-earmark-text", "Fitness": "bi-clipboard-check",
-             "PUC": "bi-cloud-haze2", "Licence": "bi-person-vcard"}
+    icons = {"Licence": "bi-person-vcard"}
 
     def _state(d):
         return "expired" if d < today() else ("soon" if (d - today()).days <= 14 else "later")
-    for bus in db.session.scalars(select(Bus).where(Bus.active.is_(True))):
-        for label, attr in ((N_("Insurance"), "insurance_expiry"), (N_("Permit"), "permit_expiry"),
-                            (N_("Fitness"), "fitness_expiry"), (N_("PUC"), "puc_expiry")):
-            d = getattr(bus, attr)
-            if d and d <= soon:
-                expiring.append((f"{_(label)} · {bus.name}", bus.registration_no or "", d, _state(d), icons[label]))
+    from . import documents as docs_svc, maintenance
+    for d in docs_svc.expiring(30):  # the vehicle document hub (current versions of active buses)
+        expiring.append((f"{d.type_label} · {d.bus.name}", d.bus.registration_no or "", d.expiry_date,
+                         _state(d.expiry_date), docs_svc.ICONS.get(d.doc_type, "bi-file-earmark")))
     for drv in db.session.scalars(select(Driver).where(Driver.active.is_(True), Driver.license_expiry.is_not(None))):
         if drv.license_expiry <= soon:
             expiring.append((f"{_('Licence')} · {drv.name}", _("Driver"), drv.license_expiry, _state(drv.license_expiry),
@@ -153,6 +150,7 @@ def summary(sess=None) -> dict:
                                      .order_by(Payment.paid_on.desc(), Payment.id.desc()).limit(8)).all(),
         "trend": trend, "by_bus": sorted(((k[0], float(v), k[1]) for k, v in by_bus.items()), key=lambda x: -x[1]),
         "expiring": sorted(expiring, key=lambda x: x[2]),
+        "service_due": maintenance.due_list(),
         "prev_month": prev, "collections_delta": _delta(month_total, prev_total),
         "expenses_delta": _delta(m["expenses"], prev_exp), "joined": joined,
         "mode_rows": sorted(((k, mode_label(k), v) for k, v in modes.items()), key=lambda x: -x[2]),

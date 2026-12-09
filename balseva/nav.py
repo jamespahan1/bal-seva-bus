@@ -67,8 +67,9 @@ ADMIN = [
              match=_m("masters.master_list", "masters.master_edit"), match_args={"kind": "buses"}),
         Item("drivers", _l("Drivers"), "masters.master_list", {"kind": "drivers"},
              match=_m("masters.master_list", "masters.master_edit"), match_args={"kind": "drivers"}),
-        Item("conductors", _l("Conductors"), "masters.master_list", {"kind": "conductors"},
-             match=_m("masters.master_list", "masters.master_edit"), match_args={"kind": "conductors"}),
+        # Conductors were removed from the menu (item 18); their records are kept, hidden (masters.py).
+        Item("documents", _l("Documents"), "documents.index", match=_m("documents."), perm="documents.view"),
+        Item("service", _l("Service & maintenance"), "maintenance.index", match=_m("maintenance."), perm="service.view"),
         Item("fuel", _l("Fuel"), "fuel.index", match=_m("fuel.index", "fuel.detail"), count="fuel"),
         Item("odometer", _l("Odometer readings"), "fuel.odometer", match=_m("fuel.odometer")),
     ]),

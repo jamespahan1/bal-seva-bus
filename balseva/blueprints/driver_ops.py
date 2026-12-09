@@ -121,7 +121,7 @@ def expense_new():
 @require("driver.portal")
 def file(file_id):
     sf = db.session.get(StoredFile, file_id) or abort(404)
-    if sf.uploaded_by_id != current_user.id:
+    if sf.uploaded_by_id != current_user.id or sf.kind == "vehicle_doc":
         abort(403)
     return send_stored(sf)
 

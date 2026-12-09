@@ -86,6 +86,7 @@ STATUS_LABELS = {
     "held": _l("Held"), "settled": _l("Settled"), "ok": _l("OK"), "error": _l("Error"),
     "no phone": _l("no phone"), "opted out": _l("opted out"), "nothing due": _l("nothing due"),
     "counter": _l("Counter"), "driver": _l("Driver"), "legacy": _l("Old app"), "admin": _l("Office"), "fuel": _l("Fuel"),
+    "service": _l("Service"),
     "matched": _l("Matched"), "unmatched": _l("Unmatched"), "confirmed": _l("Confirmed"),
 }
 

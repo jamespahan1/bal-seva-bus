@@ -30,7 +30,7 @@ def _sqlite_pragmas(engine):
 
 # Blueprints whose POSTs change session data; refused while a closed session is being viewed.
 READ_ONLY_IN_PAST = ("students", "payments", "approvals", "bulk", "expenses", "fuel", "accounts", "feeadmin",
-                     "whatsapp", "masters")
+                     "whatsapp", "masters", "maintenance")
 
 
 def create_app(overrides: dict | None = None) -> Flask:

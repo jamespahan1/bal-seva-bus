@@ -39,3 +39,16 @@
   {% elif f == 'no_start' %}<span class="badge-x b-upcoming odo-flag">{{ _('No start reading') }}</span>
   {% elif f == 'no_end' %}<span class="badge-x b-upcoming odo-flag">{{ _('No end reading') }}</span>{% endif %}
 {% endfor %}{% endif %}{%- endmacro %}
+{% macro doc_status(state, doc=none) -%}
+  {% set days = (doc.expiry_date - today).days if doc and doc.expiry_date else none %}
+  {% if state == 'expired' %}<span class="badge-x b-due">{{ _('Expired') }}</span>
+  {% elif state == 'expiring' %}<span class="badge-x b-pending" {% if days is not none %}title="{{ ngettext('%(num)s day', '%(num)s days', days) }}"{% endif %}>{{ _('Expiring') }}{% if days is not none %} · {{ ngettext('%(num)s day', '%(num)s days', days) }}{% endif %}</span>
+  {% else %}<span class="badge-x b-paid">{{ _('Valid') }}</span>{% endif %}
+{%- endmacro %}
+{% macro file_pages(pages, endpoint) -%}
+  <div class="doc-pages">{% for p in pages %}{% set pdf = p.file.content_type == 'application/pdf' %}
+    <div class="doc-page">{% if pdf %}<a class="doc-pdf" href="{{ url_for(endpoint, page_id=p.id) }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i><span>{{ _('PDF') }}</span></a>
+      {% else %}<a href="{{ url_for(endpoint, page_id=p.id) }}" target="_blank" rel="noopener"><img class="thumb" src="{{ url_for(endpoint, page_id=p.id) }}" alt="{{ _('Page %(num)s', num=loop.index) }}" loading="lazy"></a>{% endif %}
+      <div class="d-flex justify-content-between align-items-center small mt-1"><span class="text-muted">{{ _('Page %(num)s', num=loop.index) }}</span><a href="{{ url_for(endpoint, page_id=p.id, download=1) }}" aria-label="{{ _('Download') }}"><i class="bi bi-download"></i> {{ _('Download') }}</a></div></div>
+  {% endfor %}</div>
+{%- endmacro %}

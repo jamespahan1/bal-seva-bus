@@ -730,6 +730,9 @@ class Expense(db.Model):
     document_no: Mapped[str | None] = mapped_column(String(60))
     document_expiry: Mapped[date | None] = mapped_column(Date)
     corrects_expense_id: Mapped[int | None] = mapped_column(ForeignKey("expenses.id"))
+    # The service & maintenance entry this expense pays for (services/maintenance.py keeps them in sync). An edited
+    # entry reverses its expense and creates a new one, so several rows may point here; at most one is approved.
+    service_entry_id: Mapped[int | None] = mapped_column(ForeignKey("service_entries.id"), index=True)
     submitted_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True)
     approved_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     approved_at: Mapped[datetime | None] = mapped_column(DateTime)
@@ -751,6 +754,7 @@ class Expense(db.Model):
     approved_by = relationship("User", foreign_keys=[approved_by_id])
     reversed_by = relationship("User", foreign_keys=[reversed_by_id])
     corrects = relationship("Expense", remote_side=[id])
+    service_entry = relationship("ServiceEntry", foreign_keys=[service_entry_id])
 
     __table_args__ = (CheckConstraint("amount > 0", name="amount_pos"),
                       CheckConstraint("status IN ('pending','approved','rejected','reversed')", name="status_valid"))
@@ -1016,3 +1020,111 @@ class PaymentMode(db.Model):
     selectable: Mapped[bool] = mapped_column(Boolean, default=True)  # offered for new payments
     builtin: Mapped[bool] = mapped_column(Boolean, default=False)
     sort_order: Mapped[int] = mapped_column(Integer, default=100)
+
+
+# ================================================================ Vehicle documents, service & maintenance
+
+DOC_TYPES = ("rc", "insurance", "permit", "fitness", "puc", "road_tax", "other")
+DOC_TYPE_LABELS = {"rc": N_("RC (registration)"), "insurance": N_("Insurance"), "permit": N_("Permit / school bus permit"),
+                   "fitness": N_("Fitness certificate"), "puc": N_("PUC"), "road_tax": N_("Road tax"), "other": N_("Other")}
+
+
+class VehicleDocument(db.Model):
+    """One version of a bus document (RC, insurance, permit, ...). Renewing adds a new current version and keeps the
+    old one (is_current False, superseded_by_id set) for history. Files live in the separate documents storage area
+    and are served only to the roles with documents.view (services/documents.py)."""
+    __tablename__ = "vehicle_documents"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bus_id: Mapped[int] = mapped_column(ForeignKey("buses.id"), index=True)
+    doc_type: Mapped[str] = mapped_column(String(12))
+    custom_name: Mapped[str | None] = mapped_column(String(80))  # the name of an "other" document
+    number: Mapped[str | None] = mapped_column(String(60))
+    issue_date: Mapped[date | None] = mapped_column(Date)
+    expiry_date: Mapped[date | None] = mapped_column(Date, index=True)
+    notes: Mapped[str | None] = mapped_column(Text)
+    is_current: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    superseded_by_id: Mapped[int | None] = mapped_column(ForeignKey("vehicle_documents.id"))
+    source: Mapped[str] = mapped_column(String(10), default="office")  # office | migrated | expense
+    expense_id: Mapped[int | None] = mapped_column(ForeignKey("expenses.id"))  # renewal recorded from an expense
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    updated_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    bus = relationship("Bus")
+    created_by = relationship("User", foreign_keys=[created_by_id])
+    updated_by = relationship("User", foreign_keys=[updated_by_id])
+    files = relationship("VehicleDocumentFile", order_by="VehicleDocumentFile.position", cascade="all, delete-orphan")
+
+    __table_args__ = (CheckConstraint("doc_type IN ('rc','insurance','permit','fitness','puc','road_tax','other')",
+                                      name="doc_type_valid"),)
+
+    @property
+    def type_label(self) -> str:
+        if self.doc_type == "other" and self.custom_name:
+            return self.custom_name
+        return _(DOC_TYPE_LABELS.get(self.doc_type, self.doc_type))
+
+
+class VehicleDocumentFile(db.Model):
+    """A page of a document: a photo or a PDF (several per document)."""
+    __tablename__ = "vehicle_document_files"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("vehicle_documents.id"), index=True)
+    file_id: Mapped[int] = mapped_column(ForeignKey("stored_files.id"))
+    position: Mapped[int] = mapped_column(Integer, default=1)
+
+    file = relationship("StoredFile")
+
+
+SERVICE_TYPES = ("regular", "repair", "tyres", "battery", "oil", "brakes", "body", "other")
+SERVICE_TYPE_LABELS = {"regular": N_("Regular service"), "repair": N_("Repair"), "tyres": N_("Tyres"),
+                       "battery": N_("Battery"), "oil": N_("Oil change"), "brakes": N_("Brakes"),
+                       "body": N_("Body work"), "other": N_("Other")}
+
+
+class ServiceEntry(db.Model):
+    """A service or repair of a bus. An entry with an amount has exactly one approved expense
+    (Expense.service_entry_id), created and kept in sync by services/maintenance.py."""
+    __tablename__ = "service_entries"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    bus_id: Mapped[int] = mapped_column(ForeignKey("buses.id"), index=True)
+    service_date: Mapped[date] = mapped_column(Date, index=True)
+    service_type: Mapped[str] = mapped_column(String(10))
+    garage: Mapped[str | None] = mapped_column(String(120))
+    odometer_km: Mapped[Decimal | None] = mapped_column(Odo)
+    work_done: Mapped[str | None] = mapped_column(Text)
+    amount: Mapped[Decimal | None] = mapped_column(Money)
+    paid_from_account_id: Mapped[int | None] = mapped_column(ForeignKey("accounts.id"))
+    next_due_date: Mapped[date | None] = mapped_column(Date)
+    next_due_km: Mapped[Decimal | None] = mapped_column(Odo)
+    created_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    updated_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    bus = relationship("Bus")
+    paid_from = relationship("Account")
+    created_by = relationship("User", foreign_keys=[created_by_id])
+    files = relationship("ServiceEntryFile", order_by="ServiceEntryFile.position", cascade="all, delete-orphan")
+
+    __table_args__ = (CheckConstraint("service_type IN ('regular','repair','tyres','battery','oil','brakes','body','other')",
+                                      name="service_type_valid"),
+                      CheckConstraint("amount IS NULL OR amount > 0", name="amount_pos"))
+
+    @property
+    def type_label(self) -> str:
+        return _(SERVICE_TYPE_LABELS.get(self.service_type, self.service_type))
+
+
+class ServiceEntryFile(db.Model):
+    """A bill photo or PDF of a service entry (several allowed)."""
+    __tablename__ = "service_entry_files"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    entry_id: Mapped[int] = mapped_column(ForeignKey("service_entries.id"), index=True)
+    file_id: Mapped[int] = mapped_column(ForeignKey("stored_files.id"))
+    position: Mapped[int] = mapped_column(Integer, default=1)
+
+    file = relationship("StoredFile")

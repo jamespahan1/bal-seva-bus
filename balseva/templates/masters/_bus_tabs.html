@@ -1,0 +1,6 @@
+{# Tabs on a bus's pages: details, documents, service & maintenance. Needs `bus`. #}
+<nav class="seg lg mb-3" style="flex-wrap:wrap" aria-label="{{ bus.name }}">
+  {% if can('masters.edit') %}<a class="{{ 'on' if request.endpoint == 'masters.master_edit' }}" href="{{ url_for('masters.master_edit', kind='buses', item_id=bus.id) }}"><i class="bi bi-bus-front"></i> {{ _('Details') }}</a>{% endif %}
+  {% if can('documents.view') %}<a class="{{ 'on' if request.endpoint == 'documents.bus' }}" href="{{ url_for('documents.bus', bus_id=bus.id) }}"><i class="bi bi-folder2-open"></i> {{ _('Documents') }}</a>{% endif %}
+  {% if can('service.view') %}<a href="{{ url_for('maintenance.index', bus=bus.id, session='all') }}"><i class="bi bi-wrench-adjustable"></i> {{ _('Service & maintenance') }}</a>{% endif %}
+</nav>

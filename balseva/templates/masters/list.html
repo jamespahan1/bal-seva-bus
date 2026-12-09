@@ -22,6 +22,7 @@
         {% endfor %}
         <td>{% if row.active %}{{ badge('active') }}{% else %}<span class="badge-x b-muted">{{ _('Inactive') }}</span>{% endif %}</td>
         <td class="text-end text-nowrap">
+          {% if kind == 'buses' and can('documents.view') %}<a class="btn btn-ghost btn-sm" href="{{ url_for('documents.bus', bus_id=row.id) }}" title="{{ _('Documents') }}" aria-label="{{ _('Documents') }}"><i class="bi bi-folder2-open"></i></a>{% endif %}
           {% if kind == 'routes' %}<a class="btn btn-ghost btn-sm" href="{{ url_for('masters.route_stops', route_id=row.id) }}"><i class="bi bi-geo-alt"></i> {{ _('Stops') }}</a>{% endif %}
           {% if can('masters.edit') %}
           <a class="btn btn-ghost btn-sm" href="{{ url_for('masters.master_edit', kind=kind, item_id=row.id) }}"><i class="bi bi-pencil"></i></a>

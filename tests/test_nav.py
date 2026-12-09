@@ -4,10 +4,11 @@ import re
 
 from .conftest import login
 
-# Every link of the menu before the redesign (admin side), as path prefixes.
+# Every link of the menu before the redesign (admin side), as path prefixes. Conductors left the menu on purpose
+# (item 18: replaced by Service & maintenance; the records are kept, see tests/test_documents_service.py).
 OLD_MENU = ["/dashboard", "/payments/collect", "/approvals/", "/payments/", "/reports/collection", "/payments/needs-mode",
             "/fees/held-credit", "/whatsapp/", "/ai/", "/fuel/", "/fuel/mileage", "/expenses/", "/accounts/",
-            "/students/", "/bulk/", "/masters/buses", "/masters/drivers", "/masters/conductors", "/masters/routes",
+            "/students/", "/bulk/", "/masters/buses", "/masters/drivers", "/masters/routes",
             "/fees/stops", "/masters/sessions", "/admin/users", "/admin/audit", "/ai/audit"]
 OLD_DRIVER_MENU = ["/driver/", "/driver/students", "/driver/collect", "/driver/submissions", "/driver/fuel",
                    "/driver/expenses", "/ai/"]
@@ -27,6 +28,7 @@ def test_superadmin_menu_keeps_every_old_page(world, client):
     for name in ("income", "expenses", "cashflow", "monthly", "buspnl", "yearly", "modes"):
         assert f"/accounts/reports/{name}" in links
     assert "/prefs/appearance" in links
+    assert "/documents/" in links and "/service/" in links and "/masters/conductors" not in links
 
 
 def test_every_menu_link_opens(world, client):

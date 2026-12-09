@@ -1,5 +1,9 @@
-"""Masters: sessions, buses, drivers, conductors, routes + stops, fee slabs.
-Nothing here is hard-deleted; records are deactivated."""
+"""Masters: sessions, buses, drivers, routes + stops, fee slabs.
+Nothing here is hard-deleted; records are deactivated.
+
+Conductors (item 18) are no longer shown or edited anywhere: the conductors table and buses.conductor_id are kept
+untouched (data reset still clears them), only the menu, pages and form fields are gone. Bus documents moved to the
+document hub (blueprints/documents.py); the old insurance/permit/fitness/PUC columns on buses are kept but unused."""
 from __future__ import annotations
 
 from ..i18n import N_, _, _l
@@ -9,7 +13,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from ..extensions import db
-from ..models import AcademicSession, Bus, Conductor, Driver, FeeSlab, Route, Stop
+from ..models import AcademicSession, Bus, Driver, FeeSlab, Route, Stop
 from ..money import D
 from ..months import month_start
 from ..permissions import require
@@ -24,11 +28,6 @@ def _drivers():
         select(Driver).where(Driver.active.is_(True)).order_by(Driver.name))]
 
 
-def _conductors():
-    return [("", _("- none -"))] + [(c.id, c.name) for c in db.session.scalars(
-        select(Conductor).where(Conductor.active.is_(True)).order_by(Conductor.name))]
-
-
 def _buses():
     return [("", _("- none -"))] + [(b.id, b.label) for b in db.session.scalars(
         select(Bus).where(Bus.active.is_(True)).order_by(Bus.name))]
@@ -38,19 +37,14 @@ MASTERS = {
     "buses": dict(
         model=Bus, title=N_("Buses"), singular=N_("Bus"), icon="bi-bus-front", order=Bus.name,
         columns=[("name", _l("Name")), ("registration_no", _l("Reg. No")), ("capacity", _l("Seats")),
-                 ("driver.name", _l("Driver")), ("conductor.name", _l("Conductor")),
-                 ("insurance_expiry", _l("Insurance")), ("permit_expiry", _l("Permit")),
-                 ("fitness_expiry", _l("Fitness")), ("puc_expiry", _l("PUC"))],
-        expiry_columns={"insurance_expiry", "permit_expiry", "fitness_expiry", "puc_expiry"},
+                 ("driver.name", _l("Driver")),
+                 ("doc:insurance", _l("Insurance")), ("doc:permit", _l("Permit")),
+                 ("doc:fitness", _l("Fitness")), ("doc:puc", _l("PUC"))],
+        expiry_columns={"doc:insurance", "doc:permit", "doc:fitness", "doc:puc"},
         fields=[Field("name", _l('Bus name / code'), required=True, col=4),
                 Field("registration_no", _l('Registration no'), col=4, attrs={"placeholder": "MH14AB1234"}),
                 Field("capacity", _l('Capacity (seats)'), "int", col=4),
                 Field("driver_id", _l('Assigned driver'), "select", choices=_drivers),
-                Field("conductor_id", _l('Assigned conductor'), "select", choices=_conductors),
-                Field("insurance_no", _l('Insurance policy no'), col=6), Field("insurance_expiry", _l('Insurance expiry'), "date", col=6),
-                Field("permit_no", _l('Permit no'), col=6), Field("permit_expiry", _l('Permit expiry'), "date", col=6),
-                Field("fitness_no", _l('Fitness certificate no'), col=6), Field("fitness_expiry", _l('Fitness expiry'), "date", col=6),
-                Field("puc_no", _l('PUC no'), col=6), Field("puc_expiry", _l('PUC expiry'), "date", col=6),
                 Field("notes", _l('Notes'), "textarea", col=12)]),
     "drivers": dict(
         model=Driver, title=N_("Drivers"), singular=N_("Driver"), icon="bi-person-badge", order=Driver.name,
@@ -58,11 +52,6 @@ MASTERS = {
         expiry_columns={"license_expiry"},
         fields=[Field("name", _l('Name'), required=True), Field("phone", _l('Phone'), "tel"),
                 Field("license_no", _l('Licence no')), Field("license_expiry", _l('Licence expiry'), "date"),
-                Field("notes", _l('Notes'), "textarea", col=12)]),
-    "conductors": dict(
-        model=Conductor, title=N_("Conductors"), singular=N_("Conductor"), icon="bi-person-vcard", order=Conductor.name,
-        columns=[("name", _l("Name")), ("phone", _l("Phone"))], expiry_columns=set(),
-        fields=[Field("name", _l('Name'), required=True), Field("phone", _l('Phone'), "tel"),
                 Field("notes", _l('Notes'), "textarea", col=12)]),
     "routes": dict(
         model=Route, title=N_("Routes"), singular=N_("Route"), icon="bi-signpost-split", order=Route.name,
@@ -101,7 +90,17 @@ def master_list(kind):
     if show != "all":
         q = q.where(cfg["model"].active.is_(True))
     rows = db.session.scalars(q).all()
-    return render_template("masters/list.html", kind=kind, cfg=cfg, rows=rows, get=_get, show=show)
+    get = _get
+    if kind == "buses":  # document columns come from the document hub (current versions)
+        from ..services.documents import by_bus
+        held = by_bus([r.id for r in rows])
+
+        def get(obj, path):
+            if path.startswith("doc:"):
+                doc = held.get(obj.id, {}).get(path[4:])
+                return doc.expiry_date if doc else None
+            return _get(obj, path)
+    return render_template("masters/list.html", kind=kind, cfg=cfg, rows=rows, get=get, show=show)
 
 
 @bp.route("/<kind>/new", methods=["GET", "POST"])

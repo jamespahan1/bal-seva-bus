@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge %}
+{% block title %}{{ _('Service & maintenance') }}{% endblock %}
+{% block content %}
+{% if due %}<div class="card-x mb-3"><div class="hd"><h2>{{ _('Next service') }}</h2><span class="sub">{{ due_hint }}</span></div>
+  <ul class="list-x">{% for d in due %}<li><span class="doc-ico"><i class="bi bi-wrench-adjustable"></i></span><div><div class="t">{{ d.entry.bus.name }}</div><div class="s">{% include "maintenance/_due.html" %}</div></div>
+    <a class="end small" href="{{ url_for('maintenance.detail', entry_id=d.entry.id) }}">{{ _('Last service %(date)s', date=d.entry.service_date|ldate('%d %b')) }}</a></li>{% endfor %}</ul></div>{% endif %}
+<div class="card-x">
+  <div class="hd flex-wrap">
+    <form class="d-flex flex-wrap gap-2 align-items-center">
+      <label class="visually-hidden" for="fSess">{{ _('Session') }}</label><select class="form-select form-select-sm" style="width:150px" name="session" id="fSess"><option value="">{{ chosen if chosen != 'all' else _('Session in the top bar') }}</option><option value="all" {{ 'selected' if chosen == 'all' }}>{{ _('All sessions') }}</option></select>
+      <label class="visually-hidden" for="fBus">{{ _('Bus') }}</label><select class="form-select form-select-sm" style="width:150px" name="bus" id="fBus"><option value="">{{ _('All buses') }}</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if args.get('bus') == b.id|string }}>{{ b.name }}</option>{% endfor %}</select>
+      <label class="visually-hidden" for="fType">{{ _('Type') }}</label><select class="form-select form-select-sm" style="width:160px" name="type" id="fType"><option value="">{{ _('All types') }}</option>{% for t, l in types %}<option value="{{ t }}" {{ 'selected' if args.get('type') == t }}>{{ l }}</option>{% endfor %}</select>
+      <button class="btn btn-ghost btn-sm">{{ _('Filter') }}</button>
+    </form>
+    <div class="d-flex gap-2 align-items-center"><span class="chip">{{ _('Spent %(total)s', total=total|inr) }}</span>
+      {% if can('service.edit') %}<a class="btn btn-brand btn-sm" href="{{ url_for('maintenance.new', bus=args.get('bus', '')) }}"><i class="bi bi-plus-lg"></i> {{ _('Add service') }}</a>{% endif %}</div>
+  </div>
+  <div class="table-wrap"><table class="table-x"><thead><tr><th>{{ _('Date') }}</th><th>{{ _('Bus') }}</th><th>{{ _('Type') }}</th><th>{{ _('Garage / work done') }}</th><th class="num">{{ _('Odometer') }}</th><th class="num">{{ _('Amount') }}</th><th>{{ _('Expense') }}</th><th>{{ _('Next service') }}</th><th></th></tr></thead><tbody>
+  {% for r in rows %}{% set e = linked.get(r.id) %}
+    <tr><td class="text-nowrap">{{ r.service_date|d }}</td><td class="text-nowrap">{{ r.bus.name }}</td><td>{{ r.type_label }}</td>
+      <td class="small">{{ r.garage or '' }}{% if r.work_done %}<div class="text-muted">{{ r.work_done|truncate(80) }}</div>{% endif %}</td>
+      <td class="num text-nowrap">{{ r.odometer_km|qty if r.odometer_km is not none else '-' }}</td>
+      <td class="num text-nowrap">{{ r.amount|inr if r.amount else '-' }}</td>
+      <td>{% if e %}<a href="{{ url_for('expenses.detail', expense_id=e.id) }}">#{{ e.id }}</a>{% elif r.amount %}<span class="badge-x b-reversed">{{ _('Reversed') }}</span>{% else %}-{% endif %}</td>
+      <td class="small text-nowrap">{% if r.next_due_date %}{{ r.next_due_date|d }}{% endif %}{% if r.next_due_date and r.next_due_km is not none %}<br>{% endif %}{% if r.next_due_km is not none %}{{ _('at %(km)s km', km=r.next_due_km|qty) }}{% endif %}{% if not r.next_due_date and r.next_due_km is none %}-{% endif %}</td>
+      <td class="text-end text-nowrap">{% if r.files %}<i class="bi bi-paperclip text-muted" title="{{ ngettext('%(num)s bill', '%(num)s bills', r.files|length) }}"></i> {% endif %}<a class="btn btn-ghost btn-sm" href="{{ url_for('maintenance.detail', entry_id=r.id) }}">{{ _('Open') }}</a></td></tr>
+  {% else %}<tr><td colspan="9"><div class="empty"><i class="bi bi-wrench-adjustable"></i>{{ _('No service entries yet') }}</div></td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+{% endblock %}

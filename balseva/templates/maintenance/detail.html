@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge, csrf %}
+{% block title %}{{ _('Service entry #%(id)s', id=entry.id) }}{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card-x">
+    <div class="hd"><h2>{{ entry.type_label }} · {{ entry.bus.name }}{% if entry.amount %} · {{ entry.amount|inr }}{% endif %}</h2></div>
+    <div class="bd"><dl class="kv">
+      <dt>{{ _('Date') }}</dt><dd>{{ entry.service_date|d }}</dd>
+      <dt>{{ _('Bus') }}</dt><dd>{{ entry.bus.label }}</dd>
+      <dt>{{ _('Garage / vendor') }}</dt><dd>{{ entry.garage or '-' }}</dd>
+      <dt>{{ _('Odometer') }}</dt><dd>{{ (entry.odometer_km|qty ~ ' km') if entry.odometer_km is not none else '-' }}</dd>
+      <dt>{{ _('Work done / parts') }}</dt><dd style="white-space:pre-line">{{ entry.work_done or '-' }}</dd>
+      <dt>{{ _('Paid from') }}</dt><dd>{{ entry.paid_from.name|tr if entry.paid_from else '-' }}</dd>
+      <dt>{{ _('Next service due') }}</dt><dd>{% if entry.next_due_date %}{{ entry.next_due_date|d }}{% endif %}{% if entry.next_due_date and entry.next_due_km is not none %} · {% endif %}{% if entry.next_due_km is not none %}{{ _('at %(km)s km', km=entry.next_due_km|qty) }}{% endif %}{% if not entry.next_due_date and entry.next_due_km is none %}-{% endif %}</dd>
+      <dt>{{ _('Expense') }}</dt><dd>{% if expense %}<a href="{{ url_for('expenses.detail', expense_id=expense.id) }}">#{{ expense.id }}</a> {{ badge(expense.status) }}{% elif entry.amount %}{{ _('Reversed from Expenses') }}{% else %}{{ _('No amount, no expense') }}{% endif %}</dd>
+      <dt>{{ _('Entered') }}</dt><dd>{{ entry.created_by.name if entry.created_by else '-' }} · {{ entry.created_at|dt }}</dd>
+    </dl>
+    {% if due and due.entry.id == entry.id %}<div class="mt-2">{% with d = due %}{% include "maintenance/_due.html" %}{% endwith %}</div>{% endif %}
+    {% if entry.files %}<h3 class="h6 mt-3">{{ ngettext('%(num)s bill', '%(num)s bills', entry.files|length) }}</h3>
+      <div class="doc-pages">{% for f in entry.files %}<div class="doc-page">{% if f.file.content_type == 'application/pdf' %}<a class="doc-pdf" href="{{ url_for('files.view', file_id=f.file_id) }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i><span>{{ _('PDF') }}</span></a>{% else %}<a href="{{ url_for('files.view', file_id=f.file_id) }}" target="_blank" rel="noopener"><img class="thumb" src="{{ url_for('files.view', file_id=f.file_id) }}" alt="{{ _('Bill %(num)s', num=loop.index) }}" loading="lazy"></a>{% endif %}</div>{% endfor %}</div>{% endif %}
+    </div></div></div>
+  <div class="col-lg-5 d-flex flex-column gap-3">
+    {% if can('service.edit') %}<div class="card-x"><div class="bd d-flex flex-wrap gap-2">
+      <a class="btn btn-brand" href="{{ url_for('maintenance.edit', entry_id=entry.id) }}"><i class="bi bi-pencil"></i> {{ _('Edit') }}</a>
+      <form method="post" action="{{ url_for('maintenance.delete', entry_id=entry.id) }}">{{ csrf() }}<button class="btn btn-danger-ghost" data-confirm="{{ _('Delete this service entry? Its expense will be reversed.') }}"><i class="bi bi-trash"></i> {{ _('Delete') }}</button></form>
+    </div></div>{% endif %}
+    {% if history|length > 1 or (history and not expense) %}<div class="card-x"><div class="hd"><h3>{{ _('Expense history') }}</h3></div>
+      <ul class="list-x">{% for e in history %}<li><a class="text-reset" href="{{ url_for('expenses.detail', expense_id=e.id) }}"><div class="t">#{{ e.id }} · {{ e.expense_date|d }}</div><div class="s">{{ e.reversal_reason or '' }}</div></a><div class="end"><div class="fw-semibold tabular">{{ e.amount|inr }}</div>{{ badge(e.status) }}</div></li>{% endfor %}</ul></div>{% endif %}
+  </div>
+</div>
+{% endblock %}

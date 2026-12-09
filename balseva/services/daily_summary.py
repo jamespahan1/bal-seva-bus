@@ -64,6 +64,8 @@ class DailySummary:
     pending_bills: int = 0
     outstanding: Decimal = ZERO
     buses: list[BusDay] = field(default_factory=list)
+    documents: list = field(default_factory=list)  # services.documents.Alert: expired or expiring in 30 days
+    service_due: list = field(default_factory=list)  # services.maintenance.Due: due within 7 days / 500 km, or overdue
 
     @property
     def pending(self) -> int:
@@ -133,6 +135,9 @@ def build(day: date) -> DailySummary:
     students = db.session.scalars(select(Student)).all()
     out.outstanding = sum((b.due for b in balances_for(students, as_of=day).values()), ZERO)
     out.buses = sorted(buses.values(), key=lambda b: (b.bus_id == 0, b.name.lower()))
+    from . import documents, maintenance
+    out.documents = documents.alerts()
+    out.service_due = maintenance.due_list()
     return out
 
 
@@ -260,10 +265,22 @@ def push_body(s: DailySummary) -> str:
     p = params(s)
     lines = [f"{s.day:%a %d %b}: collected {inr(s.total)} ({s.receipts})", f"Outstanding {p[2]}",
              f"To approve: {p[3]}"]
+    lines += attention_lines(s)  # before the bus lines, so a long fleet never cuts them off
     for b in s.buses:
         if b.bus_id:
             lines.append(f"{b.name}: {inr(b.collected)}, {km_text(b)}")
     return "\n".join(lines)[:900]
+
+
+def attention_lines(s: DailySummary) -> list[str]:
+    """Documents expired or expiring within 30 days, and services due (vehicle document hub, service log)."""
+    from . import documents, maintenance
+    out = []
+    if s.documents:
+        out.append("Documents: " + "; ".join(documents.summary_lines()))
+    if s.service_due:
+        out.append("Service: " + "; ".join(maintenance.summary_lines()))
+    return out
 
 
 class PushSender:

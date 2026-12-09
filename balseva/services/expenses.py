@@ -19,8 +19,6 @@ DEFAULT_CATEGORIES = [
     (N_("Insurance"), "insurance", False), (N_("Permits"), "permit", False), (N_("Fitness certificates"), "fitness", False),
     (N_("PUC"), "puc", False), (N_("Miscellaneous"), None, False),
 ]
-DOC_FIELDS = {"insurance": ("insurance_no", "insurance_expiry"), "permit": ("permit_no", "permit_expiry"),
-              "fitness": ("fitness_no", "fitness_expiry"), "puc": ("puc_no", "puc_expiry")}
 
 
 class ExpenseError(ValueError):
@@ -148,16 +146,18 @@ def approve(e: Expense, actor, form=None):
 
 
 def _update_bus_document(e: Expense, actor):
-    field = e.category.document_field if e.category else None
-    if not field or not e.bus or not e.document_expiry:
-        return
-    no_attr, exp_attr = DOC_FIELDS[field]
-    before = {no_attr: getattr(e.bus, no_attr), exp_attr: getattr(e.bus, exp_attr)}
-    setattr(e.bus, exp_attr, e.document_expiry)
-    if e.document_no:
-        setattr(e.bus, no_attr, e.document_no)
-    audit.record("update", e.bus, f"Bus {e.bus.name} {field} updated from expense #{e.id}", before=before,
-                 after={no_attr: getattr(e.bus, no_attr), exp_attr: getattr(e.bus, exp_attr)}, actor=actor)
+    """Insurance / permit / fitness / PUC expense with a new expiry: renews that document in the hub."""
+    from . import documents
+    try:
+        documents.from_expense(e, actor)
+    except documents.DocumentError as exc:
+        raise ExpenseError(str(exc))
+
+
+def _guard_service(e: Expense, from_service: bool):
+    if e.service_entry_id and not from_service:
+        raise ExpenseError(_("This expense comes from service entry #%(id)s. Edit or delete it there.",
+                             id=e.service_entry_id))
 
 
 def reject(e: Expense, actor, reason: str):
@@ -173,8 +173,9 @@ def reject(e: Expense, actor, reason: str):
         push.notify_users([e.submitted_by], N_("Bill rejected"), reason[:120], "/driver/expenses")
 
 
-def reverse(e: Expense, actor, reason: str):
+def reverse(e: Expense, actor, reason: str, from_service=False):
     """Cancel an approved expense. It stays in the register; a reversal posting undoes it."""
+    _guard_service(e, from_service)
     if e.status != "approved":
         raise ExpenseError(_('Only approved expenses can be reversed'))
     _writable(e.expense_date)
@@ -194,6 +195,7 @@ def reverse(e: Expense, actor, reason: str):
 
 def correct(e: Expense, actor, form, reason: str) -> Expense:
     """Correction of an approved expense = reversal + a new approved expense linked to it."""
+    _guard_service(e, False)
     reverse(e, actor, f"Corrected: {reason}")
     new = Expense(bus_id=e.bus_id, driver_id=e.driver_id, category_id=e.category_id, source=e.source,
                   status="pending", submitted_by_id=actor.id, bill_file_id=e.bill_file_id,

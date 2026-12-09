@@ -67,11 +67,14 @@
         {% for code, label, amt in s.mode_rows %}<div class="mode-row"><span><i style="background:{{ palette[loop.index0 % 5] }}"></i>{{ label }}</span><span class="text-muted">{{ s.mode_counts.get(code, 0) }}</span><span class="fw-semibold">{{ amt|inr }}</span></div>{% endfor %}
         {% else %}<div class="empty py-3"><i class="bi bi-pie-chart"></i>{{ _('No collections yet this month') }}</div>{% endif %}</div></div>
     <div class="card-x">
-      <div class="hd"><h2>{{ _('Documents expiring') }}</h2><span class="sub">{{ _('next 30 days') }}</span><a class="right" href="{{ url_for('masters.master_list', kind='buses') }}">{{ _('All documents') }}</a></div>
+      <div class="hd"><h2>{{ _('Documents expiring') }}</h2><span class="sub">{{ _('next 30 days') }}</span>{% if can('documents.view') %}<a class="right" href="{{ url_for('documents.index') }}">{{ _('All documents') }}</a>{% endif %}</div>
       <ul class="list-x">{% for title, subtitle, d, state, icon in s.expiring[:6] %}
         <li><span class="doc-ico"><i class="bi {{ icon }}"></i></span><div><div class="t">{{ title }}</div><div class="s">{{ subtitle }}</div></div>
           <span class="end badge-x {{ {'expired': 'b-due', 'soon': 'b-pending', 'later': 'b-upcoming'}[state] }}">{{ _('Expired %(date)s', date=d|ldate('%d %b')) if state == 'expired' else d|ldate('%d %b') }}</span></li>
       {% else %}<li class="justify-content-center text-muted small py-4">{{ _('Nothing expires in the next 30 days') }}</li>{% endfor %}</ul></div>
+    {% if s.service_due %}<div class="card-x">
+      <div class="hd"><h2>{{ _('Service due') }}</h2><span class="sub">{{ _('7 days or 500 km') }}</span><a class="right" href="{{ url_for('maintenance.index') }}">{{ _('Service & maintenance') }}</a></div>
+      <ul class="list-x">{% for d in s.service_due[:6] %}<li><span class="doc-ico"><i class="bi bi-wrench-adjustable"></i></span><a class="text-reset" href="{{ url_for('maintenance.detail', entry_id=d.entry.id) }}"><div class="t">{{ d.entry.bus.name }}</div><div class="s">{% include "maintenance/_due.html" %}</div></a></li>{% endfor %}</ul></div>{% endif %}
     <div class="card-x"><div class="hd"><h2>{{ _('Recent fuel submissions') }}</h2><a class="right" href="{{ url_for('fuel.index') }}">{{ _('Fuel') }} <i class="bi bi-arrow-right"></i></a></div>
       <ul class="list-x">{% for f in s.recent_fuel[:4] %}<li><span class="lic"><i class="bi bi-fuel-pump"></i></span><a class="text-reset" href="{{ url_for('fuel.detail', entry_id=f.id) }}"><div class="t">{{ f.bus.name }} · {{ f.fill_date|ldate('%d %b') if f.fill_date else '' }}</div><div class="s">{{ f.litres|qty or '-' }} L{% if f.full_tank %} · {{ _('full tank') }}{% endif %}</div></a>
         <div class="end"><div class="fw-semibold tabular">{{ f.amount|inr if f.amount else '' }}</div>{{ badge(f.status) }}</div></li>{% else %}<li class="text-muted small justify-content-center py-3">{{ _('No fuel submissions yet') }}</li>{% endfor %}</ul></div>

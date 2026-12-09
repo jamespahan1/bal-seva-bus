@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import doc_status, file_pages, csrf with context %}
+{% block title %}{{ doc.type_label }} · {{ doc.bus.name }}{% endblock %}
+{% block content %}
+{% with bus = doc.bus %}{% include "masters/_bus_tabs.html" %}{% endwith %}
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card-x">
+    <div class="hd flex-wrap"><div class="d-flex align-items-center gap-2"><span class="doc-ico"><i class="bi {{ icons[doc.doc_type] }}"></i></span><h2>{{ doc.type_label }} · {{ doc.bus.name }}</h2></div>
+      <div>{% if doc.is_current %}{{ doc_status(status_of(doc), doc) }}{% else %}<span class="badge-x b-muted">{{ _('Previous version') }}</span>{% endif %}</div></div>
+    <div class="bd">
+      {% if not doc.is_current %}<p class="small"><i class="bi bi-clock-history"></i> {{ _('This is a previous version.') }} <a href="{{ url_for('documents.detail', doc_id=latest.id) }}">{{ _('Open the current one') }}</a></p>{% endif %}
+      <dl class="kv"><dt>{{ _('Number') }}</dt><dd>{{ doc.number or '-' }}</dd>
+        <dt>{{ _('Issue date') }}</dt><dd>{{ doc.issue_date|d if doc.issue_date else '-' }}</dd>
+        <dt>{{ _('Expiry date') }}</dt><dd>{{ doc.expiry_date|d if doc.expiry_date else _('No expiry') }}</dd>
+        {% if doc.notes %}<dt>{{ _('Notes') }}</dt><dd style="white-space:pre-line">{{ doc.notes }}</dd>{% endif %}
+        {% if doc.expense_id %}<dt>{{ _('Expense') }}</dt><dd><a href="{{ url_for('expenses.detail', expense_id=doc.expense_id) }}">#{{ doc.expense_id }}</a></dd>{% endif %}
+        <dt>{{ _('Added') }}</dt><dd>{{ doc.created_by.name if doc.created_by else (_('Moved from the bus record') if doc.source == 'migrated' else '-') }} · {{ doc.created_at|dt }}</dd></dl>
+      <h3 class="h6 mt-3">{{ ngettext('%(num)s page', '%(num)s pages', doc.files|length) }}</h3>
+      {% if doc.files %}{{ file_pages(doc.files, 'documents.file') }}{% else %}<p class="text-muted small">{{ _('No file uploaded yet.') }}</p>{% endif %}
+    </div></div></div>
+  <div class="col-lg-4 d-flex flex-column gap-3">
+    {% if can('documents.edit') %}<div class="card-x"><div class="bd d-flex flex-wrap gap-2">
+      {% if doc.is_current %}<a class="btn btn-brand" href="{{ url_for('documents.renew', doc_id=doc.id) }}"><i class="bi bi-arrow-repeat"></i> {{ _('Renew') }}</a>{% endif %}
+      <a class="btn btn-ghost" href="{{ url_for('documents.edit', doc_id=doc.id) }}"><i class="bi bi-pencil"></i> {{ _('Edit') }}</a>
+      <form method="post" action="{{ url_for('documents.delete', doc_id=doc.id) }}">{{ csrf() }}<button class="btn btn-danger-ghost" data-confirm="{{ _('Delete this version? If it is the current one, the previous version becomes current again.') }}"><i class="bi bi-trash"></i> {{ _('Delete') }}</button></form>
+      <p class="small text-muted w-100 mb-0">{{ _('Renew when you get the new document: the old one is kept below as a previous version. Edit only corrects mistakes.') }}</p>
+    </div></div>{% endif %}
+    <div class="card-x"><div class="hd"><h3>{{ _('Previous versions') }}</h3><span class="chip">{{ history|length }}</span></div>
+      <div class="bd pt-0">{% if history %}<ul class="version-list">{% for p in history %}
+        <li><div class="d-flex justify-content-between gap-2"><div><div class="fw-semibold">{{ p.number or _('No number') }}</div><div class="small text-muted">{% if p.issue_date %}{{ p.issue_date|d }} – {% endif %}{{ p.expiry_date|d if p.expiry_date else _('No expiry') }} · {{ ngettext('%(num)s page', '%(num)s pages', p.files|length) }}</div></div>
+          <a class="btn btn-ghost btn-sm align-self-start" href="{{ url_for('documents.detail', doc_id=p.id) }}">{{ _('View') }}</a></div>
+          {% if p.files %}<div class="d-flex flex-wrap gap-2 mt-2">{% for f in p.files %}<a class="small" href="{{ url_for('documents.file', page_id=f.id, download=1) }}"><i class="bi bi-download"></i> {{ _('Page %(num)s', num=loop.index) }}</a>{% endfor %}</div>{% endif %}</li>
+      {% endfor %}</ul>{% else %}<p class="text-muted small mb-0">{{ _('None yet. Renewing keeps the old document here.') }}</p>{% endif %}</div></div>
+  </div>
+</div>
+{% endblock %}
