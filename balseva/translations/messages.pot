@@ -198,6 +198,11 @@ msgstr ""
 msgid "%(n)s months"
 msgstr ""
 
+#: balseva/models.py
+#, python-format
+msgid "%(name)s (deleted)"
+msgstr ""
+
 #: balseva/templates/accounts/index.html
 #, python-format
 msgid "%(name)s balance"
@@ -585,6 +590,18 @@ msgstr ""
 msgid "%(upcoming)s upcoming, not yet due"
 msgstr ""
 
+#: balseva/blueprints/admin.py
+#, python-format
+msgid "%(username)s was deleted."
+msgstr ""
+
+#: balseva/blueprints/admin.py
+#, python-format
+msgid ""
+"%(username)s was deleted. Their name stays on past records, marked "
+"(deleted); the username can be used again."
+msgstr ""
+
 #: balseva/blueprints/masters.py
 msgid "'To km' must be greater than 'From km'"
 msgstr ""
@@ -725,6 +742,14 @@ msgid ""
 "(student distance, else pickup-stop distance), using the newest version "
 "effective for that month. A per-student override on the student page "
 "replaces the slab."
+msgstr ""
+
+#: balseva/blueprints/admin.py
+msgid "A username cannot contain ~."
+msgstr ""
+
+#: balseva/services/users.py
+msgid "AI assistant questions"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/ai/audit.html
@@ -1205,6 +1230,10 @@ msgstr ""
 msgid "Audit log"
 msgstr ""
 
+#: balseva/services/users.py
+msgid "Audit log entries"
+msgstr ""
+
 #: balseva/services/receipts.py
 msgid "Authorised Signature"
 msgstr ""
@@ -1522,6 +1551,7 @@ msgstr ""
 msgid "Can be started from %(day)s"
 msgstr ""
 
+#: balseva/templates/admin/user_delete.html
 #: balseva/templates/admin/user_form.html balseva/templates/documents/form.html
 #: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/expenses/new.html balseva/templates/maintenance/form.html
@@ -2167,9 +2197,24 @@ msgstr ""
 msgid "Default bus"
 msgstr ""
 
-#: balseva/templates/documents/detail.html balseva/templates/driver/home.html
-#: balseva/templates/maintenance/detail.html
+#: balseva/templates/admin/users.html balseva/templates/documents/detail.html
+#: balseva/templates/driver/home.html balseva/templates/maintenance/detail.html
 msgid "Delete"
+msgstr ""
+
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "Delete %(username)s"
+msgstr ""
+
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "Delete %(username)s?"
+msgstr ""
+
+#: balseva/templates/admin/user_delete.html
+#: balseva/templates/admin/user_form.html
+msgid "Delete login"
 msgstr ""
 
 #: balseva/services/odometer.py
@@ -2201,6 +2246,10 @@ msgstr ""
 msgid ""
 "Delete this version? If it is the current one, the previous version "
 "becomes current again."
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "Deleted"
 msgstr ""
 
 #: balseva/templates/payments/view.html
@@ -2391,6 +2440,10 @@ msgstr ""
 msgid "Driver"
 msgstr ""
 
+#: balseva/services/users.py
+msgid "Driver collections and approvals"
+msgstr ""
+
 #: balseva/templates/approvals/index.html
 msgid ""
 "Driver collections waiting for the office. Receipts are issued on "
@@ -2406,7 +2459,7 @@ msgstr ""
 msgid "Driver note: “%(note)s”"
 msgstr ""
 
-#: balseva/templates/admin/users.html
+#: balseva/templates/admin/user_delete.html balseva/templates/admin/users.html
 msgid "Driver record"
 msgstr ""
 
@@ -2529,8 +2582,8 @@ msgstr ""
 msgid "Each ticked student keeps their bus, route, stop and fee settings."
 msgstr ""
 
-#: balseva/templates/documents/detail.html balseva/templates/driver/home.html
-#: balseva/templates/maintenance/detail.html
+#: balseva/templates/admin/users.html balseva/templates/documents/detail.html
+#: balseva/templates/driver/home.html balseva/templates/maintenance/detail.html
 #: balseva/templates/students/detail.html
 msgid "Edit"
 msgstr ""
@@ -2760,7 +2813,8 @@ msgid "Expense reversed. It stays in the register."
 msgstr ""
 
 #: balseva/i18n.py balseva/nav.py balseva/services/accounts.py
-#: balseva/templates/dashboard.html balseva/templates/expenses/index.html
+#: balseva/services/users.py balseva/templates/dashboard.html
+#: balseva/templates/expenses/index.html
 msgid "Expenses"
 msgstr ""
 
@@ -2992,6 +3046,10 @@ msgstr ""
 msgid "Fuel cost"
 msgstr ""
 
+#: balseva/services/users.py
+msgid "Fuel entries"
+msgstr ""
+
 #: balseva/templates/expenses/detail.html
 msgid "Fuel entry"
 msgstr ""
@@ -3187,6 +3245,10 @@ msgstr ""
 
 #: balseva/blueprints/feeadmin.py
 msgid "Held credit written off (kept as income)."
+msgstr ""
+
+#: balseva/templates/admin/users.html
+msgid "Hide deleted"
 msgstr ""
 
 #: balseva/templates/masters/list.html
@@ -4005,6 +4067,13 @@ msgstr ""
 msgid "No reconciliations yet"
 msgstr ""
 
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid ""
+"No records point at this login, so it is erased completely. The username "
+"%(username)s can be used again."
+msgstr ""
+
 #: balseva/templates/admin/data_reset.html
 msgid "No resets yet, so nothing to restore."
 msgstr ""
@@ -4283,7 +4352,8 @@ msgstr ""
 msgid "Odometer reading (km)"
 msgstr ""
 
-#: balseva/nav.py balseva/templates/fuel/odometer.html
+#: balseva/nav.py balseva/services/users.py
+#: balseva/templates/fuel/odometer.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Odometer readings"
 msgstr ""
@@ -4506,6 +4576,10 @@ msgstr ""
 msgid "Other expenses"
 msgstr ""
 
+#: balseva/services/users.py
+msgid "Other records"
+msgstr ""
+
 #: balseva/i18n.py balseva/templates/payments/collect.html
 #: balseva/templates/reports/daily_summary.html
 #: balseva/templates/students/detail.html
@@ -4718,6 +4792,10 @@ msgstr ""
 #: balseva/nav.py balseva/templates/payments/index.html
 #: balseva/templates/students/detail.html
 msgid "Payments"
+msgstr ""
+
+#: balseva/services/users.py
+msgid "Payments and receipts"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/payments/needs_mode.html
@@ -5134,6 +5212,14 @@ msgstr ""
 
 #: balseva/templates/masters/form.html
 msgid "Records are never deleted; deactivate instead."
+msgstr ""
+
+#: balseva/templates/admin/user_delete.html
+msgid "Records point at this login, so it is not erased. Deleting it:"
+msgstr ""
+
+#: balseva/templates/admin/user_delete.html
+msgid "Records that stay:"
 msgstr ""
 
 #: balseva/services/receipts.py
@@ -5717,6 +5803,11 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
+#: balseva/templates/admin/users.html
+#, python-format
+msgid "Show deleted (%(num)s)"
+msgstr ""
+
 #: balseva/templates/masters/list.html
 msgid "Show inactive"
 msgstr ""
@@ -6124,6 +6215,11 @@ msgid ""
 " in the audit log."
 msgstr ""
 
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "The driver record %(name)s stays under Drivers & buses."
+msgstr ""
+
 #: balseva/services/odometer.py
 #, python-format
 msgid ""
@@ -6318,6 +6414,14 @@ msgstr ""
 
 #: balseva/templates/approvals/index.html
 msgid "This is not a duplicate"
+msgstr ""
+
+#: balseva/services/users.py
+msgid "This is the last active Super Admin, so it cannot be deleted."
+msgstr ""
+
+#: balseva/services/users.py
+msgid "This login has already been deleted."
 msgstr ""
 
 #: balseva/templates/dashboard.html
@@ -6612,6 +6716,10 @@ msgstr ""
 msgid "Upload not applied"
 msgstr ""
 
+#: balseva/services/users.py
+msgid "Uploaded photos and files"
+msgstr ""
+
 #: balseva/services/expenses.py
 msgid "Use 'Fuel fill' for fuel bills"
 msgstr ""
@@ -6903,6 +7011,10 @@ msgstr ""
 msgid "You can only change readings you entered for your bus."
 msgstr ""
 
+#: balseva/services/users.py
+msgid "You cannot delete your own login."
+msgstr ""
+
 #: balseva/blueprints/admin.py
 msgid "You cannot remove your own superadmin role."
 msgstr ""
@@ -6926,6 +7038,7 @@ msgid ""
 msgstr ""
 
 #: balseva/templates/admin/data_reset.html
+#: balseva/templates/admin/user_delete.html
 msgid "Your password"
 msgstr ""
 
@@ -6974,7 +7087,7 @@ msgstr ""
 msgid "blank = slab fee by distance"
 msgstr ""
 
-#: balseva/templates/payments/view.html
+#: balseva/templates/admin/users.html balseva/templates/payments/view.html
 #, python-format
 msgid "by %(name)s"
 msgstr ""
@@ -7075,6 +7188,11 @@ msgstr ""
 msgid "fees received in the period"
 msgstr ""
 
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "frees the username %(username)s, so a new login can use it;"
+msgstr ""
+
 #: balseva/templates/dashboard.html balseva/templates/driver/fuel_list.html
 msgid "full tank"
 msgstr ""
@@ -7091,6 +7209,12 @@ msgstr ""
 #: balseva/templates/payments/view.html
 #, python-format
 msgid "held credit %(amount)s"
+msgstr ""
+
+#: balseva/templates/admin/user_delete.html
+msgid ""
+"hides them from the users list and from every list where a person is "
+"chosen;"
 msgstr ""
 
 #: balseva/templates/admin/users.html
@@ -7117,6 +7241,12 @@ msgstr ""
 
 #: balseva/i18n.py
 msgid "k"
+msgstr ""
+
+#: balseva/templates/admin/user_delete.html
+msgid ""
+"keeps every past record. Receipts, reports and the audit log still show "
+"the name, marked (deleted)."
 msgstr ""
 
 #: balseva/templates/fuel/mileage.html
@@ -7224,7 +7354,7 @@ msgstr ""
 msgid "no reading"
 msgstr ""
 
-#: balseva/templates/admin/users.html
+#: balseva/templates/admin/user_delete.html balseva/templates/admin/users.html
 msgid "no role (cannot log in)"
 msgstr ""
 
@@ -7338,6 +7468,12 @@ msgstr ""
 msgid "short code, e.g. card"
 msgstr ""
 
+#: balseva/templates/admin/user_delete.html
+msgid ""
+"signs them out everywhere and removes their password and notification "
+"devices, so they can never sign in again;"
+msgstr ""
+
 #: balseva/templates/students/detail.html
 msgid "slab fee"
 msgstr ""
@@ -7366,6 +7502,13 @@ msgstr ""
 #: balseva/templates/ai/audit.html
 #, python-format
 msgid "ungrounded: %(ungrounded)s"
+msgstr ""
+
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid ""
+"unlinks the driver record %(name)s. The driver stays under Drivers & "
+"buses."
 msgstr ""
 
 #: balseva/templates/sessions/new.html

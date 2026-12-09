@@ -19,9 +19,56 @@ bp = Blueprint("admin", __name__, url_prefix="/admin")
 @bp.route("/users")
 @require("users.manage")
 def users():
-    rows = db.session.scalars(select(User).order_by(User.role.is_(None).desc(), User.username)).all()
+    show_deleted = request.args.get("deleted") == "1"
+    stmt = select(User).order_by(User.deleted_at.is_not(None), User.role.is_(None).desc(), User.username)
+    if not show_deleted:
+        stmt = stmt.where(User.deleted_at.is_(None))
+    rows = db.session.scalars(stmt).all()
+    n_deleted = db.session.scalar(select(func.count(User.id)).where(User.deleted_at.is_not(None)))
     from ..models import utcnow
-    return render_template("admin/users.html", users=rows, now_utc=utcnow())
+    return render_template("admin/users.html", users=rows, now_utc=utcnow(), show_deleted=show_deleted,
+                           n_deleted=n_deleted)
+
+
+@bp.route("/users/<int:user_id>/delete", methods=["GET", "POST"])
+@require("users.manage")
+def user_delete(user_id):
+    """Delete a login: the owner's password again, then "Delete <username>?". See services/users.py for the rule."""
+    from ..security import verify_password
+    from ..services import datareset as dr, users as svc
+    user = db.session.get(User, user_id)
+    if user is None or user.deleted_at is not None:
+        abort(404)
+    actor = current_user._get_current_object()
+    refused = None
+    try:
+        svc.check(user, actor)
+    except svc.DeleteRefused as exc:
+        refused = str(exc)
+    refs = svc.references(user)
+    if request.method == "POST":
+        if refused:
+            flash(refused, "danger")
+            return redirect(url_for("admin.user_delete", user_id=user.id))
+        if dr.too_many_attempts(actor):
+            flash(_('Too many tries. Wait 15 minutes, then try again.'), "danger")
+            return redirect(url_for("admin.user_delete", user_id=user.id))
+        if not verify_password(actor.password_hash, request.form.get("password", "")):
+            dr.note_attempt(actor)  # only wrong passwords count towards the limit (5 per 15 minutes)
+            audit.record("refused", None, f"Delete user {user.username} refused: wrong password",
+                         entity_type="users", entity_id=user.id)
+            db.session.commit()
+            flash(_('That password is not right. Nothing was changed.'), "danger")
+            return redirect(url_for("admin.user_delete", user_id=user.id))
+        username = user.username
+        outcome = svc.delete_user(user, actor)
+        db.session.commit()
+        flash(_('%(username)s was deleted.', username=username) if outcome == "removed" else
+              _('%(username)s was deleted. Their name stays on past records, marked (deleted); the username can '
+                'be used again.', username=username), "success")
+        return redirect(url_for("admin.users"))
+    return render_template("admin/user_delete.html", user=user, refused=refused, kinds=svc.kinds(refs),
+                           n_refs=sum(refs.values()))
 
 
 @bp.route("/users/new", methods=["GET", "POST"])
@@ -29,7 +76,7 @@ def users():
 @require("users.manage")
 def user_edit(user_id=None):
     user = db.session.get(User, user_id) if user_id else None
-    if user_id and user is None:
+    if user_id and (user is None or user.deleted_at is not None):
         abort(404)
     drivers = db.session.scalars(select(Driver).where(Driver.active.is_(True)).order_by(Driver.name)).all()
     if request.method == "POST":
@@ -63,8 +110,8 @@ def user_edit(user_id=None):
         user.role = role
         user.driver_id = driver_id
         user.active = bool(f.get("active")) if user.id != current_user.id else True
-        if not user.username:
-            flash(_('Username is required.'), "danger")
+        if not user.username or "~" in user.username:
+            flash(_('Username is required.') if not user.username else _('A username cannot contain ~.'), "danger")
             db.session.rollback()
             return render_template("admin/user_form.html", user=None, drivers=drivers, roles=ROLES, form=f)
         try:

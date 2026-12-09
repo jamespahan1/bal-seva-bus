@@ -67,7 +67,9 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     @login_manager.user_loader
     def load_user(user_id):
-        return db.session.get(models.User, int(user_id))
+        # A deleted or deactivated login is signed out everywhere on its next request.
+        user = db.session.get(models.User, int(user_id))
+        return user if user is not None and user.is_active else None
 
     from .blueprints import register_blueprints
     register_blueprints(app)

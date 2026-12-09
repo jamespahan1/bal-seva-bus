@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 13:56+0530\n"
+"POT-Creation-Date: 2026-12-09 16:33+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -207,6 +207,11 @@ msgstr "%(month)s — মোড অনুযায়ী"
 #, python-format
 msgid "%(n)s months"
 msgstr "%(n)s মাস"
+
+#: balseva/models.py
+#, python-format
+msgid "%(name)s (deleted)"
+msgstr "%(name)s (মুছে ফেলা)"
 
 #: balseva/templates/accounts/index.html
 #, python-format
@@ -589,6 +594,16 @@ msgstr "%(thing)s সেভ হয়েছে।"
 msgid "%(upcoming)s upcoming, not yet due"
 msgstr "%(upcoming)s আসছে, এখনও দেয় নয়"
 
+#: balseva/blueprints/admin.py
+#, python-format
+msgid "%(username)s was deleted."
+msgstr "%(username)s মুছে ফেলা হয়েছে।"
+
+#: balseva/blueprints/admin.py
+#, python-format
+msgid "%(username)s was deleted. Their name stays on past records, marked (deleted); the username can be used again."
+msgstr "%(username)s মুছে ফেলা হয়েছে। পুরোনো রেকর্ডে তাঁর নাম (মুছে ফেলা) লেখা হয়ে থাকবে; এই ইউজারনেম আবার ব্যবহার করা যাবে।"
+
 #: balseva/blueprints/masters.py
 msgid "'To km' must be greater than 'From km'"
 msgstr "'পর্যন্ত km' অবশ্যই 'থেকে km'-এর চেয়ে বেশি হবে"
@@ -712,6 +727,14 @@ msgstr "যে ছাত্রছাত্রী ছেড়ে দিয়ে
 #: balseva/templates/masters/fee_slabs.html
 msgid "A student's monthly fee comes from the slab covering their distance (student distance, else pickup-stop distance), using the newest version effective for that month. A per-student override on the student page replaces the slab."
 msgstr "ছাত্রছাত্রীর মাসিক ফি আসে তার দূরত্ব যে স্ল্যাবে পড়ে সেখান থেকে (ছাত্রের দূরত্ব, না থাকলে পিকআপ স্টপের দূরত্ব), সেই মাসে চালু সবচেয়ে নতুন সংস্করণ অনুযায়ী। ছাত্রের পাতায় আলাদা ফি দিলে সেটাই স্ল্যাবের বদলে চলে।"
+
+#: balseva/blueprints/admin.py
+msgid "A username cannot contain ~."
+msgstr "ইউজারনেমে ~ থাকতে পারে না।"
+
+#: balseva/services/users.py
+msgid "AI assistant questions"
+msgstr "AI সহকারীকে করা প্রশ্ন"
 
 #: balseva/nav.py balseva/templates/ai/audit.html
 msgid "AI audit"
@@ -1182,6 +1205,10 @@ msgstr "এক নথিতে সর্বোচ্চ %(num)s পৃষ্ঠ�
 msgid "Audit log"
 msgstr "অডিট লগ"
 
+#: balseva/services/users.py
+msgid "Audit log entries"
+msgstr "অডিট লগের এন্ট্রি"
+
 #: balseva/services/receipts.py
 msgid "Authorised Signature"
 msgstr "অনুমোদিত স্বাক্ষর"
@@ -1492,6 +1519,7 @@ msgstr "অভিভাবককে ফোন করুন"
 msgid "Can be started from %(day)s"
 msgstr "%(day)s থেকে শুরু করা যাবে"
 
+#: balseva/templates/admin/user_delete.html
 #: balseva/templates/admin/user_form.html balseva/templates/documents/form.html
 #: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/expenses/new.html balseva/templates/maintenance/form.html
@@ -2125,10 +2153,25 @@ msgstr "ডিফল্ট"
 msgid "Default bus"
 msgstr "ডিফল্ট বাস"
 
-#: balseva/templates/documents/detail.html balseva/templates/driver/home.html
-#: balseva/templates/maintenance/detail.html
+#: balseva/templates/admin/users.html balseva/templates/documents/detail.html
+#: balseva/templates/driver/home.html balseva/templates/maintenance/detail.html
 msgid "Delete"
 msgstr "মুছুন"
+
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "Delete %(username)s"
+msgstr "%(username)s মুছুন"
+
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "Delete %(username)s?"
+msgstr "%(username)s মুছবেন?"
+
+#: balseva/templates/admin/user_delete.html
+#: balseva/templates/admin/user_form.html
+msgid "Delete login"
+msgstr "লগইন মুছুন"
 
 #: balseva/services/odometer.py
 msgid "Delete or fix the end of day reading first."
@@ -2154,6 +2197,10 @@ msgstr "এই সার্ভিস এন্ট্রি মুছবেন? �
 #: balseva/templates/documents/detail.html
 msgid "Delete this version? If it is the current one, the previous version becomes current again."
 msgstr "এই সংস্করণ মুছবেন? এটি বর্তমান হলে আগের সংস্করণ আবার বর্তমান হবে।"
+
+#: balseva/templates/admin/users.html
+msgid "Deleted"
+msgstr "মুছে ফেলা"
 
 #: balseva/templates/payments/view.html
 msgid "Deleted in the old app"
@@ -2335,6 +2382,10 @@ msgstr "ড্রাইভে শেষ %(daily)sটি রাতের কপ�
 msgid "Driver"
 msgstr "ড্রাইভার"
 
+#: balseva/services/users.py
+msgid "Driver collections and approvals"
+msgstr "ড্রাইভারের আদায় ও অনুমোদন"
+
 #: balseva/templates/approvals/index.html
 msgid "Driver collections waiting for the office. Receipts are issued on approval."
 msgstr "ড্রাইভারদের আদায় অফিসের অনুমোদনের অপেক্ষায়। অনুমোদন হলে রসিদ কাটা হয়।"
@@ -2348,7 +2399,7 @@ msgstr "ড্রাইভার মেনু"
 msgid "Driver note: “%(note)s”"
 msgstr "ড্রাইভারের নোট: “%(note)s”"
 
-#: balseva/templates/admin/users.html
+#: balseva/templates/admin/user_delete.html balseva/templates/admin/users.html
 msgid "Driver record"
 msgstr "ড্রাইভার রেকর্ড"
 
@@ -2451,8 +2502,8 @@ msgstr "প্রত্যেক ছাত্রছাত্রীর বকে�
 msgid "Each ticked student keeps their bus, route, stop and fee settings."
 msgstr "প্রত্যেক টিক দেওয়া ছাত্রছাত্রীর বাস, রুট, স্টপ ও ফি-সেটিং একই থাকে।"
 
-#: balseva/templates/documents/detail.html balseva/templates/driver/home.html
-#: balseva/templates/maintenance/detail.html
+#: balseva/templates/admin/users.html balseva/templates/documents/detail.html
+#: balseva/templates/driver/home.html balseva/templates/maintenance/detail.html
 #: balseva/templates/students/detail.html
 msgid "Edit"
 msgstr "এডিট"
@@ -2677,7 +2728,8 @@ msgid "Expense reversed. It stays in the register."
 msgstr "খরচ রিভার্স হয়েছে। এটা খাতায় থেকে যাবে।"
 
 #: balseva/i18n.py balseva/nav.py balseva/services/accounts.py
-#: balseva/templates/dashboard.html balseva/templates/expenses/index.html
+#: balseva/services/users.py balseva/templates/dashboard.html
+#: balseva/templates/expenses/index.html
 msgid "Expenses"
 msgstr "খরচ"
 
@@ -2903,6 +2955,10 @@ msgstr "ফুয়েল বিলের ছবি"
 msgid "Fuel cost"
 msgstr "জ্বালানি খরচ"
 
+#: balseva/services/users.py
+msgid "Fuel entries"
+msgstr "ফুয়েল এন্ট্রি"
+
 #: balseva/templates/expenses/detail.html
 msgid "Fuel entry"
 msgstr "ফুয়েল এন্ট্রি"
@@ -3099,6 +3155,10 @@ msgstr "আটকে রাখা জমা যাচাই"
 #: balseva/blueprints/feeadmin.py
 msgid "Held credit written off (kept as income)."
 msgstr "আটকে রাখা জমা রাইট-অফ করা হয়েছে (আয় হিসেবে রাখা হয়েছে)।"
+
+#: balseva/templates/admin/users.html
+msgid "Hide deleted"
+msgstr "মুছে ফেলা লুকান"
 
 #: balseva/templates/masters/list.html
 msgid "Hide inactive"
@@ -3867,6 +3927,11 @@ msgstr "এই মাসে কোনো রিডিং নেই"
 msgid "No reconciliations yet"
 msgstr "এখনও কোনো মিলিয়ে দেখা হয়নি"
 
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "No records point at this login, so it is erased completely. The username %(username)s can be used again."
+msgstr "এই লগইনের সঙ্গে কোনো রেকর্ড যুক্ত নেই, তাই এটি পুরোপুরি মুছে ফেলা হবে। ইউজারনেম %(username)s আবার ব্যবহার করা যাবে।"
+
 #: balseva/templates/admin/data_reset.html
 msgid "No resets yet, so nothing to restore."
 msgstr "এখনও কোনো রিসেট হয়নি, তাই রিস্টোর করার কিছু নেই।"
@@ -4137,7 +4202,8 @@ msgstr "ওডোমিটার রিডিং"
 msgid "Odometer reading (km)"
 msgstr "ওডোমিটার রিডিং (কিমি)"
 
-#: balseva/nav.py balseva/templates/fuel/odometer.html
+#: balseva/nav.py balseva/services/users.py
+#: balseva/templates/fuel/odometer.html
 #: balseva/templates/reports/daily_summary.html
 msgid "Odometer readings"
 msgstr "ওডোমিটার রিডিং"
@@ -4350,6 +4416,10 @@ msgstr "অন্যান্য (শ্রেণিহীন)"
 #: balseva/services/accounts.py
 msgid "Other expenses"
 msgstr "অন্যান্য খরচ"
+
+#: balseva/services/users.py
+msgid "Other records"
+msgstr "অন্যান্য রেকর্ড"
 
 #: balseva/i18n.py balseva/templates/payments/collect.html
 #: balseva/templates/reports/daily_summary.html
@@ -4564,6 +4634,10 @@ msgstr "পেমেন্ট সেভ হয়েছে। রসিদ %(rec
 #: balseva/templates/students/detail.html
 msgid "Payments"
 msgstr "পেমেন্ট"
+
+#: balseva/services/users.py
+msgid "Payments and receipts"
+msgstr "পেমেন্ট ও রসিদ"
 
 #: balseva/nav.py balseva/templates/payments/needs_mode.html
 msgid "Payments needing a mode"
@@ -4972,6 +5046,14 @@ msgstr "লেখা হয়েছে"
 #: balseva/templates/masters/form.html
 msgid "Records are never deleted; deactivate instead."
 msgstr "রেকর্ড কখনও মোছা হয় না; নিষ্ক্রিয় করুন।"
+
+#: balseva/templates/admin/user_delete.html
+msgid "Records point at this login, so it is not erased. Deleting it:"
+msgstr "এই লগইনের সঙ্গে রেকর্ড যুক্ত আছে, তাই এটি পুরোপুরি মোছা হবে না। মুছলে:"
+
+#: balseva/templates/admin/user_delete.html
+msgid "Records that stay:"
+msgstr "যে রেকর্ড থেকে যাবে:"
 
 #: balseva/services/receipts.py
 msgid "Ref"
@@ -5543,6 +5625,11 @@ msgstr "WhatsApp-এ শেয়ার (হাতে)"
 msgid "Show"
 msgstr "দেখান"
 
+#: balseva/templates/admin/users.html
+#, python-format
+msgid "Show deleted (%(num)s)"
+msgstr "মুছে ফেলা দেখান (%(num)s)"
+
 #: balseva/templates/masters/list.html
 msgid "Show inactive"
 msgstr "নিষ্ক্রিয়গুলোও দেখান"
@@ -5940,6 +6027,11 @@ msgstr "তারিখ ভবিষ্যতের হতে পারে ন�
 msgid "The driver changed this reading the same day. The old value and photo are in the audit log."
 msgstr "ড্রাইভার এই রিডিং একই দিনে বদলেছেন। পুরনো রিডিং ও ছবি অডিট লগে আছে।"
 
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "The driver record %(name)s stays under Drivers & buses."
+msgstr "ড্রাইভার রেকর্ড %(name)s ড্রাইভার ও বাস-এ থেকে যাবে।"
+
 #: balseva/services/odometer.py
 #, python-format
 msgid "The end of day reading cannot be below today's start reading (%(km)s km). Fix the start reading first if that one is wrong."
@@ -6100,6 +6192,14 @@ msgstr "এটি আগের সংস্করণ।"
 #: balseva/templates/approvals/index.html
 msgid "This is not a duplicate"
 msgstr "এটা ডুপ্লিকেট নয়"
+
+#: balseva/services/users.py
+msgid "This is the last active Super Admin, so it cannot be deleted."
+msgstr "এটি শেষ সক্রিয় সুপার অ্যাডমিন, তাই এটি মোছা যাবে না।"
+
+#: balseva/services/users.py
+msgid "This login has already been deleted."
+msgstr "এই লগইন আগেই মুছে ফেলা হয়েছে।"
 
 #: balseva/templates/dashboard.html
 msgid "This month"
@@ -6382,6 +6482,10 @@ msgstr "ফি তালিকা আপলোড করুন"
 msgid "Upload not applied"
 msgstr "আপলোড হয়নি"
 
+#: balseva/services/users.py
+msgid "Uploaded photos and files"
+msgstr "আপলোড করা ছবি ও ফাইল"
+
 #: balseva/services/expenses.py
 msgid "Use 'Fuel fill' for fuel bills"
 msgstr "ফুয়েল বিলের জন্য 'ফুয়েল ভরা' ব্যবহার করুন"
@@ -6655,6 +6759,10 @@ msgstr "আজ মাঝরাত পর্যন্ত আপনি এই র�
 msgid "You can only change readings you entered for your bus."
 msgstr "আপনি শুধু নিজের বাসের নিজের দেওয়া রিডিং বদলাতে পারেন।"
 
+#: balseva/services/users.py
+msgid "You cannot delete your own login."
+msgstr "আপনি নিজের লগইন মুছতে পারবেন না।"
+
 #: balseva/blueprints/admin.py
 msgid "You cannot remove your own superadmin role."
 msgstr "আপনি নিজের সুপার অ্যাডমিন ভূমিকা সরাতে পারবেন না।"
@@ -6676,6 +6784,7 @@ msgid "Your account has not been given a role yet. Ask the administrator to acti
 msgstr "আপনার অ্যাকাউন্টে এখনও কোনো ভূমিকা দেওয়া হয়নি। চালু করতে অ্যাডমিনকে বলুন।"
 
 #: balseva/templates/admin/data_reset.html
+#: balseva/templates/admin/user_delete.html
 msgid "Your password"
 msgstr "আপনার পাসওয়ার্ড"
 
@@ -6724,7 +6833,7 @@ msgstr "খালি = স্ল্যাব"
 msgid "blank = slab fee by distance"
 msgstr "খালি = দূরত্ব অনুযায়ী স্ল্যাব ফি"
 
-#: balseva/templates/payments/view.html
+#: balseva/templates/admin/users.html balseva/templates/payments/view.html
 #, python-format
 msgid "by %(name)s"
 msgstr "%(name)s"
@@ -6825,6 +6934,11 @@ msgstr "মেয়াদ শেষের তারিখ"
 msgid "fees received in the period"
 msgstr "এই সময়ে পাওয়া ফি"
 
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "frees the username %(username)s, so a new login can use it;"
+msgstr "ইউজারনেম %(username)s খালি করে, যাতে নতুন লগইন এটি নিতে পারে;"
+
 #: balseva/templates/dashboard.html balseva/templates/driver/fuel_list.html
 msgid "full tank"
 msgstr "ফুল ট্যাংক"
@@ -6842,6 +6956,10 @@ msgstr "আটকে রাখা %(amount)s"
 #, python-format
 msgid "held credit %(amount)s"
 msgstr "আটকে রাখা জমা %(amount)s"
+
+#: balseva/templates/admin/user_delete.html
+msgid "hides them from the users list and from every list where a person is chosen;"
+msgstr "তাঁকে ইউজার তালিকা থেকে এবং যেখানে কোনো ব্যক্তি বেছে নেওয়া হয় সেই সব তালিকা থেকে লুকিয়ে রাখে;"
 
 #: balseva/templates/admin/users.html
 msgid "imported"
@@ -6868,6 +6986,10 @@ msgstr "এই মাসে যোগ দিয়েছে"
 #: balseva/i18n.py
 msgid "k"
 msgstr "k"
+
+#: balseva/templates/admin/user_delete.html
+msgid "keeps every past record. Receipts, reports and the audit log still show the name, marked (deleted)."
+msgstr "সব পুরোনো রেকর্ড থেকে যায়। রসিদ, রিপোর্ট ও অডিট লগে নাম (মুছে ফেলা) লেখা হয়ে দেখা যাবে।"
 
 #: balseva/templates/fuel/mileage.html
 msgid "km / L"
@@ -6974,7 +7096,7 @@ msgstr "ফোন নেই / বন্ধ করেছে / কিছু বা
 msgid "no reading"
 msgstr "রিডিং নেই"
 
-#: balseva/templates/admin/users.html
+#: balseva/templates/admin/user_delete.html balseva/templates/admin/users.html
 msgid "no role (cannot log in)"
 msgstr "কোনো ভূমিকা নেই (লগইন করতে পারবেন না)"
 
@@ -7088,6 +7210,10 @@ msgstr "পেছনে পাঠানো হয়"
 msgid "short code, e.g. card"
 msgstr "ছোট কোড, যেমন card"
 
+#: balseva/templates/admin/user_delete.html
+msgid "signs them out everywhere and removes their password and notification devices, so they can never sign in again;"
+msgstr "সব জায়গা থেকে সাইন আউট করে এবং তাঁর পাসওয়ার্ড ও নোটিফিকেশনের ডিভাইস সরিয়ে দেয়, যাতে তিনি আর কখনো সাইন ইন করতে না পারেন;"
+
 #: balseva/templates/students/detail.html
 msgid "slab fee"
 msgstr "স্ল্যাব ফি"
@@ -7117,6 +7243,11 @@ msgstr "অনুমোদন বাকি"
 #, python-format
 msgid "ungrounded: %(ungrounded)s"
 msgstr "ভিত্তিহীন: %(ungrounded)s"
+
+#: balseva/templates/admin/user_delete.html
+#, python-format
+msgid "unlinks the driver record %(name)s. The driver stays under Drivers & buses."
+msgstr "ড্রাইভার রেকর্ড %(name)s থেকে সংযোগ সরিয়ে দেয়। ড্রাইভার, ড্রাইভার ও বাস-এ থেকে যান।"
 
 #: balseva/templates/sessions/new.html
 #, python-format

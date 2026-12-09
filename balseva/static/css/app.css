@@ -237,3 +237,12 @@ body.is-offline .offline-banner { display: block; }
 .version-list { list-style: none; padding: 0; margin: 0; }
 .version-list > li { padding: 12px 0; border-top: 1px solid var(--hairline); }
 @media (max-width: 575.98px) { .doc-card { flex-wrap: wrap; } .doc-card .acts { width: 100%; justify-content: flex-start; } .doc-card .acts .btn { min-height: 44px; } }
+/* Settings > Users & roles: delete a login (item 19) */
+.del-list { margin: 0 0 14px; padding-left: 1.2rem; display: grid; gap: 4px; font-size: 14px; }
+.del-kinds { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; max-width: 360px; }
+.del-kinds li { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.del-form { display: grid; gap: 12px; }
+.del-form > div { max-width: 420px; }
+.del-form .btn { justify-self: start; }
+.row-deleted td { color: var(--text-3); }
+@media (max-width: 575.98px) { .del-form .btn { justify-self: stretch; } }

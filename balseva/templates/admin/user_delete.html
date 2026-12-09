@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import csrf %}
+{% block title %}{{ _('Delete login') }}{% endblock %}
+{% block content %}
+<div class="card-x" style="max-width:720px">
+  <div class="hd"><h2>{{ _('Delete %(username)s?', username=user.username) }}</h2><a class="btn btn-ghost btn-sm" href="{{ url_for('admin.users') }}">{{ _('Cancel') }}</a></div>
+  <div class="bd">
+    <p class="mb-2"><strong>{{ user.name }}</strong> · {{ ROLE_LABELS[user.role] if user.role else _('no role (cannot log in)') }}{% if user.driver %} · {{ _('Driver record') }}: {{ user.driver.name }}{% endif %}</p>
+    {% if refused %}
+      <div class="alert alert-danger mb-0"><i class="bi bi-x-octagon" aria-hidden="true"></i><div>{{ refused }}</div></div>
+    {% elif n_refs %}
+      <p>{{ _('Records point at this login, so it is not erased. Deleting it:') }}</p>
+      <ul class="del-list">
+        <li>{{ _('signs them out everywhere and removes their password and notification devices, so they can never sign in again;') }}</li>
+        <li>{{ _('hides them from the users list and from every list where a person is chosen;') }}</li>
+        <li>{{ _('frees the username %(username)s, so a new login can use it;', username=user.username) }}</li>
+        {% if user.driver %}<li>{{ _('unlinks the driver record %(name)s. The driver stays under Drivers & buses.', name=user.driver.name) }}</li>{% endif %}
+        <li>{{ _('keeps every past record. Receipts, reports and the audit log still show the name, marked (deleted).') }}</li>
+      </ul>
+      <p class="small text-muted mb-1">{{ _('Records that stay:') }}</p>
+      <ul class="del-kinds small">{% for label, n in kinds %}<li><span>{{ label }}</span><b>{{ n|inr(false) }}</b></li>{% endfor %}</ul>
+    {% else %}
+      <p class="mb-0">{{ _('No records point at this login, so it is erased completely. The username %(username)s can be used again.', username=user.username) }}{% if user.driver %} {{ _('The driver record %(name)s stays under Drivers & buses.', name=user.driver.name) }}{% endif %}</p>
+    {% endif %}
+  </div>
+  {% if not refused %}
+  <form method="post" class="bd border-top del-form" data-once>{{ csrf() }}
+    <div><label class="form-label" for="pw">{{ _('Your password') }}</label>
+      <input class="form-control" type="password" id="pw" name="password" autocomplete="current-password" required></div>
+    <button class="btn btn-danger" data-confirm="{{ _('Delete %(username)s?', username=user.username) }}"><i class="bi bi-trash3" aria-hidden="true"></i> {{ _('Delete %(username)s', username=user.username) }}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

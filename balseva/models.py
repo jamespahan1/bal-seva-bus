@@ -17,6 +17,7 @@ from decimal import Decimal
 from flask_login import UserMixin
 from sqlalchemy import (Boolean, CheckConstraint, Date, DateTime, ForeignKey, Integer, Numeric, String, Text,
                         UniqueConstraint, types)
+from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .extensions import db
@@ -78,7 +79,8 @@ class User(UserMixin, db.Model):
     __tablename__ = "users"
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(String(64), unique=True)
-    name: Mapped[str] = mapped_column(String(120))
+    # Stored as `name`; read through the `name` property below so a deleted login shows "Name (deleted)".
+    full_name: Mapped[str] = mapped_column("name", String(120))
     email: Mapped[str | None] = mapped_column(String(160))
     phone: Mapped[str | None] = mapped_column(String(20))
     password_hash: Mapped[str] = mapped_column(String(255))
@@ -95,17 +97,50 @@ class User(UserMixin, db.Model):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     driver = relationship("Driver", foreign_keys=[driver_id])
+    deleted_by = relationship("User", foreign_keys="User.deleted_by_id", remote_side="User.id")
     # Appearance: 'light' | 'dark' | 'system'; NULL = not chosen yet (the device's saved choice, else system).
     theme: Mapped[str | None] = mapped_column(String(6))
     # Colour palette: 'bus' (School Bus, the default) | 'monsoon' | 'clear'; NULL = not chosen yet.
     palette: Mapped[str | None] = mapped_column(String(8))
+    # Deleted login (item 19). A login that records point at is never removed: it becomes a tombstone that cannot
+    # sign in, is hidden from the users list and every picker, and gives its username back (username becomes
+    # "deleted~<id>"; the old one is kept here). Past receipts, reports and the audit log still show the name.
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime)
+    deleted_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
+    deleted_username: Mapped[str | None] = mapped_column(String(64))
 
     __table_args__ = (CheckConstraint("role IS NULL OR role IN ('superadmin','admin','accountant','driver')",
                                       name="role_valid"),)
 
+    @hybrid_property
+    def name(self):
+        if self.deleted_at is not None:
+            return _("%(name)s (deleted)", name=self.full_name)
+        return self.full_name
+
+    @name.inplace.setter
+    def _name_setter(self, value):
+        self.full_name = value
+
+    @name.inplace.expression
+    @classmethod
+    def _name_expression(cls):
+        return cls.full_name
+
+    @property
+    def shown_username(self):
+        """Username for history pages (audit log, AI audit): the old username, marked, for a deleted login."""
+        if self.deleted_at is not None:
+            return _("%(name)s (deleted)", name=self.deleted_username or self.username)
+        return self.username
+
+    @property
+    def is_deleted(self):
+        return self.deleted_at is not None
+
     @property
     def is_active(self):  # Flask-Login
-        return bool(self.active)
+        return bool(self.active) and self.deleted_at is None
 
     def has_role(self, *roles):
         return self.role in roles

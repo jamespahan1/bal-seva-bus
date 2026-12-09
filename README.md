@@ -43,7 +43,15 @@ Roles:
 | accountant | Read everything, export reports, record counter collections. Cannot edit masters or fees, approve or reverse. |
 | driver | Only the driver portal. Sees only the students, stops and parent phones of the bus(es) assigned to their driver record, plus those students' pending fees. Can submit collections for approval. |
 
-The role map lives in one file, `balseva/permissions.py`. A driver login must be linked to a driver record. The driver sees the buses whose *Assigned driver* is that record.
+The role map lives in one file, `balseva/permissions.py`.
+
+**Deleting a login** (*Settings → Users & roles → Delete*, owner/superadmin only, with the owner's password and a
+"Delete <username>?" confirm). Nobody can delete their own login or the last active superadmin. A login that no
+record points at is erased. A login that records point at (found from every foreign key to `users.id`) becomes a
+tombstone: `deleted_at` is set, it loses its role, password, driver link and push subscriptions, is signed out
+everywhere, its username is freed (it becomes `deleted~<id>`, the old one is kept in `deleted_username`) and it is
+hidden from the users list (*Show deleted* brings it back) and every picker; receipts, reports and the audit log keep
+showing the name, marked "(deleted)". Every delete is in the audit log. See `balseva/services/users.py`. A driver login must be linked to a driver record. The driver sees the buses whose *Assigned driver* is that record.
 
 ## 3. Run
 
