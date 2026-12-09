@@ -145,6 +145,7 @@ AI audit,,AI ऑडिट,,AI অডিট,,nav.py templates/ai/audit.html
 "AI usage this month: %(n)s questions, about US$%(usd)s",,"इस महीने AI का उपयोग: %(n)s सवाल, लगभग US$%(usd)s",,"এই মাসে AI ব্যবহার: %(n)s টি প্রশ্ন, প্রায় US$%(usd)s",,templates/ai/audit.html
 All,,सभी,,সব,,templates/accounts/report.html templates/dashboard.html templates/driver/students.html templates/fuel/index.html …
 All actions,,सभी काम,,সব কাজ,,templates/admin/audit.html
+All appearance settings,,रूप-रंग की सभी सेटिंग्स,,চেহারার সব সেটিংস,,templates/base.html
 All buses,,सभी बसें,,সব বাস,,templates/bulk/index.html templates/expenses/index.html templates/fuel/mileage.html templates/fuel/odometer.html …
 all buses,,सभी बसें,,সব বাস,,services/reports.py
 All categories,,सभी श्रेणियाँ,,সব ক্যাটেগরি,,templates/expenses/index.html
@@ -172,7 +173,7 @@ Answer withheld: it mentioned amounts that are not in the data.,,जवाब �
 Any driver,,कोई भी ड्राइवर,,যেকোনো ড্রাইভার,,templates/reports/collection.html
 Any message,,कोई भी मैसेज,,যেকোনো মেসেজ,,templates/whatsapp/history.html
 Any status,,कोई भी स्थिति,,যেকোনো অবস্থা,,templates/expenses/index.html templates/payments/index.html templates/whatsapp/history.html
-Appearance,,रूप-रंग,,চেহারা,,nav.py templates/base.html templates/driver/home.html templates/prefs/appearance.html
+Appearance,,रूप-रंग,,চেহারা,,nav.py templates/base.html templates/prefs/appearance.html
 applied to next charges,,अगले चार्ज में लगेगा,,পরের চার্জে বসবে,,templates/students/detail.html
 Applies to months on/after this date. A newer slab version wins.,,इस तारीख से आगे के महीनों पर लागू। नया स्लैब संस्करण ही चलेगा।,,এই তারিখ ও তার পরের মাসে লাগবে। নতুন স্ল্যাব সংস্করণই চলবে।,,blueprints/masters.py
 Apply %(amount)s to this student's next dues?,,%(amount)s इस छात्र की अगली बकाया फ़ीस में लगाएँ?,,%(amount)s এই ছাত্রছাত্রীর পরের বকেয়ায় বসাবেন?,,templates/fees/held_credit.html

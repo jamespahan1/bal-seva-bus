@@ -37,5 +37,4 @@
   {% for sub in subs %}<div class="student-card"><div class="flex-grow-1"><div class="fw-semibold">{{ sub.student.name }}</div><div class="small text-muted">{{ sub.paid_on|d }} · {{ sub.mode_label }}</div></div><div class="text-end"><div class="fw-bold">{{ sub.amount|inr }}</div>{{ badge(sub.status) }}</div></div>
   {% else %}<div class="empty py-3">{{ _('Nothing submitted yet') }}</div>{% endfor %}
 </div>
-<div class="card-x d-lg-none"><div class="hd"><h3>{{ _('Appearance') }}</h3></div><div class="bd d-grid gap-2">{% include "_palette_switch.html" %}{% include "_theme_switch.html" %}</div></div>
 {% endblock %}

@@ -152,6 +152,17 @@
     }
   });
 
+  // Phones: the account menu's Appearance row opens a bottom sheet. Close the menu as it opens; when it closes, focus
+  // goes back to the avatar button (the row it came from is hidden with the menu).
+  var sheet = document.getElementById('appearanceSheet');
+  if (sheet) {
+    var userBtn = document.querySelector('.user-btn');
+    sheet.addEventListener('show.bs.offcanvas', function () {
+      if (userBtn && window.bootstrap) { var dd = bootstrap.Dropdown.getInstance(userBtn); if (dd) dd.hide(); }
+    });
+    sheet.addEventListener('hidden.bs.offcanvas', function () { if (userBtn) userBtn.focus(); });
+  }
+
   // "/" focuses the top bar search (unless typing in a field already).
   document.addEventListener('keydown', function (e) {
     if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;

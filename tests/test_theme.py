@@ -120,3 +120,22 @@ def test_driver_can_switch_palette(world, db, client):
     assert client.get("/prefs/appearance").status_code == 200
     assert client.post("/prefs/palette", data={"palette": "clear"}).status_code == 204
     assert 'data-palette-choice="bus"' in client.get("/driver/").get_data(as_text=True)
+
+
+def test_phone_appearance_lives_in_account_menu(world, db, client):
+    """Phones: no colour/theme controls on the page body or the top bar; the account menu has one Appearance row
+    that opens a bottom sheet with the palette and Light / Dark / System. Desktop keeps them inline in the menu."""
+    login(client, "driver1")
+    html = client.get("/driver/").get_data(as_text=True)
+    main = html.split('id="main"', 1)[1].split("</main>", 1)[0]
+    assert "data-palette-choice" not in main and "data-theme-choice" not in main
+    assert 'class="icon-btn desktop-only" type="button" id="themeQuick"' in html
+    assert 'class="dropdown-item appearance-open"' in html and 'data-bs-target="#appearanceSheet"' in html
+    sheet = html.split('id="appearanceSheet"', 1)[1].split("<script", 1)[0]
+    for key in ("bus", "monsoon", "clear"):
+        assert f'data-palette-choice="{key}"' in sheet
+    for key in ("light", "dark", "system"):
+        assert f'data-theme-choice="{key}"' in sheet
+    menu = html.split('class="dropdown-menu dropdown-menu-end"', 1)[1].split("</ul>", 1)[0]
+    assert 'data-palette-choice="monsoon"' in menu and 'data-theme-choice="dark"' in menu  # desktop: inline in the menu
+    assert menu.count('<li class="desktop-only">') == 3  # palette, theme, Appearance page link: hidden on phones

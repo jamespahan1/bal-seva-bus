@@ -769,6 +769,10 @@ msgstr ""
 msgid "All actions"
 msgstr ""
 
+#: balseva/templates/base.html
+msgid "All appearance settings"
+msgstr ""
+
 #: balseva/templates/bulk/index.html balseva/templates/expenses/index.html
 #: balseva/templates/fuel/mileage.html balseva/templates/fuel/odometer.html
 #: balseva/templates/payments/index.html
@@ -894,7 +898,7 @@ msgid "Any status"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/base.html
-#: balseva/templates/driver/home.html balseva/templates/prefs/appearance.html
+#: balseva/templates/prefs/appearance.html
 msgid "Appearance"
 msgstr ""
 

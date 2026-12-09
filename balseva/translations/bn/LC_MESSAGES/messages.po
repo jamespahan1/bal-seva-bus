@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 10:30+0530\n"
+"POT-Creation-Date: 2026-12-09 11:18+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bn\n"
@@ -763,6 +763,10 @@ msgstr "সব"
 msgid "All actions"
 msgstr "সব কাজ"
 
+#: balseva/templates/base.html
+msgid "All appearance settings"
+msgstr "চেহারার সব সেটিংস"
+
 #: balseva/templates/bulk/index.html balseva/templates/expenses/index.html
 #: balseva/templates/fuel/mileage.html balseva/templates/fuel/odometer.html
 #: balseva/templates/payments/index.html
@@ -888,7 +892,7 @@ msgid "Any status"
 msgstr "যেকোনো অবস্থা"
 
 #: balseva/nav.py balseva/templates/base.html
-#: balseva/templates/driver/home.html balseva/templates/prefs/appearance.html
+#: balseva/templates/prefs/appearance.html
 msgid "Appearance"
 msgstr "চেহারা"
 

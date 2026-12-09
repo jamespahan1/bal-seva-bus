@@ -80,16 +80,18 @@
         <button class="btn btn-ghost btn-sm d-none" id="installBtn" type="button"><i class="bi bi-download"></i> <span class="desktop-only">{{ _('Install app') }}</span></button>
         {% if active_session %}<span class="chip desktop-only"><span class="dot"></span>{{ _('Session %(label)s', label=active_session.label|replace('-20', '–')) }}</span>{% endif %}
         {% if can('ai.use') or can('ai.driver') %}<button class="icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#aiPanel" title="{{ _('Ask the assistant') }}" aria-label="{{ _('Ask the assistant') }}"><i class="bi bi-stars"></i></button>{% endif %}
-        <button class="icon-btn" type="button" id="themeQuick" title="{{ _('Light or dark') }}" aria-label="{{ _('Light or dark') }}"><i class="bi bi-circle-half"></i></button>
+        <button class="icon-btn desktop-only" type="button" id="themeQuick" title="{{ _('Light or dark') }}" aria-label="{{ _('Light or dark') }}"><i class="bi bi-circle-half"></i></button>
         <div class="dropdown">
           <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="{{ _('Account menu') }}"><span class="avatar sm">{{ initials[:2] }}</span><span class="desktop-only">{{ (current_user.name or current_user.username).split()[0] }}</span><i class="bi bi-chevron-down small text-muted desktop-only"></i></button>
           <ul class="dropdown-menu dropdown-menu-end">
             <li><span class="dropdown-item-text small">{{ current_user.name }} · {{ ROLE_LABELS.get(current_user.role, '') }}</span></li>
-            <li>{% include "_palette_switch.html" %}</li>
-            <li>{% include "_theme_switch.html" %}</li>
+            {# Desktop: colours and theme right in the menu. Phones: one Appearance row that opens a bottom sheet. #}
+            <li class="desktop-only">{% include "_palette_switch.html" %}</li>
+            <li class="desktop-only">{% include "_theme_switch.html" %}</li>
+            <li class="d-lg-none"><button class="dropdown-item appearance-open" type="button" data-bs-toggle="offcanvas" data-bs-target="#appearanceSheet" aria-controls="appearanceSheet" aria-haspopup="dialog"><i class="bi bi-palette" aria-hidden="true"></i> {{ _('Appearance') }}<i class="bi bi-chevron-right ms-auto text-muted" aria-hidden="true"></i></button></li>
             <li class="lang-item"><span class="dropdown-item-text small"><i class="bi bi-translate"></i> {{ _('Language') }}</span>{% include "_lang_switch.html" %}</li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="{{ url_for('prefs.appearance') }}"><i class="bi bi-palette"></i> {{ _('Appearance') }}</a></li>
+            <li class="desktop-only"><a class="dropdown-item" href="{{ url_for('prefs.appearance') }}"><i class="bi bi-palette"></i> {{ _('Appearance') }}</a></li>
             <li><a class="dropdown-item" href="{{ url_for('auth.change_password') }}"><i class="bi bi-key"></i> {{ _('Change password') }}</a></li>
             <li><button class="dropdown-item" type="button" id="pushBtn"><i class="bi bi-bell"></i> {{ _('Enable notifications') }}</button></li>
             <li><form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="dropdown-item"><i class="bi bi-box-arrow-right"></i> {{ _('Sign out') }}</button></form></li>
@@ -127,6 +129,15 @@
     <div class="d-flex gap-2"><a class="btn btn-ghost btn-sm" href="{{ url_for('ai.page') }}">{{ _('Full page') }}</a><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ _('Close') }}"></button></div></div>
   <div class="offcanvas-body d-flex flex-column">{% include "ai/_chat.html" %}</div></div>
 {% endif %}
+{# Phones: Appearance sheet, opened from the account menu. #}
+<div class="offcanvas offcanvas-bottom appearance-sheet d-lg-none" tabindex="-1" id="appearanceSheet" aria-labelledby="appearanceSheetTitle">
+  <div class="offcanvas-header"><h2 class="offcanvas-title" id="appearanceSheetTitle">{{ _('Appearance') }}</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ _('Close') }}"></button></div>
+  <div class="offcanvas-body">
+    {% include "_palette_switch.html" %}
+    {% include "_theme_switch.html" %}
+    <a class="appearance-more" href="{{ url_for('prefs.appearance') }}">{{ _('All appearance settings') }}<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+  </div>
+</div>
 <script>window.I18N = {{ js_catalog()|tojson }};</script>
 <script defer src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
 <script defer src="{{ asset('vendor/htmx/htmx.min.js') }}"></script>
