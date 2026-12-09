@@ -335,6 +335,7 @@ Current password,,मौजूदा पासवर्ड,,বর্তমা�
 Current password is incorrect.,,मौजूदा पासवर्ड गलत है।,,বর্তমান পাসওয়ার্ড ভুল।,,blueprints/auth.py
 custom,,अपना,,নিজস্ব,,templates/accounts/modes.html
 Daily summary,,दैनिक सारांश,,দৈনিক সারাংশ,,nav.py templates/admin/daily_summary.html
+Daily summary to the owner,,मालिक को दैनिक सारांश,,মালিককে দৈনিক সারাংশ,,services/whatsapp.py
 Dark,,डार्क,,ডার্ক,,templates/_theme_switch.html templates/prefs/appearance.html
 Dashboard,,डैशबोर्ड,,ড্যাশবোর্ড,,nav.py templates/dashboard.html
 Data used: %(title)s (%(rows)s rows),,इस्तेमाल हुआ डेटा: %(title)s (%(rows)s पंक्तियाँ),,ব্যবহৃত ডেটা: %(title)s (%(rows)s সারি),,templates/ai/_answer.html
@@ -446,7 +447,7 @@ Expenses entered here are approved and posted at once. Never deleted; reverse wi
 Expenses paid,,दिए गए ख़र्च,,দেওয়া খরচ,,templates/accounts/report.html
 Expired,,समाप्त,,মেয়াদ শেষ,,i18n.py
 Expired %(date)s,,समाप्त %(date)s,,মেয়াদ শেষ %(date)s,,templates/dashboard.html
-Failed,,असफल,,ব্যর্থ,,i18n.py templates/admin/backups.html
+Failed,,असफल,,ব্যর্থ,,i18n.py templates/admin/backups.html templates/admin/daily_summary.html
 Fee cannot be negative,,फ़ीस माइनस में नहीं हो सकती,,ফি মাইনাস হতে পারে না,,services/fees.py
 Fee collection,,फ़ीस वसूली,,ফি আদায়,,templates/dashboard.html templates/driver/collect.html
 Fee differs from stop fee,,फ़ीस स्टॉप फ़ीस से अलग है,,ফি স্টপ ফি থেকে আলাদা,,templates/fees/differs.html
@@ -531,7 +532,6 @@ Held credit review,,रोकी गई जमा की जाँच,,আটক
 Held credit written off (kept as income).,,रोकी गई जमा बट्टे खाते में डाली गई (आय में रखी गई)।,,আটকে রাখা জমা রাইট-অফ করা হয়েছে (আয় হিসেবে রাখা হয়েছে)।,,blueprints/feeadmin.py
 Hide inactive,,बंद वाले छिपाएँ,,নিষ্ক্রিয়গুলো লুকান,,templates/masters/list.html
 Home,,होम,,হোম,,nav.py templates/base.html
-How the message is sent (WhatsApp or Telegram) is not set up yet. Until then nothing is sent.,,"संदेश किस तरह भेजा जाएगा (WhatsApp या Telegram), यह अभी तय नहीं है। तब तक कुछ नहीं भेजा जाएगा।",,বার্তা কীভাবে পাঠানো হবে (WhatsApp বা Telegram) তা এখনও ঠিক হয়নি। ততদিন কিছু পাঠানো হবে না।,,templates/admin/daily_summary.html
 "I couldn't match every amount in my answer to the data, so I'm not showing it. The data I looked up is below.",,"मेरे जवाब की हर रकम डेटा से मेल नहीं खाई, इसलिए जवाब नहीं दिखा रहा। जो डेटा देखा, वह नीचे है।",,"আমার উত্তরের সব টাকার অঙ্ক ডেটার সঙ্গে মেলেনি, তাই উত্তরটা দেখাচ্ছি না। যে ডেটা দেখেছি তা নিচে আছে।",,services/ai.py
 I don't have that data.,,मेरे पास यह डेटा नहीं है।,,আমার কাছে এই ডেটা নেই।,,services/ai.py
 imported,,इम्पोर्ट किया,,ইমপোর্ট করা,,templates/admin/users.html
@@ -567,6 +567,7 @@ Last change,,पिछला बदलाव,,শেষ পরিবর্তন
 Last login,,पिछला लॉगिन,,শেষ লগইন,,templates/admin/users.html
 Last off-site backup: %(when)s,,आख़िरी ऑफ़-साइट बैकअप: %(when)s,,শেষ অফ-সাইট ব্যাকআপ: %(when)s,,templates/admin/backups.html
 Last off-site backup: none yet. The off-site copy is not set up on this server.,,आख़िरी ऑफ़-साइट बैकअप: अभी तक कोई नहीं। इस सर्वर पर ऑफ़-साइट कॉपी सेट नहीं है।,,শেষ অফ-সাইট ব্যাকআপ: এখনও নেই। এই সার্ভারে অফ-সাইট কপি চালু করা নেই।,,templates/admin/backups.html
+Last run: %(day)s,,पिछली बार: %(day)s,,শেষবার: %(day)s,,templates/admin/daily_summary.html
 Last successful copy: %(when)s,,आख़िरी सफल कॉपी: %(when)s,,শেষ সফল কপি: %(when)s,,templates/admin/backups.html
 Last successful off-site backup: %(when)s.,,आख़िरी सफल ऑफ़-साइट बैकअप: %(when)s।,,শেষ সফল অফ-সাইট ব্যাকআপ: %(when)s।,,templates/dashboard.html
 Ledger,,खाता-बही,,লেজার,,templates/students/detail.html
@@ -724,6 +725,7 @@ Not finished,,अधूरा,,অসম্পূর্ণ,,templates/driver/fue
 Not found,,नहीं मिला,,পাওয়া যায়নি,,templates/errors/404.html
 not mapped,,मैप नहीं किया,,ম্যাপ করা হয়নি,,templates/whatsapp/templates.html
 Not sent,,नहीं भेजा,,পাঠানো হয়নি,,templates/whatsapp/batch.html
+Not sent yet.,,अभी तक नहीं भेजा गया।,,এখনও পাঠানো হয়নি।,,templates/admin/daily_summary.html
 not sent: %(reason)s,,नहीं भेजा: %(reason)s,,পাঠানো হয়নি: %(reason)s,,templates/whatsapp/batch.html templates/whatsapp/history.html
 Not sent: %(reason)s.,,नहीं भेजा: %(reason)s।,,পাঠানো হয়নি: %(reason)s।,,blueprints/whatsapp.py
 not sent: no phone,,नहीं भेजा: फ़ोन नहीं,,পাঠানো হয়নি: ফোন নেই,,templates/whatsapp/send.html
@@ -875,7 +877,7 @@ Pump,,पंप,,পাম্প,,templates/driver/fuel_review.html templates/fu
 Push is not set up on the server,,सर्वर पर पुश सेट नहीं है,,সার্ভারে পুশ চালু করা নেই,,blueprints/push_pwa.py
 Question,,सवाल,,প্রশ্ন,,templates/ai/audit.html
 Queue messages,,मैसेज कतार में डालें,,মেসেজ লাইনে রাখুন,,templates/whatsapp/send.html
-Queued,,कतार में,,লাইনে আছে,,i18n.py templates/whatsapp/batch.html
+Queued,,कतार में,,লাইনে আছে,,i18n.py templates/admin/daily_summary.html templates/whatsapp/batch.html
 Rate,,दर,,দর,,templates/fuel/detail.html
 Rate / litre,,दर / लीटर,,দর / লিটার,,templates/driver/fuel_review.html
 Rate/litre,,दर/लीटर,,দর/লিটার,,templates/fuel/detail.html
@@ -1012,11 +1014,12 @@ Send for approval,,मंज़ूरी के लिए भेजें,,অ�
 Send messages,,मैसेज भेजें,,মেসেজ পাঠান,,templates/whatsapp/history.html
 Send the daily summary,,दैनिक सारांश भेजें,,দৈনিক সারাংশ পাঠান,,templates/admin/daily_summary.html
 Send WhatsApp,,WhatsApp भेजें,,WhatsApp পাঠান,,nav.py templates/whatsapp/send.html
-Sending,,भेजा जा रहा है,,পাঠানো হচ্ছে,,i18n.py
+Sending,,भेजा जा रहा है,,পাঠানো হচ্ছে,,i18n.py templates/admin/daily_summary.html
 Sent,,भेजा गया,,পাঠানো হয়েছে,,i18n.py templates/whatsapp/history.html
 sent,,भेजा,,পাঠানো,,templates/whatsapp/history.html
 Sent for office approval (#%(id)s). It becomes official once verified.,,ऑफ़िस की मंज़ूरी के लिए भेजा गया (#%(id)s)। जाँच के बाद यह पक्का होगा।,,অফিসের অনুমোদনের জন্য পাঠানো হয়েছে (#%(id)s)। যাচাইয়ের পরে এটা পাকা হবে।,,blueprints/driver.py
 sent in the background,,पीछे से भेजा जाता है,,পেছনে পাঠানো হয়,,templates/whatsapp/batch.html
+Sent on WhatsApp once a day at the time below.,,नीचे दिए समय पर दिन में एक बार WhatsApp पर भेजा जाता है।,,নিচের সময়ে দিনে একবার WhatsApp-এ পাঠানো হয়।,,templates/admin/daily_summary.html
 Servicing,,सर्विसिंग,,সার্ভিসিং,,services/expenses.py
 Session,,सत्र,,সেশন,,services/accounts.py services/receipts.py templates/accounts/report.html templates/masters/sessions.html …
 Session %(label)s,,सत्र %(label)s,,সেশন %(label)s,,templates/base.html
@@ -1070,6 +1073,7 @@ Students whose fee differs from their stop fee,,जिन छात्रों 
 Students whose fee differs from their stop fee (%(month)s),,जिन छात्रों की फ़ीस स्टॉप फ़ीस से अलग है (%(month)s),,যাদের ফি স্টপ ফি থেকে আলাদা (%(month)s),,services/stopfees.py
 Submission,,एंट्री,,এন্ট্রি,,i18n.py
 Submission rejected.,,एंट्री अस्वीकार हुई।,,এন্ট্রি বাতিল হয়েছে।,,blueprints/approvals.py
+"Submit the ""Daily summary to the owner"" template to Meta and enter its approved name in WhatsApp > Templates.",,"""मालिक को दैनिक सारांश"" टेम्पलेट Meta को भेजें और उसका स्वीकृत नाम WhatsApp > Templates में डालें।",,"""মালিককে দৈনিক সারাংশ"" টেমপ্লেট Meta-তে জমা দিন এবং তার অনুমোদিত নাম WhatsApp > Templates-এ লিখুন।",,templates/admin/daily_summary.html
 Submitted,,भेजा गया,,জমা দেওয়া,,templates/expenses/detail.html
 Submitted by %(name)s,,%(name)s ने भेजा,,পাঠিয়েছেন %(name)s,,templates/approvals/index.html
 Summary,,सारांश,,সারাংশ,,templates/admin/audit.html
@@ -1081,7 +1085,7 @@ Tank filled full?,,टैंक फ़ुल भरा?,,ট্যাংক ফ�
 Tap to open the camera (PDF also accepted),,कैमरा खोलने के लिए टैप करें (PDF भी चलेगा),,ক্যামেরা খুলতে ট্যাপ করুন (PDF-ও চলবে),,templates/driver/expense_new.html templates/driver/fuel_new.html
 Template mapping saved.,,टेम्पलेट मैपिंग सेव हुई।,,টেমপ্লেট ম্যাপিং সেভ হয়েছে।,,blueprints/whatsapp.py
 template not mapped,,टेम्पलेट मैप नहीं किया,,টেমপ্লেট ম্যাপ করা হয়নি,,templates/whatsapp/send.html
-Templates,,टेम्पलेट,,টেমপ্লেট,,templates/whatsapp/history.html
+Templates,,टेम्पलेट,,টেমপ্লেট,,templates/admin/daily_summary.html templates/whatsapp/history.html
 Temporary password,,अस्थायी पासवर्ड,,অস্থায়ী পাসওয়ার্ড,,templates/admin/user_form.html
 Text to submit,,जमा करने वाला टेक्स्ट,,জমা দেওয়ার লেখা,,templates/whatsapp/templates.html
 That admission number is already used by another student.,,यह एडमिशन नंबर पहले से किसी दूसरे छात्र का है।,,এই ভর্তি নম্বর আগে থেকেই অন্য ছাত্রছাত্রীর।,,blueprints/students.py
@@ -1204,6 +1208,7 @@ What was it for?,,यह किसलिए था?,,এটা কীসের �
 WhatsApp API not set up yet: messages will be refused until it is (WhatsApp > Templates).,,"WhatsApp API अभी सेट नहीं है: जब तक सेट न हो, मैसेज नहीं जाएँगे (WhatsApp > Templates)।",,WhatsApp API এখনও চালু করা নেই: চালু না হওয়া পর্যন্ত মেসেজ যাবে না (WhatsApp > Templates)।,,templates/students/detail.html
 WhatsApp batch,,WhatsApp बैच,,WhatsApp ব্যাচ,,templates/whatsapp/batch.html
 WhatsApp confirmation,,WhatsApp पुष्टि,,WhatsApp নিশ্চিতকরণ,,templates/payments/view.html
+"WhatsApp is not set up on the server yet, so nothing can be sent. See WhatsApp > Templates for what is needed.",,"सर्वर पर WhatsApp अभी सेट नहीं है, इसलिए कुछ भी नहीं भेजा जा सकता। क्या चाहिए, यह WhatsApp > Templates में देखें।",,"সার্ভারে WhatsApp এখনও সেট করা হয়নি, তাই কিছুই পাঠানো যাবে না। কী লাগবে তা WhatsApp > Templates-এ দেখুন।",,templates/admin/daily_summary.html
 WhatsApp is not set up yet.,,WhatsApp अभी सेट नहीं है।,,WhatsApp এখনও চালু করা নেই।,,templates/whatsapp/_notset.html
 WhatsApp message queued.,,WhatsApp मैसेज कतार में डाला गया।,,WhatsApp মেসেজ লাইনে রাখা হয়েছে।,,blueprints/whatsapp.py
 WhatsApp messages,,WhatsApp मैसेज,,WhatsApp মেসেজ,,templates/whatsapp/history.html

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 18:47+0530\n"
+"POT-Creation-Date: 2026-12-09 09:00+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -1461,6 +1461,10 @@ msgstr "मौजूदा पासवर्ड गलत है।"
 msgid "Daily summary"
 msgstr "दैनिक सारांश"
 
+#: balseva/services/whatsapp.py
+msgid "Daily summary to the owner"
+msgstr "मालिक को दैनिक सारांश"
+
 #: balseva/templates/_theme_switch.html balseva/templates/prefs/appearance.html
 msgid "Dark"
 msgstr "डार्क"
@@ -1911,6 +1915,7 @@ msgid "Expired %(date)s"
 msgstr "समाप्त %(date)s"
 
 #: balseva/i18n.py balseva/templates/admin/backups.html
+#: balseva/templates/admin/daily_summary.html
 msgid "Failed"
 msgstr "असफल"
 
@@ -2251,10 +2256,6 @@ msgstr "बंद वाले छिपाएँ"
 msgid "Home"
 msgstr "होम"
 
-#: balseva/templates/admin/daily_summary.html
-msgid "How the message is sent (WhatsApp or Telegram) is not set up yet. Until then nothing is sent."
-msgstr "संदेश किस तरह भेजा जाएगा (WhatsApp या Telegram), यह अभी तय नहीं है। तब तक कुछ नहीं भेजा जाएगा।"
-
 #: balseva/services/ai.py
 msgid "I couldn't match every amount in my answer to the data, so I'm not showing it. The data I looked up is below."
 msgstr "मेरे जवाब की हर रकम डेटा से मेल नहीं खाई, इसलिए जवाब नहीं दिखा रहा। जो डेटा देखा, वह नीचे है।"
@@ -2373,6 +2374,11 @@ msgstr "आख़िरी ऑफ़-साइट बैकअप: %(when)s"
 #: balseva/templates/admin/backups.html
 msgid "Last off-site backup: none yet. The off-site copy is not set up on this server."
 msgstr "आख़िरी ऑफ़-साइट बैकअप: अभी तक कोई नहीं। इस सर्वर पर ऑफ़-साइट कॉपी सेट नहीं है।"
+
+#: balseva/templates/admin/daily_summary.html
+#, python-format
+msgid "Last run: %(day)s"
+msgstr "पिछली बार: %(day)s"
 
 #: balseva/templates/admin/backups.html
 #, python-format
@@ -2943,6 +2949,10 @@ msgstr "नहीं मिला"
 #: balseva/templates/whatsapp/batch.html
 msgid "Not sent"
 msgstr "नहीं भेजा"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Not sent yet."
+msgstr "अभी तक नहीं भेजा गया।"
 
 #: balseva/blueprints/whatsapp.py
 #, python-format
@@ -3546,7 +3556,8 @@ msgstr "सवाल"
 msgid "Queue messages"
 msgstr "मैसेज कतार में डालें"
 
-#: balseva/i18n.py balseva/templates/whatsapp/batch.html
+#: balseva/i18n.py balseva/templates/admin/daily_summary.html
+#: balseva/templates/whatsapp/batch.html
 msgid "Queued"
 msgstr "कतार में"
 
@@ -4116,7 +4127,7 @@ msgstr "मैसेज भेजें"
 msgid "Send the daily summary"
 msgstr "दैनिक सारांश भेजें"
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/admin/daily_summary.html
 msgid "Sending"
 msgstr "भेजा जा रहा है"
 
@@ -4128,6 +4139,10 @@ msgstr "भेजा गया"
 #, python-format
 msgid "Sent for office approval (#%(id)s). It becomes official once verified."
 msgstr "ऑफ़िस की मंज़ूरी के लिए भेजा गया (#%(id)s)। जाँच के बाद यह पक्का होगा।"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Sent on WhatsApp once a day at the time below."
+msgstr "नीचे दिए समय पर दिन में एक बार WhatsApp पर भेजा जाता है।"
 
 #: balseva/services/expenses.py
 msgid "Servicing"
@@ -4366,6 +4381,10 @@ msgstr "एंट्री"
 msgid "Submission rejected."
 msgstr "एंट्री अस्वीकार हुई।"
 
+#: balseva/templates/admin/daily_summary.html
+msgid "Submit the \"Daily summary to the owner\" template to Meta and enter its approved name in WhatsApp > Templates."
+msgstr "\"मालिक को दैनिक सारांश\" टेम्पलेट Meta को भेजें और उसका स्वीकृत नाम WhatsApp > Templates में डालें।"
+
 #: balseva/templates/expenses/detail.html
 msgid "Submitted"
 msgstr "भेजा गया"
@@ -4405,6 +4424,7 @@ msgstr "कैमरा खोलने के लिए टैप करें 
 msgid "Template mapping saved."
 msgstr "टेम्पलेट मैपिंग सेव हुई।"
 
+#: balseva/templates/admin/daily_summary.html
 #: balseva/templates/whatsapp/history.html
 msgid "Templates"
 msgstr "टेम्पलेट"
@@ -4909,6 +4929,10 @@ msgstr "WhatsApp बैच"
 #: balseva/templates/payments/view.html
 msgid "WhatsApp confirmation"
 msgstr "WhatsApp पुष्टि"
+
+#: balseva/templates/admin/daily_summary.html
+msgid "WhatsApp is not set up on the server yet, so nothing can be sent. See WhatsApp > Templates for what is needed."
+msgstr "सर्वर पर WhatsApp अभी सेट नहीं है, इसलिए कुछ भी नहीं भेजा जा सकता। क्या चाहिए, यह WhatsApp > Templates में देखें।"
 
 #: balseva/templates/whatsapp/_notset.html
 msgid "WhatsApp is not set up yet."

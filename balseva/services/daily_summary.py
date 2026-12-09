@@ -2,9 +2,9 @@
 bus the collections, fuel and mileage. Totals only: never a child's name.
 
 The message is English for now (it goes to the owner's phone, not shown in the app's language). How it is sent is
-pluggable: a sender is anything with send(phone_e164, text); register one with register_sender(). None is
-registered yet, because the channel (WhatsApp Cloud API, a personal WhatsApp notifier, Telegram, ...) is still
-being chosen with the owner.
+pluggable: a sender is anything with send(phone_e164, summary); register one with register_sender(). The default
+is the official WhatsApp Cloud API with the Meta-approved template "daily_summary". `flask run-worker` calls
+tick() on every pass, which sends once a day at the time set in Settings > Daily summary.
 
 Mileage: the app records odometer readings only on fuel fills (FuelEntry.odometer_km with full_tank). Km run on a
 given day needs a start and an end reading for that day, which nothing records yet, so "Km today" shows "no
@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Callable, Protocol
 
@@ -27,7 +27,7 @@ from ..money import ZERO, inr
 
 KEY = "daily_summary"
 DEFAULT_TIME = "20:00"  # India time
-TITLE = "Bal Seva daily summary"
+IST = timezone(timedelta(hours=5, minutes=30))
 _TIME = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 MAIN_MODES = (("cash", "Cash"), ("upi", "UPI"), ("bank_transfer", "Bank"))
 
@@ -132,37 +132,36 @@ def _qty(v: Decimal) -> str:
     return f"{v.normalize():f}" if v == v.to_integral() else f"{v.quantize(Decimal('0.01')).normalize():f}"
 
 
-def render(s: DailySummary) -> str:
-    """Short plain text for a phone. WhatsApp and Telegram both show *x* as bold."""
-    lines = [f"*{TITLE}*", s.day.strftime("%a, %d %b %Y").replace(" 0", " "), ""]
+def _bus_line(b: BusDay) -> str:
+    parts = [f"{b.name}: {inr(b.collected)}" + (f" ({b.receipts})" if b.receipts else "")]
+    if b.fills:
+        parts.append(f"fuel {_qty(b.litres)} L {inr(b.fuel_cost)}" + (f" ({b.fills_pending} to approve)"
+                                                                      if b.fills_pending else ""))
+    else:
+        parts.append("no fuel")
+    if b.bus_id:
+        parts.append(f"{_qty(b.km)} km" if b.km is not None else "km no reading")
+        parts.append(f"{b.kmpl} km/l" if b.kmpl is not None else "km/l no reading")
+    return ", ".join(parts)
+
+
+def params(s: DailySummary) -> list[str]:
+    """The five variables of the WhatsApp template "daily_summary" (services/whatsapp.TEMPLATES). Meta rejects
+    variables with line breaks, tabs or long runs of spaces, so each is one line; buses are joined with " | "."""
     receipts = f"{s.receipts} receipt" + ("" if s.receipts == 1 else "s")
-    lines.append(f"Collected: {inr(s.total)} ({receipts})")
     modes = [f"{label} {inr(s.by_mode.get(code, ZERO))}" for code, label in MAIN_MODES]
     modes += [f"{mode_label(code, english=True)} {inr(v)}" for code, v in sorted(s.by_mode.items())
               if code not in dict(MAIN_MODES) and v]
-    lines.append(" | ".join(modes))
-    lines.append(f"Outstanding: {inr(s.outstanding)}")
-    if s.pending:
-        lines.append(f"To approve: {s.pending_fees} fee, {s.pending_fuel} fuel, {s.pending_bills} bill")
-    else:
-        lines.append("To approve: nothing")
-    for b in s.buses:
-        if b.bus_id == 0 and not b.receipts and not b.fills:
-            continue
-        lines += ["", f"*{b.name}*"]
-        lines.append(f"Collected {inr(b.collected)} ({b.receipts})" if b.receipts else "Collected Rs 0")
-        if b.fills:
-            fuel = f"Fuel {_qty(b.litres)} L, {inr(b.fuel_cost)}"
-            if b.fills_pending:
-                fuel += f" ({b.fills_pending} to approve)"
-            lines.append(fuel)
-        else:
-            lines.append("Fuel: none")
-        if b.bus_id:
-            lines.append(f"Km today: {_qty(b.km)} km" if b.km is not None else "Km today: no reading")
-            lines.append(f"Mileage: {b.kmpl} km/l (full tank {b.kmpl_on:%d %b})" if b.kmpl is not None
-                         else "Mileage: no reading")
-    return "\n".join(lines)
+    approve = (f"{s.pending_fees} fee, {s.pending_fuel} fuel, {s.pending_bills} bill" if s.pending else "nothing")
+    buses = " | ".join(_bus_line(b) for b in s.buses if b.bus_id or b.receipts or b.fills)
+    return [s.day.strftime("%a, %d %b %Y").replace(" 0", " "), f"{inr(s.total)} from {receipts} ({', '.join(modes)})",
+            inr(s.outstanding), approve, buses[:700] or "none"]
+
+
+def render(s: DailySummary) -> str:
+    """The message exactly as the owner receives it."""
+    from .whatsapp import render as wa_render
+    return wa_render("daily_summary", params(s))
 
 
 def text_for(day: date) -> str:
@@ -201,23 +200,80 @@ def save_settings(enabled: bool, phone: str, time: str) -> dict:
 # ---------------------------------------------------------------- sending (pluggable)
 
 class Sender(Protocol):
-    def send(self, phone_e164: str, text: str) -> None: ...
+    def send(self, phone_e164: str, summary: DailySummary) -> None: ...
 
 
 _SENDERS: dict[str, Callable[[], Sender]] = {}
+DEFAULT_SENDER = "whatsapp"
+LAST_KEY = "daily_summary_last"
 
 
 def register_sender(name: str, factory: Callable[[], Sender]) -> None:
     _SENDERS[name] = factory
 
 
-def send(day: date, sender: str) -> str:
-    """Build and send the day's message to the owner's number with a registered sender. Returns the text."""
+class WhatsAppSender:
+    """Official WhatsApp Cloud API, through the app's message queue (WhatsApp > History shows delivery)."""
+
+    def send(self, phone_e164: str, summary: DailySummary) -> None:
+        from ..models import WhatsAppMessage
+        from . import jobs, whatsapp as wa
+        if wa.config() is None:
+            raise LookupError("WhatsApp is not set up: " + ", ".join(wa.missing_config()) + " missing")
+        t = wa.template("daily_summary")
+        if not t.meta_name or not t.active:
+            raise LookupError("Map the daily summary to its Meta-approved template name (WhatsApp > Templates)")
+        p = params(summary)
+        msg = WhatsAppMessage(phone=phone_e164, template_key="daily_summary", params=json.dumps(p),
+                              body=wa.render("daily_summary", p), status="queued")
+        db.session.add(msg)
+        db.session.flush()
+        jobs.enqueue("whatsapp.send", {"message_id": msg.id})
+
+
+register_sender("whatsapp", WhatsAppSender)
+
+
+def send(day: date, sender: str = DEFAULT_SENDER) -> str:
+    """Build the day's summary and hand it to a registered sender for the owner's number. Returns the text."""
     if sender not in _SENDERS:
-        raise LookupError(f"No sender '{sender}'. Registered: {', '.join(sorted(_SENDERS)) or 'none yet'}")
+        raise LookupError(f"No sender '{sender}'. Registered: {', '.join(sorted(_SENDERS))}")
     cfg = settings()
     if not cfg["phone"]:
         raise LookupError("No mobile number set in Settings > Daily summary")
-    text = text_for(day)
-    _SENDERS[sender]().send(cfg["phone"], text)
-    return text
+    summary = build(day)
+    _SENDERS[sender]().send(cfg["phone"], summary)
+    return render(summary)
+
+
+def last_run() -> dict | None:
+    row = db.session.get(AppSetting, LAST_KEY)
+    return json.loads(row.value) if row and row.value else None
+
+
+def tick(now: datetime | None = None) -> str | None:
+    """Called on every worker pass: once a day, at or after the set India time, send that day's summary.
+    The day is marked done before sending, so a failure is recorded (Settings shows it) and not retried every
+    few seconds. Returns what happened, or None when it is not time."""
+    cfg = settings()
+    if not cfg["enabled"]:
+        return None
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    if now.strftime("%H:%M") < cfg["time"]:
+        return None
+    last = last_run() or {}
+    if last.get("day") == now.date().isoformat():
+        return None
+    row = db.session.get(AppSetting, LAST_KEY) or AppSetting(key=LAST_KEY)
+    try:
+        send(now.date())
+        result = {"day": now.date().isoformat(), "ok": True, "detail": None}
+    except Exception as exc:  # noqa: BLE001 - record any failure for Settings and move on
+        db.session.rollback()
+        row = db.session.get(AppSetting, LAST_KEY) or AppSetting(key=LAST_KEY)
+        result = {"day": now.date().isoformat(), "ok": False, "detail": str(exc)[:300]}
+    result["at"] = now.isoformat(timespec="minutes")
+    row.value = json.dumps(result)
+    db.session.add(row)
+    db.session.commit()
+    return "sent" if result["ok"] else "failed"

@@ -70,6 +70,17 @@ TEMPLATES = {
         "body": "Dear {{1}}, transport update from Bal Seva: {{2}}",
         "vars": ["parent name", "announcement text"],
     },
+    # To the owner, not to parents: sent by the daily summary job (services/daily_summary.py), never from
+    # WhatsApp > Send. Meta rejects variables with line breaks, so each variable is one line.
+    "daily_summary": {
+        "label": N_("Daily summary to the owner"),
+        "suggested_name": "bus_daily_summary",
+        "body": "Bal Seva daily summary for {{1}}\n\nCollected: {{2}}\nOutstanding: {{3}}\nTo approve: {{4}}\n\n"
+                "Buses: {{5}}\n\n- Bal Seva Transport",
+        "vars": ["date", "collected with cash / UPI / bank split", "outstanding total", "approvals waiting",
+                 "per bus: collected, fuel, km, km per litre"],
+        "owner": True,
+    },
 }
 
 
@@ -175,7 +186,7 @@ class QueueResult:
 
 def queue(key: str, students, actor, payment: Payment | None = None, text: str | None = None,
           require_config=True) -> QueueResult:
-    if key not in TEMPLATES:
+    if key not in TEMPLATES or TEMPLATES[key].get("owner"):
         raise ValueError("Unknown message type")
     if require_config and config() is None:
         raise NotConfigured("WhatsApp is not set up: " + ", ".join(missing_config()) + " missing. See docs/WHATSAPP_SETUP.md.")

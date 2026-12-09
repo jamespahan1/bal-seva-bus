@@ -104,6 +104,26 @@ Dear {{1}}, transport update from Bal Seva: {{2}}
 - Variables: {{1}} = parent name; {{2}} = announcement text
 - Sample values: {{1}} = Mr. Sharma; {{2}} = Bus 2 will run 15 minutes late tomorrow because of road work.
 
+### Daily summary to the owner
+Suggested name: `bus_daily_summary`. Sent once a day to the owner's own mobile (Settings > Daily summary), never to parents.
+
+```
+Bal Seva daily summary for {{1}}
+
+Collected: {{2}}
+Outstanding: {{3}}
+To approve: {{4}}
+
+Buses: {{5}}
+
+- Bal Seva Transport
+```
+- Variables: {{1}} = date; {{2}} = collected with the cash / UPI / bank split; {{3}} = outstanding total; {{4}} = approvals waiting; {{5}} = per bus: collected, fuel, km, km per litre
+- Sample values: {{1}} = Fri, 23 Oct 2026; {{2}} = Rs 10,800 from 6 receipts (Cash Rs 0, UPI Rs 10,800, Bank Rs 0); {{3}} = Rs 2,83,550; {{4}} = nothing; {{5}} = Bus 1: Rs 10,800 (6), fuel 40 L Rs 3,600, 85 km, 7.10 km/l | Bus 2: Rs 0, no fuel, km no reading, km/l no reading
+- Meta does not allow line breaks inside a variable, so the buses come on one line separated by " | ".
+- The owner's number must be a normal WhatsApp number that is **not** the business number the app sends from.
+- `flask run-worker` sends it at the time set in Settings (default 20:00 India time); Settings shows the last run. `flask daily-summary --print` shows the message without sending.
+
 ## How sending works
 - **Phone numbers:**
   - Parent phones are normalised to Indian E.164 (`+91XXXXXXXXXX`).

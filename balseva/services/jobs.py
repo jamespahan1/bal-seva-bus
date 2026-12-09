@@ -52,6 +52,8 @@ def _claim(limit: int):
 
 def run_once(limit: int = 20) -> dict:
     _register()
+    from .daily_summary import tick
+    tick()  # the owner's daily summary, once a day at the set time (queues a whatsapp.send job)
     stats = {"done": 0, "retry": 0, "failed": 0}
     for job in _claim(limit):
         fn = HANDLERS.get(job.kind)

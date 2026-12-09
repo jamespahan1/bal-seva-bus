@@ -63,7 +63,8 @@ def send():
     rows = _students(request.args)
     sample = next((s for s, b, p, o in rows if p), None)
     preview = None
-    if sample is not None and key in wa.TEMPLATES and key not in ("payment_confirmation", "receipt"):
+    if (sample is not None and key in wa.TEMPLATES and key not in ("payment_confirmation", "receipt")
+            and not wa.TEMPLATES[key].get("owner")):
         preview = wa.render(key, wa.variables(key, sample, text=request.args.get("text") or "<your announcement>"))
     return render_template("whatsapp/send.html", rows=rows, key=key, sendable=sum(1 for r in rows if r[2] and not r[3]), preview=preview, templates=wa.TEMPLATES,
                            buses=db.session.scalars(select(Bus).order_by(Bus.name)).all(), args=request.args,
@@ -168,6 +169,10 @@ def templates():
         params = [f"[{v}]" for v in spec["vars"]]
         if sample is not None and key in ("fee_reminder", "outstanding", "announcement"):
             params = wa.variables(key, sample, text="Bus 2 will run 15 minutes late tomorrow.")
+        if key == "daily_summary":
+            from ..services import daily_summary
+            from ..services.fees import today
+            params = daily_summary.params(daily_summary.build(today()))
         previews[key] = wa.render(key, params)
     return render_template("whatsapp/templates.html", spec=wa.TEMPLATES, previews=previews,
                            mapped={k: wa.template(k) for k in wa.TEMPLATES}, missing=wa.missing_config())

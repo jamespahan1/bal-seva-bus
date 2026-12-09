@@ -1,12 +1,12 @@
 """Owner's daily summary (item 10): totals, per-bus fuel and mileage, the CLI and Settings > Daily summary."""
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 
 import pytest
 
-from balseva.models import AuditLog, FuelEntry, PaymentSubmission
+from balseva.models import AuditLog, FuelEntry, PaymentSubmission, WhatsAppMessage
 from balseva.money import D
-from balseva.services import daily_summary as ds
+from balseva.services import daily_summary as ds, jobs, whatsapp as wa
 from balseva.services.payments import record_payment, reverse_payment
 from tests.conftest import login
 
@@ -49,22 +49,22 @@ def test_build_totals_and_buses(day_world):
     assert (b.collected, b.litres, b.fills_pending, b.kmpl) == (D(150000), Decimal("10.000"), 1, None)
 
 
-def test_render_is_short_english_and_has_no_names(day_world):
+def test_message_is_short_english_and_has_no_names(day_world):
+    p = ds.params(ds.build(DAY))
+    assert p[0] == "Sun, 15 Nov 2026"
+    assert p[1] == "Rs 1,51,700 from 3 receipts (Cash Rs 1,200, UPI Rs 1,50,000, Bank Rs 500)"
+    assert p[3] == "1 fee, 1 fuel, 0 bill"
+    assert p[4] == ("Bus A: Rs 1,700 (2), fuel 20.5 L Rs 1,845.50, km no reading, 7.00 km/l | "
+                    "Bus B: Rs 1,50,000 (1), fuel 10 L Rs 900 (1 to approve), km no reading, km/l no reading")
+    assert all("\n" not in v and "\t" not in v and "    " not in v for v in p)  # Meta's rules for variables
     text = ds.text_for(DAY)
-    assert "Sun, 15 Nov 2026" in text
-    assert "Collected: Rs 1,51,700 (3 receipts)" in text
-    assert "Cash Rs 1,200 | UPI Rs 1,50,000 | Bank Rs 500" in text
-    assert "To approve: 1 fee, 1 fuel, 0 bill" in text
-    assert "Fuel 20.5 L, Rs 1,845.50" in text and "Fuel 10 L, Rs 900 (1 to approve)" in text
-    assert "Mileage: 7.00 km/l (full tank 10 Nov)" in text and "Mileage: no reading" in text
-    assert text.count("Km today: no reading") == 2
+    assert text.startswith("Bal Seva daily summary for Sun, 15 Nov 2026") and text.endswith("- Bal Seva Transport")
     assert "Synthetic" not in text and "Driver" not in text
-    assert all(len(line) <= 60 for line in text.splitlines())
 
 
 def test_quiet_day(world):
-    text = ds.text_for(date(2026, 11, 1))
-    assert "Collected: Rs 0 (0 receipts)" in text and "To approve: nothing" in text and "Fuel: none" in text
+    p = ds.params(ds.build(date(2026, 11, 1)))
+    assert p[1].startswith("Rs 0 from 0 receipts") and p[3] == "nothing" and "no fuel" in p[4]
 
 
 def test_cli_prints(day_world, app):
@@ -78,14 +78,54 @@ def test_pluggable_sender(day_world, db):
     sent = []
 
     class Fake:
-        def send(self, phone, text):
-            sent.append((phone, text))
+        def send(self, phone, summary):
+            sent.append((phone, ds.render(summary)))
     ds.register_sender("fake", Fake)
     with pytest.raises(LookupError):
         ds.send(DAY, "fake")  # no number yet
     ds.save_settings(True, "98765 43210", "20:00")
     ds.send(DAY, "fake")
-    assert sent[0][0] == "+919876543210" and sent[0][1].startswith("*Bal Seva daily summary*")
+    assert sent[0][0] == "+919876543210" and sent[0][1].startswith("Bal Seva daily summary")
+
+
+def test_whatsapp_send_at_the_set_time_once_a_day(day_world, db, app, monkeypatch):
+    from tests.test_whatsapp import CFG, FakeClient
+    ds.save_settings(True, "9876543210", "20:00")
+    db.session.commit()
+    at = lambda h, m, d=15: datetime(2026, 11, d, h, m, tzinfo=ds.IST)  # noqa: E731
+    assert ds.tick(at(21, 0)) == "failed"  # WhatsApp not set up: recorded, not retried all evening
+    assert "not set up" in ds.last_run()["detail"] and ds.tick(at(21, 5)) is None
+    for k, v in CFG.items():
+        monkeypatch.setenv(k, v)
+    app.config["WHATSAPP_RATE_PER_SEC"] = 0
+    fake = FakeClient()
+    wa.set_client_factory(fake)
+    try:
+        assert ds.tick(at(19, 59, 16)) is None  # before the time
+        assert ds.tick(at(20, 0, 16)) == "failed" and "Templates" in ds.last_run()["detail"]  # not mapped yet
+        wa.template("daily_summary").meta_name = "bus_daily_summary"
+        db.session.commit()
+        assert ds.tick(at(20, 0, 17)) == "sent" and ds.tick(at(22, 0, 17)) is None
+        jobs.run_once(10)
+        assert len(fake.sent) == 1
+        payload = fake.sent[0]
+        assert payload["to"] == "919876543210" and payload["template"]["name"] == "bus_daily_summary"
+        values = [p["text"] for p in payload["template"]["components"][0]["parameters"]]
+        assert values[0] == "Tue, 17 Nov 2026" and len(values) == 5
+        msg = db.session.query(WhatsAppMessage).one()
+        assert msg.status == "sent" and msg.student_id is None and msg.template_key == "daily_summary"
+    finally:
+        wa.set_client_factory(None)
+
+
+def test_owner_template_is_not_offered_to_parents(day_world, client, db):
+    login(client, "root")
+    page = client.get("/whatsapp/send").get_data(as_text=True)
+    assert 'value="daily_summary"' not in page
+    assert client.get("/whatsapp/send?template=daily_summary").status_code == 200
+    with pytest.raises(ValueError):
+        wa.queue("daily_summary", [day_world["a"]], day_world["users"]["superadmin"], require_config=False)
+    assert "bus_daily_summary" in client.get("/whatsapp/templates").get_data(as_text=True)
 
 
 def test_settings_validation(app, db):
@@ -105,6 +145,7 @@ def test_settings_page(day_world, client, db):
     login(client, "root")
     page = client.get("/admin/daily-summary").get_data(as_text=True)
     assert 'id="ds-preview"' in page and "Rs 1,51,700" in page and 'value="20:00"' in page
+    assert "WhatsApp is not set up on the server yet" in page and "Not sent yet." in page
     r = client.post("/admin/daily-summary", data={"enabled": "on", "phone": "", "time": "20:00"})
     assert "Add the mobile number" in r.get_data(as_text=True) and not ds.settings()["enabled"]
     client.post("/admin/daily-summary", data={"enabled": "on", "phone": "9876543210", "time": "19:30"})

@@ -1477,6 +1477,10 @@ msgstr ""
 msgid "Daily summary"
 msgstr ""
 
+#: balseva/services/whatsapp.py
+msgid "Daily summary to the owner"
+msgstr ""
+
 #: balseva/templates/_theme_switch.html balseva/templates/prefs/appearance.html
 msgid "Dark"
 msgstr ""
@@ -1944,6 +1948,7 @@ msgid "Expired %(date)s"
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/admin/backups.html
+#: balseva/templates/admin/daily_summary.html
 msgid "Failed"
 msgstr ""
 
@@ -2288,12 +2293,6 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: balseva/templates/admin/daily_summary.html
-msgid ""
-"How the message is sent (WhatsApp or Telegram) is not set up yet. Until "
-"then nothing is sent."
-msgstr ""
-
 #: balseva/services/ai.py
 msgid ""
 "I couldn't match every amount in my answer to the data, so I'm not "
@@ -2420,6 +2419,11 @@ msgstr ""
 msgid ""
 "Last off-site backup: none yet. The off-site copy is not set up on this "
 "server."
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+#, python-format
+msgid "Last run: %(day)s"
 msgstr ""
 
 #: balseva/templates/admin/backups.html
@@ -3011,6 +3015,10 @@ msgstr ""
 
 #: balseva/templates/whatsapp/batch.html
 msgid "Not sent"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Not sent yet."
 msgstr ""
 
 #: balseva/blueprints/whatsapp.py
@@ -3628,7 +3636,8 @@ msgstr ""
 msgid "Queue messages"
 msgstr ""
 
-#: balseva/i18n.py balseva/templates/whatsapp/batch.html
+#: balseva/i18n.py balseva/templates/admin/daily_summary.html
+#: balseva/templates/whatsapp/batch.html
 msgid "Queued"
 msgstr ""
 
@@ -4208,7 +4217,7 @@ msgstr ""
 msgid "Send the daily summary"
 msgstr ""
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/admin/daily_summary.html
 msgid "Sending"
 msgstr ""
 
@@ -4219,6 +4228,10 @@ msgstr ""
 #: balseva/blueprints/driver.py
 #, python-format
 msgid "Sent for office approval (#%(id)s). It becomes official once verified."
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid "Sent on WhatsApp once a day at the time below."
 msgstr ""
 
 #: balseva/services/expenses.py
@@ -4458,6 +4471,12 @@ msgstr ""
 msgid "Submission rejected."
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
+msgid ""
+"Submit the \"Daily summary to the owner\" template to Meta and enter its "
+"approved name in WhatsApp > Templates."
+msgstr ""
+
 #: balseva/templates/expenses/detail.html
 msgid "Submitted"
 msgstr ""
@@ -4497,6 +4516,7 @@ msgstr ""
 msgid "Template mapping saved."
 msgstr ""
 
+#: balseva/templates/admin/daily_summary.html
 #: balseva/templates/whatsapp/history.html
 msgid "Templates"
 msgstr ""
@@ -5026,6 +5046,12 @@ msgstr ""
 
 #: balseva/templates/payments/view.html
 msgid "WhatsApp confirmation"
+msgstr ""
+
+#: balseva/templates/admin/daily_summary.html
+msgid ""
+"WhatsApp is not set up on the server yet, so nothing can be sent. See "
+"WhatsApp > Templates for what is needed."
 msgstr ""
 
 #: balseva/templates/whatsapp/_notset.html

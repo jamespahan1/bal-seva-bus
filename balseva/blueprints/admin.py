@@ -142,5 +142,8 @@ def daily_summary():
             db.session.commit()
             flash(_('Setting saved.'), "success")
             return redirect(url_for("admin.daily_summary"))
+    from ..services import whatsapp as wa
     day = today()
-    return render_template("admin/daily_summary.html", cfg=cfg, day=day, preview=ds.text_for(day))
+    return render_template("admin/daily_summary.html", cfg=cfg, day=day, preview=ds.text_for(day),
+                           wa_ready=wa.config() is not None, mapped=bool(wa.template("daily_summary").meta_name),
+                           last=ds.last_run())
