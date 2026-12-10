@@ -136,16 +136,18 @@ After: this branch in School Bus light, Rose light, Marigold dark and Sandstone 
 
 | Interaction | Before, School Bus light | After, School Bus light | After, Rose light / Marigold dark / Sandstone dark |
 |---|---|---|---|
-| Scroll whole page, desktop (dashboard, students, payments, collection statement) | 0 to 2 dropped | 0 to 3 dropped | 0 to 3 dropped |
-| Collapse/expand sidebar, desktop | 0 dropped, 98 ms paint+raster | 0 dropped, 99 ms | 0 dropped, 98 to 100 ms |
-| Open a menu section, desktop | 0 dropped, 25 ms | 0 dropped, 27 ms | 0 dropped, 26 to 29 ms |
-| Account menu, desktop | 0 dropped, 76 ms | 0 dropped, 47 ms | 0 dropped, 46 to 48 ms |
-| Assistant panel, desktop | 1 dropped, 53 ms | 0 dropped, 62 ms | 0 dropped, 59 to 83 ms |
-| Page change, desktop (click to load) | 36 to 61 ms | 38 to 60 ms | 39 to 95 ms (one cold first load) |
-| Scroll whole page, phone (4 pages) | 0 dropped | 0 dropped | 0 to 1 dropped |
-| Drawer open/close, phone | 0 dropped, 179 ms | 0 dropped, 157 ms | 0 dropped, 147 to 179 ms |
-| Account menu, phone | 2 dropped, worst 83 ms | 1 dropped, worst 50 ms | 1 to 3 dropped, worst 33 to 50 ms |
-| Assistant panel, phone | 0 dropped, 219 ms | 0 dropped, 162 ms | 0 dropped, 154 to 242 ms |
+| Scroll whole page, desktop (dashboard, students, payments, collection statement) | 0 to 1 dropped | 0 to 4 dropped | 0 to 3 dropped |
+| Collapse/expand sidebar, desktop | 0 dropped, 94 ms paint+raster | 0 dropped, 97 ms | 0 dropped, 95 to 107 ms |
+| Open a menu section, desktop | 0 dropped, 25 ms | 0 dropped, 30 ms | 0 dropped, 27 to 29 ms |
+| Account menu, desktop | 1 dropped, 77 ms | 0 dropped, 47 ms | 0 dropped, 43 to 50 ms |
+| Assistant panel, desktop | 1 dropped, 53 ms | 0 dropped, 58 ms | 0 dropped, 58 to 62 ms |
+| Page change, desktop (click to load) | 40 to 60 ms | 40 to 63 ms | 32 to 88 ms (one cold first load) |
+| Scroll whole page, phone (4 pages) | 0 to 1 dropped | 0 to 1 dropped | 0 to 1 dropped |
+| Drawer open/close, phone | 0 dropped, 184 ms | 1 dropped, 193 ms | 0 dropped, 155 to 180 ms |
+| Account menu, phone | 4 dropped, worst 67 ms | 3 dropped, worst 67 ms | 2 to 3 dropped, worst 83 to 117 ms |
+| Assistant panel, phone | 0 dropped, 247 ms | 0 dropped, 255 ms | 0 dropped, 219 to 229 ms |
 
+The measuring scripts now save the palette and theme on the demo login and check the page shows them
+(`perf_frames.py`, `ui_crawl.py`): before, a palette saved on the login silently overrode the requested one.
 All within the targets above. Each new palette downloads one more font file (24 to 35 KB, latin; the -ext file only
 when a rupee sign or accented letter is on the page), and only when that palette is on.

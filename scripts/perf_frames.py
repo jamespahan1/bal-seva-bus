@@ -65,6 +65,13 @@ def run(b, base, palette, theme, profile):
     page.goto(base + "/login")
     page.fill("input[name=username]", "demo-admin"); page.fill("input[name=password]", PW)
     page.click("button[type=submit]"); page.wait_for_load_state("networkidle")
+    # a palette saved on the login wins over localStorage: save the one being measured, and check it is on
+    tok = page.eval_on_selector('meta[name="csrf-token"]', "m => m.content")
+    page.request.post(base + "/prefs/palette", form={"palette": palette, "csrf_token": tok})
+    page.request.post(base + "/prefs/theme", form={"theme": theme, "csrf_token": tok})
+    page.reload(); page.wait_for_load_state("networkidle")
+    shown = page.evaluate("() => [document.documentElement.dataset.palette, document.documentElement.dataset.theme]")
+    assert shown == [palette, theme], f"measuring {palette}/{theme} but the page shows {shown}"
     if phone:
         cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
     out = {}
