@@ -169,5 +169,7 @@ def register_cli(app):
         seed()
         db.session.flush()
         seed_m2()
+        from .demo import seed_odometer
+        seed_odometer()
         db.session.commit()
         click.echo("Demo data loaded. Logins: demo-admin / demo-driver (password: Demo-pass-2026).")

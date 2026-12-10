@@ -33,6 +33,7 @@ html:lang(hi) .btn, html:lang(bn) .btn { white-space: normal; }
 html:lang(hi) :is(.nav-sec-btn, .nav-top, .nav-link), html:lang(bn) :is(.nav-sec-btn, .nav-top, .nav-link) { line-height: 1.4; }
 html:lang(hi) :is(.pal-mini button, .theme-switch .seg button), html:lang(bn) :is(.pal-mini button, .theme-switch .seg button) { line-height: 1.4; }
 html:lang(hi) .table-x th, html:lang(bn) .table-x th { white-space: normal; line-height: 1.35; vertical-align: bottom; }
+html:lang(hi) .table-x tbody th.odo-day, html:lang(bn) .table-x tbody th.odo-day { vertical-align: top; }
 html:lang(hi) .bottom-nav a, html:lang(bn) .bottom-nav a { line-height: 1.3; font-size: 11px; text-align: center; }
 
 /* Language switcher (user menu, login page) */

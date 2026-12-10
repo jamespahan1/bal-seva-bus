@@ -214,3 +214,71 @@ def seed_m2():
                             "odometer_km": str(int(odo_now) - 900),
                             "next_due_date": (t + timedelta(days=due_days)).isoformat() if due_days else "",
                             "next_due_km": str(int(odo_now) + (350 if bi == 0 else 4100)) if due_days else ""}, [], admin)
+
+
+def _odo_photo(km):
+    """An invented odometer close-up: green digits on a dark dial."""
+    import io
+    from PIL import Image, ImageDraw, ImageFont
+    img = Image.new("RGB", (1200, 800), (22, 24, 28))
+    d = ImageDraw.Draw(img)
+    try:
+        big, small = ImageFont.load_default(size=190), ImageFont.load_default(size=56)
+    except TypeError:
+        big = small = ImageFont.load_default()
+    d.rounded_rectangle((110, 230, 1090, 520), radius=36, fill=(8, 10, 12), outline=(70, 74, 80), width=6)
+    d.text((600, 375), f"{int(km):06d}", fill=(130, 240, 170), font=big, anchor="mm")
+    d.text((600, 600), "km   ODO   DEMO", fill=(150, 156, 164), font=small, anchor="mm")
+    buf = io.BytesIO()
+    img.save(buf, "JPEG", quality=85)
+    buf.seek(0)
+    return buf
+
+
+def seed_odometer():
+    """Daily odometer readings for the last three weeks (synthetic): complete days, a Sunday off, a day without an
+    end reading, a bus that ran without a reading, a reading below the previous one, a driver's same-day fix, an
+    office correction and readings without a photo."""
+    from datetime import datetime, time as _time
+    from .models import Bus, OdometerReading, User
+    from .services.uploads import store_upload
+    t = today()
+    drv = db.session.scalar(db.select(User).where(User.username == "demo-driver"))
+    admin = db.session.scalar(db.select(User).where(User.username == "demo-admin"))
+    buses = db.session.scalars(db.select(Bus).order_by(Bus.name)).all()
+    rnd = random.Random(11)
+
+    def utc(day, hh, mm):
+        return datetime.combine(day, _time(hh, mm)) - timedelta(hours=5, minutes=30)
+
+    plans = [  # (first day back, starting km, special days)
+        (21, 39100, {"no_end": {1}, "gap": {0: 46}, "nophoto": {0}, "edited": {7}, "corrected": {6}}),
+        (16, 51200, {"no_end": {5}, "below": {3: 12}, "nophoto": {8}}),
+        (6, 6100, {}),
+    ]
+    for bus, (back, km, sp) in zip(buses, plans):
+        for ago in range(back, -1, -1):
+            day = t - timedelta(days=ago)
+            if day.weekday() == 6:  # Sunday: the buses do not run
+                continue
+            km += sp.get("gap", {}).get(ago, 0)
+            km -= sp.get("below", {}).get(ago, 0)
+            start = km
+            run = rnd.randint(38, 74)
+            kinds = [("start", start, 7, rnd.randint(2, 40))]
+            if ago != 0 and ago not in sp.get("no_end", ()):
+                km = start + run
+                kinds.append(("end", km, 18, rnd.randint(5, 55)))
+            for kind, value, hh, mm in kinds:
+                photo = None
+                if not (ago in sp.get("nophoto", ()) and kind == "start"):
+                    photo = store_upload(_odo_photo(value), "odometer", user=drv)
+                r = OdometerReading(bus_id=bus.id, day=day, kind=kind, km=D(value), driver_id=bus.driver_id,
+                                    submitted_by_id=drv.id if bus is buses[0] else None,
+                                    photo_file_id=photo.id if photo else None, created_at=utc(day, hh, mm))
+                if ago in sp.get("edited", ()) and kind == "end":
+                    r.driver_edited_at = utc(day, hh, mm + 4)
+                if ago in sp.get("corrected", ()) and kind == "start":
+                    r.corrected_by_id, r.correction_reason = admin.id, "Digit misread from the photo"
+                db.session.add(r)
+    db.session.flush()

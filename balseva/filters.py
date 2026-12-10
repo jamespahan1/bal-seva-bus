@@ -56,6 +56,24 @@ def register_filters(app):
         return t
     app.jinja_env.filters["qty"] = qty
 
+    def km(v):
+        """An odometer figure with Indian digit grouping: 39513 -> '39,513', 139513.5 -> '1,39,513.5'."""
+        if v is None or v == "":
+            return ""
+        from decimal import Decimal
+        d = Decimal(str(v)).normalize()
+        neg, d = d < 0, abs(d)
+        whole, _, frac = format(d, "f").partition(".")
+        if len(whole) > 3:
+            head, tail = whole[:-3], whole[-3:]
+            parts = []
+            while len(head) > 2:
+                parts.insert(0, head[-2:])
+                head = head[:-2]
+            whole = ",".join(([head] if head else []) + parts + [tail])
+        return ("-" if neg else "") + whole + ("." + frac[:1] if frac and frac.strip("0") else "")
+    app.jinja_env.filters["km"] = km
+
     # Versioned static URLs: the service worker caches static files cache-first, so every deploy
     # must change the URL. The version is the newest modification time of the app's own assets.
     import os

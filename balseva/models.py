@@ -710,6 +710,8 @@ class OdometerReading(db.Model):
     corrected_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     correction_reason: Mapped[str | None] = mapped_column(String(255))
     driver_edited_at: Mapped[datetime | None] = mapped_column(DateTime)  # the driver fixed it the same day (audit log)
+    added_by_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))  # entered by the office (item 22)
+    added_reason: Mapped[str | None] = mapped_column(String(255))
     client_key: Mapped[str | None] = mapped_column(String(64), unique=True)  # offline replay idempotency
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
@@ -718,6 +720,8 @@ class OdometerReading(db.Model):
     photo_file = relationship("StoredFile")
     submitted_by = relationship("User", foreign_keys=[submitted_by_id])
     corrected_by = relationship("User", foreign_keys=[corrected_by_id])
+    added_by = relationship("User", foreign_keys=[added_by_id])
+    driver = relationship("Driver")
 
     __table_args__ = (UniqueConstraint("bus_id", "day", "kind", name="uq_odometer_bus_day_kind"),
                       CheckConstraint("kind IN ('start','end')", name="kind_valid"),

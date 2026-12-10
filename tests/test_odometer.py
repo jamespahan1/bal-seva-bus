@@ -104,7 +104,8 @@ def test_office_pages_and_correction(world, client, db):
     db.session.commit()
     login(client, "accounts")  # read-only staff see readings but cannot correct
     page = client.get("/fuel/odometer?month=2026-11").get_data(as_text=True)
-    assert "Ran 15 km without a reading since 14 Nov" in page and "60 km in" in page and "Correct" not in page
+    assert "Ran 15 km without a reading since 14 Nov" in page and "Km in November 2026" in page
+    assert "data-odo-correct" not in page and "data-odo-add" not in page and 'id="odoAdd"' not in page
     rep = client.get("/reports/daily-summary?date=2026-11-15").get_data(as_text=True)
     assert "no end reading yet" in rep and "Ran 15 km without a reading" in rep
     reading = db.session.query(OdometerReading).filter_by(day=NOV(15), kind="start").one()
@@ -336,3 +337,122 @@ def test_photo_pick_on_upload_forms(world, client, db):
     for url, name in [("/expenses/new", "bill"), ("/service/new", "files"), ("/documents/new", "files")]:
         page = client.get(url).get_data(as_text=True)
         assert "Take photo" in page and "Choose from gallery" in page and f'name="{name}"' in page, url
+
+
+# --- Item 22: the office page: summary, missing days, Correct dialog, readings added by the office -----------------
+
+def _office_add(client, bus, day, kind, km, reason="driver forgot", photo=False, json=True):
+    data = {"bus_id": str(bus.id), "day": day, "kind": kind, "km": km, "reason": reason}
+    if photo:
+        data["photo"] = (jpeg(), "odo.jpg")
+    headers = {"Accept": "application/json"} if json else {}
+    return client.post("/fuel/odometer/add", data=data, content_type="multipart/form-data", headers=headers)
+
+
+def test_month_view_totals_and_missing_days(world, client, db):
+    bus = world["bus1"]
+    for d, s, e in ((9, 900, 950), (10, 950, 1010), (13, 1010, 1040)):  # 11th, 12th: no readings at all
+        _add(db, bus, d, "start", s)
+        _add(db, bus, d, "end", e)
+    _add(db, bus, 14, "start", 1060)  # 20 km since the 13th's end without a reading; no end
+    _add(db, bus, 15, "start", 1060)  # today: matches the 14th's start, waiting for the end
+    db.session.commit()
+    m = odo.month_of(bus, NOV(1))
+    assert [r.day.day for r in m.rows] == [15, 14, 13, 12, 11, 10, 9]  # from the first reading, newest first
+    assert m.km == Decimal("140") and m.days_run == 3 and m.avg == Decimal("47")
+    assert (m.missing_days, m.open_days, m.mismatches, m.unrecorded_km) == (2, 1, 1, Decimal("20"))
+    rows = {r.day.day: r for r in m.rows}
+    assert rows[12].flags == rows[11].flags == ["missing"] and rows[15].flags == [] and rows[14].flags == ["ran_unrecorded", "no_end"]
+    assert m.today.day == NOV(15) and m.last.day == NOV(15)
+    assert odo.month_of(bus, date(2026, 10, 1)).rows == []  # before the bus's first reading: no empty rows
+    login(client, "office")
+    page = client.get("/fuel/odometer?month=2026-11").get_data(as_text=True)
+    assert 'id="odo-%d-2026-11-12"' % bus.id in page and "Missing" in page and "Needs a look" in page
+    assert "2 days with no readings" in page and "Mismatch +20 km" in page and "1,010" in page
+    assert 'data-day="2026-11-12" data-kind="start"' in page  # Add on the missing slot
+    only = client.get("/fuel/odometer?month=2026-11&show=problems").get_data(as_text=True)
+    assert 'id="odo-%d-2026-11-13"' % bus.id not in only and 'id="odo-%d-2026-11-12"' % bus.id in only
+    future = client.get("/fuel/odometer?month=2027-01").get_data(as_text=True)  # never past this month
+    assert 'value="2026-11"' in future
+
+
+def test_office_adds_start_end_and_past_day(world, client, db):
+    from balseva.models import Notification
+    bus = world["bus1"]
+    _add(db, bus, 10, "start", 1000)
+    _add(db, bus, 10, "end", 1050)
+    _add(db, bus, 12, "start", 1100)
+    db.session.commit()
+    login(client, "office")
+    r = _office_add(client, bus, "2026-11-11", "start", "1,050", photo=True)
+    assert r.status_code == 200 and r.json["ok"] and r.json["url"].endswith("#odo-%d-2026-11-11" % bus.id)
+    r = _office_add(client, bus, "2026-11-11", "end", "1100", reason="read from the fuel bill")
+    assert r.json["ok"]
+    d = odo.day_km(bus.id, NOV(11))
+    assert d.km == Decimal("50") and d.flags == []
+    assert d.start.added_by_id == world["users"]["admin"].id and d.start.photo_file_id
+    assert d.end.added_reason == "read from the fuel bill" and d.end.photo_file_id is None
+    assert odo.day_km(bus.id, NOV(12)).flags == ["no_end"]  # no mismatch any more: the 12th's start now matches the reading before
+    logs = db.session.query(AuditLog).filter(AuditLog.entity_type == "odometer_readings", AuditLog.action == "create").all()
+    assert len(logs) == 2 and all("added by the office" in l.summary for l in logs)
+    db.session.commit()
+    n = db.session.query(Notification).filter_by(kind="odometer_added").order_by(Notification.id).all()
+    assert n and '"office": true' in n[-1].params
+    page = client.get("/fuel/odometer?month=2026-11").get_data(as_text=True)
+    assert "Added by office" in page
+    # today, without JS: a redirect to the row, and the daily summary counts it
+    r = _office_add(client, bus, "2026-11-15", "start", "1150", json=False)
+    assert r.status_code == 302 and "#odo-" in r.headers["Location"]
+    assert odo.day_km(bus.id, NOV(15)).start.km == Decimal("1150")
+    assert ds.build(NOV(11)) is not None
+
+
+def test_office_add_refusals(world, client, db):
+    bus = world["bus1"]
+    _add(db, bus, 14, "start", 1000)
+    _add(db, bus, 14, "end", 1050)
+    db.session.commit()
+    login(client, "office")
+    r = _office_add(client, bus, "2026-11-16", "start", "1100")  # tomorrow
+    assert r.status_code == 422 and "cannot be in the future" in r.json["error"]
+    r = _office_add(client, bus, "2026-11-14", "start", "990")  # already there
+    assert "already a start of day reading" in r.json["error"]
+    _add(db, bus, 13, "start", 900)
+    db.session.commit()
+    r = _office_add(client, bus, "2026-11-13", "end", "890")  # end below that day's start
+    assert "cannot be below the start reading of 13 Nov" in r.json["error"]
+    r = _office_add(client, bus, "2026-11-13", "end", "950", reason=" ")
+    assert "reason" in r.json["error"]
+    assert "Enter the odometer reading" in _office_add(client, bus, "2026-11-12", "end", "abc").json["error"]
+    _add(db, bus, 11, "end", 1200)
+    db.session.commit()
+    with __import__("pytest").raises(odo.OdometerError):
+        odo.office_add(world["users"]["admin"], bus, NOV(11), "start", "1300", "x")  # start above that day's end
+    # below the reading before is flagged, not refused (same rule as the driver)
+    assert _office_add(client, bus, "2026-11-15", "start", "1000").json["ok"]
+    assert "below_previous" in odo.day_km(bus.id, NOV(15)).flags
+    assert db.session.query(OdometerReading).filter(OdometerReading.added_by_id.isnot(None)).count() == 1
+    login(client, "accounts")
+    assert _office_add(client, bus, "2026-11-12", "start", "999").status_code == 403
+
+
+def test_correct_dialog_saves_and_audits(world, client, db):
+    bus = world["bus1"]
+    _add(db, bus, 14, "start", 500)
+    _add(db, bus, 14, "end", 560)
+    db.session.commit()
+    reading = db.session.query(OdometerReading).filter_by(day=NOV(14), kind="end").one()
+    login(client, "office")
+    page = client.get("/fuel/odometer?month=2026-11").get_data(as_text=True)
+    assert 'id="odoCorrect"' in page and "data-odo-correct" in page and "Save correction" in page
+    r = client.post(f"/fuel/odometer/{reading.id}", data={"km": "565", "reason": ""}, headers={"Accept": "application/json"})
+    assert r.status_code == 422 and "Give a reason" in r.json["error"]
+    r = client.post(f"/fuel/odometer/{reading.id}", data={"km": "565", "reason": "digit misread"},
+                    headers={"Accept": "application/json"})
+    assert r.json["ok"] and r.json["url"].endswith("#odo-%d-2026-11-14" % bus.id)
+    db.session.refresh(reading)
+    assert reading.km == Decimal("565") and reading.correction_reason == "digit misread"
+    log = db.session.query(AuditLog).filter(AuditLog.entity_type == "odometer_readings",
+                                            AuditLog.entity_id == str(reading.id)).order_by(AuditLog.id.desc()).first()
+    assert "corrected to 565" in log.summary and "560" in (log.before or "")
+    assert odo.month_of(bus, NOV(1)).km == Decimal("65")

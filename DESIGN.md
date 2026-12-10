@@ -164,6 +164,7 @@ Each palette sets a few base colours per mode in `scripts/build_tokens.py`. Ever
 - **Grounds**: bus-cool-ground, monsoon-rain-ground and clear-ground in light; bus-night-ground, monsoon-night-ground and clear-night-ground in dark. Each ground carries a four-stop radial mesh (`--mesh-1..4`): one warm yellow field top-left in School Bus, rain teal and blue in Monsoon, soft blue and lilac in Clear Glass.
 - **Inks**: bus-road-ink, monsoon-ink, clear-ink for text; `--text-2` and `--text-3` for secondary and tertiary text.
 - **Panes**: pane-white (70% white in School Bus light; 62% in Monsoon, 72% in Clear Glass). Dark panes are the ground tinted at 74 to 78%.
+- **Photo stage**: `--media-stage`, a near-black tinted by the palette's ink (light) or ground (dark), behind photos in a viewer (the odometer lightbox) in every mode, so a dark dial photo is never framed in white. `--media-bg` stays for thumbnails.
 - **Lines**: `--hairline` (text at 9 to 10%) for dividers; `--border-glass` (white at 80% light, 8% dark) for pane edges; `--border-strong` for ghost buttons and fields.
 
 ### Named Rules

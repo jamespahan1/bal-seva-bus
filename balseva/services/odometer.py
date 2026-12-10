@@ -99,12 +99,15 @@ def record(driver_user, bus: Bus, kind: str, km, photo_upload, day: date | None 
     return row
 
 
-def _announce(kind: str, row: OdometerReading, actor, old_km=None, reason=None) -> None:
+def _announce(kind: str, row: OdometerReading, actor, old_km=None, reason=None, office=False) -> None:
     """Owner notification (services/notifications.py): driver, bus, reading, km run today once the end is in, and
-    a start that does not match the previous reading."""
+    a start that does not match the previous reading. office=True: the office typed it in for a day the driver
+    missed (the day is named, it may be in the past)."""
     from . import notifications
     from .fees import session_for_date
     params = {"driver": actor.name, "bus": row.bus.name, "reading": row.kind, "km": str(row.km)}
+    if office:
+        params["office"], params["day"] = True, row.day.isoformat()
     if old_km is not None and str(old_km) != str(row.km):
         params["old_km"] = str(old_km)
     if reason:
@@ -144,12 +147,20 @@ def can_driver_change(row: OdometerReading | None, user) -> bool:
     return row is not None and driver_refusal(row, user) is None
 
 
-def check_order(bus_id: int, day: date, kind: str, km: Decimal) -> None:
+def check_order(bus_id: int, day: date, kind: str, km: Decimal, office: bool = False) -> None:
     """Same-day order: end not below that day's start, start not above that day's end."""
     other = db.session.scalar(select(OdometerReading).where(
         OdometerReading.bus_id == bus_id, OdometerReading.day == day,
         OdometerReading.kind == ("end" if kind == "start" else "start")))
     if other is None:
+        return
+    if office:  # the office may be entering any past day: name the day, not "today"
+        if kind == "end" and km < other.km:
+            raise OdometerError(_("The end of day reading cannot be below the start reading of %(date)s (%(km)s km).",
+                                  date=_day(day), km=_fmt(other.km)))
+        if kind == "start" and km > other.km:
+            raise OdometerError(_("The start of day reading cannot be above the end reading of %(date)s (%(km)s km).",
+                                  date=_day(day), km=_fmt(other.km)))
         return
     if kind == "end" and km < other.km:
         raise OdometerError(_("The end of day reading cannot be below today's start reading (%(km)s km). "
@@ -218,6 +229,59 @@ def correct(row: OdometerReading, km, reason: str, actor) -> OdometerReading:
     return row
 
 
+def office_add(actor, bus: Bus, day, kind: str, km, reason: str, photo_upload=None) -> OdometerReading:
+    """The office types in a reading the driver did not send (item 22). Same checks as a driver's reading: the
+    same day's start and end in order (refused), a reading below the previous one flagged, not refused. The
+    date may be any past day up to today, in a session open for changes; never in the future. Marked "Added by
+    office" with who and why, audited, announced; km, flags and the daily summary follow from the readings."""
+    from .sessions import SessionLocked, ensure_date_writable
+    from .uploads import store_upload
+    if kind not in KINDS:
+        raise OdometerError(_("Choose start or end of day"))
+    if isinstance(day, str):
+        try:
+            day = date.fromisoformat(day.strip())
+        except ValueError:
+            raise OdometerError(_("Choose the date of the reading"))
+    if not isinstance(day, date):
+        raise OdometerError(_("Choose the date of the reading"))
+    if day > today():
+        raise OdometerError(_("The date cannot be in the future."))
+    reason = (reason or "").strip()
+    if not reason:
+        raise OdometerError(_("Give a reason for adding the reading"))
+    try:
+        ensure_date_writable(day)
+    except SessionLocked as exc:
+        raise OdometerError(str(exc)) from exc
+    km = parse_km(km)
+    if db.session.scalar(select(OdometerReading.id).where(OdometerReading.bus_id == bus.id, OdometerReading.day == day,
+                                                          OdometerReading.kind == kind)):
+        raise OdometerError(_("There is already a %(kind)s reading for %(date)s. Use Correct to change it.",
+                              kind=kind_label(kind), date=_day(day)))
+    check_order(bus.id, day, kind, km, office=True)
+    has_photo = photo_upload is not None and getattr(photo_upload, "filename", "")
+    photo = store_upload(photo_upload, "odometer", allow_pdf=False, user=actor) if has_photo else None
+    row = OdometerReading(bus_id=bus.id, day=day, kind=kind, km=km, driver_id=bus.driver_id,
+                          submitted_by_id=actor.id, added_by_id=actor.id, added_reason=reason[:255],
+                          photo_file_id=photo.id if photo else None)
+    db.session.add(row)
+    db.session.flush()
+    audit.record("create", row, f"Odometer {kind} of day {day} for bus {bus.name} added by the office: {km} km: "
+                 f"{reason}"[:255], before=None, after=audit.snapshot(row, AUDIT_FIELDS + ["added_by_id"]), actor=actor)
+    _announce("odometer_added", row, actor, reason=reason, office=True)
+    return row
+
+
+def kind_label(kind: str) -> str:
+    return _("start of day") if kind == "start" else _("end of day")
+
+
+def _day(d: date) -> str:
+    from ..i18n import ldate
+    return ldate(d, "%d %b")
+
+
 @dataclass
 class DayKm:
     bus_id: int
@@ -228,6 +292,7 @@ class DayKm:
     km: Decimal | None = None  # run that day (end - start)
     gap_km: Decimal | None = None  # start - previous reading: > 0 ran without a reading, < 0 a wrong reading
     flags: list[str] = field(default_factory=list)  # ran_unrecorded | below_previous | end_below_start | no_start | no_end
+    # (month view only) missing: no reading at all on a past day | waiting: today, nothing sent yet
 
     @property
     def gap_since(self) -> date | None:
@@ -311,3 +376,73 @@ def today_for_driver(bus_ids) -> dict[int, dict[str, OdometerReading]]:
                                                               OdometerReading.day == today())):
         out[r.bus_id][r.kind] = r
     return out
+
+
+# ---------------------------------------------------------------- office month view (item 22)
+
+PROBLEM_FLAGS = ("missing", "ran_unrecorded", "below_previous", "end_below_start", "no_start", "no_end")
+
+
+@dataclass
+class BusMonth:
+    """One bus's month on the office Odometer readings page: every day from the bus's first reading (or the
+    month's first day) to the month's end or today, newest first; days with no reading at all included."""
+    bus: Bus
+    month: date
+    rows: list[DayKm]
+    km: Decimal
+    days_run: int
+    today: DayKm | None  # today's row when the month is the current one
+    last: OdometerReading | None  # the bus's latest reading up to the end of the month
+    missing_days: int
+    open_days: int  # a past day with a start but no end, or an end but no start
+    mismatches: int
+    unrecorded_km: Decimal
+    readings: list[dict]  # [{day, kind, km}] around the month, for the Add reading dialog's hints
+
+    @property
+    def avg(self) -> Decimal | None:
+        return (self.km / self.days_run).quantize(Decimal("1")) if self.days_run else None
+
+    @property
+    def problems(self) -> int:
+        return self.missing_days + self.open_days + self.mismatches
+
+
+def month_of(bus: Bus, month: date) -> BusMonth:
+    first_day = month.replace(day=1)
+    month_end = (first_day.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
+    t = today()
+    end = min(month_end, t)
+    found = {d.day: d for d in days(bus.id, first_day, end)} if end >= first_day else {}
+    first_ever = db.session.scalar(select(OdometerReading.day).where(OdometerReading.bus_id == bus.id)
+                                   .order_by(OdometerReading.day).limit(1))
+    rows = []
+    if first_ever is not None and end >= first_day:
+        d = max(first_day, first_ever)
+        while d <= end:
+            row = found.get(d)
+            if row is None:
+                row = DayKm(bus.id, d)
+                row.flags.append("waiting" if d == t else "missing")
+            rows.append(row)
+            d += timedelta(days=1)
+    rows.reverse()
+    last = db.session.scalar(select(OdometerReading).where(OdometerReading.bus_id == bus.id,
+                                                           OdometerReading.day <= month_end)
+                             .order_by(OdometerReading.day.desc(), OdometerReading.kind.desc()).limit(1))
+    near = db.session.scalars(select(OdometerReading).where(
+        OdometerReading.bus_id == bus.id, OdometerReading.day >= first_day - timedelta(days=62),
+        OdometerReading.day <= month_end + timedelta(days=62))).all()
+    near.sort(key=_order)
+    km_rows = [r for r in rows if r.km is not None]
+    return BusMonth(
+        bus=bus, month=first_day, rows=rows, km=sum((r.km for r in km_rows), Decimal(0)),
+        days_run=sum(1 for r in km_rows if r.km > 0),
+        today=next((r for r in rows if r.day == t), DayKm(bus.id, t)) if first_day <= t <= month_end else None,
+        last=last,
+        missing_days=sum(1 for r in rows if "missing" in r.flags),
+        open_days=sum(1 for r in rows if "no_start" in r.flags or "no_end" in r.flags),
+        mismatches=sum(1 for r in rows if {"ran_unrecorded", "below_previous", "end_below_start"} & set(r.flags)),
+        unrecorded_km=sum((r.gap_km for r in rows if "ran_unrecorded" in r.flags), Decimal(0)),
+        readings=[{"day": r.day.isoformat(), "label": _day(r.day), "kind": r.kind, "km": _fmt(r.km)} for r in near])

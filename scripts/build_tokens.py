@@ -275,6 +275,8 @@ def derive(c, mode):
     t["--kbd-bg"] = "#ffffff" if L else a("#ffffff", .10)
     t["--check-bg"] = "#ffffff" if L else a("#000000", .28)
     t["--media-bg"] = "#ffffff" if L else mix("#000000", c["solid"], .25)
+    # Photo viewer ground (odometer lightbox): dark in both modes, like a viewfinder; tinted by the palette's ink
+    t["--media-stage"] = mix("#000000", c["text"] if L else c["solid"], .35)
     t["--pip-ring"] = c["solid"]
     t["--grabber"] = a(c["text"], .22 if L else .30)
     t["--meter-track"] = a(c["text"], .08 if L else .11)

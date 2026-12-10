@@ -161,6 +161,14 @@ def day_text(iso) -> str:
         return str(iso or "")
 
 
+def _short_day(iso) -> str:
+    from ..i18n import ldate
+    try:
+        return ldate(date.fromisoformat(iso), "%d %b")
+    except (TypeError, ValueError):
+        return ""
+
+
 def _kind_label(kind):
     return _("start of day") if kind == "start" else _("end of day")
 
@@ -215,6 +223,10 @@ def text(n: Notification) -> tuple[str, str]:
                 "odometer_edited": _("%(driver)s changed the %(kind)s odometer reading for %(bus)s"),
                 "odometer_deleted": _("%(driver)s deleted the %(kind)s odometer reading for %(bus)s")}[k]
         title = what % {"driver": p.get("driver"), "kind": _kind_label(p.get("reading")), "bus": p.get("bus")}
+        if k == "odometer_added" and p.get("office"):  # typed in by the office for a day the driver missed
+            title = _("%(by)s (office) added the %(kind)s odometer reading for %(bus)s, %(date)s",
+                      by=p.get("driver"), kind=_kind_label(p.get("reading")), bus=p.get("bus"),
+                      date=_short_day(p.get("day")))
         bits = []
         if k == "odometer_edited" and p.get("old_km") is not None:
             bits.append(_("%(old)s → %(new)s km", old=km(p["old_km"]), new=km(p.get("km"))))

@@ -124,26 +124,46 @@ def mileage_export(fmt):
 @bp.route("/odometer")
 @require("fuel.view")
 def odometer():
-    """Daily odometer readings sent by drivers: km run per day, and days whose start does not match the previous
-    reading (the bus ran without a reading, or a reading is wrong)."""
+    """Daily odometer readings (item 22): per bus, the month's km in a summary, every day from the first reading
+    (days with no reading at all included, so gaps show), each reading with View photo and Correct, and Add
+    reading for the office."""
     from ..months import parse_month
     from ..services import odometer as odo
     from ..services.sessions import default_month
-    month = parse_month(request.args.get("month")) or (today().replace(day=1) if current_session().is_current
-                                                       else default_month(current_session()))
-    end = min((month.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1), today())
+    sess = current_session()
+    month = parse_month(request.args.get("month")) or (today().replace(day=1) if sess.is_current
+                                                       else default_month(sess))
+    this_month = odo.today().replace(day=1)
+    if month > this_month:
+        month = this_month
     bus_id = request.args.get("bus", type=int)
+    only_problems = request.args.get("show") == "problems"
     buses = db.session.scalars(select(Bus).where(Bus.active.is_(True)).order_by(Bus.name)).all()
-    report = []
-    for b in buses:
-        if bus_id and b.id != bus_id:
-            continue
-        rows = odo.days(b.id, month, end)
-        report.append({"bus": b, "days": list(reversed(rows)),
-                       "km": sum((d.km for d in rows if d.km is not None), ZERO),
-                       "unrecorded": sum((d.gap_km for d in rows if "ran_unrecorded" in d.flags), ZERO),
-                       "flagged": sum(1 for d in rows if d.flags)})
-    return render_template("fuel/odometer.html", report=report, buses=buses, bus_id=bus_id, month=month)
+    report = [odo.month_of(b, month) for b in buses if not bus_id or b.id == bus_id]
+    prev_month = (month - timedelta(days=1)).replace(day=1)
+    next_month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
+    return render_template("fuel/odometer.html", report=report, buses=buses, bus_id=bus_id, month=month,
+                           prev_month=prev_month, next_month=next_month if next_month <= this_month else None,
+                           this_month=this_month, only_problems=only_problems, odo_today=odo.today(),
+                           problem_flags=odo.PROBLEM_FLAGS)
+
+
+def _odo_back(day, bus_id):
+    """Back to the month of the changed day, scrolled to its row."""
+    return url_for("fuel.odometer", month=day.isoformat()[:7], bus=request.form.get("bus") or None,
+                   show=request.form.get("show") or None) + f"#odo-{bus_id}-{day.isoformat()}"
+
+
+def _odo_reply(ok: bool, message: str, url: str):
+    """The dialogs post with fetch and want JSON (an error stays in the dialog); without JS it is a redirect."""
+    wants_json = request.accept_mimetypes.best == "application/json"
+    if ok:
+        flash(message, "success")
+    if wants_json:
+        return {"ok": ok, "error": None if ok else message, "url": url}, (200 if ok else 422)
+    if not ok:
+        flash(message, "danger")
+    return redirect(url)
 
 
 @bp.route("/odometer/<int:reading_id>", methods=["POST"])
@@ -152,11 +172,34 @@ def odometer_correct(reading_id):
     from ..models import OdometerReading
     from ..services import odometer as odo
     row = db.session.get(OdometerReading, reading_id) or abort(404)
+    url = _odo_back(row.day, row.bus_id)
     try:
         odo.correct(row, request.form.get("km"), request.form.get("reason"), current_user)
         db.session.commit()
-        flash(_('Reading corrected.'), "success")
+        return _odo_reply(True, _('Reading corrected.'), url)
     except odo.OdometerError as exc:
         db.session.rollback()
-        flash(str(exc), "danger")
-    return redirect(url_for("fuel.odometer", month=row.day.isoformat()[:7], bus=request.form.get("bus") or None))
+        return _odo_reply(False, str(exc), url)
+
+
+@bp.route("/odometer/add", methods=["POST"])
+@require("fuel.approve")
+def odometer_add():
+    """The office adds a reading the driver did not send (item 22)."""
+    from ..services import odometer as odo
+    from ..services.uploads import UploadError
+    bus = db.session.get(Bus, request.form.get("bus_id", type=int) or 0) or abort(404)
+    day = request.form.get("day") or ""
+    try:
+        when = date.fromisoformat(day)
+    except ValueError:
+        when = today()
+    url = _odo_back(when, bus.id)
+    try:
+        odo.office_add(current_user, bus, day, request.form.get("kind"), request.form.get("km"),
+                       request.form.get("reason"), request.files.get("photo"))
+        db.session.commit()
+        return _odo_reply(True, _('Reading added.'), url)
+    except (odo.OdometerError, UploadError) as exc:
+        db.session.rollback()
+        return _odo_reply(False, str(exc), url)
