@@ -183,6 +183,8 @@ def pairs(env, theme):
     # Stat-card icon tiles: soft tints, or Marigold's solid coloured tiles.
     for k in ("primary", "success", "warning", "danger", "info", "violet"):
         yield f"--ico-{k}-fg on --ico-{k}-bg", c(f"--ico-{k}-fg"), over(c(f"--ico-{k}-bg"), card), UI
+    lead_card = over(c("--lead-bg"), ground)  # the tile sits on the lead card, not on a plain card
+    yield "--lead-ico-fg on --lead-ico-bg", c("--lead-ico-fg"), over(c("--lead-ico-bg"), lead_card), UI
     yield "--wa-text on --wa-bg", c("--wa-text"), c("--wa-bg"), TEXT
     yield "--chart-axis on card", c("--chart-axis"), card, TEXT
     for i in range(1, 6):

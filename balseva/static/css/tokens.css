@@ -204,6 +204,8 @@
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
   --dash-ico: none;
+  --lead-ico-bg: rgba(26, 19, 0, 0.14);
+  --lead-ico-fg: #1a1300;
   --ico-primary-bg: rgba(247, 181, 0, 0.16);
   --ico-primary-fg: #7a4800;
   --ico-success-bg: rgba(30, 158, 90, 0.12);
@@ -379,6 +381,8 @@
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
   --dash-ico: none;
+  --lead-ico-bg: rgba(10, 107, 103, 0.12);
+  --lead-ico-fg: #0c2a2f;
   --ico-primary-bg: rgba(10, 107, 103, 0.1);
   --ico-primary-fg: #08605c;
   --ico-success-bg: rgba(30, 158, 90, 0.12);
@@ -554,6 +558,8 @@
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
   --dash-ico: none;
+  --lead-ico-bg: rgba(10, 99, 209, 0.14);
+  --lead-ico-fg: #101521;
   --ico-primary-bg: rgba(10, 99, 209, 0.1);
   --ico-primary-fg: #0957b8;
   --ico-success-bg: rgba(22, 163, 94, 0.12);
@@ -729,6 +735,8 @@
   --lead-meter: repeating-linear-gradient(90deg, var(--lead-fill) 0 2px, transparent 2px 4px);
   --figure-weight: 500;
   --dash-ico: none;
+  --lead-ico-bg: rgba(194, 52, 122, 0.12);
+  --lead-ico-fg: #18181b;
   --ico-primary-bg: rgba(194, 52, 122, 0.1);
   --ico-primary-fg: #ad2c6b;
   --ico-success-bg: rgba(22, 163, 94, 0.12);
@@ -904,6 +912,8 @@
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
   --dash-ico: grid;
+  --lead-ico-bg: #c84a09;
+  --lead-ico-fg: #ffffff;
   --ico-primary-bg: #c84a09;
   --ico-primary-fg: #ffffff;
   --ico-success-bg: #16a35e;
@@ -1079,6 +1089,8 @@
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
   --dash-ico: none;
+  --lead-ico-bg: rgba(255, 255, 255, 0.14);
+  --lead-ico-fg: #f0ece3;
   --ico-primary-bg: rgba(198, 180, 126, 0.1);
   --ico-primary-fg: #66561f;
   --ico-success-bg: rgba(30, 158, 90, 0.12);
@@ -1309,6 +1321,8 @@
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
     --dash-ico: none;
+    --lead-ico-bg: rgba(26, 19, 0, 0.16);
+    --lead-ico-fg: #1a1300;
     --ico-primary-bg: rgba(255, 194, 26, 0.16);
     --ico-primary-fg: #ffd257;
     --ico-success-bg: rgba(36, 160, 94, 0.15);
@@ -1484,6 +1498,8 @@
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
     --dash-ico: none;
+    --lead-ico-bg: rgba(67, 194, 182, 0.18);
+    --lead-ico-fg: #e2eeef;
     --ico-primary-bg: rgba(67, 194, 182, 0.16);
     --ico-primary-fg: #6fd6cb;
     --ico-success-bg: rgba(36, 160, 94, 0.15);
@@ -1659,6 +1675,8 @@
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
     --dash-ico: none;
+    --lead-ico-bg: rgba(77, 155, 255, 0.18);
+    --lead-ico-fg: #ebeef5;
     --ico-primary-bg: rgba(42, 109, 223, 0.16);
     --ico-primary-fg: #82b4ff;
     --ico-success-bg: rgba(36, 160, 94, 0.15);
@@ -1834,6 +1852,8 @@
     --lead-meter: repeating-linear-gradient(90deg, var(--lead-fill) 0 2px, transparent 2px 4px);
     --figure-weight: 500;
     --dash-ico: none;
+    --lead-ico-bg: rgba(236, 119, 169, 0.18);
+    --lead-ico-fg: #ededf0;
     --ico-primary-bg: rgba(236, 119, 169, 0.16);
     --ico-primary-fg: #f497bd;
     --ico-success-bg: rgba(36, 160, 94, 0.15);
@@ -2009,6 +2029,8 @@
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
     --dash-ico: grid;
+    --lead-ico-bg: #ff7a2e;
+    --lead-ico-fg: #1f0d00;
     --ico-primary-bg: #ff7a2e;
     --ico-primary-fg: #1f0d00;
     --ico-success-bg: #24a05e;
@@ -2184,6 +2206,8 @@
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
     --dash-ico: none;
+    --lead-ico-bg: rgba(216, 201, 155, 0.18);
+    --lead-ico-fg: #f0ece3;
     --ico-primary-bg: rgba(216, 201, 155, 0.16);
     --ico-primary-fg: #e3d6ac;
     --ico-success-bg: rgba(47, 158, 98, 0.15);
@@ -2361,6 +2385,8 @@
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
     --dash-ico: none;
+    --lead-ico-bg: rgba(26, 19, 0, 0.16);
+    --lead-ico-fg: #1a1300;
     --ico-primary-bg: rgba(255, 194, 26, 0.16);
     --ico-primary-fg: #ffd257;
     --ico-success-bg: rgba(36, 160, 94, 0.15);

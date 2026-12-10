@@ -447,6 +447,8 @@ def derive(c, mode):
     # with a white (on yellow: dark) glyph.
     solid = c.get("ico_tiles") == "solid"
     t["--dash-ico"] = "grid" if solid else "none"   # the dashboard's KPI cards show their tiles only in Marigold
+    t["--lead-ico-bg"] = c["primary"] if solid else c["lead_track"]   # Marigold: the lead tile is solid like the rest
+    t["--lead-ico-fg"] = c["on_primary"] if solid else c["lead_text"]
     for k, fill, fg in (("primary", c["primary"], c["primary_text"]), ("success", c["success_fill"], c["success"]),
                         ("warning", c["warning_fill"], c["warning"]), ("danger", c["danger_fill"], c["danger"]),
                         ("info", c["info_fill"], c["info"]), ("violet", "#7a5af5", c["violet"])):

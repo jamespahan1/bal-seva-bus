@@ -220,7 +220,7 @@ a.card-x.stat:hover { color: var(--text); }
 .stat .sub { font-size: 13px; color: var(--text-3); margin-top: 6px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .stat.lead-card { background: var(--lead-bg); color: var(--lead-text); border-color: var(--border-glass); }
 .stat.lead-card :is(.label, .sub, .value .cur) { color: var(--lead-text-2); }
-.stat.lead-card .ico { background: var(--lead-track); color: var(--lead-text); }
+.stat.lead-card .ico { background: var(--lead-ico-bg); color: var(--lead-ico-fg); }
 .stat.lead-card .meter { background: var(--lead-track); }
 .stat.lead-card .meter span { background: var(--lead-meter); }
 .stat.lead-card .delta { background: var(--lead-track); color: var(--lead-text); }
