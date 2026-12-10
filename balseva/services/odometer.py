@@ -408,6 +408,21 @@ class BusMonth:
     def problems(self) -> int:
         return self.missing_days + self.open_days + self.mismatches
 
+    @property
+    def latest(self) -> DayKm | None:
+        """The day shown by default (item 23): today when the month is the current one (a reading or an open slot),
+        otherwise the latest day with a reading. None when the month has no reading at all."""
+        return next((r for r in self.rows if r.day == today() or r.start or r.end), None)
+
+    @property
+    def problem_days(self) -> int:
+        """Days the "Needs a look" filter of the history shows."""
+        return sum(1 for r in self.rows if is_problem(r))
+
+
+def is_problem(d: DayKm) -> bool:
+    return any(f in PROBLEM_FLAGS for f in d.flags)
+
 
 def month_of(bus: Bus, month: date) -> BusMonth:
     first_day = month.replace(day=1)
@@ -430,7 +445,7 @@ def month_of(bus: Bus, month: date) -> BusMonth:
     rows.reverse()
     last = db.session.scalar(select(OdometerReading).where(OdometerReading.bus_id == bus.id,
                                                            OdometerReading.day <= month_end)
-                             .order_by(OdometerReading.day.desc(), OdometerReading.kind.desc()).limit(1))
+                             .order_by(OdometerReading.day.desc(), OdometerReading.kind.asc()).limit(1))  # "end" < "start"
     near = db.session.scalars(select(OdometerReading).where(
         OdometerReading.bus_id == bus.id, OdometerReading.day >= first_day - timedelta(days=62),
         OdometerReading.day <= month_end + timedelta(days=62))).all()

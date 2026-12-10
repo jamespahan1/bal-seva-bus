@@ -1,4 +1,6 @@
-/* Office Odometer readings page (item 22): photo lightbox with zoom, Correct and Add reading dialogs.
+/* Office Odometer readings page (item 22): photo lightbox with zoom, Correct and Add reading dialogs. Item 23: each
+   bus shows its latest day; the month's history opens in place ("Show all days (N)" / "Hide history"), with an
+   All days / Needs a look filter. Open or closed and the filter are remembered per bus in this browser.
    Native <dialog> + showModal: focus stays inside, Esc closes, the rest of the page is inert. Focus goes back to
    the button that opened the dialog. Forms post with fetch so a refusal stays in the dialog; on success the page
    reloads at the changed day's row (the server flashes the toast). Without fetch the forms post normally. */
@@ -15,11 +17,84 @@
     filter.classList.add('is-live');
     filter.addEventListener('change', function (e) {
       var t = e.target;
-      if (t.name === 'show') filter.querySelectorAll('.seg label').forEach(function (l) { l.classList.toggle('on', l.contains(t)); });
       if (t.name === 'month' && !t.value) return;
       if (filter.requestSubmit) filter.requestSubmit(); else filter.submit();
     });
   }
+
+  // ------------------------------------------------------------ history per bus (item 23)
+  var KEY = 'odo-history-';
+  function store(bus, v) { try { if (v) localStorage.setItem(KEY + bus, v); else localStorage.removeItem(KEY + bus); } catch (e) {} }
+  function stored(bus) { try { return localStorage.getItem(KEY + bus); } catch (e) { return null; } }
+  function parts(bus) {
+    var sec = document.querySelector('[data-odo-bus="' + bus + '"]');
+    return sec && { sec: sec, hist: sec.querySelector('.odo-hist'), tog: sec.querySelector('[data-odo-toggle]') };
+  }
+  function setFilter(p, f) {
+    if (!p.hist.querySelector('[data-odo-filter-btn]')) f = 'all';
+    p.hist.setAttribute('data-filter', f);
+    p.hist.querySelectorAll('[data-odo-filter-btn]').forEach(function (b) {
+      var on = b.getAttribute('data-odo-filter-btn') === f;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function setOpen(p, open) {
+    p.hist.hidden = !open;
+    p.tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+    p.sec.classList.toggle('is-history-open', open);
+    var t = p.tog.querySelector('[data-odo-toggle-text]');
+    if (t) t.textContent = p.tog.getAttribute(open ? 'data-open-text' : 'data-closed-text');
+  }
+  function remember(bus, p) { store(bus, p.hist.hidden ? '' : p.hist.getAttribute('data-filter')); }
+  var fromServer = /[?&]show=(all|problems)/.test(location.search);
+  document.querySelectorAll('[data-odo-bus]').forEach(function (sec) {
+    var bus = sec.getAttribute('data-odo-bus'), p = parts(bus);
+    if (!p || !p.hist || !p.tog) return;
+    p.tog.setAttribute('role', 'button');
+    var saved = stored(bus);
+    if (!fromServer && (saved === 'all' || saved === 'problems')) { setFilter(p, saved); setOpen(p, true); }
+    else setOpen(p, !p.hist.hidden);
+  });
+  if (fromServer && history.replaceState) {  // the toggle works in place from here on: drop ?show= from the address
+    var u0 = new URL(location.href); u0.searchParams.delete('show'); history.replaceState(null, '', u0.href);
+  }
+  function toggle(tog) {
+    var bus = tog.closest('[data-odo-bus]').getAttribute('data-odo-bus'), p = parts(bus);
+    var open = p.hist.hidden;
+    if (open) setFilter(p, 'all');
+    setOpen(p, open); remember(bus, p);
+    if (!open) {  // closed from below: keep the button where the eye is
+      var r = p.tog.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) p.tog.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var tog = e.target.closest('[data-odo-toggle]');
+    if (tog) { e.preventDefault(); return toggle(tog); }
+    var hide = e.target.closest('[data-odo-hide]');
+    if (hide) {
+      var hp = parts(hide.closest('[data-odo-bus]').getAttribute('data-odo-bus'));
+      toggle(hp.tog); try { hp.tog.focus({ preventScroll: true }); } catch (x) { hp.tog.focus(); }
+      return;
+    }
+    var fb = e.target.closest('[data-odo-filter-btn]');
+    if (fb) {
+      var bus = fb.closest('[data-odo-bus]').getAttribute('data-odo-bus'), p = parts(bus);
+      setFilter(p, fb.getAttribute('data-odo-filter-btn')); remember(bus, p); return;
+    }
+    var pr = e.target.closest('[data-odo-problems]');
+    if (pr) {
+      e.preventDefault();
+      var b2 = pr.closest('[data-odo-bus]').getAttribute('data-odo-bus'), q = parts(b2);
+      if (!q || !q.hist) return;
+      setFilter(q, 'problems'); setOpen(q, true); remember(b2, q);
+      q.hist.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      try { q.hist.focus({ preventScroll: true }); } catch (x) { q.hist.focus(); }
+    }
+  });
+  document.addEventListener('keydown', function (e) {  // a link acting as a button: Space works too
+    if ((e.key === ' ' || e.key === 'Spacebar') && e.target.matches && e.target.matches('[data-odo-toggle]')) { e.preventDefault(); toggle(e.target); }
+  });
 
   // ------------------------------------------------------------ dialogs
   var opener = null;
@@ -328,8 +403,18 @@
   });
 
   // The row a change came back to: briefly marked so the eye finds it.
+  // The latest day is shown above the history: a change to it comes back there, without opening the history.
   if (location.hash.indexOf('#odo-') === 0) {
     var row = document.getElementById(location.hash.slice(1));
-    if (row) { row.classList.add('is-just-changed'); setTimeout(function () { row.classList.remove('is-just-changed'); }, 2400); }
+    var m = location.hash.match(/^#odo-(\d+)-(\d{4}-\d{2}-\d{2})$/);
+    var latest = m && document.getElementById('odo-latest-' + m[1]);
+    var hist = row && row.closest('.odo-hist');
+    if (latest && latest.getAttribute('data-day') === m[2] && hist && hist.hidden) row = latest;
+    else if (row && hist && hist.hidden) { var p2 = parts(m[1]); setFilter(p2, 'all'); setOpen(p2, true); }
+    else if (row && hist && hist.getAttribute('data-filter') === 'problems' && !row.classList.contains('is-problem')) setFilter(parts(m[1]), 'all');
+    if (row) {
+      row.scrollIntoView({ block: 'center' });
+      row.classList.add('is-just-changed'); setTimeout(function () { row.classList.remove('is-just-changed'); }, 2400);
+    }
   }
 })();

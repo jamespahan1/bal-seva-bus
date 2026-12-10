@@ -124,9 +124,11 @@ def mileage_export(fmt):
 @bp.route("/odometer")
 @require("fuel.view")
 def odometer():
-    """Daily odometer readings (item 22): per bus, the month's km in a summary, every day from the first reading
-    (days with no reading at all included, so gaps show), each reading with View photo and Correct, and Add
-    reading for the office."""
+    """Daily odometer readings (item 22): per bus, the month's km in a summary and the latest day (item 23), then
+    the month's history on demand: every day from the first reading (days with no reading at all included, so gaps
+    show), each reading with View photo and Correct, and Add reading for the office. ?show=all opens the history,
+    ?show=problems opens it at the days that need a look (the toggle works in the browser; these are for links and
+    pages without JavaScript)."""
     from ..months import parse_month
     from ..services import odometer as odo
     from ..services.sessions import default_month
@@ -137,15 +139,15 @@ def odometer():
     if month > this_month:
         month = this_month
     bus_id = request.args.get("bus", type=int)
-    only_problems = request.args.get("show") == "problems"
+    show = request.args.get("show") if request.args.get("show") in ("all", "problems") else ""
     buses = db.session.scalars(select(Bus).where(Bus.active.is_(True)).order_by(Bus.name)).all()
     report = [odo.month_of(b, month) for b in buses if not bus_id or b.id == bus_id]
     prev_month = (month - timedelta(days=1)).replace(day=1)
     next_month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
     return render_template("fuel/odometer.html", report=report, buses=buses, bus_id=bus_id, month=month,
                            prev_month=prev_month, next_month=next_month if next_month <= this_month else None,
-                           this_month=this_month, only_problems=only_problems, odo_today=odo.today(),
-                           problem_flags=odo.PROBLEM_FLAGS)
+                           this_month=this_month, show=show, odo_today=odo.today(),
+                           is_problem=odo.is_problem)
 
 
 def _odo_back(day, bus_id):

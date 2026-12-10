@@ -20,7 +20,7 @@
     <div class="odo-read">
       <span class="odo-lbl">{{ info.kindLabel }}</span>
       <div class="odo-val"><span class="odo-num">{{ r.km|km }}</span><span class="odo-unit">{{ _('km') }}</span>
-        {% if info.time %}<span class="odo-time" title="{{ _('Sent at %(time)s', time=info.time) }}">{{ info.time }}</span>{% endif %}</div>
+        {% if info.time %}<span class="odo-time">{{ _('Sent at %(time)s', time=info.time) }}</span>{% endif %}</div>
       <div class="odo-acts">
         {% if r.photo_file_id %}<button type="button" class="btn btn-ghost btn-sm" data-odo-photo data-r='{{ info|tojson }}'><i class="bi bi-image" aria-hidden="true"></i> {{ _('View photo') }}<span class="visually-hidden"> · {{ info.kindLabel }}, {{ d.day|ldate('%d %b') }}</span></button>
         {% else %}<span class="odo-nophoto"><i class="bi bi-camera-video-off" aria-hidden="true"></i> {{ _('No photo') }}</span>{% endif %}
@@ -40,6 +40,8 @@
 {#- Status badges for a day. -#}
 {% macro status(d) -%}
   {% set f = d.flags %}
+  {% if d.start and d.end and not f %}<span class="badge-x b-paid">{{ _('Complete') }}</span>
+  {% elif d.start and not d.end and d.day == odo_today %}<span class="badge-x b-muted">{{ _('In progress') }}</span>{% endif %}
   {% if 'missing' in f %}<span class="badge-x b-due">{{ _('Missing') }}</span>
   {% elif 'waiting' in f %}<span class="badge-x b-muted">{{ _('Not in yet') }}</span>{% endif %}
   {% if 'ran_unrecorded' in f %}<span class="badge-x b-due" title="{{ _('Ran %(km)s km without a reading since %(date)s', km=d.gap_km|km, date=d.gap_since|ldate('%d %b')) }}">{{ _('Mismatch +%(km)s km', km=d.gap_km|km) }}</span>
@@ -49,8 +51,6 @@
   {% if 'end_below_start' in f %}<span class="badge-x b-due">{{ _('Mismatch: end below start') }}</span>{% endif %}
   {% if 'no_start' in f %}<span class="badge-x b-pending">{{ _('No start reading') }}</span>{% endif %}
   {% if 'no_end' in f %}<span class="badge-x b-pending">{{ _('No end reading') }}</span>{% endif %}
-  {% if d.start and d.end and not f %}<span class="badge-x b-paid">{{ _('Complete') }}</span>
-  {% elif d.start and not d.end and d.day == odo_today %}<span class="badge-x b-muted">{{ _('In progress') }}</span>{% endif %}
   {% set rs = [d.start, d.end]|select|list %}
   {% for r in rs %}
     {% if r.driver_edited_at %}<span class="badge-x b-upcoming no-dot" title="{{ _('The driver changed this reading the same day. The old value and photo are in the audit log.') }}"><i class="bi bi-pencil" aria-hidden="true"></i> {{ _('Edited by driver') }}</span>{% endif %}
@@ -64,9 +64,9 @@
   <div class="odo-month">
     <label class="form-label" for="om">{{ _('Month') }}</label>
     <div class="odo-month-row">
-      <a class="btn btn-ghost btn-icon" href="{{ url_for('fuel.odometer', month=prev_month.isoformat()[:7], bus=bus_id, show='problems' if only_problems else none) }}" aria-label="{{ _('Previous month') }}"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
+      <a class="btn btn-ghost btn-icon" href="{{ url_for('fuel.odometer', month=prev_month.isoformat()[:7], bus=bus_id) }}" aria-label="{{ _('Previous month') }}"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
       <input class="form-control" type="month" id="om" name="month" value="{{ month.isoformat()[:7] }}" max="{{ this_month.isoformat()[:7] }}" required>
-      {% if next_month %}<a class="btn btn-ghost btn-icon" href="{{ url_for('fuel.odometer', month=next_month.isoformat()[:7], bus=bus_id, show='problems' if only_problems else none) }}" aria-label="{{ _('Next month') }}"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+      {% if next_month %}<a class="btn btn-ghost btn-icon" href="{{ url_for('fuel.odometer', month=next_month.isoformat()[:7], bus=bus_id) }}" aria-label="{{ _('Next month') }}"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
       {% else %}<span class="btn btn-ghost btn-icon disabled" aria-hidden="true"><i class="bi bi-chevron-right"></i></span>{% endif %}
     </div>
   </div>
@@ -74,18 +74,16 @@
     <label class="form-label" for="ob">{{ _('Bus') }}</label>
     <select class="form-select" id="ob" name="bus"><option value="">{{ _('All buses') }}</option>{% for b in buses %}<option value="{{ b.id }}" {{ 'selected' if b.id == bus_id }}>{{ b.label }}</option>{% endfor %}</select>
   </div>
-  <fieldset class="odo-showf">
-    <legend class="form-label">{{ _('Days') }}</legend>
-    <div class="seg">
-      <label class="{{ 'on' if not only_problems }}"><input class="visually-hidden" type="radio" name="show" value="" {{ 'checked' if not only_problems }}>{{ _('All days') }}</label>
-      <label class="{{ 'on' if only_problems }}"><input class="visually-hidden" type="radio" name="show" value="problems" {{ 'checked' if only_problems }}>{{ _('Needs a look') }}</label>
-    </div>
-  </fieldset>
   <button class="btn btn-ghost odo-show" type="submit">{{ _('Show') }}</button>
 </form>
 
 {% for x in report %}
-<section class="card-x odo-bus" id="odo-bus-{{ x.bus.id }}" aria-labelledby="odo{{ x.bus.id }}">
+{% set L = x.latest %}
+{% set n_days = x.rows|length %}
+{% set filt = 'problems' if show == 'problems' and x.problem_days else 'all' %}
+{% set hist_open = show in ('all', 'problems') %}
+{% set here = url_for('fuel.odometer', month=month.isoformat()[:7], bus=bus_id) %}
+<section class="card-x odo-bus" id="odo-bus-{{ x.bus.id }}" aria-labelledby="odo{{ x.bus.id }}" data-odo-bus="{{ x.bus.id }}">
   <header class="odo-head">
     <span class="odo-ico" aria-hidden="true"><i class="bi bi-bus-front"></i></span>
     <div class="odo-name">
@@ -99,23 +97,32 @@
     <div class="odo-total">
       <span class="odo-total-lbl">{{ _('Km in %(month)s', month=month|month) }}</span>
       <span class="odo-total-val"><strong>{{ x.km|km }}</strong> <span>{{ _('km') }}</span></span>
-      <span class="odo-total-sub">{{ ngettext('%(num)s day run', '%(num)s days run', x.days_run) }}</span>
+      <span class="odo-total-sub">{{ ngettext('%(num)s day run', '%(num)s days run', x.days_run) }}{% if x.avg is not none %}<span class="odo-avg"> · {{ _('Average %(km)s km a day', km=x.avg|km) }}</span>{% endif %}</span>
     </div>
-    <dl class="odo-strip">
-      {% if x.today is not none %}
-      <div><dt>{{ _('Today') }}</dt>
-        <dd>{% if x.today.km is not none %}<b>{{ x.today.km|km }}</b> {{ _('km') }}{% else %}<b class="odo-dim">—</b>{% endif %}</dd>
-        <dd class="odo-sub">{% if x.today.km is not none %}{{ _('Start to end') }}{% elif x.today.start %}{{ _('Waiting for the end reading') }}{% else %}{{ _('No reading yet') }}{% endif %}</dd></div>
-      {% else %}
-      <div><dt>{{ _('Days run') }}</dt><dd><b>{{ x.days_run }}</b></dd><dd class="odo-sub">{{ month|month }}</dd></div>
+
+    {% if L %}
+    {% set is_today = L.day == odo_today %}
+    <div class="odo-latest" id="odo-latest-{{ x.bus.id }}" data-day="{{ L.day.isoformat() }}" role="group" aria-labelledby="odoL{{ x.bus.id }}">
+      <div class="odo-latest-head">
+        <h3 id="odoL{{ x.bus.id }}">{% if is_today %}{{ _('Today') }}{% else %}{{ L.day|ldate('%d %b') }}{% endif %}<span class="odo-latest-date">{% if is_today %}{{ L.day|ldate('%A, %d %b') }}{% else %}{{ L.day|ldate('%A') }} · {{ _('latest day with a reading') }}{% endif %}</span></h3>
+        <div class="odo-latest-status">{{ status(L) }}</div>
+      </div>
+      <div class="odo-latest-grid">
+        <div class="odo-lc">{{ reading(L.start, L, 'start', x) }}</div>
+        <div class="odo-lc">{{ reading(L.end, L, 'end', x) }}</div>
+        <div class="odo-lc odo-lkm">
+          <span class="odo-lbl">{{ _('Km run') }}</span>
+          {% if L.km is not none %}<div class="odo-val"><span class="odo-num">{{ L.km|km }}</span><span class="odo-unit">{{ _('km') }}</span><span class="odo-time">{{ _('End minus start') }}</span></div>
+          {% else %}<div class="odo-val"><span class="odo-none">{% if L.start and not L.end and is_today %}{{ _('Waiting for the end reading') }}{% else %}{{ _('Not known') }}{% endif %}</span></div>{% endif %}
+        </div>
+      </div>
+      {% if is_today and not L.start and not L.end and x.last %}
+      <p class="odo-latest-note"><i class="bi bi-clock-history" aria-hidden="true"></i> {{ _('Last reading: %(km)s km', km=x.last.km|km) }} · {{ _('Start of day') if x.last.kind == 'start' else _('End of day') }}, {{ x.last.day|ldate('%d %b') }}</p>
       {% endif %}
-      <div><dt>{{ _('Average per day') }}</dt>
-        <dd>{% if x.avg is not none %}<b>{{ x.avg|km }}</b> {{ _('km') }}{% else %}<b class="odo-dim">—</b>{% endif %}</dd>
-        <dd class="odo-sub">{% if x.days_run %}{{ ngettext('Over %(num)s day run', 'Over %(num)s days run', x.days_run) }}{% else %}{{ _('No full day yet') }}{% endif %}</dd></div>
-      <div><dt>{{ _('Last reading') }}</dt>
-        <dd>{% if x.last %}<b>{{ x.last.km|km }}</b> {{ _('km') }}{% else %}<b class="odo-dim">—</b>{% endif %}</dd>
-        <dd class="odo-sub">{% if x.last %}{{ _('Start of day') if x.last.kind == 'start' else _('End of day') }} · {{ x.last.day|ldate('%d %b') }}{% if x.last.created_at %}, {{ (x.last.created_at|ist).strftime('%H:%M') }}{% endif %}{% else %}{{ _('None yet') }}{% endif %}</dd></div>
-    </dl>
+    </div>
+    {% else %}
+    <div class="odo-latest is-empty"><div class="empty"><i class="bi bi-speedometer2" aria-hidden="true"></i>{{ _('No readings this month') }}</div></div>
+    {% endif %}
   </div>
 
   {% if x.problems %}
@@ -127,34 +134,48 @@
         {% if x.open_days %}<li>{{ ngettext('%(num)s day without a start or end reading', '%(num)s days without a start or end reading', x.open_days) }}</li>{% endif %}
         {% if x.mismatches %}<li>{{ ngettext('%(num)s day where the start does not match the reading before', '%(num)s days where the start does not match the reading before', x.mismatches) }}{% if x.unrecorded_km %} · <b>{{ _('%(km)s km run without a reading', km=x.unrecorded_km|km) }}</b>{% endif %}</li>{% endif %}
       </ul>
-      {% if not only_problems %}<a class="odo-alert-link" href="{{ url_for('fuel.odometer', month=month.isoformat()[:7], bus=bus_id, show='problems') }}">{{ _('Show only these days') }}</a>{% endif %}
+      <a class="odo-alert-link" href="{{ url_for('fuel.odometer', month=month.isoformat()[:7], bus=bus_id, show='problems') }}#odoH{{ x.bus.id }}" data-odo-problems aria-controls="odoH{{ x.bus.id }}">{{ _('Show only these days') }}<span class="visually-hidden"> · {{ x.bus.name }}</span></a>
     </div>
   </div>
   {% endif %}
 
-  {% set ns = namespace(shown=[]) %}
-  {% for d in x.rows %}{% if not only_problems or d.flags|select('in', problem_flags)|list %}{% set ns.shown = ns.shown + [d] %}{% endif %}{% endfor %}
-  {% set shown = ns.shown %}
-  <div class="table-wrap odo-wrap">
-    <table class="table-x odo-table">
-      <caption class="visually-hidden">{{ _('Odometer readings of %(bus)s, %(month)s', bus=x.bus.name, month=month|month) }}</caption>
-      <colgroup><col class="c-date"><col class="c-read"><col class="c-read"><col class="c-km"><col class="c-status"></colgroup>
-      <thead><tr><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Start of day') }}</th><th scope="col">{{ _('End of day') }}</th><th scope="col" class="num">{{ _('Km run') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
-      <tbody>
-      {% for d in shown %}
-        <tr id="odo-{{ x.bus.id }}-{{ d.day.isoformat() }}" class="odo-row{{ ' is-missing' if 'missing' in d.flags }}">
-          <th scope="row" class="odo-day"><span class="odo-d">{{ d.day|ldate('%d %b') }}</span><span class="odo-wd">{{ d.day|ldate('%A') }}</span></th>
-          <td class="odo-c odo-cs">{{ reading(d.start, d, 'start', x) }}</td>
-          <td class="odo-c odo-ce">{{ reading(d.end, d, 'end', x) }}</td>
-          <td class="num odo-km">{% if d.km is not none %}<span class="odo-lbl">{{ _('Km run') }}</span><b>{{ d.km|km }}</b> <span class="odo-unit">{{ _('km') }}</span>{% else %}<span class="odo-lbl">{{ _('Km run') }}</span><span class="odo-dim" aria-label="{{ _('No km') }}">—</span>{% endif %}</td>
-          <td class="odo-status"><div>{{ status(d) }}</div></td>
-        </tr>
-      {% else %}
-        <tr><td colspan="5"><div class="empty"><i class="bi bi-speedometer2" aria-hidden="true"></i>{% if only_problems %}{{ _('Nothing to look at this month.') }}{% else %}{{ _('No readings this month') }}{% endif %}</div></td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
+  {% if n_days %}
+  <div class="odo-histbar">
+    <a class="odo-more" href="{{ here if hist_open else url_for('fuel.odometer', month=month.isoformat()[:7], bus=bus_id, show='all') ~ '#odoH' ~ x.bus.id }}" data-odo-toggle aria-controls="odoH{{ x.bus.id }}"
+       data-open-text="{{ _('Hide history') }}" data-closed-text="{{ _('Show all days (%(num)s)', num=n_days) }}">
+      <i class="bi bi-chevron-down" aria-hidden="true"></i><span data-odo-toggle-text>{% if hist_open %}{{ _('Hide history') }}{% else %}{{ _('Show all days (%(num)s)', num=n_days) }}{% endif %}</span><span class="visually-hidden"> · {{ x.bus.name }}</span>
+    </a>
   </div>
+  <div class="odo-hist" id="odoH{{ x.bus.id }}" data-filter="{{ filt }}" tabindex="-1" role="region" aria-label="{{ _('Odometer readings of %(bus)s, %(month)s', bus=x.bus.name, month=month|month) }}"{% if not hist_open %} hidden{% endif %}>
+    {% if x.problem_days %}
+    <div class="odo-hist-head">
+      <div class="seg" role="group" aria-label="{{ _('Days') }}">
+        <button type="button" data-odo-filter-btn="all" aria-pressed="{{ 'true' if filt == 'all' else 'false' }}" class="{{ 'on' if filt == 'all' }}">{{ _('All days') }} <span class="odo-count">{{ n_days }}</span></button>
+        <button type="button" data-odo-filter-btn="problems" aria-pressed="{{ 'true' if filt == 'problems' else 'false' }}" class="{{ 'on' if filt == 'problems' }}">{{ _('Needs a look') }} <span class="odo-count">{{ x.problem_days }}</span></button>
+      </div>
+    </div>
+    {% endif %}
+    <div class="table-wrap odo-wrap">
+      <table class="table-x odo-table">
+        <caption class="visually-hidden">{{ _('Odometer readings of %(bus)s, %(month)s', bus=x.bus.name, month=month|month) }}</caption>
+        <colgroup><col class="c-date"><col class="c-read"><col class="c-read"><col class="c-km"><col class="c-status"></colgroup>
+        <thead><tr><th scope="col">{{ _('Date') }}</th><th scope="col">{{ _('Start of day') }}</th><th scope="col">{{ _('End of day') }}</th><th scope="col" class="num">{{ _('Km run') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
+        <tbody>
+        {% for d in x.rows %}
+          <tr id="odo-{{ x.bus.id }}-{{ d.day.isoformat() }}" class="odo-row{{ ' is-missing' if 'missing' in d.flags }}{{ ' is-problem' if is_problem(d) }}">
+            <th scope="row" class="odo-day"><span class="odo-d">{{ d.day|ldate('%d %b') }}</span><span class="odo-wd">{{ d.day|ldate('%A') }}</span></th>
+            <td class="odo-c odo-cs">{{ reading(d.start, d, 'start', x) }}</td>
+            <td class="odo-c odo-ce">{{ reading(d.end, d, 'end', x) }}</td>
+            <td class="num odo-km">{% if d.km is not none %}<span class="odo-lbl">{{ _('Km run') }}</span><b>{{ d.km|km }}</b> <span class="odo-unit">{{ _('km') }}</span>{% else %}<span class="odo-lbl">{{ _('Km run') }}</span><span class="odo-dim" aria-label="{{ _('No km') }}">—</span>{% endif %}</td>
+            <td class="odo-status"><div>{{ status(d) }}</div></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="odo-histfoot"><button type="button" class="btn btn-ghost" data-odo-hide aria-controls="odoH{{ x.bus.id }}"><i class="bi bi-chevron-up" aria-hidden="true"></i> {{ _('Hide history') }}<span class="visually-hidden"> · {{ x.bus.name }}</span></button></div>
+  </div>
+  {% endif %}
   <script type="application/json" class="odo-readings" data-bus="{{ x.bus.id }}">{{ x.readings|tojson }}</script>
 </section>
 {% else %}
@@ -195,7 +216,7 @@
 {# ---------------------------------------------------------------- Correct a reading #}
 <dialog class="odo-dlg odo-form" id="odoCorrect" aria-labelledby="odoCorrectTitle">
   <form method="post" data-odo-form novalidate>
-    {{ csrf() }}<input type="hidden" name="bus" value="{{ bus_id or '' }}"><input type="hidden" name="show" value="{{ 'problems' if only_problems }}">
+    {{ csrf() }}<input type="hidden" name="bus" value="{{ bus_id or '' }}">
     <div class="odo-dlg-head">
       <div><h3 id="odoCorrectTitle">{{ _('Correct reading') }}</h3><p data-f="sub"></p></div>
       <button type="button" class="btn-close" data-odo-close aria-label="{{ _('Close') }}"></button>
@@ -227,7 +248,7 @@
 {# ---------------------------------------------------------------- Add a reading (office) #}
 <dialog class="odo-dlg odo-form" id="odoAdd" aria-labelledby="odoAddTitle">
   <form method="post" action="{{ url_for('fuel.odometer_add') }}" enctype="multipart/form-data" data-odo-form novalidate>
-    {{ csrf() }}<input type="hidden" name="bus" value="{{ bus_id or '' }}"><input type="hidden" name="show" value="{{ 'problems' if only_problems }}">
+    {{ csrf() }}<input type="hidden" name="bus" value="{{ bus_id or '' }}">
     <input type="hidden" name="bus_id" data-f-val="bus">
     <div class="odo-dlg-head">
       <div><h3 id="odoAddTitle">{{ _('Add reading') }}</h3><p data-f="sub"></p></div>

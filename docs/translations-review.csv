@@ -288,7 +288,7 @@ At most %(num)s pages per document,,एक दस्तावेज़ में
 Audit log,,ऑडिट लॉग,,অডিট লগ,,nav.py templates/admin/audit.html
 Audit log entries,,ऑडिट लॉग प्रविष्टियाँ,,অডিট লগের এন্ট্রি,,services/users.py
 Authorised Signature,,अधिकृत हस्ताक्षर,,অনুমোদিত স্বাক্ষর,,services/receipts.py
-Average per day,,रोज़ का औसत,,দিনে গড়,,templates/fuel/odometer.html
+Average %(km)s km a day,,औसत %(km)s किमी रोज़,,গড়ে দিনে %(km)s কিমি,,templates/fuel/odometer.html
 Awaiting approval,,मंज़ूरी बाकी,,অনুমোদনের অপেক্ষায়,,templates/approvals/index.html
 Back,,वापस,,ফিরে যান,,templates/bulk/import_errors.html
 Back to %(label)s,,%(label)s पर लौटें,,%(label)s-এ ফিরুন,,templates/sessions/_banner.html
@@ -541,7 +541,6 @@ Date,,तारीख,,তারিখ,,blueprints/fuel.py services/accounts.py 
 Date cannot be in the future,,तारीख आगे की नहीं हो सकती,,তারিখ ভবিষ্যতের হতে পারে না,,services/accounts.py services/payments.py
 date not set,,तारीख नहीं,,তারিখ নেই,,templates/fuel/detail.html
 Days,,दिन,,দিন,,templates/fuel/odometer.html
-Days run,,चले हुए दिन,,চলা দিন,,templates/fuel/odometer.html
 Deactivate,,बंद करें,,নিষ্ক্রিয় করুন,,templates/masters/list.html
 Deactivate this %(thing)s?,,यह %(thing)s बंद करें?,,এই %(thing)s নিষ্ক্রিয় করবেন?,,templates/masters/list.html
 Default,,डिफ़ॉल्ट,,ডিফল্ট,,templates/prefs/appearance.html
@@ -660,6 +659,7 @@ Effective from (month),,कब से लागू (महीना),,কবে 
 Enable notifications,,नोटिफ़िकेशन चालू करें,,নোটিফিকেশন চালু করুন,,templates/base.html
 End,,अंत,,শেষ,,templates/notifications/_today.html
 end below start: check,,अंत की रीडिंग शुरू से कम: जाँचें,,শেষের রিডিং শুরুর চেয়ে কম: দেখে নিন,,services/notifications.py
+End minus start,,अंत में से शुरुआत घटाकर,,শেষ থেকে শুরু বাদ দিয়ে,,templates/fuel/odometer.html
 End of day,,दिन का अंत,,দিনের শেষ,,templates/driver/home.html templates/fuel/odometer.html
 end of day,,दिन के अंत,,দিনের শেষের,,services/notifications.py services/odometer.py templates/fuel/odometer.html
 End of day reading,,दिन के अंत की रीडिंग,,দিনের শেষের রিডিং,,templates/driver/odometer_new.html
@@ -826,6 +826,7 @@ Held credit released and applied to the next dues.,,रोकी गई जम�
 Held credit review,,रोकी गई जमा की जाँच,,আটকে রাখা জমা যাচাই,,nav.py templates/fees/held_credit.html
 Held credit written off (kept as income).,,रोकी गई जमा बट्टे खाते में डाली गई (आय में रखी गई)।,,আটকে রাখা জমা রাইট-অফ করা হয়েছে (আয় হিসেবে রাখা হয়েছে)।,,blueprints/feeadmin.py
 Hide deleted,,हटाए गए छिपाएँ,,মুছে ফেলা লুকান,,templates/admin/users.html
+Hide history,,इतिहास छिपाएँ,,ইতিহাস লুকান,,templates/fuel/odometer.html
 Hide inactive,,बंद वाले छिपाएँ,,নিষ্ক্রিয়গুলো লুকান,,templates/masters/list.html
 hides them from the users list and from every list where a person is chosen;,,उन्हें यूज़र सूची से और हर उस सूची से छिपाता है जहाँ किसी व्यक्ति को चुना जाता है;,,তাঁকে ইউজার তালিকা থেকে এবং যেখানে কোনো ব্যক্তি বেছে নেওয়া হয় সেই সব তালিকা থেকে লুকিয়ে রাখে;,,templates/admin/user_delete.html
 Higher than the reading after it: that day will be flagged to check.,,अगली रीडिंग से ज़्यादा: उस दिन को जाँच के लिए चिह्नित किया जाएगा।,,পরের রিডিংয়ের চেয়ে বেশি: সেই দিনটি যাচাইয়ের জন্য চিহ্নিত হবে।,,templates/fuel/odometer.html
@@ -885,13 +886,14 @@ Last change,,पिछला बदलाव,,শেষ পরিবর্তন
 Last login,,पिछला लॉगिन,,শেষ লগইন,,templates/admin/users.html
 Last off-site backup: %(when)s,,आख़िरी ऑफ़-साइट बैकअप: %(when)s,,শেষ অফ-সাইট ব্যাকআপ: %(when)s,,templates/admin/backups.html
 Last off-site backup: none yet. The off-site copy is not set up on this server.,,आख़िरी ऑफ़-साइट बैकअप: अभी तक कोई नहीं। इस सर्वर पर ऑफ़-साइट कॉपी सेट नहीं है।,,শেষ অফ-সাইট ব্যাকআপ: এখনও নেই। এই সার্ভারে অফ-সাইট কপি চালু করা নেই।,,templates/admin/backups.html
-Last reading,,आख़िरी रीडिंग,,শেষ রিডিং,,templates/fuel/odometer.html
+Last reading: %(km)s km,,आख़िरी रीडिंग: %(km)s किमी,,শেষ রিডিং: %(km)s কিমি,,templates/fuel/odometer.html
 Last run: %(day)s,,पिछली बार: %(day)s,,শেষবার: %(day)s,,templates/admin/daily_summary.html
 last sent %(when)s,,पिछली बार %(when)s को भेजी,,শেষ পাঠানো %(when)s,,templates/notifications/settings.html
 Last service %(date)s,,पिछली सर्विस %(date)s,,শেষ সার্ভিস %(date)s,,templates/maintenance/index.html
 Last successful copy: %(when)s,,आख़िरी सफल कॉपी: %(when)s,,শেষ সফল কপি: %(when)s,,templates/admin/backups.html
 Last successful off-site backup: %(when)s.,,आख़िरी सफल ऑफ़-साइट बैकअप: %(when)s।,,শেষ সফল অফ-সাইট ব্যাকআপ: %(when)s।,,templates/dashboard.html
 Late corrections are recorded in the audit log.,,देर से किए गए सुधार ऑडिट लॉग में दर्ज होते हैं।,,দেরিতে করা সংশোধন অডিট লগে লেখা থাকে।,,templates/sessions/_banner.html
+latest day with a reading,,रीडिंग वाला आख़िरी दिन,,রিডিং থাকা শেষ দিন,,templates/fuel/odometer.html
 "Leave this off to carry on from the last receipt number, so no number is given out twice.",,"आख़िरी रसीद नंबर से आगे चलने के लिए इसे बंद रखें, ताकि कोई नंबर दो बार न दिया जाए।",,"শেষ রসিদ নম্বর থেকে চালিয়ে যেতে এটি বন্ধ রাখুন, যাতে কোনো নম্বর দুবার না দেওয়া হয়।",,templates/admin/data_reset.html
 leaving (unticked),,छोड़ रहे हैं (टिक हटाया),,ছেড়ে যাচ্ছে (টিক নেই),,templates/sessions/new.html
 Ledger,,खाता-बही,,লেজার,,templates/students/detail.html
@@ -1037,7 +1039,6 @@ No fee set,,फ़ीस तय नहीं,,ফি ঠিক করা নে�
 No file uploaded yet.,,अभी कोई फ़ाइल अपलोड नहीं हुई।,,এখনো কোনো ফাইল আপলোড হয়নি।,,templates/documents/detail.html
 No fuel fills yet,,अभी कोई फ़्यूल भराई नहीं,,এখনও কোনো ফুয়েল ভরা হয়নি,,templates/driver/fuel_list.html
 No fuel submissions yet,,अभी कोई फ़्यूल एंट्री नहीं,,এখনও কোনো ফুয়েল এন্ট্রি নেই,,templates/dashboard.html
-No full day yet,,अभी कोई पूरा दिन नहीं,,এখনও কোনো পুরো দিন নেই,,templates/fuel/odometer.html
 no full-to-full yet,,अभी फ़ुल-से-फ़ुल नहीं,,এখনও ফুল-থেকে-ফুল নেই,,templates/fuel/mileage.html
 No held credit to review,,जाँचने के लिए कोई रोकी गई जमा नहीं,,যাচাইয়ের জন্য কোনো আটকে রাখা জমা নেই,,templates/fees/held_credit.html
 No km,,कोई किमी नहीं,,কোনো কিমি নেই,,templates/fuel/odometer.html
@@ -1062,7 +1063,6 @@ No questions yet,,अभी कोई सवाल नहीं,,এখনও �
 No reading,,कोई रीडिंग नहीं,,কোনো রিডিং নেই,,templates/fuel/odometer.html
 no reading,,रीडिंग नहीं,,রিডিং নেই,,templates/reports/daily_summary.html
 No reading before this one.,,इससे पहले कोई रीडिंग नहीं।,,এর আগে কোনো রিডিং নেই।,,templates/fuel/odometer.html
-No reading yet,,अभी कोई रीडिंग नहीं,,এখনও কোনো রিডিং নেই,,templates/fuel/odometer.html
 No readings this month,,इस महीने कोई रीडिंग नहीं,,এই মাসে কোনো রিডিং নেই,,templates/fuel/odometer.html
 No reconciliations yet,,अभी कोई मिलान नहीं,,এখনও কোনো মিলিয়ে দেখা হয়নি,,templates/accounts/index.html
 "No records point at this login, so it is erased completely. The username %(username)s can be used again.",,"इस लॉगिन से कोई रिकॉर्ड जुड़ा नहीं है, इसलिए यह पूरी तरह मिटा दिया जाएगा। यूज़रनेम %(username)s फिर से इस्तेमाल किया जा सकेगा।",,"এই লগইনের সঙ্গে কোনো রেকর্ড যুক্ত নেই, তাই এটি পুরোপুরি মুছে ফেলা হবে। ইউজারনেম %(username)s আবার ব্যবহার করা যাবে।",,templates/admin/user_delete.html
@@ -1085,7 +1085,6 @@ No transfers,,कोई ट्रांसफ़र नहीं,,কোনো �
 no valid number,,सही नंबर नहीं,,সঠিক নম্বর নেই,,templates/students/detail.html
 "No, partial",,"नहीं, आधा-अधूरा",,"না, আংশিক",,templates/driver/fuel_review.html
 none,,कोई नहीं,,নেই,,templates/fuel/index.html
-None yet,,अभी कोई नहीं,,এখনও নেই,,templates/fuel/odometer.html
 None yet. Renewing keeps the old document here.,,अभी कोई नहीं। नवीनीकरण पर पुराना दस्तावेज़ यहाँ रहता है।,,এখনো নেই। নবীকরণ করলে পুরনো নথি এখানে থাকে।,,templates/documents/detail.html
 Not a duplicate because…,,डुप्लिकेट नहीं है क्योंकि…,,ডুপ্লিকেট নয় কারণ…,,templates/fuel/detail.html
 Not a number: %(value)s,,यह अंक नहीं है: %(value)s,,এটা সংখ্যা নয়: %(value)s,,services/fuel.py
@@ -1099,6 +1098,7 @@ not brought forward,,आगे नहीं लाया गया,,এগিয
 Not finished,,अधूरा,,অসম্পূর্ণ,,templates/driver/fuel_list.html
 Not found,,नहीं मिला,,পাওয়া যায়নি,,templates/errors/404.html
 Not in yet,,अभी नहीं आई,,এখনও আসেনি,,templates/fuel/odometer.html
+Not known,,पता नहीं,,জানা নেই,,templates/fuel/odometer.html
 not mapped,,मैप नहीं किया,,ম্যাপ করা হয়নি,,templates/whatsapp/templates.html
 Not possible yet.,,अभी संभव नहीं।,,এখনও সম্ভব নয়।,,templates/admin/data_reset.html
 Not sent,,नहीं भेजा,,পাঠানো হয়নি,,templates/whatsapp/batch.html
@@ -1123,7 +1123,6 @@ Nothing in this period,,इस अवधि में कुछ नहीं,,�
 Nothing is waiting for you,,आपके लिए कुछ भी बाकी नहीं है,,আপনার জন্য কিছুই অপেক্ষায় নেই,,templates/dashboard.html
 Nothing open,,कुछ खुला नहीं,,কিছু খোলা নেই,,templates/payments/collect.html
 Nothing submitted yet,,अभी कुछ नहीं भेजा,,এখনও কিছু পাঠানো হয়নি,,templates/driver/home.html
-Nothing to look at this month.,,इस महीने देखने लायक कुछ नहीं।,,এই মাসে দেখার মতো কিছু নেই।,,templates/fuel/odometer.html
 Nothing was saved,,कुछ भी सेव नहीं हुआ,,কিছুই সেভ হয়নি,,templates/bulk/import_errors.html
 Notification settings saved.,,सूचना सेटिंग सहेजी गई।,,বিজ্ঞপ্তির সেটিং সংরক্ষিত।,,blueprints/notifications.py
 Notifications,,सूचनाएँ,,বিজ্ঞপ্তি,,nav.py services/users.py templates/base.html templates/notifications/_panel.html …
@@ -1222,7 +1221,6 @@ Outstanding by bus,,बस के हिसाब से बकाया,,বা
 Outstanding fee notification,,बकाया फ़ीस की सूचना,,বকেয়া ফি-র নোটিস,,services/whatsapp.py
 "Outstanding fees are receivables, not income",,"बकाया फ़ीस लेनदारी है, आय नहीं",,"বকেয়া ফি পাওনা, আয় নয়",,templates/accounts/report.html
 Outstanding notice,,बकाया की सूचना,,বকেয়ার নোটিস,,templates/students/detail.html
-Over %(num)s day run,Over %(num)s days run,%(num)s दिन के आधार पर,%(num)s दिन के आधार पर,%(num)s দিনের হিসেবে,%(num)s দিনের হিসেবে,templates/fuel/odometer.html
 Overdue,,देर हो चुकी,,দেরি হয়েছে,,templates/maintenance/_due.html
 Override since,,अलग फ़ीस कब से,,আলাদা ফি কবে থেকে,,services/stopfees.py
 Owner drawings,,मालिक को दिए पैसे,,মালিকের তোলা টাকা,,services/ledger.py
@@ -1526,6 +1524,7 @@ Settled,,चुकता,,মেটানো,,i18n.py templates/reports/collecti
 Share via WhatsApp (manual),,WhatsApp से भेजें (हाथ से),,WhatsApp-এ শেয়ার (হাতে),,templates/payments/view.html templates/students/detail.html
 "short code, e.g. card",,"छोटा कोड, जैसे card",,"ছোট কোড, যেমন card",,templates/accounts/modes.html
 Show,,दिखाएँ,,দেখান,,templates/accounts/report.html templates/fuel/mileage.html templates/fuel/odometer.html templates/reports/collection.html …
+Show all days (%(num)s),,सभी दिन देखें (%(num)s),,সব দিন দেখুন (%(num)s),,templates/fuel/odometer.html
 Show deleted (%(num)s),,हटाए गए दिखाएँ (%(num)s),,মুছে ফেলা দেখান (%(num)s),,templates/admin/users.html
 Show inactive,,बंद वाले भी दिखाएँ,,নিষ্ক্রিয়গুলোও দেখান,,templates/masters/list.html
 Show only these days,,सिर्फ़ ये दिन दिखाएँ,,শুধু এই দিনগুলো দেখান,,templates/fuel/odometer.html
@@ -1557,7 +1556,6 @@ Start of day reading saved.,,दिन की शुरुआत की री�
 Start of day reading updated.,,दिन की शुरुआत की रीडिंग बदल दी गई।,,দিনের শুরুর রিডিং বদলানো হয়েছে।,,blueprints/driver_ops.py
 Start receipt numbers again from 1,,रसीद नंबर फिर से 1 से शुरू करें,,রসিদ নম্বর আবার 1 থেকে শুরু করুন,,templates/admin/data_reset.html
 Start the new session,,नया सत्र शुरू करें,,নতুন সেশন শুরু করুন,,templates/dashboard.html
-Start to end,,शुरुआत से अंत तक,,শুরু থেকে শেষ,,templates/fuel/odometer.html
 Status,,स्थिति,,অবস্থা,,services/accounts.py services/reports.py templates/accounts/index.html templates/admin/users.html …
 Status of my submissions,,मेरी भेजी एंट्री की स्थिति,,আমার পাঠানো এন্ট্রির অবস্থা,,templates/ai/_chat.html
 Stop,,स्टॉप,,স্টপ,,services/stopfees.py templates/approvals/index.html templates/fees/stop_fees.html templates/masters/stops.html

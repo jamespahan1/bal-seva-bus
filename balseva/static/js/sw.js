@@ -1,6 +1,6 @@
 /* Bal Seva service worker: cache-first static assets, network-first pages with an offline fallback,
    and Web Push notifications. Form POSTs are never cached; offline submissions are queued by offline.js. */
-const VERSION = 'balseva-v12';  // static URLs carry ?v=<asset version>, so updated files are new cache entries
+const VERSION = 'balseva-v13';  // static URLs carry ?v=<asset version>, so updated files are new cache entries
 const STATIC = VERSION + '-static';
 const PAGES = VERSION + '-pages';
 const PRECACHE = ['/offline', '/static/css/tokens.css', '/static/css/glass.css', '/static/css/app.css', '/static/vendor/bootstrap-icons/fonts/bootstrap-icons.woff2', '/static/js/app.js', '/static/js/offline.js',

@@ -1,5 +1,6 @@
 """Daily odometer readings (item 10): start and end of day per bus, km run = end - start, and a flag when a day's
 start does not match the previous reading (the bus ran without a reading, or a reading is wrong)."""
+import re
 from datetime import date
 from decimal import Decimal
 
@@ -371,7 +372,9 @@ def test_month_view_totals_and_missing_days(world, client, db):
     assert "2 days with no readings" in page and "Mismatch +20 km" in page and "1,010" in page
     assert 'data-day="2026-11-12" data-kind="start"' in page  # Add on the missing slot
     only = client.get("/fuel/odometer?month=2026-11&show=problems").get_data(as_text=True)
-    assert 'id="odo-%d-2026-11-13"' % bus.id not in only and 'id="odo-%d-2026-11-12"' % bus.id in only
+    assert 'data-filter="problems"' in only  # the history opens at the days that need a look
+    assert re.search(r'id="odo-%d-2026-11-12" class="odo-row is-missing is-problem"' % bus.id, only)
+    assert re.search(r'id="odo-%d-2026-11-13" class="odo-row"' % bus.id, only)  # hidden by the filter
     future = client.get("/fuel/odometer?month=2027-01").get_data(as_text=True)  # never past this month
     assert 'value="2026-11"' in future
 
@@ -456,3 +459,33 @@ def test_correct_dialog_saves_and_audits(world, client, db):
                                             AuditLog.entity_id == str(reading.id)).order_by(AuditLog.id.desc()).first()
     assert "corrected to 565" in log.summary and "560" in (log.before or "")
     assert odo.month_of(bus, NOV(1)).km == Decimal("65")
+
+
+# --- Item 23: the latest day by default, the month's history on demand --------------------------------------------
+
+def test_latest_day_and_history_on_demand(world, client, db):
+    bus, bus2 = world["bus1"], world["bus2"]
+    for d, s, e in ((12, 1000, 1040), (13, 1040, 1090)):
+        _add(db, bus, d, "start", s)
+        _add(db, bus, d, "end", e)
+    _add(db, bus2, 13, "start", 500)
+    _add(db, bus2, 13, "end", 560)
+    _add(db, bus2, 15, "start", 560)  # today
+    db.session.commit()
+    m = odo.month_of(bus, NOV(1))
+    assert m.latest.day == NOV(15) and m.latest.start is None  # this month: today, even before the first reading
+    assert m.problem_days == 1  # the 14th: no readings at all
+    assert odo.month_of(bus2, NOV(1)).latest.start.km == Decimal("560")
+    # a past month: the latest day with a reading
+    assert odo.month_of(bus, date(2026, 10, 1)).latest is None
+    login(client, "office")
+    page = client.get("/fuel/odometer?month=2026-11").get_data(as_text=True)
+    sec = page[page.index('id="odo-bus-%d"' % bus.id):page.index('id="odo-bus-%d"' % bus2.id)]
+    assert 'id="odo-latest-%d" data-day="2026-11-15"' % bus.id in sec and ">Today<" in sec
+    assert "Last reading: 1,090 km" in sec  # nothing in yet today: the last reading, labelled
+    assert "Show all days (4)" in sec and 'data-odo-toggle aria-controls="odoH%d"' % bus.id in sec
+    assert re.search(r'id="odoH%d" data-filter="all"[^>]* hidden>' % bus.id, sec)  # history closed by default
+    assert "Average 45 km a day" in sec and "Average per day" not in sec
+    opened = client.get("/fuel/odometer?month=2026-11&show=all").get_data(as_text=True)
+    assert not re.search(r'id="odoH%d"[^>]* hidden>' % bus.id, opened) and "Hide history" in opened
+    assert odo.month_of(bus, NOV(1)).last.kind == "end"  # the day's end, not its start

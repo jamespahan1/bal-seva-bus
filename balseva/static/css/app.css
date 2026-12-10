@@ -354,8 +354,9 @@ body.is-offline .offline-banner { display: block; }
 }
 .nset .form-switch .form-check-label { margin-left: 8px; }
 
-/* ================= Odometer readings, office (item 22) =================
-   Per bus: header, km total in the lead box, a strip of three figures, a "needs a look" box, then the days.
+/* ================= Odometer readings, office (items 22, 23) =================
+   Per bus: header, km total in the lead box, the latest day (Start, End, Km run, each labelled), a "needs a look"
+   box, then the month's history behind "Show all days (N)".
    Desktop: a fixed-layout table so every bus's columns line up. Phone: each day is a card. Dialogs are native
    <dialog> (showModal): lightbox with zoom, Correct, Add reading; sheets from the bottom on phones. */
 .btn-icon { width: 38px; padding-inline: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
@@ -365,9 +366,6 @@ body.is-offline .offline-banner { display: block; }
 .odo-month-row input { width: 176px; }
 .odo-month-row .btn.disabled { border-color: var(--hairline); color: var(--text-3); opacity: .45; pointer-events: none; box-shadow: none; }
 .odo-busf select { min-width: 220px; }
-.odo-showf { margin: 0; padding: 0; border: 0; min-width: 0; }
-.odo-showf .seg { height: 38px; align-items: stretch; }
-.odo-showf .seg label { display: inline-flex; align-items: center; }
 .seg label:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 1px; }
 .odo-filter.is-live .odo-show { display: none; }
 
@@ -381,18 +379,34 @@ body.is-offline .offline-banner { display: block; }
 .odo-add { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
 
 .odo-stats { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 12px; padding: 0 20px 16px; }
-.odo-total { display: grid; align-content: center; gap: 2px; padding: 15px 20px 14px; border-radius: var(--radius-lg); background: var(--lead-bg); color: var(--lead-text); border: 1px solid var(--border-glass); box-shadow: inset 0 1px 0 var(--highlight); }
+.odo-total { display: grid; grid-template-rows: auto auto 1fr; gap: 2px; padding: 15px 20px 14px; border-radius: var(--radius-lg); background: var(--lead-bg); color: var(--lead-text); border: 1px solid var(--border-glass); box-shadow: inset 0 1px 0 var(--highlight); }
 .odo-total-lbl, .odo-total-sub { font-size: 13px; font-weight: 550; color: var(--lead-text-2); }
+.odo-total-sub { align-self: end; padding-top: 10px; }
 .odo-total-val { line-height: 1.05; font-variant-numeric: tabular-nums; }
 .odo-total-val strong { font-size: 40px; font-weight: 750; letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
 .odo-total-val span { font-size: 17px; font-weight: 650; color: var(--lead-text-2); }
-.odo-strip { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--well-bg); }
-.odo-strip > div { padding: 14px 18px; min-width: 0; }
-.odo-strip > div + div { border-left: 1px solid var(--hairline); }
-.odo-strip dt { font-size: 12.5px; font-weight: 600; color: var(--text-3); }
-.odo-strip dd { margin: 4px 0 0; font-size: 14px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.odo-strip dd b { font-size: 24px; font-weight: 700; color: var(--text); letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
-.odo-strip dd.odo-sub { margin-top: 2px; font-size: 12.5px; color: var(--text-3); overflow-wrap: anywhere; }
+.odo-avg { white-space: nowrap; }
+
+.odo-latest { min-width: 0; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--well-bg); scroll-margin-top: calc(var(--topbar-h) + 16px); transition: background-color 900ms var(--ease); }
+.odo-latest.is-just-changed { background: var(--primary-soft); }
+.odo-latest.is-empty { display: grid; place-items: center; }
+.odo-latest-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; padding: 13px 18px 0; }
+.odo-latest-head h3 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 16px; font-weight: 700; }
+.odo-latest-date { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--text-3); }
+.odo-latest-status { display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; }
+.odo-latest-status .badge-x .bi { font-size: 11px; }
+.odo-latest-status .odo-why { flex-basis: auto; }
+.odo-latest-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(118px, auto); padding: 8px 0 14px; }
+.odo-lc { min-width: 0; padding: 4px 18px; }
+.odo-lc + .odo-lc { border-left: 1px solid var(--hairline); }
+.odo-latest .odo-lbl { display: block; margin-bottom: 2px; font-size: 12.5px; font-weight: 600; color: var(--text-3); }
+.odo-latest .odo-read { flex-direction: column; align-items: flex-start; gap: 2px; }
+.odo-latest .odo-read .odo-lbl { margin-bottom: 0; }
+.odo-latest .odo-val { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 4px; }
+.odo-latest .odo-time { flex-basis: 100%; }
+.odo-latest .odo-acts { margin-top: 6px; }
+.odo-latest-note { margin: -4px 18px 14px; display: flex; gap: 7px; align-items: baseline; font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.odo-latest-note .bi { color: var(--text-3); }
 .odo-dim { color: var(--text-3) !important; font-weight: 500; }
 
 .odo-alert { display: flex; gap: 12px; align-items: flex-start; margin: 0 20px 16px; padding: 12px 16px; border-radius: var(--radius); background: var(--warning-soft); border: 1px solid var(--warning-line); font-size: 13.5px; }
@@ -402,7 +416,25 @@ body.is-offline .offline-banner { display: block; }
 .odo-alert ul { margin: 2px 0 0; padding-left: 18px; }
 .odo-alert-link { display: inline-block; margin-top: 6px; font-weight: 600; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
 
-.odo-wrap { border-top: 1px solid var(--hairline); }
+.odo-histbar { padding: 0 20px 18px; }
+.odo-more {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--well-bg-soft);
+  color: var(--text); font-size: 14px; font-weight: 650; text-decoration: none; transition: background-color var(--dur-fast) var(--ease);
+}
+.odo-more:hover { background: var(--well-bg); color: var(--text); }
+.odo-more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.odo-more .bi { font-size: 13px; transition: transform var(--dur) var(--ease); }
+.odo-more[aria-expanded="true"] .bi { transform: rotate(180deg); }
+.odo-hist { border-top: 1px solid var(--hairline); }
+.odo-hist:focus { outline: none; }
+.odo-hist-head { display: flex; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--hairline); }
+.odo-hist-head .seg button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.odo-count { font-variant-numeric: tabular-nums; color: var(--text-3); font-weight: 600; }
+.seg .on .odo-count { color: var(--text-2); }
+.odo-hist[data-filter="problems"] .odo-row:not(.is-problem) { display: none !important; }
+.odo-histfoot { display: flex; justify-content: center; padding: 10px 20px 14px; border-top: 1px solid var(--hairline); }
+.odo-histfoot .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
 .odo-table { table-layout: fixed; }
 .odo-table col.c-date { width: 128px; }
 .odo-table col.c-km { width: 112px; }
@@ -504,7 +536,6 @@ dialog.odo-light { width: min(1180px, calc(100vw - 32px)); }
 }
 
 @media (max-width: 1199.98px) {
-  .odo-stats { grid-template-columns: 1fr; }
   .odo-table col.c-status { width: 200px; }
   .odo-val { flex-basis: 100%; }
 }
@@ -514,20 +545,34 @@ dialog.odo-light { width: min(1180px, calc(100vw - 32px)); }
   .odo-filter { display: grid; grid-template-columns: 1fr; padding: 14px 16px; }
   .odo-month-row input { width: auto; flex: 1; min-width: 0; }
   .odo-busf select { min-width: 0; width: 100%; }
-  .odo-showf .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; height: 44px; }
-  .odo-showf .seg label { justify-content: center; }
   .odo-head { flex-wrap: wrap; padding: 16px 16px 12px; }
   .odo-add { order: 3; flex: 1 1 100%; justify-content: center; min-height: 44px; margin-left: 0; }
   .odo-stats { padding: 0 16px 14px; gap: 10px; }
   .odo-total { padding: 13px 16px; }
   .odo-total-val strong { font-size: 34px; }
-  .odo-strip { grid-template-columns: 1fr; }
-  .odo-strip > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 12px; padding: 10px 14px; }
-  .odo-strip > div + div { border-left: 0; border-top: 1px solid var(--hairline); }
-  .odo-strip dt { grid-column: 1; grid-row: 1; font-size: 13px; }
-  .odo-strip dd { grid-column: 2; grid-row: 1; margin: 0; text-align: right; }
-  .odo-strip dd.odo-sub { grid-column: 1 / -1; grid-row: 2; text-align: left; margin-top: 0; }
-  .odo-strip dd b { font-size: 20px; }
+  .odo-stats { grid-template-columns: 1fr; }
+  .odo-total-sub { display: flex; flex-wrap: wrap; column-gap: 4px; }
+  .odo-latest-head { padding: 12px 14px 0; }
+  .odo-latest-grid { grid-template-columns: 1fr; padding: 6px 0 4px; }
+  .odo-lc { padding: 10px 14px; }
+  .odo-lc + .odo-lc { border-left: 0; border-top: 1px solid var(--hairline); }
+  .odo-latest .odo-read { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .odo-latest .odo-read .odo-lbl { flex: 1 1 100%; }
+  .odo-latest .odo-val { flex: 1 1 auto; }
+  .odo-latest .odo-time { flex-basis: auto; margin-left: auto; }
+  .odo-latest .odo-acts { flex: 1 1 100%; margin-top: 6px; }
+  .odo-latest .odo-read.is-empty { align-items: center; }
+  .odo-latest .odo-read.is-empty .odo-acts { flex: 0 0 auto; margin-top: 0; }
+  .odo-lkm { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .odo-lkm .odo-lbl { margin: 0; font-size: 13px; }
+  .odo-lkm .odo-val { flex: none; justify-content: flex-end; text-align: right; }
+  .odo-lkm .odo-time { flex-basis: 100%; margin: 0; }
+  .odo-latest-note { margin: 0 14px 12px; }
+  .odo-histbar { padding: 0 16px 16px; }
+  .odo-hist-head { padding: 12px 16px; }
+  .odo-hist-head .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; }
+  .odo-hist-head .seg button { justify-content: center; min-height: 40px; }
+  .odo-histfoot .btn { width: 100%; justify-content: center; min-height: 44px; }
   .odo-alert { margin: 0 16px 14px; padding: 11px 13px; }
   .odo-wrap { overflow: visible; }
   .odo-table, .odo-table tbody { display: block; }

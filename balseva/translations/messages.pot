@@ -1468,7 +1468,8 @@ msgid "Authorised Signature"
 msgstr ""
 
 #: balseva/templates/fuel/odometer.html
-msgid "Average per day"
+#, python-format
+msgid "Average %(km)s km a day"
 msgstr ""
 
 #: balseva/templates/approvals/index.html
@@ -2562,10 +2563,6 @@ msgstr ""
 msgid "Days"
 msgstr ""
 
-#: balseva/templates/fuel/odometer.html
-msgid "Days run"
-msgstr ""
-
 #: balseva/templates/masters/list.html
 msgid "Deactivate"
 msgstr ""
@@ -3059,6 +3056,10 @@ msgstr ""
 
 #: balseva/templates/notifications/_today.html
 msgid "End"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+msgid "End minus start"
 msgstr ""
 
 #: balseva/templates/driver/home.html balseva/templates/fuel/odometer.html
@@ -3751,6 +3752,10 @@ msgstr ""
 msgid "Hide deleted"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+msgid "Hide history"
+msgstr ""
+
 #: balseva/templates/masters/list.html
 msgid "Hide inactive"
 msgstr ""
@@ -3985,7 +3990,8 @@ msgid ""
 msgstr ""
 
 #: balseva/templates/fuel/odometer.html
-msgid "Last reading"
+#, python-format
+msgid "Last reading: %(km)s km"
 msgstr ""
 
 #: balseva/templates/admin/daily_summary.html
@@ -4584,10 +4590,6 @@ msgstr ""
 msgid "No fuel submissions yet"
 msgstr ""
 
-#: balseva/templates/fuel/odometer.html
-msgid "No full day yet"
-msgstr ""
-
 #: balseva/templates/fees/held_credit.html
 msgid "No held credit to review"
 msgstr ""
@@ -4664,10 +4666,6 @@ msgstr ""
 
 #: balseva/templates/fuel/odometer.html
 msgid "No reading before this one."
-msgstr ""
-
-#: balseva/templates/fuel/odometer.html
-msgid "No reading yet"
 msgstr ""
 
 #: balseva/templates/fuel/odometer.html
@@ -4751,10 +4749,6 @@ msgstr ""
 msgid "No, partial"
 msgstr ""
 
-#: balseva/templates/fuel/odometer.html
-msgid "None yet"
-msgstr ""
-
 #: balseva/templates/documents/detail.html
 msgid "None yet. Renewing keeps the old document here."
 msgstr ""
@@ -4804,6 +4798,10 @@ msgstr ""
 
 #: balseva/templates/fuel/odometer.html
 msgid "Not in yet"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+msgid "Not known"
 msgstr ""
 
 #: balseva/templates/admin/data_reset.html
@@ -4892,10 +4890,6 @@ msgstr ""
 
 #: balseva/templates/driver/home.html
 msgid "Nothing submitted yet"
-msgstr ""
-
-#: balseva/templates/fuel/odometer.html
-msgid "Nothing to look at this month."
 msgstr ""
 
 #: balseva/templates/bulk/import_errors.html
@@ -5318,13 +5312,6 @@ msgstr ""
 #: balseva/templates/students/detail.html
 msgid "Outstanding notice"
 msgstr ""
-
-#: balseva/templates/fuel/odometer.html
-#, python-format
-msgid "Over %(num)s day run"
-msgid_plural "Over %(num)s days run"
-msgstr[0] ""
-msgstr[1] ""
 
 #: balseva/templates/maintenance/_due.html
 msgid "Overdue"
@@ -6611,6 +6598,11 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "Show all days (%(num)s)"
+msgstr ""
+
 #: balseva/templates/admin/users.html
 #, python-format
 msgid "Show deleted (%(num)s)"
@@ -6734,10 +6726,6 @@ msgstr ""
 
 #: balseva/templates/dashboard.html
 msgid "Start the new session"
-msgstr ""
-
-#: balseva/templates/fuel/odometer.html
-msgid "Start to end"
 msgstr ""
 
 #: balseva/services/accounts.py balseva/services/reports.py
@@ -8250,6 +8238,10 @@ msgstr ""
 #: balseva/templates/notifications/settings.html
 #, python-format
 msgid "last sent %(when)s"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+msgid "latest day with a reading"
 msgstr ""
 
 #: balseva/templates/sessions/new.html
