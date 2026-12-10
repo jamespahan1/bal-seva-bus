@@ -184,6 +184,11 @@ msgstr ""
 msgid "%(km)s km over"
 msgstr ""
 
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(km)s km run on %(date)s"
+msgstr ""
+
 #: balseva/templates/fuel/odometer.html
 #, python-format
 msgid "%(km)s km run without a reading"
@@ -798,6 +803,11 @@ msgstr ""
 #: balseva/services/reports.py
 #, python-format
 msgid "*Total*: billed %(billed)s, paid %(paid)s, pending %(pending)s"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "+%(km)s km without a reading, not counted"
 msgstr ""
 
 #: balseva/blueprints/masters.py balseva/blueprints/students.py
@@ -2993,6 +3003,10 @@ msgstr ""
 
 #: balseva/templates/sessions/new.html
 msgid "Each ticked student keeps their bus, route, stop and fee settings."
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+msgid "Earlier days"
 msgstr ""
 
 #: balseva/templates/admin/users.html balseva/templates/documents/detail.html
@@ -6598,14 +6612,14 @@ msgstr ""
 msgid "Show"
 msgstr ""
 
-#: balseva/templates/fuel/odometer.html
-#, python-format
-msgid "Show all days (%(num)s)"
-msgstr ""
-
 #: balseva/templates/admin/users.html
 #, python-format
 msgid "Show deleted (%(num)s)"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "Show earlier days (%(num)s)"
 msgstr ""
 
 #: balseva/templates/masters/list.html

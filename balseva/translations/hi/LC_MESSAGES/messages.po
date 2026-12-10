@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 10:02+0530\n"
+"POT-Creation-Date: 2026-12-10 10:32+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -197,6 +197,11 @@ msgstr "%(date)s की रीडिंग से %(km)s किमी कम: �
 #, python-format
 msgid "%(km)s km over"
 msgstr "%(km)s किमी ज़्यादा"
+
+#: balseva/services/notifications.py
+#, python-format
+msgid "%(km)s km run on %(date)s"
+msgstr "%(date)s को %(km)s किमी चली"
 
 #: balseva/templates/fuel/odometer.html
 #, python-format
@@ -797,6 +802,11 @@ msgstr "* %(session)s का शुरुआती बैलेंस अभी 
 #, python-format
 msgid "*Total*: billed %(billed)s, paid %(paid)s, pending %(pending)s"
 msgstr "*कुल*: बिल %(billed)s, जमा %(paid)s, बाकी %(pending)s"
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "+%(km)s km without a reading, not counted"
+msgstr "+%(km)s किमी बिना रीडिंग के, जोड़े नहीं गए"
 
 #: balseva/blueprints/masters.py balseva/blueprints/students.py
 msgid "- none -"
@@ -2905,6 +2915,10 @@ msgstr "हर छात्र का बकाया %(next)s में एक 
 #: balseva/templates/sessions/new.html
 msgid "Each ticked student keeps their bus, route, stop and fee settings."
 msgstr "हर चुने गए छात्र की बस, रूट, स्टॉप और फ़ीस सेटिंग वही रहती है।"
+
+#: balseva/templates/fuel/odometer.html
+msgid "Earlier days"
+msgstr "पिछले दिन"
 
 #: balseva/templates/admin/users.html balseva/templates/documents/detail.html
 #: balseva/templates/driver/home.html balseva/templates/maintenance/detail.html
@@ -6398,15 +6412,15 @@ msgstr "WhatsApp से भेजें (हाथ से)"
 msgid "Show"
 msgstr "दिखाएँ"
 
-#: balseva/templates/fuel/odometer.html
-#, python-format
-msgid "Show all days (%(num)s)"
-msgstr "सभी दिन देखें (%(num)s)"
-
 #: balseva/templates/admin/users.html
 #, python-format
 msgid "Show deleted (%(num)s)"
 msgstr "हटाए गए दिखाएँ (%(num)s)"
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "Show earlier days (%(num)s)"
+msgstr "पिछले दिन देखें (%(num)s)"
 
 #: balseva/templates/masters/list.html
 msgid "Show inactive"
@@ -7955,7 +7969,6 @@ msgid "last sent %(when)s"
 msgstr "पिछली बार %(when)s को भेजी"
 
 #: balseva/templates/fuel/odometer.html
-#, python-format
 msgid "latest day with a reading"
 msgstr "रीडिंग वाला आख़िरी दिन"
 

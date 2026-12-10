@@ -232,8 +232,11 @@ def text(n: Notification) -> tuple[str, str]:
             bits.append(_("%(old)s → %(new)s km", old=km(p["old_km"]), new=km(p.get("km"))))
         else:
             bits.append(_("%(km)s km", km=km(p.get("km"))))
-        if p.get("km_today") is not None:
-            bits.append(_("%(km)s km today", km=km(p["km_today"])))
+        if p.get("km_today") is not None:  # end minus start of that day (services/odometer.py BusMonth: the km rule)
+            if p.get("office") and p.get("day"):  # the office may fill in a past day: name it, not "today"
+                bits.append(_("%(km)s km run on %(date)s", km=km(p["km_today"]), date=_short_day(p["day"])))
+            else:
+                bits.append(_("%(km)s km today", km=km(p["km_today"])))
         if p.get("reason"):
             bits.append(p["reason"])
         bits += ["⚠ " + f for f in _odo_flags(p)]

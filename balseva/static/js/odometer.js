@@ -409,7 +409,7 @@
     var m = location.hash.match(/^#odo-(\d+)-(\d{4}-\d{2}-\d{2})$/);
     var latest = m && document.getElementById('odo-latest-' + m[1]);
     var hist = row && row.closest('.odo-hist');
-    if (latest && latest.getAttribute('data-day') === m[2] && hist && hist.hidden) row = latest;
+    if (latest && latest.getAttribute('data-day') === m[2]) row = latest;  // the latest day is only on its card
     else if (row && hist && hist.hidden) { var p2 = parts(m[1]); setFilter(p2, 'all'); setOpen(p2, true); }
     else if (row && hist && hist.getAttribute('data-filter') === 'problems' && !row.classList.contains('is-problem')) setFilter(parts(m[1]), 'all');
     if (row) {

@@ -400,6 +400,11 @@ class BusMonth:
     unrecorded_km: Decimal
     readings: list[dict]  # [{day, kind, km}] around the month, for the Add reading dialog's hints
 
+    # The km rule, the same on this page, in the daily summary and in the owner's notifications: km run is the sum
+    # of end minus start of each day with both readings. Km between two days (a start above the reading before it)
+    # is not a day run: it is shown apart as "km without a reading" (unrecorded_km) and is not in km, days_run or
+    # the average.
+
     @property
     def avg(self) -> Decimal | None:
         return (self.km / self.days_run).quantize(Decimal("1")) if self.days_run else None
@@ -415,9 +420,16 @@ class BusMonth:
         return next((r for r in self.rows if r.day == today() or r.start or r.end), None)
 
     @property
+    def earlier(self) -> list[DayKm]:
+        """The history behind "Show all days (N)": every day before the latest-day card (item 23), newest first, so
+        no day shows twice."""
+        latest = self.latest
+        return [r for r in self.rows if latest is None or r.day < latest.day]
+
+    @property
     def problem_days(self) -> int:
-        """Days the "Needs a look" filter of the history shows."""
-        return sum(1 for r in self.rows if is_problem(r))
+        """Earlier days the "Needs a look" filter of the history shows (the latest day's badges are on its card)."""
+        return sum(1 for r in self.earlier if is_problem(r))
 
 
 def is_problem(d: DayKm) -> bool:

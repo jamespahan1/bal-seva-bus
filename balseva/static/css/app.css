@@ -382,6 +382,7 @@ body.is-offline .offline-banner { display: block; }
 .odo-total { display: grid; grid-template-rows: auto auto 1fr; gap: 2px; padding: 15px 20px 14px; border-radius: var(--radius-lg); background: var(--lead-bg); color: var(--lead-text); border: 1px solid var(--border-glass); box-shadow: inset 0 1px 0 var(--highlight); }
 .odo-total-lbl, .odo-total-sub { font-size: 13px; font-weight: 550; color: var(--lead-text-2); }
 .odo-total-sub { align-self: end; padding-top: 10px; }
+.odo-total-gap { display: block; margin-top: 2px; }
 .odo-total-val { line-height: 1.05; font-variant-numeric: tabular-nums; }
 .odo-total-val strong { font-size: 40px; font-weight: 750; letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
 .odo-total-val span { font-size: 17px; font-weight: 650; color: var(--lead-text-2); }
@@ -428,7 +429,8 @@ body.is-offline .offline-banner { display: block; }
 .odo-more[aria-expanded="true"] .bi { transform: rotate(180deg); }
 .odo-hist { border-top: 1px solid var(--hairline); }
 .odo-hist:focus { outline: none; }
-.odo-hist-head { display: flex; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--hairline); }
+.odo-hist-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 20px; border-bottom: 1px solid var(--hairline); }
+.odo-hist-title { margin: 0; font-size: 16px; font-weight: 700; }
 .odo-hist-head .seg button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
 .odo-count { font-variant-numeric: tabular-nums; color: var(--text-3); font-weight: 600; }
 .seg .on .odo-count { color: var(--text-2); }
@@ -552,6 +554,7 @@ dialog.odo-light { width: min(1180px, calc(100vw - 32px)); }
   .odo-total-val strong { font-size: 34px; }
   .odo-stats { grid-template-columns: 1fr; }
   .odo-total-sub { display: flex; flex-wrap: wrap; column-gap: 4px; }
+  .odo-total-gap { flex-basis: 100%; }
   .odo-latest-head { padding: 12px 14px 0; }
   .odo-latest-grid { grid-template-columns: 1fr; padding: 6px 0 4px; }
   .odo-lc { padding: 10px 14px; }
@@ -570,7 +573,7 @@ dialog.odo-light { width: min(1180px, calc(100vw - 32px)); }
   .odo-latest-note { margin: 0 14px 12px; }
   .odo-histbar { padding: 0 16px 16px; }
   .odo-hist-head { padding: 12px 16px; }
-  .odo-hist-head .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; }
+  .odo-hist-head .seg { flex: 1 1 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; }
   .odo-hist-head .seg button { justify-content: center; min-height: 40px; }
   .odo-histfoot .btn { width: 100%; justify-content: center; min-height: 44px; }
   .odo-alert { margin: 0 16px 14px; padding: 11px 13px; }

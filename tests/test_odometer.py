@@ -483,9 +483,64 @@ def test_latest_day_and_history_on_demand(world, client, db):
     sec = page[page.index('id="odo-bus-%d"' % bus.id):page.index('id="odo-bus-%d"' % bus2.id)]
     assert 'id="odo-latest-%d" data-day="2026-11-15"' % bus.id in sec and ">Today<" in sec
     assert "Last reading: 1,090 km" in sec  # nothing in yet today: the last reading, labelled
-    assert "Show all days (4)" in sec and 'data-odo-toggle aria-controls="odoH%d"' % bus.id in sec
+    assert "Show earlier days (3)" in sec and 'data-odo-toggle aria-controls="odoH%d"' % bus.id in sec
     assert re.search(r'id="odoH%d" data-filter="all"[^>]* hidden>' % bus.id, sec)  # history closed by default
     assert "Average 45 km a day" in sec and "Average per day" not in sec
     opened = client.get("/fuel/odometer?month=2026-11&show=all").get_data(as_text=True)
     assert not re.search(r'id="odoH%d"[^>]* hidden>' % bus.id, opened) and "Hide history" in opened
     assert odo.month_of(bus, NOV(1)).last.kind == "end"  # the day's end, not its start
+
+
+def test_history_never_repeats_the_latest_day(world, client, db):
+    """Live report: with the history open, today showed on its card and again as the first history row."""
+    bus = world["bus1"]
+    _add(db, bus, 13, "start", 1000)
+    _add(db, bus, 13, "end", 1050)
+    _add(db, bus, 15, "start", 1080)  # today: 30 km above the 13th's end, a problem day itself
+    db.session.commit()
+    m = odo.month_of(bus, NOV(1))
+    assert m.latest.day == NOV(15) and [r.day.day for r in m.earlier] == [14, 13]
+    assert m.problem_days == 1  # the 14th only: today's mismatch is shown by the badges on its card
+    login(client, "office")
+    page = client.get("/fuel/odometer?month=2026-11&bus=%d" % bus.id).get_data(as_text=True)
+    assert 'id="odo-%d-2026-11-15"' % bus.id not in page  # not in the history
+    assert 'id="odo-latest-%d" data-day="2026-11-15"' % bus.id in page and "Mismatch +30 km" in page
+    assert "Show earlier days (2)" in page and "Earlier days" in page
+    assert page.count('class="odo-row') == 2  # the count matches what opens
+    assert 'data-odo-filter-btn="problems"' in page and '<span class="odo-count">1</span>' in page
+    # only the latest day needs a look: no empty filtered history to open
+    _add(db, bus, 14, "start", 1050)
+    _add(db, bus, 14, "end", 1050)
+    db.session.commit()
+    page = client.get("/fuel/odometer?month=2026-11&bus=%d" % bus.id).get_data(as_text=True)
+    assert "Needs a look" in page and "Show only these days" not in page and 'data-odo-filter-btn' not in page
+
+
+def test_km_rule_month_summary_and_notification(world, client, db):
+    """Km run = end minus start of each day. Km between days (a start above the reading before) is shown apart and
+    is not a day run, in the month box, the average, the daily summary and the owner's notification alike."""
+    from balseva.models import Notification
+    from balseva.services import notifications
+    bus = world["bus1"]
+    _add(db, bus, 14, "start", 39467)  # no end
+    _add(db, bus, 15, "start", 39513)  # 46 km later, nothing recorded in between
+    db.session.commit()
+    m = odo.month_of(bus, NOV(1))
+    assert (m.km, m.days_run, m.avg, m.unrecorded_km) == (Decimal(0), 0, None, Decimal(46))
+    login(client, "office")
+    page = client.get("/fuel/odometer?month=2026-11&bus=%d" % bus.id).get_data(as_text=True)
+    assert "0 days run" in page and "+46 km without a reading, not counted" in page and "Average" not in page
+    assert ds.km_text(next(b for b in ds.build(NOV(14)).buses if b.bus_id == bus.id)) == "km unknown ⚠ no end reading"
+    today = ds.km_text(next(b for b in ds.build(NOV(15)).buses if b.bus_id == bus.id))
+    assert today.startswith("km: no end reading yet") and "ran 46 km without a reading" in today
+    # the office fills in the 14th's end: a recorded day of 46 km, nothing unrecorded any more
+    assert _office_add(client, bus, "2026-11-14", "end", "39513").json["ok"]
+    m = odo.month_of(bus, NOV(1))
+    assert (m.km, m.days_run, m.avg, m.unrecorded_km) == (Decimal(46), 1, Decimal(46), Decimal(0))
+    page = client.get("/fuel/odometer?month=2026-11&bus=%d" % bus.id).get_data(as_text=True)
+    assert "1 day run" in page and "Average 46 km a day" in page and "without a reading, not counted" not in page
+    assert ds.km_text(next(b for b in ds.build(NOV(14)).buses if b.bus_id == bus.id)) == "46 km"
+    db.session.commit()
+    n = db.session.query(Notification).filter_by(kind="odometer_added").order_by(Notification.id.desc()).first()
+    title, body = notifications.text(n)
+    assert "46 km run on 14 Nov" in body and "km today" not in body

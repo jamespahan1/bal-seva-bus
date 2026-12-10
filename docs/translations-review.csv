@@ -35,6 +35,7 @@
 %(km)s km below the reading before: the day will be flagged to check.,,पिछली रीडिंग से %(km)s किमी कम: उस दिन को जाँच के लिए चिह्नित किया जाएगा।,,আগের রিডিংয়ের চেয়ে %(km)s কিমি কম: সেই দিনটি যাচাইয়ের জন্য চিহ্নিত হবে।,,templates/fuel/odometer.html
 %(km)s km below the reading of %(date)s: check,,%(date)s की रीडिंग से %(km)s किमी कम: जाँचें,,%(date)s-এর রিডিং থেকে %(km)s কিমি কম: যাচাই করুন,,templates/_macros.html templates/fuel/odometer.html
 %(km)s km over,,%(km)s किमी ज़्यादा,,%(km)s কিমি বেশি,,templates/maintenance/_due.html
+%(km)s km run on %(date)s,,%(date)s को %(km)s किमी चली,,%(date)s-এ %(km)s কিমি চলেছে,,services/notifications.py
 %(km)s km run without a reading,,बिना रीडिंग के %(km)s किमी चली,,রিডিং ছাড়া %(km)s কিমি চলেছে,,templates/fuel/odometer.html
 %(km)s km to go,,%(km)s किमी बाकी,,%(km)s কিমি বাকি,,templates/maintenance/_due.html
 %(km)s km today,,आज %(km)s किमी,,আজ %(km)s কিমি,,services/notifications.py templates/driver/home.html
@@ -136,6 +137,7 @@
 (not entered),,(नहीं भरा),,(দেওয়া হয়নি),,templates/accounts/index.html
 * Opening balance for %(session)s not entered yet - treated as Rs 0 until the owner enters it.,,* %(session)s का शुरुआती बैलेंस अभी नहीं भरा - मालिक के भरने तक इसे Rs 0 माना गया है।,,* %(session)s-এর শুরুর ব্যালান্স এখনও দেওয়া হয়নি - মালিক না দেওয়া পর্যন্ত Rs 0 ধরা হয়েছে।,,services/accounts.py
 "*Total*: billed %(billed)s, paid %(paid)s, pending %(pending)s",,"*कुल*: बिल %(billed)s, जमा %(paid)s, बाकी %(pending)s",,"*মোট*: বিল %(billed)s, জমা %(paid)s, বাকি %(pending)s",,services/reports.py
+"+%(km)s km without a reading, not counted",,"+%(km)s किमी बिना रीडिंग के, जोड़े नहीं गए",,"+%(km)s কিমি রিডিং ছাড়া, যোগ করা হয়নি",,templates/fuel/odometer.html
 - none -,,- कोई नहीं -,,- কোনোটি নয় -,,blueprints/masters.py blueprints/students.py
 0 (not entered),,0 (नहीं भरा),,0 (দেওয়া হয়নি),,templates/accounts/index.html
 1 month %(month_fee)s,,1 महीना %(month_fee)s,,1 মাস %(month_fee)s,,templates/driver/collect.html
@@ -644,6 +646,7 @@ Each comes in light and dark.,,हर एक हल्के और गहरे
 "Each person turns on notifications once, on their own phone, while signed in (the button below).",,हर व्यक्ति अपने फ़ोन पर लॉग इन करके एक बार सूचनाएँ चालू करे (नीचे का बटन)।,,প্রত্যেকে নিজের ফোনে লগ ইন করে একবার বিজ্ঞপ্তি চালু করবেন (নিচের বোতাম)।,,templates/admin/daily_summary.html
 "Each student's unpaid balance becomes one opening balance in %(next)s, ""brought forward from %(cur)s"". The %(cur)s months are marked as carried, so nothing is counted twice.",,"हर छात्र का बकाया %(next)s में एक शुरुआती बकाया बनता है, ""%(cur)s से आगे लाया गया""। %(cur)s के महीने आगे ले जाए गए दिखते हैं, इसलिए कुछ भी दो बार नहीं गिना जाता।",,"প্রত্যেক ছাত্রছাত্রীর বকেয়া %(next)s-এ একটি প্রারম্ভিক বকেয়া হয়, ""%(cur)s থেকে এগিয়ে আনা""। %(cur)s-এর মাসগুলি এগিয়ে নেওয়া হিসেবে চিহ্নিত হয়, তাই কিছুই দুবার গোনা হয় না।",,templates/sessions/new.html
 "Each ticked student keeps their bus, route, stop and fee settings.",,"हर चुने गए छात्र की बस, रूट, स्टॉप और फ़ीस सेटिंग वही रहती है।",,"প্রত্যেক টিক দেওয়া ছাত্রছাত্রীর বাস, রুট, স্টপ ও ফি-সেটিং একই থাকে।",,templates/sessions/new.html
+Earlier days,,पिछले दिन,,আগের দিনগুলো,,templates/fuel/odometer.html
 Edit,,बदलें,,এডিট,,templates/admin/users.html templates/documents/detail.html templates/driver/home.html templates/maintenance/detail.html …
 Edit %(doc)s,,%(doc)s बदलें,,%(doc)s সম্পাদনা,,templates/documents/form.html
 Edit %(label)s,,%(label)s बदलें,,%(label)s সম্পাদনা,,templates/sessions/index.html
@@ -1524,8 +1527,8 @@ Settled,,चुकता,,মেটানো,,i18n.py templates/reports/collecti
 Share via WhatsApp (manual),,WhatsApp से भेजें (हाथ से),,WhatsApp-এ শেয়ার (হাতে),,templates/payments/view.html templates/students/detail.html
 "short code, e.g. card",,"छोटा कोड, जैसे card",,"ছোট কোড, যেমন card",,templates/accounts/modes.html
 Show,,दिखाएँ,,দেখান,,templates/accounts/report.html templates/fuel/mileage.html templates/fuel/odometer.html templates/reports/collection.html …
-Show all days (%(num)s),,सभी दिन देखें (%(num)s),,সব দিন দেখুন (%(num)s),,templates/fuel/odometer.html
 Show deleted (%(num)s),,हटाए गए दिखाएँ (%(num)s),,মুছে ফেলা দেখান (%(num)s),,templates/admin/users.html
+Show earlier days (%(num)s),,पिछले दिन देखें (%(num)s),,আগের দিনগুলো দেখুন (%(num)s),,templates/fuel/odometer.html
 Show inactive,,बंद वाले भी दिखाएँ,,নিষ্ক্রিয়গুলোও দেখান,,templates/masters/list.html
 Show only these days,,सिर्फ़ ये दिन दिखाएँ,,শুধু এই দিনগুলো দেখান,,templates/fuel/odometer.html
 Show password,,पासवर्ड दिखाएँ,,পাসওয়ার্ড দেখান,,templates/auth/login.html
