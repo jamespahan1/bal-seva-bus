@@ -399,7 +399,7 @@ def test_office_adds_start_end_and_past_day(world, client, db):
     n = db.session.query(Notification).filter_by(kind="odometer_added").order_by(Notification.id).all()
     assert n and '"office": true' in n[-1].params
     page = client.get("/fuel/odometer?month=2026-11").get_data(as_text=True)
-    assert "Added by office" in page
+    assert page.count("Added by office</span>") == 1  # both readings of the 11th: one badge for the day
     # today, without JS: a redirect to the row, and the daily summary counts it
     r = _office_add(client, bus, "2026-11-15", "start", "1150", json=False)
     assert r.status_code == 302 and "#odo-" in r.headers["Location"]
@@ -416,7 +416,7 @@ def test_office_add_refusals(world, client, db):
     r = _office_add(client, bus, "2026-11-16", "start", "1100")  # tomorrow
     assert r.status_code == 422 and "cannot be in the future" in r.json["error"]
     r = _office_add(client, bus, "2026-11-14", "start", "990")  # already there
-    assert "already a start of day reading" in r.json["error"]
+    assert "14 Nov already has a reading for the start of day" in r.json["error"]
     _add(db, bus, 13, "start", 900)
     db.session.commit()
     r = _office_add(client, bus, "2026-11-13", "end", "890")  # end below that day's start

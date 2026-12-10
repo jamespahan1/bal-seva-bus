@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 09:27+0530\n"
+"POT-Creation-Date: 2026-12-10 09:34+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -97,6 +97,11 @@ msgstr "%(date)s (%(num)s दिन में)"
 #, python-format
 msgid "%(date)s (today)"
 msgstr "%(date)s (आज)"
+
+#: balseva/services/odometer.py
+#, python-format
+msgid "%(date)s already has a reading for the %(kind)s. Use Correct to change it."
+msgstr "%(date)s के लिए %(kind)s की रीडिंग पहले से है। बदलने के लिए सुधारें दबाएँ।"
 
 #: balseva/services/notifications.py
 #, python-format
@@ -916,6 +921,11 @@ msgstr "AI ऑडिट"
 msgid "AI usage this month: %(n)s questions, about US$%(usd)s"
 msgstr "इस महीने AI का उपयोग: %(n)s सवाल, लगभग US$%(usd)s"
 
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "Above the end of that day (%(km)s km): it will be refused. Fix the end first if that one is wrong."
+msgstr "उस दिन के अंत (%(km)s किमी) से ज़्यादा: यह स्वीकार नहीं होगी। अगर अंत ग़लत है तो पहले उसे सुधारें।"
+
 #: balseva/services/accounts.py balseva/templates/accounts/index.html
 msgid "Account"
 msgstr "खाता"
@@ -1541,6 +1551,11 @@ msgstr "इससे पहले: एक रिस्टोर"
 #, python-format
 msgid "Below the reading of %(date)s"
 msgstr "%(date)s की रीडिंग से कम"
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid "Below the start of that day (%(km)s km): it will be refused. Fix the start first if that one is wrong."
+msgstr "उस दिन की शुरुआत (%(km)s किमी) से कम: यह स्वीकार नहीं होगी। अगर शुरुआत ग़लत है तो पहले उसे सुधारें।"
 
 #: balseva/templates/dashboard.html balseva/templates/driver/fuel_review.html
 #: balseva/templates/expenses/detail.html balseva/templates/fuel/index.html
@@ -4416,6 +4431,10 @@ msgstr "अभी कोई फ़्यूल भराई नहीं"
 msgid "No fuel submissions yet"
 msgstr "अभी कोई फ़्यूल एंट्री नहीं"
 
+#: balseva/templates/fuel/odometer.html
+msgid "No full day yet"
+msgstr "अभी कोई पूरा दिन नहीं"
+
 #: balseva/templates/fees/held_credit.html
 msgid "No held credit to review"
 msgstr "जाँचने के लिए कोई रोकी गई जमा नहीं"
@@ -6929,11 +6948,6 @@ msgstr "उनके भुगतान भी जाते हैं: हर �
 #: balseva/templates/_theme_switch.html
 msgid "Theme"
 msgstr "थीम"
-
-#: balseva/services/odometer.py
-#, python-format
-msgid "There is already a %(kind)s reading for %(date)s. Use Correct to change it."
-msgstr "%(date)s के लिए %(kind)s की रीडिंग पहले से है। बदलने के लिए सुधारें दबाएँ।"
 
 #: balseva/templates/fuel/odometer.html
 msgid "There is already a reading here. Close this and use Correct to change it."

@@ -467,7 +467,7 @@ dialog.odo-dlg.is-closing::backdrop { animation: odoFadeOut 140ms var(--ease) bo
 .odo-input { height: 50px; font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .odo-hint { margin-top: 6px; min-height: 1.45em; font-size: 13px; color: var(--text-2); }
 .odo-hint .is-warn, .odo-hint.is-warn { color: var(--warning); font-weight: 550; }
-.odo-hint.is-bad { color: var(--danger); }
+.odo-hint .is-bad, .odo-hint.is-bad { color: var(--danger); font-weight: 550; }
 .odo-audit { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 12.5px; color: var(--text-3); }
 .odo-err { padding: 10px 13px; border-radius: var(--radius-sm); background: var(--danger-soft); border: 1px solid var(--danger-line); color: var(--danger); font-size: 13.5px; font-weight: 550; }
 .odo-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; }

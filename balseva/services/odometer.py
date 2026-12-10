@@ -257,7 +257,7 @@ def office_add(actor, bus: Bus, day, kind: str, km, reason: str, photo_upload=No
     km = parse_km(km)
     if db.session.scalar(select(OdometerReading.id).where(OdometerReading.bus_id == bus.id, OdometerReading.day == day,
                                                           OdometerReading.kind == kind)):
-        raise OdometerError(_("There is already a %(kind)s reading for %(date)s. Use Correct to change it.",
+        raise OdometerError(_("%(date)s already has a reading for the %(kind)s. Use Correct to change it.",
                               kind=kind_label(kind), date=_day(day)))
     check_order(bus.id, day, kind, km, office=True)
     has_photo = photo_upload is not None and getattr(photo_upload, "filename", "")

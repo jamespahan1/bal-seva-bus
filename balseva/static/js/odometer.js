@@ -234,7 +234,10 @@
     var lines = [[prev ? fill(T.prev, { km: fmt(num(prev.km)), when: when(prev) }) : T.none_before]];
     if (next) lines.push([fill(T.next, { km: fmt(num(next.km)), when: when(next) })]);
     var n = num(f.km.value);
-    if (n != null && prev) {
+    var pair = list.filter(function (r) { return r.day === day && r.kind !== kind; })[0];
+    if (n != null && pair && (kind === 'end' ? n < num(pair.km) : n > num(pair.km))) {
+      lines.push([fill(kind === 'end' ? T.end_below : T.start_above, { km: fmt(num(pair.km)) }), 2]);
+    } else if (n != null && prev) {
       var d = n - num(prev.km);
       if (d < 0) lines.push([fill(T.below_prev, { km: fmt(-d) }), 1]);
       else if (d > 0 && kind === 'start') lines.push([fill(T.above_prev, { km: fmt(d) }), 1]);
@@ -244,7 +247,7 @@
     lines.forEach(function (l) {
       var el = document.createElement('div');
       el.textContent = l[0];
-      if (l[1]) el.className = 'is-warn';
+      if (l[1]) el.className = l[1] === 2 ? 'is-bad' : 'is-warn';
       out.appendChild(el);
     });
   }

@@ -51,10 +51,11 @@
   {% if 'no_end' in f %}<span class="badge-x b-pending">{{ _('No end reading') }}</span>{% endif %}
   {% if d.start and d.end and not f %}<span class="badge-x b-paid">{{ _('Complete') }}</span>
   {% elif d.start and not d.end and d.day == odo_today %}<span class="badge-x b-muted">{{ _('In progress') }}</span>{% endif %}
-  {% for r in [d.start, d.end] if r %}
+  {% set rs = [d.start, d.end]|select|list %}
+  {% for r in rs %}
     {% if r.driver_edited_at %}<span class="badge-x b-upcoming no-dot" title="{{ _('The driver changed this reading the same day. The old value and photo are in the audit log.') }}"><i class="bi bi-pencil" aria-hidden="true"></i> {{ _('Edited by driver') }}</span>{% endif %}
-    {% if r.added_by_id %}<span class="badge-x b-muted no-dot" title="{{ _('Added by %(name)s: %(reason)s', name=r.added_by.name, reason=r.added_reason) }}"><i class="bi bi-building" aria-hidden="true"></i> {{ _('Added by office') }}</span>{% endif %}
-    {% if r.correction_reason %}<span class="badge-x b-muted no-dot" title="{{ _('Corrected: %(reason)s', reason=r.correction_reason) }}"><i class="bi bi-check2-square" aria-hidden="true"></i> {{ _('Corrected') }}</span>{% endif %}
+    {% if r.added_by_id and r == (rs|selectattr('added_by_id')|first) %}<span class="badge-x b-muted no-dot" title="{{ _('Added by %(name)s: %(reason)s', name=r.added_by.name, reason=r.added_reason) }}"><i class="bi bi-building" aria-hidden="true"></i> {{ _('Added by office') }}</span>{% endif %}
+    {% if r.correction_reason and r == (rs|selectattr('correction_reason')|first) %}<span class="badge-x b-muted no-dot" title="{{ _('Corrected: %(reason)s', reason=r.correction_reason) }}"><i class="bi bi-check2-square" aria-hidden="true"></i> {{ _('Corrected') }}</span>{% endif %}
   {% endfor %}
 {%- endmacro %}
 
@@ -110,7 +111,7 @@
       {% endif %}
       <div><dt>{{ _('Average per day') }}</dt>
         <dd>{% if x.avg is not none %}<b>{{ x.avg|km }}</b> {{ _('km') }}{% else %}<b class="odo-dim">—</b>{% endif %}</dd>
-        <dd class="odo-sub">{{ ngettext('Over %(num)s day run', 'Over %(num)s days run', x.days_run) }}</dd></div>
+        <dd class="odo-sub">{% if x.days_run %}{{ ngettext('Over %(num)s day run', 'Over %(num)s days run', x.days_run) }}{% else %}{{ _('No full day yet') }}{% endif %}</dd></div>
       <div><dt>{{ _('Last reading') }}</dt>
         <dd>{% if x.last %}<b>{{ x.last.km|km }}</b> {{ _('km') }}{% else %}<b class="odo-dim">—</b>{% endif %}</dd>
         <dd class="odo-sub">{% if x.last %}{{ _('Start of day') if x.last.kind == 'start' else _('End of day') }} · {{ x.last.day|ldate('%d %b') }}{% if x.last.created_at %}, {{ (x.last.created_at|ist).strftime('%H:%M') }}{% endif %}{% else %}{{ _('None yet') }}{% endif %}</dd></div>
@@ -283,6 +284,8 @@
   'diff': _('Change: %(km)s km', km='{km}'), 'same': _('Same as the current reading.'),
   'need_km': _('Enter the odometer reading in km'), 'need_reason': _('Give a reason'), 'need_day': _('Choose the date of the reading'),
   'need_kind': _('Choose start or end of day'),
+  'end_below': _('Below the start of that day (%(km)s km): it will be refused. Fix the start first if that one is wrong.', km='{km}'),
+  'start_above': _('Above the end of that day (%(km)s km): it will be refused. Fix the end first if that one is wrong.', km='{km}'),
   'failed': _('Could not save. Check your connection and try again.'),
   'zoom_level': _('%(n)s%%', n='{n}')
 }|tojson }}</script>

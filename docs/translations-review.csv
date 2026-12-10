@@ -15,6 +15,7 @@
 %(date)s (%(num)s days ago),,%(date)s (%(num)s दिन पहले),,%(date)s (%(num)s দিন আগে),,templates/maintenance/_due.html
 %(date)s (in %(num)s days),,%(date)s (%(num)s दिन में),,%(date)s (%(num)s দিনে),,templates/maintenance/_due.html
 %(date)s (today),,%(date)s (आज),,%(date)s (আজ),,templates/maintenance/_due.html
+%(date)s already has a reading for the %(kind)s. Use Correct to change it.,,%(date)s के लिए %(kind)s की रीडिंग पहले से है। बदलने के लिए सुधारें दबाएँ।,,%(date)s-এর জন্য %(kind)s রিডিং আগে থেকেই আছে। বদলাতে সংশোধন ব্যবহার করুন।,,services/odometer.py
 %(driver)s changed the %(kind)s odometer reading for %(bus)s,,%(driver)s ने %(bus)s की %(kind)s ओडोमीटर रीडिंग बदली,,%(driver)s %(bus)s-এর %(kind)s ওডোমিটার রিডিং বদলেছেন,,services/notifications.py
 %(driver)s collected %(amount)s from %(student)s,,%(driver)s ने %(student)s से %(amount)s लिए,,%(driver)s %(student)s-এর থেকে %(amount)s নিয়েছেন,,services/notifications.py
 %(driver)s deleted the %(kind)s odometer reading for %(bus)s,,%(driver)s ने %(bus)s की %(kind)s ओडोमीटर रीडिंग हटाई,,%(driver)s %(bus)s-এর %(kind)s ওডোমিটার রিডিং মুছেছেন,,services/notifications.py
@@ -161,6 +162,7 @@ A student pays their pickup stop's fee unless they have their own override. Chan
 A student who left keeps all unpaid months up to the left month.,,"जो छात्र छोड़ चुका है, उसके छोड़ने वाले महीने तक के सभी बाकी महीने बने रहते हैं।",,"যে ছাত্রছাত্রী ছেড়ে দিয়েছে, ছাড়ার মাস পর্যন্ত তার সব বাকি মাস থেকে যায়।",,templates/students/detail.html
 "A student's monthly fee comes from the slab covering their distance (student distance, else pickup-stop distance), using the newest version effective for that month. A per-student override on the student page replaces the slab.",,"छात्र की मासिक फ़ीस उस स्लैब से आती है जिसमें उसकी दूरी आती है (छात्र की दूरी, वरना पिकअप स्टॉप की दूरी), उस महीने के लिए लागू सबसे नए संस्करण के हिसाब से। छात्र पेज पर दी गई अलग फ़ीस स्लैब की जगह लेती है।",,"ছাত্রছাত্রীর মাসিক ফি আসে তার দূরত্ব যে স্ল্যাবে পড়ে সেখান থেকে (ছাত্রের দূরত্ব, না থাকলে পিকআপ স্টপের দূরত্ব), সেই মাসে চালু সবচেয়ে নতুন সংস্করণ অনুযায়ী। ছাত্রের পাতায় আলাদা ফি দিলে সেটাই স্ল্যাবের বদলে চলে।",,templates/masters/fee_slabs.html
 A username cannot contain ~.,,यूज़रनेम में ~ नहीं हो सकता।,,ইউজারনেমে ~ থাকতে পারে না।,,blueprints/admin.py
+Above the end of that day (%(km)s km): it will be refused. Fix the end first if that one is wrong.,,उस दिन के अंत (%(km)s किमी) से ज़्यादा: यह स्वीकार नहीं होगी। अगर अंत ग़लत है तो पहले उसे सुधारें।,,সেই দিনের শেষের (%(km)s কিমি) চেয়ে বেশি: এটি গ্রহণ হবে না। শেষেরটি ভুল হলে আগে সেটি ঠিক করুন।,,templates/fuel/odometer.html
 Account,,खाता,,অ্যাকাউন্ট,,services/accounts.py templates/accounts/index.html
 Account menu,,अकाउंट मेनू,,অ্যাকাউন্ট মেনু,,templates/base.html
 Accountant,,अकाउंटेंट,,অ্যাকাউন্ট্যান্ট,,permissions.py
@@ -314,6 +316,7 @@ Before: Clear transactions,,इससे पहले: लेन-देन ह�
 Before: Reset everything,,इससे पहले: सब कुछ रीसेट करें,,এর আগে: সব কিছু রিসেট করুন,,templates/admin/data_reset.html
 below the last reading: check,,पिछली रीडिंग से कम: जाँचें,,আগের রিডিংয়ের চেয়ে কম: দেখে নিন,,services/notifications.py
 Below the reading of %(date)s,,%(date)s की रीडिंग से कम,,%(date)s-এর রিডিংয়ের চেয়ে কম,,templates/fuel/odometer.html
+Below the start of that day (%(km)s km): it will be refused. Fix the start first if that one is wrong.,,उस दिन की शुरुआत (%(km)s किमी) से कम: यह स्वीकार नहीं होगी। अगर शुरुआत ग़लत है तो पहले उसे सुधारें।,,সেই দিনের শুরুর (%(km)s কিমি) চেয়ে কম: এটি গ্রহণ হবে না। শুরুরটি ভুল হলে আগে সেটি ঠিক করুন।,,templates/fuel/odometer.html
 Bill,,बिल,,বিল,,templates/dashboard.html templates/driver/fuel_review.html templates/expenses/detail.html templates/fuel/index.html
 Bill %(num)s,,बिल %(num)s,,বিল %(num)s,,templates/maintenance/detail.html templates/maintenance/form.html
 Bill approved,,बिल मंज़ूर,,বিল অনুমোদিত,,services/expenses.py
@@ -1034,6 +1037,7 @@ No fee set,,फ़ीस तय नहीं,,ফি ঠিক করা নে�
 No file uploaded yet.,,अभी कोई फ़ाइल अपलोड नहीं हुई।,,এখনো কোনো ফাইল আপলোড হয়নি।,,templates/documents/detail.html
 No fuel fills yet,,अभी कोई फ़्यूल भराई नहीं,,এখনও কোনো ফুয়েল ভরা হয়নি,,templates/driver/fuel_list.html
 No fuel submissions yet,,अभी कोई फ़्यूल एंट्री नहीं,,এখনও কোনো ফুয়েল এন্ট্রি নেই,,templates/dashboard.html
+No full day yet,,अभी कोई पूरा दिन नहीं,,এখনও কোনো পুরো দিন নেই,,templates/fuel/odometer.html
 no full-to-full yet,,अभी फ़ुल-से-फ़ुल नहीं,,এখনও ফুল-থেকে-ফুল নেই,,templates/fuel/mileage.html
 No held credit to review,,जाँचने के लिए कोई रोकी गई जमा नहीं,,যাচাইয়ের জন্য কোনো আটকে রাখা জমা নেই,,templates/fees/held_credit.html
 No km,,कोई किमी नहीं,,কোনো কিমি নেই,,templates/fuel/odometer.html
@@ -1650,7 +1654,6 @@ The start of day reading cannot be above today's end reading (%(km)s km). Fix th
 The user must change it at first login.,,यूज़र को पहले लॉगिन पर इसे बदलना होगा।,,ইউজারকে প্রথম লগইনে এটা বদলাতে হবে।,,templates/admin/user_form.html
 "Their payments go too: every payment belongs to a student, so all payments and receipts are deleted, and the cash, bank and UPI balances no longer include those fees.",,"उनके भुगतान भी जाते हैं: हर भुगतान किसी छात्र का होता है, इसलिए सभी भुगतान और रसीदें हट जाती हैं, और नकद, बैंक और UPI शेष में वह फ़ीस नहीं रहती।",,"তাদের পেমেন্টও চলে যায়: প্রতিটি পেমেন্ট কোনো ছাত্রছাত্রীর, তাই সব পেমেন্ট ও রসিদ মুছে যায়, আর নগদ, ব্যাংক ও UPI ব্যালান্সে সেই ফি আর থাকে না।",,templates/admin/data_reset.html
 Theme,,थीम,,থিম,,templates/_theme_switch.html
-There is already a %(kind)s reading for %(date)s. Use Correct to change it.,,%(date)s के लिए %(kind)s की रीडिंग पहले से है। बदलने के लिए सुधारें दबाएँ।,,%(date)s-এর জন্য %(kind)s রিডিং আগে থেকেই আছে। বদলাতে সংশোধন ব্যবহার করুন।,,services/odometer.py
 There is already a reading here. Close this and use Correct to change it.,,यहाँ पहले से रीडिंग है। इसे बंद करें और बदलने के लिए सुधारें दबाएँ।,,এখানে আগে থেকেই রিডিং আছে। এটি বন্ধ করে বদলাতে সংশোধন ব্যবহার করুন।,,templates/fuel/odometer.html
 These backups stay on the server for 90 days and on Google Drive for good. The nightly backups are on the Backups page.,,ये बैकअप सर्वर पर 90 दिन और Google Drive पर हमेशा रहते हैं। रात के बैकअप बैकअप पेज पर हैं।,,এই ব্যাকআপগুলি সার্ভারে 90 দিন এবং Google Drive-এ চিরকাল থাকে। রাতের ব্যাকআপগুলি ব্যাকআপ পাতায় আছে।,,templates/admin/data_reset.html
 "These payments brought in more than the month they were entered against (mostly from the old app, which ignored the extra). The extra is held, not applied, until you decide. Every action is recorded; nothing is deleted.",,"इन भुगतानों में उस महीने से ज़्यादा पैसा आया जिसके लिए वे दर्ज हुए थे (ज़्यादातर पुराने ऐप से, जो ज़्यादा रकम को नज़रअंदाज़ करता था)। ज़्यादा रकम तब तक रोकी रहती है, लगाई नहीं जाती, जब तक आप तय न करें। हर काम दर्ज होता है; कुछ हटाया नहीं जाता।",,"এই পেমেন্টগুলোয় যে মাসের জন্য লেখা হয়েছিল তার চেয়ে বেশি টাকা এসেছে (বেশিরভাগ পুরনো অ্যাপ থেকে, যা বাড়তি টাকা ধরত না)। আপনি ঠিক না করা পর্যন্ত বাড়তি টাকা আটকে থাকে, বসানো হয় না। প্রতিটি কাজ লেখা থাকে; কিছু মোছা হয় না।",,templates/fees/held_credit.html

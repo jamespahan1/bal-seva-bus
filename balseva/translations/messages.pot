@@ -82,6 +82,11 @@ msgstr ""
 msgid "%(date)s (today)"
 msgstr ""
 
+#: balseva/services/odometer.py
+#, python-format
+msgid "%(date)s already has a reading for the %(kind)s. Use Correct to change it."
+msgstr ""
+
 #: balseva/services/notifications.py
 #, python-format
 msgid "%(driver)s changed the %(kind)s odometer reading for %(bus)s"
@@ -934,6 +939,13 @@ msgstr ""
 msgid "AI usage this month: %(n)s questions, about US$%(usd)s"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid ""
+"Above the end of that day (%(km)s km): it will be refused. Fix the end "
+"first if that one is wrong."
+msgstr ""
+
 #: balseva/services/accounts.py balseva/templates/accounts/index.html
 msgid "Account"
 msgstr ""
@@ -1572,6 +1584,13 @@ msgstr ""
 #: balseva/templates/fuel/odometer.html
 #, python-format
 msgid "Below the reading of %(date)s"
+msgstr ""
+
+#: balseva/templates/fuel/odometer.html
+#, python-format
+msgid ""
+"Below the start of that day (%(km)s km): it will be refused. Fix the "
+"start first if that one is wrong."
 msgstr ""
 
 #: balseva/templates/dashboard.html balseva/templates/driver/fuel_review.html
@@ -4565,6 +4584,10 @@ msgstr ""
 msgid "No fuel submissions yet"
 msgstr ""
 
+#: balseva/templates/fuel/odometer.html
+msgid "No full day yet"
+msgstr ""
+
 #: balseva/templates/fees/held_credit.html
 msgid "No held credit to review"
 msgstr ""
@@ -7151,13 +7174,6 @@ msgstr ""
 
 #: balseva/templates/_theme_switch.html
 msgid "Theme"
-msgstr ""
-
-#: balseva/services/odometer.py
-#, python-format
-msgid ""
-"There is already a %(kind)s reading for %(date)s. Use Correct to change "
-"it."
 msgstr ""
 
 #: balseva/templates/fuel/odometer.html
