@@ -151,3 +151,9 @@ def test_phone_menu_surface_is_solid():
     tokens = (STATIC / "css" / "tokens.css").read_text()
     values = re.findall(r"--overlay-bg:\s*([^;]+);", tokens)
     assert values and all(re.fullmatch(r"#[0-9a-fA-F]{6}", v.strip()) for v in values)
+
+
+def test_palette_keys_fit_the_column():
+    """users.palette is VARCHAR(8): PostgreSQL rejects a longer key (SQLite would not notice)."""
+    from balseva.blueprints.prefs import PALETTES
+    assert all(len(k) <= User.__table__.c.palette.type.length for k in PALETTES)
