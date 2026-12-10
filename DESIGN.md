@@ -185,7 +185,7 @@ Each palette sets a few base colours per mode in `scripts/build_tokens.py`. Ever
 
 **The Palette-Blind Component Rule.** Components read tokens only. Each palette's signature is a token too (`--livery`, `--side-bg`, `--lead-bg`, `--meter-fill`, `--lead-meter`, `--figure-weight`, `--ico-*-bg` / `--ico-*-fg`, `--chart-now`). No CSS rule checks which palette is on.
 
-**The One Meaning Rule.** Green is paid, orange or amber is pending, red is due, in every palette and mode. Brand colour never stands in for a status, and no status looks like the accent: pending is orange in School Bus and Sandstone, golden yellow in Marigold; due leans orange-red in Rose.
+**The One Meaning Rule.** Green is paid, orange or amber is pending, red is due, in every palette and mode. Brand colour never stands in for a status, and no status looks like the accent: pending is orange in School Bus and Sandstone, golden yellow in Marigold; due leans orange-red in Rose and crimson in Marigold. `tests/test_theme_contrast.py` checks that every accent (`--primary`, `--primary-text`, `--chart-now`) is at least ΔE 28 from due and pending in all twelve sets.
 
 **The AA Per Palette Rule.** Every text and background pair passes WCAG AA in all twelve palette and mode sets: 4.5:1 for text, 3:1 for status dots, chart series, icons, icon tiles, the focus ring and field borders. `tests/test_theme_contrast.py` enforces it.
 
@@ -255,7 +255,7 @@ Borders are 1px. Hairlines divide and outline panes. A dashed 1.5px border in `-
 ### Buttons
 Tactile and quiet. They press in and never bounce.
 - **Shape:** 11px radius; 38px tall (small 30px, 9px radius; large 52px, 14px radius).
-- **Primary** (`.btn-brand`): flat `--primary` with a 1px `--primary-strong` edge, no gradient and no highlight. Text is `--on-primary`: near-black in School Bus and Sandstone (and the dark modes of Rose and Marigold), white elsewhere. 600 weight, 14px, padding 8px 15px.
+- **Primary** (`.btn-brand`): flat `--primary` with a 1px `--btn-primary-edge` (Sandstone light: a deep olive edge so the khaki button holds its own on stone), no gradient and no highlight. Text is `--on-primary`: near-black in School Bus and Sandstone (and the dark modes of Rose and Marigold), white elsewhere. 600 weight, 14px, padding 8px 15px.
 - **Hover / Focus:** brightness 1.05. Active: flat `--primary-strong` and scale 0.97. Focus is a 2px `--focus` outline, 2px offset.
 - **Ghost** (`.btn-ghost`): `--btn-ghost-bg` with a `--border-strong` edge. Used for every secondary action.
 - **Plain, danger ghost, solid success:** plain is text in `--primary-text`; danger ghost uses the danger soft fill and line; solid green (`--success-btn`, white text) is for approve.
@@ -275,7 +275,7 @@ Tactile and quiet. They press in and never bounce.
 The signature card (`.stat.lead-card`; not `.lead`, which is a Bootstrap class): the first KPI on a dashboard and the driver's pending total. School Bus: solid chrome yellow with near-black text and a black meter. Monsoon: a flat soft-teal pane with a teal meter. Clear Glass: a plain pane with a blue meter. Rose: a white pane with a striped rose meter (`--lead-meter`). Marigold: a white pane with an orange meter. Sandstone: a charcoal card with a khaki meter, in both modes. All come from `--lead-bg`, `--lead-text`, `--lead-track`, `--lead-fill` and `--lead-meter`.
 
 ### Stat icon tiles
-The 28px tile beside a stat label (`.stat .ico`, coloured by `.accent-green|amber|red|cyan|violet`). A soft tint of the status colour with the status ink, from `--ico-*-bg` and `--ico-*-fg`. In Marigold the tiles are solid colour with a white glyph (dark on yellow).
+The 28px tile beside a stat label (`.stat .ico`, coloured by `.accent-green|amber|red|cyan|violet`). A soft tint of the status colour with the status ink, from `--ico-*-bg` and `--ico-*-fg`. In Marigold the tiles are solid colour with a white glyph (dark on yellow), and the dashboard's four KPI cards show theirs (`--dash-ico`; hidden in the other palettes and on phones).
 
 ### Inputs / Fields
 - **Style:** 40px tall, 11px radius, `--field-bg` (white 86% light, black 28% dark), 1px `--field-border`.
@@ -294,7 +294,7 @@ The 28px tile beside a stat label (`.stat .ico`, coloured by `.accent-green|ambe
 A tiny drawing of the app (sidebar, top bar, lead card with its meter) in each palette's own colours, light and dark. Used on Settings, Appearance as six full cards (three per row), and as 44px swatches in the user menu, two rows of three (text only on phones; the phone Appearance sheet shows them). The selected card gets a 1px `--focus` ring and a filled check.
 
 ### Charts
-Chart.js reads the chart tokens (`--chart-1..5`, `--chart-now`, `--chart-grid`, `--chart-axis`). Bars have 6px corners and are flat colours. School Bus bars are dark ink with the current month in yellow; Marigold warm grey with the month in orange; Sandstone charcoal (light) or off-white (dark) with the month in khaki; Rose mid-rose with the month in deep berry (light) or pale pink (dark). Upcoming months are hollow outlines. Charts never animate in. They recolour in place when the palette or mode changes.
+Chart.js reads the chart tokens (`--chart-1..5`, `--chart-now`, `--chart-grid`, `--chart-axis`). Bars have 6px corners and are flat colours. School Bus bars are dark ink with the current month in yellow; Marigold warm grey with the month in orange; Sandstone charcoal (light) or off-white (dark) with the month in khaki; Rose pastel pink bars with a 1px rose outline (the outline carries the 3:1) and the month in deep berry (light) or pale pink (dark). Sandstone's bars are thin (16px; `--chart-bar-max`). The main series comes from `--chart-bar`, `--chart-bar-border` and `--chart-bar-max`. Upcoming months are hollow outlines. Charts never animate in. They recolour in place when the palette or mode changes.
 
 ### Motion
 Ease-out quint (`cubic-bezier(.23, 1, .32, 1)`) at 140ms for hover and press, 200ms for menus, the accordion and the flyout, 320ms for sheets, toasts and the drawer. Only transform and opacity move. The desktop sidebar collapses instantly. Reduced motion cuts all of it to 1ms. Switching palette or mode turns transitions off for one frame.

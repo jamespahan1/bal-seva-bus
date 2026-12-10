@@ -19,15 +19,15 @@
 {% if offsite and offsite.stale %}<div class="alert alert-warning" role="status" id="offsite-warning"><i class="bi bi-cloud-slash"></i><div><strong>{{ _('The Google Drive backup is out of date.') }}</strong> {{ _('Last successful off-site backup: %(when)s.', when=ist(offsite.last_ok_at)|dt if offsite.last_ok_at else _('never')) }} <a href="{{ url_for('admin.backups') }}">{{ _('Backups') }}</a></div></div>{% endif %}
 {% set month_due = s.month_total + s.outstanding %}
 <div class="dash-grid dash-main">
-  <a class="card-x stat lead-card lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label">{{ _("This month's collections") }}<span class="ms-auto">{{ delta(s.collections_delta) }}</span></div>
+  <a class="card-x stat lead-card lift" href="{{ url_for('payments.index', **{'from': s.month.isoformat()}) }}"><div class="label"><span class="ico" aria-hidden="true"><i class="bi bi-wallet2"></i></span>{{ _("This month's collections") }}<span class="ms-auto">{{ delta(s.collections_delta) }}</span></div>
     <div class="value">{{ s.month_total|money }}</div>
     <div class="meter mt-3" role="img" aria-label="{{ _('%(pct)s%% of what is due has come in', pct=((s.month_total / month_due * 100) if month_due else 0)|round|int) }}"><span style="width:{{ ((s.month_total / month_due * 100) if month_due else 0)|round(1) }}%"></span></div>
     <div class="sub">{{ _('%(due)s still due today', due=s.outstanding|inr) }}</div></a>
-  <a class="card-x stat lift" href="{{ url_for('whatsapp.send', due=1) }}"><div class="label">{{ _('Outstanding as of today') }}</div>
+  <a class="card-x stat accent-red lift" href="{{ url_for('whatsapp.send', due=1) }}"><div class="label"><span class="ico" aria-hidden="true"><i class="bi bi-hourglass-split"></i></span>{{ _('Outstanding as of today') }}</div>
     <div class="value neg">{{ s.outstanding|money }}</div><div class="sub">{{ _('%(upcoming)s upcoming, not yet due', upcoming=s.upcoming|inr) }}</div></a>
-  <a class="card-x stat lift" href="{{ url_for('approvals.index') }}"><div class="label">{{ _('Pending approvals') }}{% if s.pending %}<span class="badge-x b-pending ms-auto">{{ s.pending }}</span>{% endif %}</div>
+  <a class="card-x stat accent-amber lift" href="{{ url_for('approvals.index') }}"><div class="label"><span class="ico" aria-hidden="true"><i class="bi bi-check2-square"></i></span>{{ _('Pending approvals') }}{% if s.pending %}<span class="badge-x b-pending ms-auto">{{ s.pending }}</span>{% endif %}</div>
     <div class="value">{{ s.pending }}</div><div class="sub">{{ _('%(fee_pending)s fee · %(fuel_pending)s fuel', fee_pending=s.fee_pending, fuel_pending=s.fuel_pending) }} · {{ ngettext('%(num)d bill', '%(num)d bills', s.expense_pending) }}{% if s.oldest_pending %} · {{ _('oldest %(oldest_pending)s', oldest_pending=s.oldest_pending|d) }}{% endif %}</div></a>
-  <a class="card-x stat lift" href="{{ url_for('accounts.report', name='monthly') }}"><div class="label">{{ _('Net surplus') }}</div>
+  <a class="card-x stat accent-green lift" href="{{ url_for('accounts.report', name='monthly') }}"><div class="label"><span class="ico" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>{{ _('Net surplus') }}</div>
     <div class="value {{ 'neg' if s.month_net < 0 else 'pos' }}">{{ s.month_net|money }}</div><div class="sub">{{ _('Collections − expenses · session %(session_net)s', session_net=s.session_net|inr) }}</div></a>
 </div>
 <div class="card-x dash-strip">
@@ -40,7 +40,7 @@
 <div class="row g-3">
   <div class="col-xl-8"><div class="card-x h-100">
     <div class="hd"><h2>{{ _('Collections by month') }}</h2><span class="sub">{{ s.session.label if s.session }}</span>
-      <div class="right legend"><span><i style="background:var(--chart-1)"></i>{{ _('Collected') }}</span><span style="display:var(--now-legend)"><i style="background:var(--chart-now)"></i>{{ _('This month') }}</span><span><i style="background:transparent;outline:1px solid var(--chart-axis);outline-offset:-1px"></i>{{ _('Upcoming (expected)') }}</span><span><i style="background:var(--chart-3);border-radius:50%"></i>{{ _('Expenses') }}</span></div></div>
+      <div class="right legend"><span><i style="background:var(--chart-bar);box-shadow:inset 0 0 0 1px var(--chart-bar-border)"></i>{{ _('Collected') }}</span><span style="display:var(--now-legend)"><i style="background:var(--chart-now)"></i>{{ _('This month') }}</span><span><i style="background:transparent;outline:1px solid var(--chart-axis);outline-offset:-1px"></i>{{ _('Upcoming (expected)') }}</span><span><i style="background:var(--chart-3);border-radius:50%"></i>{{ _('Expenses') }}</span></div></div>
     <div class="chart-box" style="height:270px"><canvas id="trendChart" aria-label="{{ _('Collections by month') }}"></canvas></div></div></div>
   <div class="col-xl-4"><div class="card-x h-100">
     <div class="hd"><h2>{{ _('Waiting for approval') }}</h2><a class="right" href="{{ url_for('approvals.index') }}">{{ _('All') }} <i class="bi bi-arrow-right"></i></a></div>
@@ -91,8 +91,8 @@ const trend = {{ s.trend|tojson }};
 const exps = {{ s.expense_trend|tojson }};
 const nowMonth = {{ s.month.strftime('%Y-%m')|tojson }};
 new Chart(document.getElementById('trendChart'), {type: 'bar', data: {labels: trend.map(t => t[0]), datasets: [
-    {label: L.collected, order: 2, data: trend.map(t => t[1] || null), backgroundColor: T.bar(c => trend[c.dataIndex] && trend[c.dataIndex][2] === nowMonth ? T.now : T.series[0]), maxBarThickness: 34},
-    {label: L.upcoming_expected, data: trend.map(t => t[3] || null), backgroundColor: c => 'transparent', borderColor: c => T.axis, borderWidth: 1, meniscus: false, grouped: false, order: 3, maxBarThickness: 34},
+    {label: L.collected, order: 2, data: trend.map(t => t[1] || null), backgroundColor: T.bar(c => trend[c.dataIndex] && trend[c.dataIndex][2] === nowMonth ? T.now : T.barFill), borderColor: c => trend[c.dataIndex] && trend[c.dataIndex][2] === nowMonth ? T.now : T.barBorder, borderWidth: 1, maxBarThickness: T.barMax},
+    {label: L.upcoming_expected, data: trend.map(t => t[3] || null), backgroundColor: c => 'transparent', borderColor: c => T.axis, borderWidth: 1, grouped: false, order: 3, maxBarThickness: T.barMax},
     {label: L.expenses, order: 1, data: exps, type: 'line', tension: 0, borderWidth: 1.5, borderColor: T.series[2], backgroundColor: T.series[2], pointRadius: 3.5}]},
   options: {onClick: (e, els) => { if (els.length) location.href = '{{ url_for('reports.collection') }}?month=' + trend[els[0].index][2]; },
     onHover: (e, els) => { e.native.target.style.cursor = els.length ? 'pointer' : 'default'; },

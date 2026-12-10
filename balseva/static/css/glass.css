@@ -246,9 +246,9 @@ a.card-x.stat:hover { color: var(--text); }
 .btn-brand, .btn-primary {
   --bs-btn-color: var(--on-primary); --bs-btn-hover-color: var(--on-primary); --bs-btn-active-color: var(--on-primary);
   --bs-btn-disabled-color: var(--on-primary);
-  background: var(--primary); border: 1px solid var(--primary-strong); color: var(--on-primary);
+  background: var(--primary); border: 1px solid var(--btn-primary-edge); color: var(--on-primary);
 }
-.btn-brand:hover, .btn-primary:hover, .btn-brand:focus-visible, .btn-primary:focus-visible { color: var(--on-primary); background: var(--primary); filter: brightness(1.05); border-color: var(--primary-strong); }
+.btn-brand:hover, .btn-primary:hover, .btn-brand:focus-visible, .btn-primary:focus-visible { color: var(--on-primary); background: var(--primary); filter: brightness(1.05); border-color: var(--btn-primary-edge); }
 .btn-brand:active, .btn-primary:active { color: var(--on-primary) !important; background: var(--primary-strong) !important; border-color: var(--primary-strong) !important; }
 .btn-ghost, .btn-secondary, .btn-outline-secondary {
   --bs-btn-color: var(--text); --bs-btn-hover-color: var(--text); --bs-btn-active-color: var(--text);

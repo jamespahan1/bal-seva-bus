@@ -15,7 +15,8 @@
       muted: v('--chart-muted'), grid: v('--chart-grid'), axis: v('--chart-axis'), text: v('--text'), text2: v('--text-2'),
       success: v('--success-fill'), warning: v('--warning-fill'), danger: v('--danger-fill'), info: v('--info-fill'),
       tooltipBg: v('--chart-tooltip-bg'), tooltipBorder: v('--chart-tooltip-border'), arcBorder: v('--chart-arc-border'),
-      now: v('--chart-now'), font: v('--font-sans')
+      now: v('--chart-now'), font: v('--font-sans'),
+      barFill: v('--chart-bar'), barBorder: v('--chart-bar-border'), barMax: parseFloat(v('--chart-bar-max')) || 34
     };
   };
   var T = window.BS_CHART = read();
@@ -66,15 +67,17 @@
   // Live switch: map every old token colour to the new one and recolour the charts already drawn.
   document.documentElement.addEventListener('themechange', function () {
     var old = T, next = read(), map = {};
+    var oldMax = T.barMax;  // bar width is a number, not a colour: carried over separately
     Object.keys(next).forEach(function (k) {
       if (k === 'series') old.series.forEach(function (c, i) { map[c] = next.series[i]; });
-      else if (typeof old[k] === 'string') map[old[k]] = next[k];
+      else if (typeof old[k] === 'string' && k !== 'barFill' && k !== 'barBorder') map[old[k]] = next[k];  // bar colours are read live by functions
     });
     Object.keys(next).forEach(function (k) { T[k] = next[k]; });
     applyDefaults();
     var swap = function (c) { return Array.isArray(c) ? c.map(swap) : (typeof c === 'string' && map[c] !== undefined ? map[c] : c); };
     Object.values(C.instances || {}).forEach(function (chart) {
       chart.data.datasets.forEach(function (ds) {
+        if (ds.maxBarThickness === oldMax) ds.maxBarThickness = T.barMax;
         ['backgroundColor', 'borderColor', 'pointBackgroundColor', 'pointBorderColor', 'hoverBackgroundColor'].forEach(function (p) {
           if (ds[p] !== undefined) ds[p] = swap(ds[p]);
         });

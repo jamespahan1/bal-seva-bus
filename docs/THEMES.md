@@ -9,9 +9,9 @@ home screen on phones):
 | **School Bus** (default) | Chrome yellow and smoked glass, Archivo type | Dark smoked-glass sidebar in both modes, a yellow livery stripe under the top bar, yellow primary buttons with black text, the lead dashboard figure on a yellow card, the current month's bar in yellow |
 | **Monsoon** | Cool rain-grey with a deep teal, Figtree type | The lead card is a soft teal pane; teal meters and chart bars |
 | **Clear Glass** | Neutral grey with a blue accent, Inter type | The familiar Mac / iPhone look |
-| **Rose** (`rose`) | Bright white panes on a very light grey, berry-rose accent, Manrope type | Light (500) figures, striped meters like small sparkline bars, mid-rose chart bars with the current month in deep berry |
-| **Marigold** (`marigold`) | Warm off-white, marigold-orange accent, Onest type | Soft orange tint on the current page, solid coloured icon tiles on stat cards, warm-grey chart bars with the current month in orange |
-| **Sandstone** (`stone`) | Charcoal panes on warm stone, khaki accent, sage and sand secondaries, Hanken Grotesk type | Dark is its natural look (stone ground lighter than the charcoal cards); light keeps a charcoal sidebar and a charcoal lead card. Khaki pills and buttons with charcoal text, off-white chart bars in dark |
+| **Rose** (`rose`) | Bright white panes on a very light grey, berry-rose accent, Manrope type | Light (500) figures, striped meters like small sparkline bars, pastel chart bars with a rose outline and the current month in deep berry |
+| **Marigold** (`marigold`) | Warm off-white, marigold-orange accent, Onest type | Soft orange tint on the current page, solid coloured icon tiles on stat cards (dashboard included), warm-grey chart bars with the current month in orange; due is crimson |
+| **Sandstone** (`stone`) | Charcoal panes on warm stone, khaki accent, sage and sand secondaries, Hanken Grotesk type | Dark is its natural look (stone ground lighter than the charcoal cards); light keeps a charcoal sidebar and a charcoal lead card. Khaki pills and buttons with charcoal text, thin chart bars (off-white in dark) |
 
 **Clean and sober (item 24).** No palette has decorative light: no glows or colour washes on the ground, no
 spotlight blobs on the login page, no white shine edges on cards and buttons, no glossy gradients on buttons, bars or
@@ -20,7 +20,8 @@ shadow. See *The No Spotlight Rule* in `DESIGN.md`.
 
 Status colours mean the same everywhere: green paid, orange or amber pending, red due, and no status looks like the
 accent. In School Bus and Sandstone pending is orange (never the yellow or khaki accent); in Marigold pending is
-golden yellow (never the orange accent); in Rose, due leans orange-red (never the rose accent).
+golden yellow (never the orange accent); in Rose, due leans orange-red and in Marigold it is crimson (never the accent). `tests/test_theme_contrast.py`
+checks the distance (ΔE 28 or more) for every palette and mode.
 
 ## How it works
 

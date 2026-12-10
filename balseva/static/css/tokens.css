@@ -80,6 +80,7 @@
   --primary-text: #7a4800;
   --on-primary: #1a1300;
   --focus: #9a5c00;
+  --btn-primary-edge: #e6a600;
   --primary-rgb: 247, 181, 0;
   --primary-text-rgb: 122, 72, 0;
   --primary-soft: rgba(247, 181, 0, 0.16);
@@ -118,6 +119,9 @@
   --chart-5: #0e9ab8;
   --chart-muted: #dcd8cc;
   --chart-now: #f7b500;
+  --chart-bar: #2b2112;
+  --chart-bar-border: transparent;
+  --chart-bar-max: 34;
   --now-legend: inline;
   --chart-grid: rgba(23, 20, 13, 0.07);
   --chart-axis: #5e5747;
@@ -199,6 +203,7 @@
   --meter-fill: var(--chart-1);
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
+  --dash-ico: none;
   --ico-primary-bg: rgba(247, 181, 0, 0.16);
   --ico-primary-fg: #7a4800;
   --ico-success-bg: rgba(30, 158, 90, 0.12);
@@ -250,6 +255,7 @@
   --primary-text: #08605c;
   --on-primary: #ffffff;
   --focus: #0a6b67;
+  --btn-primary-edge: #075955;
   --primary-rgb: 10, 107, 103;
   --primary-text-rgb: 8, 96, 92;
   --primary-soft: rgba(10, 107, 103, 0.1);
@@ -288,6 +294,9 @@
   --chart-5: #2b8fd0;
   --chart-muted: #c3d8d7;
   --chart-now: #0a6b67;
+  --chart-bar: #0a6b67;
+  --chart-bar-border: transparent;
+  --chart-bar-max: 34;
   --now-legend: none;
   --chart-grid: rgba(12, 42, 47, 0.07);
   --chart-axis: #4c6a70;
@@ -302,7 +311,7 @@
   --side-active-bg: rgba(10, 107, 103, 0.12);
   --side-active-text: #07524f;
   --side-icon: #08605c;
-  --side-edge: rgba(255, 255, 255, 0.7);
+  --side-edge: rgba(12, 42, 47, 0.08);
   --side-line: rgba(12, 42, 47, 0.1);
   --side-count-bg: rgba(209, 138, 16, 0.16);
   --side-count-text: #7d4b00;
@@ -369,6 +378,7 @@
   --meter-fill: var(--chart-1);
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
+  --dash-ico: none;
   --ico-primary-bg: rgba(10, 107, 103, 0.1);
   --ico-primary-fg: #08605c;
   --ico-success-bg: rgba(30, 158, 90, 0.12);
@@ -420,6 +430,7 @@
   --primary-text: #0957b8;
   --on-primary: #ffffff;
   --focus: #0a63d1;
+  --btn-primary-edge: #0852b0;
   --primary-rgb: 10, 99, 209;
   --primary-text-rgb: 9, 87, 184;
   --primary-soft: rgba(10, 99, 209, 0.1);
@@ -458,6 +469,9 @@
   --chart-5: #0e9ab8;
   --chart-muted: #cdd9ee;
   --chart-now: #0a63d1;
+  --chart-bar: #0a63d1;
+  --chart-bar-border: transparent;
+  --chart-bar-max: 34;
   --now-legend: none;
   --chart-grid: rgba(16, 21, 33, 0.07);
   --chart-axis: #555f73;
@@ -472,7 +486,7 @@
   --side-active-bg: rgba(10, 99, 209, 0.12);
   --side-active-text: #0850aa;
   --side-icon: #0957b8;
-  --side-edge: rgba(255, 255, 255, 0.7);
+  --side-edge: rgba(16, 21, 33, 0.08);
   --side-line: rgba(16, 21, 33, 0.09);
   --side-count-bg: rgba(230, 150, 20, 0.16);
   --side-count-text: #8f5200;
@@ -539,6 +553,7 @@
   --meter-fill: var(--chart-1);
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
+  --dash-ico: none;
   --ico-primary-bg: rgba(10, 99, 209, 0.1);
   --ico-primary-fg: #0957b8;
   --ico-success-bg: rgba(22, 163, 94, 0.12);
@@ -590,6 +605,7 @@
   --primary-text: #ad2c6b;
   --on-primary: #ffffff;
   --focus: #c2347a;
+  --btn-primary-edge: #a82a68;
   --primary-rgb: 194, 52, 122;
   --primary-text-rgb: 173, 44, 107;
   --primary-soft: rgba(194, 52, 122, 0.1);
@@ -628,6 +644,9 @@
   --chart-5: #3b8fc4;
   --chart-muted: #efdbe5;
   --chart-now: #a82a68;
+  --chart-bar: #f6c4d9;
+  --chart-bar-border: #c2347a;
+  --chart-bar-max: 34;
   --now-legend: inline;
   --chart-grid: rgba(24, 24, 27, 0.07);
   --chart-axis: #5f5f6a;
@@ -709,6 +728,7 @@
   --meter-fill: repeating-linear-gradient(90deg, var(--chart-1) 0 2px, transparent 2px 4px);
   --lead-meter: repeating-linear-gradient(90deg, var(--lead-fill) 0 2px, transparent 2px 4px);
   --figure-weight: 500;
+  --dash-ico: none;
   --ico-primary-bg: rgba(194, 52, 122, 0.1);
   --ico-primary-fg: #ad2c6b;
   --ico-success-bg: rgba(22, 163, 94, 0.12);
@@ -760,6 +780,7 @@
   --primary-text: #b0430a;
   --on-primary: #ffffff;
   --focus: #c84a09;
+  --btn-primary-edge: #b04007;
   --primary-rgb: 200, 74, 9;
   --primary-text-rgb: 176, 67, 10;
   --primary-soft: rgba(200, 74, 9, 0.1);
@@ -772,9 +793,9 @@
   --warning: #7f5600;
   --warning-soft: rgba(227, 166, 12, 0.12);
   --warning-line: rgba(227, 166, 12, 0.32);
-  --danger: #b42318;
-  --danger-soft: rgba(220, 58, 48, 0.12);
-  --danger-line: rgba(220, 58, 48, 0.32);
+  --danger: #a3163a;
+  --danger-soft: rgba(208, 42, 80, 0.12);
+  --danger-line: rgba(208, 42, 80, 0.32);
   --info: #0b6385;
   --info-soft: rgba(43, 143, 208, 0.12);
   --info-line: rgba(43, 143, 208, 0.32);
@@ -785,11 +806,11 @@
   --neutral-line: rgba(28, 25, 21, 0.13);
   --success-fill: #16a35e;
   --warning-fill: #e3a60c;
-  --danger-fill: #dc3a30;
+  --danger-fill: #d02a50;
   --info-fill: #2b8fd0;
   --success-fill-rgb: 22, 163, 94;
   --warning-fill-rgb: 227, 166, 12;
-  --danger-fill-rgb: 220, 58, 48;
+  --danger-fill-rgb: 208, 42, 80;
   --info-fill-rgb: 43, 143, 208;
   --chart-1: #8a8076;
   --chart-2: #13924f;
@@ -798,6 +819,9 @@
   --chart-5: #a87600;
   --chart-muted: #ece4da;
   --chart-now: #e8600f;
+  --chart-bar: #8a8076;
+  --chart-bar-border: transparent;
+  --chart-bar-max: 34;
   --now-legend: inline;
   --chart-grid: rgba(28, 25, 21, 0.07);
   --chart-axis: #655d54;
@@ -843,14 +867,14 @@
   --pip-ring: #ffffff;
   --grabber: rgba(28, 25, 21, 0.22);
   --meter-track: rgba(28, 25, 21, 0.08);
-  --danger-hover-bg: rgba(220, 58, 48, 0.18);
+  --danger-hover-bg: rgba(208, 42, 80, 0.18);
   --danger-hover-text: #8f1c15;
   --violet: #5a3fd0;
   --violet-soft: rgba(122, 90, 245, 0.12);
   --selection: rgba(242, 106, 27, 0.2);
   --alert-bg: rgba(255, 255, 255, 0.7);
   --alert-success-bg: rgba(22, 163, 94, 0.1);
-  --alert-danger-bg: rgba(220, 58, 48, 0.1);
+  --alert-danger-bg: rgba(208, 42, 80, 0.1);
   --alert-warning-bg: rgba(227, 166, 12, 0.1);
   --alert-info-bg: rgba(43, 143, 208, 0.1);
   --empty-ic-bg: #faede6;
@@ -874,18 +898,19 @@
   --lead-track: rgba(242, 106, 27, 0.14);
   --lead-fill: #e2580d;
   --livery: 0 0 0 0 transparent;
-  --mark-bg: #e2580d;
+  --mark-bg: #c84a09;
   --mark-fg: #ffffff;
   --meter-fill: var(--chart-now);
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
+  --dash-ico: grid;
   --ico-primary-bg: #c84a09;
   --ico-primary-fg: #ffffff;
   --ico-success-bg: #16a35e;
   --ico-success-fg: #ffffff;
   --ico-warning-bg: #e3a60c;
   --ico-warning-fg: #2a1f00;
-  --ico-danger-bg: #dc3a30;
+  --ico-danger-bg: #d02a50;
   --ico-danger-fg: #ffffff;
   --ico-info-bg: #2b8fd0;
   --ico-info-fg: #ffffff;
@@ -925,14 +950,15 @@
   --text-3: #5d5950;
   --text-disabled: #9e998e;
   --text-rgb: 29, 28, 25;
-  --primary: #cdbd8c;
-  --primary-strong: #b8a774;
+  --primary: #c6b47e;
+  --primary-strong: #b3a06a;
   --primary-text: #66561f;
   --on-primary: #1d1a12;
   --focus: #75652c;
-  --primary-rgb: 205, 189, 140;
+  --btn-primary-edge: #75652c;
+  --primary-rgb: 198, 180, 126;
   --primary-text-rgb: 102, 86, 31;
-  --primary-soft: rgba(205, 189, 140, 0.1);
+  --primary-soft: rgba(198, 180, 126, 0.1);
   --primary-ring: rgba(117, 101, 44, 0.3);
   --primary-line: rgba(102, 86, 31, 0.24);
   --primary-dash: rgba(102, 86, 31, 0.4);
@@ -968,6 +994,9 @@
   --chart-5: #3f86a6;
   --chart-muted: #dcd7cb;
   --chart-now: #9a8740;
+  --chart-bar: #3a3832;
+  --chart-bar-border: transparent;
+  --chart-bar-max: 16;
   --now-legend: inline;
   --chart-grid: rgba(29, 28, 25, 0.07);
   --chart-axis: #5d5950;
@@ -993,7 +1022,7 @@
   --field-bg: rgba(255, 255, 255, 0.86);
   --field-bg-focus: #ffffff;
   --field-border: rgba(29, 28, 25, 0.2);
-  --field-autofill-bg: #fcfbf8;
+  --field-autofill-bg: #fcfaf7;
   --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%235d5950' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
   --seg-track: rgba(29, 28, 25, 0.06);
   --seg-on-bg: #ffffff;
@@ -1023,7 +1052,7 @@
   --alert-danger-bg: rgba(220, 58, 48, 0.1);
   --alert-warning-bg: rgba(224, 120, 42, 0.1);
   --alert-info-bg: rgba(58, 152, 200, 0.1);
-  --empty-ic-bg: #faf8f4;
+  --empty-ic-bg: #f9f8f2;
   --avatar-1-bg: #ece5cc;
   --avatar-1-fg: #5a4b1b;
   --avatar-2-bg: #e1f6ea;
@@ -1049,7 +1078,8 @@
   --meter-fill: var(--chart-1);
   --lead-meter: var(--lead-fill);
   --figure-weight: 700;
-  --ico-primary-bg: rgba(205, 189, 140, 0.1);
+  --dash-ico: none;
+  --ico-primary-bg: rgba(198, 180, 126, 0.1);
   --ico-primary-fg: #66561f;
   --ico-success-bg: rgba(30, 158, 90, 0.12);
   --ico-success-fg: #15703f;
@@ -1155,6 +1185,7 @@
     --primary-text: #ffd257;
     --on-primary: #1a1300;
     --focus: #ffc21a;
+    --btn-primary-edge: #f0b000;
     --primary-rgb: 255, 194, 26;
     --primary-text-rgb: 255, 210, 87;
     --primary-soft: rgba(255, 194, 26, 0.16);
@@ -1193,6 +1224,9 @@
     --chart-5: #2fb6d3;
     --chart-muted: #3b362b;
     --chart-now: #ffc21a;
+    --chart-bar: #c9981c;
+    --chart-bar-border: transparent;
+    --chart-bar-max: 34;
     --now-legend: inline;
     --chart-grid: rgba(244, 239, 226, 0.1);
     --chart-axis: #aba28a;
@@ -1274,6 +1308,7 @@
     --meter-fill: var(--chart-1);
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
+    --dash-ico: none;
     --ico-primary-bg: rgba(255, 194, 26, 0.16);
     --ico-primary-fg: #ffd257;
     --ico-success-bg: rgba(36, 160, 94, 0.15);
@@ -1325,6 +1360,7 @@
     --primary-text: #6fd6cb;
     --on-primary: #03201d;
     --focus: #43c2b6;
+    --btn-primary-edge: #34b0a4;
     --primary-rgb: 67, 194, 182;
     --primary-text-rgb: 111, 214, 203;
     --primary-soft: rgba(67, 194, 182, 0.16);
@@ -1363,6 +1399,9 @@
     --chart-5: #4fb0e8;
     --chart-muted: #1f4145;
     --chart-now: #43c2b6;
+    --chart-bar: #43c2b6;
+    --chart-bar-border: transparent;
+    --chart-bar-max: 34;
     --now-legend: none;
     --chart-grid: rgba(226, 238, 239, 0.1);
     --chart-axis: #8ea9ad;
@@ -1444,6 +1483,7 @@
     --meter-fill: var(--chart-1);
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
+    --dash-ico: none;
     --ico-primary-bg: rgba(67, 194, 182, 0.16);
     --ico-primary-fg: #6fd6cb;
     --ico-success-bg: rgba(36, 160, 94, 0.15);
@@ -1495,6 +1535,7 @@
     --primary-text: #82b4ff;
     --on-primary: #ffffff;
     --focus: #4d9bff;
+    --btn-primary-edge: #1f5fd0;
     --primary-rgb: 42, 109, 223;
     --primary-text-rgb: 130, 180, 255;
     --primary-soft: rgba(42, 109, 223, 0.16);
@@ -1533,6 +1574,9 @@
     --chart-5: #2fb6d3;
     --chart-muted: #323a4c;
     --chart-now: #4d9bff;
+    --chart-bar: #4d8ff7;
+    --chart-bar-border: transparent;
+    --chart-bar-max: 34;
     --now-legend: inline;
     --chart-grid: rgba(235, 238, 245, 0.1);
     --chart-axis: #959fb1;
@@ -1614,6 +1658,7 @@
     --meter-fill: var(--chart-1);
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
+    --dash-ico: none;
     --ico-primary-bg: rgba(42, 109, 223, 0.16);
     --ico-primary-fg: #82b4ff;
     --ico-success-bg: rgba(36, 160, 94, 0.15);
@@ -1665,6 +1710,7 @@
     --primary-text: #f497bd;
     --on-primary: #22061a;
     --focus: #ec77a9;
+    --btn-primary-edge: #e0619a;
     --primary-rgb: 236, 119, 169;
     --primary-text-rgb: 244, 151, 189;
     --primary-soft: rgba(236, 119, 169, 0.16);
@@ -1677,7 +1723,7 @@
     --warning: #f2b75a;
     --warning-soft: rgba(233, 161, 46, 0.15);
     --warning-line: rgba(233, 161, 46, 0.38);
-    --danger: #ff9273;
+    --danger: #ff8b5e;
     --danger-soft: rgba(239, 95, 58, 0.15);
     --danger-line: rgba(239, 95, 58, 0.38);
     --info: #6cc4f0;
@@ -1703,6 +1749,9 @@
     --chart-5: #4fb0e8;
     --chart-muted: #33282e;
     --chart-now: #ffb8d5;
+    --chart-bar: #4a2536;
+    --chart-bar-border: #e0679c;
+    --chart-bar-max: 34;
     --now-legend: inline;
     --chart-grid: rgba(237, 237, 240, 0.1);
     --chart-axis: #9a9aa6;
@@ -1784,6 +1833,7 @@
     --meter-fill: repeating-linear-gradient(90deg, var(--chart-1) 0 2px, transparent 2px 4px);
     --lead-meter: repeating-linear-gradient(90deg, var(--lead-fill) 0 2px, transparent 2px 4px);
     --figure-weight: 500;
+    --dash-ico: none;
     --ico-primary-bg: rgba(236, 119, 169, 0.16);
     --ico-primary-fg: #f497bd;
     --ico-success-bg: rgba(36, 160, 94, 0.15);
@@ -1791,7 +1841,7 @@
     --ico-warning-bg: rgba(233, 161, 46, 0.15);
     --ico-warning-fg: #f2b75a;
     --ico-danger-bg: rgba(239, 95, 58, 0.15);
-    --ico-danger-fg: #ff9273;
+    --ico-danger-fg: #ff8b5e;
     --ico-info-bg: rgba(58, 160, 221, 0.15);
     --ico-info-fg: #6cc4f0;
     --ico-violet-bg: rgba(122, 90, 245, 0.16);
@@ -1835,6 +1885,7 @@
     --primary-text: #ff9d62;
     --on-primary: #1f0d00;
     --focus: #ff8a45;
+    --btn-primary-edge: #f06a1d;
     --primary-rgb: 255, 122, 46;
     --primary-text-rgb: 255, 157, 98;
     --primary-soft: rgba(255, 122, 46, 0.16);
@@ -1847,9 +1898,9 @@
     --warning: #f5c84c;
     --warning-soft: rgba(224, 176, 32, 0.15);
     --warning-line: rgba(224, 176, 32, 0.38);
-    --danger: #ff8a7e;
-    --danger-soft: rgba(239, 90, 79, 0.15);
-    --danger-line: rgba(239, 90, 79, 0.38);
+    --danger: #ff8aa0;
+    --danger-soft: rgba(232, 70, 106, 0.15);
+    --danger-line: rgba(232, 70, 106, 0.38);
     --info: #6cc4f0;
     --info-soft: rgba(47, 143, 204, 0.15);
     --info-line: rgba(47, 143, 204, 0.38);
@@ -1860,11 +1911,11 @@
     --neutral-line: rgba(242, 237, 230, 0.18);
     --success-fill: #24a05e;
     --warning-fill: #e0b020;
-    --danger-fill: #ef5a4f;
+    --danger-fill: #e8466a;
     --info-fill: #2f8fcc;
     --success-fill-rgb: 36, 160, 94;
     --warning-fill-rgb: 224, 176, 32;
-    --danger-fill-rgb: 239, 90, 79;
+    --danger-fill-rgb: 232, 70, 106;
     --info-fill-rgb: 47, 143, 204;
     --chart-1: #a39a8e;
     --chart-2: #34bf78;
@@ -1873,6 +1924,9 @@
     --chart-5: #e9b84a;
     --chart-muted: #3a332c;
     --chart-now: #ff7a2e;
+    --chart-bar: #a39a8e;
+    --chart-bar-border: transparent;
+    --chart-bar-max: 34;
     --now-legend: inline;
     --chart-grid: rgba(242, 237, 230, 0.1);
     --chart-axis: #a89e91;
@@ -1918,14 +1972,14 @@
     --pip-ring: #1d1a17;
     --grabber: rgba(242, 237, 230, 0.3);
     --meter-track: rgba(242, 237, 230, 0.11);
-    --danger-hover-bg: rgba(239, 90, 79, 0.26);
+    --danger-hover-bg: rgba(232, 70, 106, 0.26);
     --danger-hover-text: #ffb0a8;
     --violet: #b9a8ff;
     --violet-soft: rgba(122, 90, 245, 0.16);
     --selection: rgba(255, 122, 46, 0.28);
     --alert-bg: rgba(255, 255, 255, 0.05);
     --alert-success-bg: rgba(36, 160, 94, 0.1);
-    --alert-danger-bg: rgba(239, 90, 79, 0.1);
+    --alert-danger-bg: rgba(232, 70, 106, 0.1);
     --alert-warning-bg: rgba(224, 176, 32, 0.1);
     --alert-info-bg: rgba(47, 143, 204, 0.1);
     --empty-ic-bg: #2b2825;
@@ -1954,13 +2008,14 @@
     --meter-fill: var(--chart-now);
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
+    --dash-ico: grid;
     --ico-primary-bg: #ff7a2e;
     --ico-primary-fg: #1f0d00;
     --ico-success-bg: #24a05e;
     --ico-success-fg: #ffffff;
     --ico-warning-bg: #e0b020;
     --ico-warning-fg: #2a1f00;
-    --ico-danger-bg: #ef5a4f;
+    --ico-danger-bg: #e8466a;
     --ico-danger-fg: #ffffff;
     --ico-info-bg: #2f8fcc;
     --ico-info-fg: #ffffff;
@@ -2005,6 +2060,7 @@
     --primary-text: #e3d6ac;
     --on-primary: #1d1a12;
     --focus: #d8c99b;
+    --btn-primary-edge: #c9b986;
     --primary-rgb: 216, 201, 155;
     --primary-text-rgb: 227, 214, 172;
     --primary-soft: rgba(216, 201, 155, 0.16);
@@ -2043,6 +2099,9 @@
     --chart-5: #7fb3c9;
     --chart-muted: #34322d;
     --chart-now: #d8c99b;
+    --chart-bar: #e4dfd2;
+    --chart-bar-border: transparent;
+    --chart-bar-max: 16;
     --now-legend: inline;
     --chart-grid: rgba(240, 236, 227, 0.1);
     --chart-axis: #a8a295;
@@ -2124,6 +2183,7 @@
     --meter-fill: var(--chart-1);
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
+    --dash-ico: none;
     --ico-primary-bg: rgba(216, 201, 155, 0.16);
     --ico-primary-fg: #e3d6ac;
     --ico-success-bg: rgba(47, 158, 98, 0.15);
@@ -2177,6 +2237,7 @@
     --primary-text: #ffd257;
     --on-primary: #1a1300;
     --focus: #ffc21a;
+    --btn-primary-edge: #f0b000;
     --primary-rgb: 255, 194, 26;
     --primary-text-rgb: 255, 210, 87;
     --primary-soft: rgba(255, 194, 26, 0.16);
@@ -2215,6 +2276,9 @@
     --chart-5: #2fb6d3;
     --chart-muted: #3b362b;
     --chart-now: #ffc21a;
+    --chart-bar: #c9981c;
+    --chart-bar-border: transparent;
+    --chart-bar-max: 34;
     --now-legend: inline;
     --chart-grid: rgba(244, 239, 226, 0.1);
     --chart-axis: #aba28a;
@@ -2296,6 +2360,7 @@
     --meter-fill: var(--chart-1);
     --lead-meter: var(--lead-fill);
     --figure-weight: 700;
+    --dash-ico: none;
     --ico-primary-bg: rgba(255, 194, 26, 0.16);
     --ico-primary-fg: #ffd257;
     --ico-success-bg: rgba(36, 160, 94, 0.15);

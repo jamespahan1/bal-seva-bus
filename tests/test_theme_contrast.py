@@ -174,7 +174,7 @@ def pairs(env, theme):
     yield "--danger-hover-text on --danger-hover-bg", c("--danger-hover-text"), over(c("--danger-hover-bg"), card), TEXT
     yield "--on-primary on --primary", c("--on-primary"), c("--primary"), TEXT
     yield "--on-primary on --primary-strong", c("--on-primary"), c("--primary-strong"), TEXT
-    yield "--mark-fg on --mark-bg (brand mark)", c("--mark-fg"), c("--mark-bg"), UI
+    yield "--mark-fg on --mark-bg (avatar initials)", c("--mark-fg"), c("--mark-bg"), TEXT
     yield "white text on --success-btn (approve button)", (255, 255, 255, 1), c("--success-btn"), TEXT
     yield "white text on --danger-btn (reverse button)", (255, 255, 255, 1), c("--danger-btn"), TEXT
     yield "white icon on --success-fill (toast)", (255, 255, 255, 1), c("--success-fill"), UI
@@ -188,6 +188,11 @@ def pairs(env, theme):
     for i in range(1, 6):
         yield f"--chart-{i} on card", c(f"--chart-{i}"), card, UI
     yield "--chart-now on card", c("--chart-now"), card, (UI if env["--chart-now"] != env["--primary"] or theme == "dark" else 1.0)
+    # The main bar series: a pastel fill needs an outline that carries the 3:1 (Rose); otherwise the fill does.
+    if env["--chart-bar-border"].strip() != "transparent":
+        yield "--chart-bar-border (bar outline) on card", c("--chart-bar-border"), card, UI
+    else:
+        yield "--chart-bar on card", c("--chart-bar"), card, UI
     yield "--focus (focus ring) on card", c("--focus"), card, UI
     yield "--focus (focus ring) on overlay", c("--focus"), c("--overlay-bg"), UI
     for n in range(1, 5):
@@ -205,7 +210,39 @@ def results(palette, theme):
             for label, fg, bg, minimum in pairs(env, theme)]
 
 
+def _lab(c):
+    def f(v):
+        v /= 255
+        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (f(x) for x in c[:3])
+    x, y, z = ((r * .4124 + g * .3576 + b * .1805) / .95047, r * .2126 + g * .7152 + b * .0722,
+               (r * .0193 + g * .1192 + b * .9505) / 1.08883)
+    h = lambda u: u ** (1 / 3) if u > 0.008856 else 7.787 * u + 16 / 116  # noqa: E731
+    return 116 * h(y) - 16, 500 * (h(x) - h(y)), 200 * (h(y) - h(z))
+
+
+def delta_e(a, b):
+    """CIE76 colour difference; about 2 is a just-noticeable difference, 25+ reads as a different colour."""
+    return sum((p - q) ** 2 for p, q in zip(_lab(a), _lab(b))) ** .5
+
+
+ACCENTS = ("--primary", "--primary-text", "--chart-now")
+STATUSES = ("--danger", "--danger-fill", "--warning", "--warning-fill")
+MIN_DELTA_E = 28  # School Bus's amber-brown link vs its orange pending text is the closest approved pair (29.9)
+
+
 # ------------------------------------------------------------------ tests
+@pytest.mark.parametrize("palette,theme", COMBOS)
+def test_status_never_looks_like_the_accent(palette, theme):
+    """Due and pending must never be mistaken for the palette's accent (links, buttons, the current month)."""
+    env = env_for(palette, theme)
+    c = lambda name: rgba(env[name], env)  # noqa: E731
+    close = [f"{a} vs {st}: dE {delta_e(c(a), c(st)):.1f}" for a in ACCENTS for st in STATUSES
+             if delta_e(c(a), c(st)) < MIN_DELTA_E]
+    assert not close, f"{palette} {theme}: status too close to the accent:\n" + "\n".join(close)
+
+
+
 def test_dark_block_and_system_block_match():
     _, _, _, dark_block, system_block = tokens()
     assert _decls(dark_block) == _decls(system_block), "the prefers-color-scheme copy must match [data-theme=dark]"

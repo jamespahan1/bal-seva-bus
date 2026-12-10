@@ -101,7 +101,7 @@ P = {
     primary="#0a6b67", primary_strong="#075955", on_primary="#ffffff",
     primary_text="#08605c", focus="#0a6b67", selection=a("#0a6b67", .20),
     side=a("#eef6f6", .60), side_text="#0c2a2f", side_text2="#38575d", side_hover=a("#0c2a2f", .05),
-    side_active=a("#0a6b67", .12), side_active_text="#07524f", side_icon="#08605c", side_edge=a("#ffffff", .70), side_line=a("#0c2a2f", .10),
+    side_active=a("#0a6b67", .12), side_active_text="#07524f", side_icon="#08605c", side_edge=a("#0c2a2f", .08), side_line=a("#0c2a2f", .10),
     side_scheme="light",
     success="#13703e", warning="#7d4b00", danger="#b0261b", info="#0b6385", neutral="#4b6266",
     success_fill="#1e9e5a", warning_fill="#d18a10", danger_fill="#dc3a30", info_fill="#2b8fd0",
@@ -142,7 +142,7 @@ P = {
     primary="#0a63d1", primary_strong="#0852b0", on_primary="#ffffff",
     primary_text="#0957b8", focus="#0a63d1", selection=a("#0a63d1", .18),
     side=a("#f4f5fa", .62), side_text="#101521", side_text2="#465064", side_hover=a("#101521", .05),
-    side_active=a("#0a63d1", .12), side_active_text="#0850aa", side_icon="#0957b8", side_edge=a("#ffffff", .70), side_line=a("#101521", .09),
+    side_active=a("#0a63d1", .12), side_active_text="#0850aa", side_icon="#0957b8", side_edge=a("#101521", .08), side_line=a("#101521", .09),
     side_scheme="light",
     success="#15703f", warning="#8f5200", danger="#b42318", info="#076a82", neutral="#4a566d",
     success_fill="#16a35e", warning_fill="#e69614", danger_fill="#dc3a30", info_fill="#0e9ab8",
@@ -189,6 +189,7 @@ P = {
     success_fill="#16a35e", warning_fill="#e0960f", danger_fill="#e04a26", info_fill="#2b8fd0",
     violet="#5a3fd0",
     chart=("#d75a92", "#3e9a6c", "#c07219", "#8a6fe0", "#3b8fc4"), chart_muted="#efdbe5", chart_now="#a82a68",
+    chart_bar="#f6c4d9", chart_bar_border="#c2347a",
     lead_bg="#ffffff", lead_text="#18181b", lead_text2="#4c4c56", lead_track=a("#c2347a", .12), lead_fill="#c2347a",
     livery="0 0 0 0 transparent", mark_bg="#c2347a", mark_fg="#ffffff", avatar1=("#fbe4ef", "#fbe4ef", "#8f1f57"),
     meter_fill="repeating-linear-gradient(90deg, var(--chart-1) 0 2px, transparent 2px 4px)",
@@ -206,10 +207,11 @@ P = {
     side="#161619", side_text="#ededf0", side_text2="#b6b6c0", side_hover=a("#ffffff", .05),
     side_active=a("#ec77a9", .15), side_active_text="#f9bdd6", side_icon="#f497bd", side_edge=a("#ffffff", .06), side_line=a("#ffffff", .08),
     side_scheme="dark",
-    success="#5fd394", warning="#f2b75a", danger="#ff9273", info="#6cc4f0", neutral="#a9a9b4",
+    success="#5fd394", warning="#f2b75a", danger="#ff8b5e", info="#6cc4f0", neutral="#a9a9b4",
     success_fill="#24a05e", warning_fill="#e9a12e", danger_fill="#ef5f3a", info_fill="#3aa0dd",
     violet="#b9a8ff",
     chart=("#e0679c", "#34bf78", "#e9a24a", "#9a84ff", "#4fb0e8"), chart_muted="#33282e", chart_now="#ffb8d5",
+    chart_bar="#4a2536", chart_bar_border="#e0679c",
     lead_bg="#1b1b1f", lead_text="#ededf0", lead_text2="#b6b6c0", lead_track=a("#ec77a9", .18), lead_fill="#ec77a9",
     livery="0 0 0 0 transparent", mark_bg="#ec77a9", mark_fg="#22061a", avatar1=("#3d1f2e", "#3d1f2e", "#f9bdd6"),
     meter_fill="repeating-linear-gradient(90deg, var(--chart-1) 0 2px, transparent 2px 4px)",
@@ -230,12 +232,12 @@ P = {
     side="#ffffff", side_text="#1c1915", side_text2="#524b43", side_hover=a("#1c1915", .04),
     side_active=a("#f26a1b", .12), side_active_text="#a33e06", side_icon="#b8470b", side_edge=a("#1c1915", .07), side_line=a("#1c1915", .08),
     side_scheme="light",
-    success="#15703f", warning="#7f5600", danger="#b42318", info="#0b6385", neutral="#575047",
-    success_fill="#16a35e", warning_fill="#e3a60c", danger_fill="#dc3a30", info_fill="#2b8fd0",
+    success="#15703f", warning="#7f5600", danger="#a3163a", info="#0b6385", neutral="#575047",
+    success_fill="#16a35e", warning_fill="#e3a60c", danger_fill="#d02a50", info_fill="#2b8fd0",
     violet="#5a3fd0",
     chart=("#8a8076", "#13924f", "#2b84c2", "#7a5af5", "#a87600"), chart_muted="#ece4da", chart_now="#e8600f",
     lead_bg="#ffffff", lead_text="#1c1915", lead_text2="#524b43", lead_track=a("#f26a1b", .14), lead_fill="#e2580d",
-    livery="0 0 0 0 transparent", mark_bg="#e2580d", mark_fg="#ffffff", avatar1=("#ffe6d5", "#ffe6d5", "#963805"),
+    livery="0 0 0 0 transparent", mark_bg="#c84a09", mark_fg="#ffffff", avatar1=("#ffe6d5", "#ffe6d5", "#963805"),
     meter_fill="var(--chart-now)",
     ico_tiles="solid", ico_dark="#2a1f00",
     theme_color="#f7f5f2",
@@ -250,8 +252,8 @@ P = {
     side="#181512", side_text="#f2ede6", side_text2="#c7beb2", side_hover=a("#ffffff", .05),
     side_active=a("#ff7a2e", .16), side_active_text="#ffb88c", side_icon="#ff9d62", side_edge=a("#ffffff", .06), side_line=a("#ffffff", .08),
     side_scheme="dark",
-    success="#5fd394", warning="#f5c84c", danger="#ff8a7e", info="#6cc4f0", neutral="#b0a699",
-    success_fill="#24a05e", warning_fill="#e0b020", danger_fill="#ef5a4f", info_fill="#2f8fcc",
+    success="#5fd394", warning="#f5c84c", danger="#ff8aa0", info="#6cc4f0", neutral="#b0a699",
+    success_fill="#24a05e", warning_fill="#e0b020", danger_fill="#e8466a", info_fill="#2f8fcc",
     violet="#b9a8ff",
     chart=("#a39a8e", "#34bf78", "#4fb0e8", "#9a84ff", "#e9b84a"), chart_muted="#3a332c", chart_now="#ff7a2e",
     lead_bg="#1d1a17", lead_text="#f2ede6", lead_text2="#c7beb2", lead_track=a("#ff7a2e", .18), lead_fill="#ff7a2e",
@@ -268,7 +270,7 @@ P = {
     surface="#fbfaf7", raised="#ffffff", solid="#fbfaf7", overlay="#fbfaf7", overlay_dim="#f4f2ee",
     topbar=a("#e8e5df", .86), topbar_scrolled=a("#ebe8e2", .96), tabbar=a("#fbfaf7", .96),
     text="#1d1c19", text2="#4b4840", text3="#5d5950", disabled="#9e998e",
-    primary="#cdbd8c", primary_strong="#b8a774", on_primary="#1d1a12",
+    primary="#c6b47e", primary_strong="#b3a06a", on_primary="#1d1a12", primary_edge="#75652c",
     primary_text="#66561f", focus="#75652c", selection=a("#cdbd8c", .40),
     side="#1f1e1b", side_text="#f0ece3", side_text2="#bdb6a7", side_hover=a("#ffffff", .06),
     side_active="#d8c99b", side_active_text="#1d1a12", side_icon="#d8c99b", side_edge=a("#1d1c19", .10), side_line=a("#ffffff", .10),
@@ -277,6 +279,7 @@ P = {
     success_fill="#1e9e5a", warning_fill="#e0782a", danger_fill="#dc3a30", info_fill="#3a98c8",
     violet="#5a3fd0",
     chart=("#3a3832", "#5e8a5a", "#a8743a", "#7c6bb8", "#3f86a6"), chart_muted="#dcd7cb", chart_now="#9a8740",
+    chart_bar_max=16,
     lead_bg="#1f1e1b", lead_text="#f0ece3", lead_text2="#c9c2b3", lead_track=a("#ffffff", .14), lead_fill="#d8c99b",
     livery="0 0 0 0 transparent", mark_bg="#cdbd8c", mark_fg="#1d1a12", avatar1=("#ece5cc", "#ece5cc", "#5a4b1b"),
     meter_fill="var(--chart-1)",
@@ -296,6 +299,7 @@ P = {
     success_fill="#2f9e62", warning_fill="#e08a2e", danger_fill="#ef5a4f", info_fill="#3a98c8",
     violet="#b9a8ff",
     chart=("#e4dfd2", "#9fb59a", "#d9a066", "#a99bd6", "#7fb3c9"), chart_muted="#34322d", chart_now="#d8c99b",
+    chart_bar_max=16,
     lead_bg="#181715", lead_text="#f0ece3", lead_text2="#c4beb1", lead_track=a("#d8c99b", .18), lead_fill="#d8c99b",
     livery="0 0 0 0 transparent", mark_bg="#d8c99b", mark_fg="#1d1a12", avatar1=("#3a3627", "#3a3627", "#e3d6ac"),
     meter_fill="var(--chart-1)",
@@ -337,6 +341,7 @@ def derive(c, mode):
     t["--text-rgb"] = rgb(c["text"])
     t["--primary"], t["--primary-strong"], t["--primary-text"] = c["primary"], c["primary_strong"], c["primary_text"]
     t["--on-primary"], t["--focus"] = c["on_primary"], c["focus"]
+    t["--btn-primary-edge"] = c.get("primary_edge", c["primary_strong"])  # primary button border
     t["--primary-rgb"], t["--primary-text-rgb"] = rgb(c["primary"]), rgb(c["primary_text"])
     t["--primary-soft"] = a(c["primary"], .16 if c["primary"] in ("#f7b500", "#ffc21a") else (.10 if L else .16))
     t["--primary-ring"] = a(c["focus"], .30 if L else .45)
@@ -360,6 +365,10 @@ def derive(c, mode):
         t[f"--chart-{i}"] = col
     t["--chart-muted"] = c["chart_muted"]
     t["--chart-now"] = c["chart_now"]
+    # The main bar series (dashboard collections): Rose draws pastel bars with a rose outline; Sandstone thin bars.
+    t["--chart-bar"] = c.get("chart_bar", c["chart"][0])
+    t["--chart-bar-border"] = c.get("chart_bar_border", "transparent")
+    t["--chart-bar-max"] = str(c.get("chart_bar_max", 34))
     t["--now-legend"] = "inline" if c["chart_now"] != c["chart"][0] else "none"  # a separate "This month" key
     t["--chart-grid"] = a(c["text"], .07 if L else .10)
     t["--chart-axis"] = c["text3"]
@@ -437,6 +446,7 @@ def derive(c, mode):
     # Icon tiles on stat cards: a soft tint of the status colour (default) or, in Marigold, a solid coloured tile
     # with a white (on yellow: dark) glyph.
     solid = c.get("ico_tiles") == "solid"
+    t["--dash-ico"] = "grid" if solid else "none"   # the dashboard's KPI cards show their tiles only in Marigold
     for k, fill, fg in (("primary", c["primary"], c["primary_text"]), ("success", c["success_fill"], c["success"]),
                         ("warning", c["warning_fill"], c["warning"]), ("danger", c["danger_fill"], c["danger"]),
                         ("info", c["info_fill"], c["info"]), ("violet", "#7a5af5", c["violet"])):

@@ -92,11 +92,13 @@ body.is-offline .offline-banner { display: block; }
 .swatch .s-main { display: grid; grid-template-rows: 18% 1fr; }
 .swatch .s-top { box-shadow: inset 0 -2px 0 var(--sw-line); background: var(--sw-bar, rgba(255, 255, 255, .35)); }
 .swatch .s-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding: 9%; align-content: start; }
-.swatch .s-body::before { content: ""; height: 26px; border-radius: 5px; background: var(--sw-lead, var(--sw-acc)); box-shadow: inset 0 -5px 0 var(--sw-acc); }
+/* The lead card: a filled accent card (School Bus, Monsoon, Clear) or a pane with a short accent meter inside it. */
+.swatch .s-body::before { content: ""; height: 26px; border-radius: 5px;
+  background: linear-gradient(var(--sw-acc), var(--sw-acc)) 22% 72% / 56% 3px no-repeat, var(--sw-lead, var(--sw-acc)); }
 .swatch .s-body::after { content: ""; height: 26px; border-radius: 5px; background: var(--sw-pane); opacity: .85; }
 .pal-mini .swatch { width: 44px; border-radius: 6px; }
 .pal-mini .swatch .s-body::before, .pal-mini .swatch .s-body::after { height: 7px; border-radius: 2px; }
-.pal-mini .swatch .s-body::before { box-shadow: inset 0 -2px 0 var(--sw-acc); }
+.pal-mini .swatch .s-body::before { background-size: 60% 2px, auto; background-position: 50% 70%, 0 0; }
 .swatch.bus { --sw-side: #1a160e; --sw-ground: #eceef1; --sw-acc: #f7b500; --sw-pane: #ffffff; --sw-line: #f7b500; }
 .swatch.monsoon { --sw-side: #dde9e9; --sw-ground: #cfe0e0; --sw-acc: #0a6b67; --sw-pane: #ffffff; --sw-line: transparent; }
 .swatch.clear { --sw-side: #eef0f6; --sw-ground: #dfe4f2; --sw-acc: #0a63d1; --sw-pane: #ffffff; --sw-line: transparent; }
@@ -144,6 +146,8 @@ body.is-offline .offline-banner { display: block; }
 
 /* Dashboard: four primary figures (the first is the palette's lead card). */
 .dash-main .stat .value { font-size: 30px; }
+.dash-main .stat .ico { display: var(--dash-ico); }   /* Marigold: coloured icon tiles; hidden in the other palettes */
+@media (max-width: 767.98px) { .dash-main .stat .ico { display: none; } }   /* phones: two cards a row leave no room */
 @media (max-width: 1199.98px) { .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 991.98px) { .dash-main .stat .value { font-size: 24px; } }
 

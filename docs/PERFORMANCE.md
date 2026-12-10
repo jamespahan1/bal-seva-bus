@@ -125,3 +125,27 @@ Dropped frames are rAF gaps over 25 ms during the interaction.
 Server time per page (local, median of 5, demo data) is unchanged: dashboard 41 → 40 ms, students 22 → 19 ms,
 payments 14 → 14 ms, collect fee 4 → 4 ms, collection statement 11 → 12 ms, accounts 14 → 14 ms. The menu is built
 from `balseva/nav.py` with no extra queries.
+
+## Clean look and three new palettes (item 24, December 2026)
+
+No decorative light: the fixed `body::before` mesh layer, the login blobs, shine edges and glossy gradients are gone,
+and the sidebar, flyout and login card lost their blur (they are solid now). Measured with `scripts/perf_frames.py`,
+same profiles as above, local demo data, the same machine. Before: origin/m1-core (97feb24), School Bus light.
+After: this branch in School Bus light, Rose light, Marigold dark and Sandstone dark. Dropped frames are rAF gaps over
+25 ms.
+
+| Interaction | Before, School Bus light | After, School Bus light | After, Rose light / Marigold dark / Sandstone dark |
+|---|---|---|---|
+| Scroll whole page, desktop (dashboard, students, payments, collection statement) | 0 to 2 dropped | 0 to 3 dropped | 0 to 3 dropped |
+| Collapse/expand sidebar, desktop | 0 dropped, 98 ms paint+raster | 0 dropped, 99 ms | 0 dropped, 98 to 100 ms |
+| Open a menu section, desktop | 0 dropped, 25 ms | 0 dropped, 27 ms | 0 dropped, 26 to 29 ms |
+| Account menu, desktop | 0 dropped, 76 ms | 0 dropped, 47 ms | 0 dropped, 46 to 48 ms |
+| Assistant panel, desktop | 1 dropped, 53 ms | 0 dropped, 62 ms | 0 dropped, 59 to 83 ms |
+| Page change, desktop (click to load) | 36 to 61 ms | 38 to 60 ms | 39 to 95 ms (one cold first load) |
+| Scroll whole page, phone (4 pages) | 0 dropped | 0 dropped | 0 to 1 dropped |
+| Drawer open/close, phone | 0 dropped, 179 ms | 0 dropped, 157 ms | 0 dropped, 147 to 179 ms |
+| Account menu, phone | 2 dropped, worst 83 ms | 1 dropped, worst 50 ms | 1 to 3 dropped, worst 33 to 50 ms |
+| Assistant panel, phone | 0 dropped, 219 ms | 0 dropped, 162 ms | 0 dropped, 154 to 242 ms |
+
+All within the targets above. Each new palette downloads one more font file (24 to 35 KB, latin; the -ext file only
+when a rupee sign or accented letter is on the page), and only when that palette is on.

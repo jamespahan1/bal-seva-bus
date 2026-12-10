@@ -95,7 +95,11 @@ def crawl(b, base, user, start, lang, palette, theme, width, max_pages):
     page.wait_for_load_state("networkidle")
     # language: the login cookie/user setting is changed through the switch form
     page.context.add_cookies([{"name": "lang", "value": lang, "url": base}])
-    page.request.post(base + "/language", form={"lang": lang, "csrf_token": page.eval_on_selector('meta[name="csrf-token"]', "m => m.content"), "next": "/"})
+    tok = page.eval_on_selector('meta[name="csrf-token"]', "m => m.content")
+    page.request.post(base + "/language", form={"lang": lang, "csrf_token": tok, "next": "/"})
+    # palette and theme: a choice saved on the user wins over localStorage, so save them on the user too
+    page.request.post(base + "/prefs/palette", form={"palette": palette, "csrf_token": tok})
+    page.request.post(base + "/prefs/theme", form={"theme": theme, "csrf_token": tok})
     seen, queue, report = set(), [start], []
     host = urlparse(base).netloc
     while queue and len(seen) < max_pages:
@@ -115,6 +119,9 @@ def crawl(b, base, user, start, lang, palette, theme, width, max_pages):
             report.append({"url": path, "problem": "http", "detail": status}); continue
         if status >= 400:
             continue
+        shown = page.evaluate("() => [document.documentElement.dataset.palette, document.documentElement.dataset.theme]")
+        if shown != [palette, theme]:  # the run must really be in the palette and theme it reports
+            report.append({"url": path, "problem": "palette", "detail": f"showing {shown[0]}/{shown[1]}"})
         res = page.evaluate(CHECK_JS)
         if res["hscroll"]:
             report.append({"url": path, "problem": "hscroll", "detail": res["hscroll"]})
