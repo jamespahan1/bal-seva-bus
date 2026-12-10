@@ -1951,6 +1951,12 @@ msgid ""
 "expense and posts the corrected one. Removing the amount reverses it."
 msgstr ""
 
+#: balseva/blueprints/prefs.py
+msgid ""
+"Charcoal and warm stone with a khaki accent. Calm, and at its best in "
+"dark."
+msgstr ""
+
 #: balseva/templates/payments/collect.html
 msgid "Charge"
 msgstr ""
@@ -2352,7 +2358,7 @@ msgid "Continues"
 msgstr ""
 
 #: balseva/blueprints/prefs.py
-msgid "Cool rain-grey glass with a deep teal; money fills up like a water level."
+msgid "Cool rain-grey with a deep teal."
 msgstr ""
 
 #: balseva/i18n.py
@@ -2463,6 +2469,10 @@ msgstr ""
 msgid ""
 "Creates a reversal of #%(id)s and a new approved expense with the "
 "corrected values."
+msgstr ""
+
+#: balseva/blueprints/prefs.py
+msgid "Crisp white on light grey with a rose accent and light, airy numbers."
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/sessions/_switch.html
@@ -4143,6 +4153,10 @@ msgstr ""
 
 #: balseva/templates/sessions/_switch.html
 msgid "Manage sessions"
+msgstr ""
+
+#: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
+msgid "Marigold"
 msgstr ""
 
 #: balseva/templates/notifications/_panel.html
@@ -6233,6 +6247,10 @@ msgstr ""
 msgid "Role"
 msgstr ""
 
+#: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
+msgid "Rose"
+msgstr ""
+
 #: balseva/blueprints/masters.py balseva/blueprints/students.py
 #: balseva/services/bulk.py balseva/services/stopfees.py
 #: balseva/templates/fees/stop_fees.html balseva/templates/students/detail.html
@@ -6291,6 +6309,10 @@ msgstr ""
 
 #: balseva/templates/fuel/odometer.html
 msgid "Same as the current reading."
+msgstr ""
+
+#: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
+msgid "Sandstone"
 msgstr ""
 
 #: balseva/templates/accounts/modes.html
@@ -7755,6 +7777,10 @@ msgstr ""
 #: balseva/i18n.py
 #, python-format
 msgid "Waiting to send (%(n)s)"
+msgstr ""
+
+#: balseva/blueprints/prefs.py
+msgid "Warm off-white with a marigold-orange accent and colourful icon tiles."
 msgstr ""
 
 #: balseva/templates/driver/fuel_new.html

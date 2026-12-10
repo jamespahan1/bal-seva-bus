@@ -13,14 +13,14 @@ How the app is kept smooth (60 fps) and fast, what was measured, and the rules t
 - `base.html` runs on every page (sidebar counts): keep its context processor to a few cheap queries.
 
 **Browser**
-- `backdrop-filter` only on small fixed layers that nothing large scrolls through: on desktop the sidebar (it sits
-  over the fixed background only), the top bar, the collapsed-menu flyout, dropdown menus, toasts and the login card;
-  on phones only the top bar and the tab bar. Never on cards, tables or anything that scrolls, and never on large
+- `backdrop-filter` only where content passes under a layer: on desktop the top bar, dropdown menus and toasts; on
+  phones only the top bar and the tab bar. The sidebar, the collapsed-menu flyout and the login card are solid
+  (item 24: with a flat ground there is nothing for their blur to show). Never on cards, tables or anything that scrolls, and never on large
   sliding layers: the phone drawer, the phone account menu and the Assistant side panel are solid (measured: a blur
   under the 300 px drawer doubled its raster time on a 4x-throttled phone). Every blurred layer has a solid fallback
   (`--side-solid`, `--surface-solid`) for browsers without backdrop-filter and for `prefers-reduced-transparency`.
-- Never use `background-attachment: fixed`: it repaints the page on every scroll frame. The mesh background is
-  painted once on the fixed `body::before` layer.
+- Never use `background-attachment: fixed`: it repaints the page on every scroll frame. The ground is a flat
+  `body` colour (the fixed mesh layer was removed in item 24, one less full-screen layer to composite).
 - Animate only `transform` and `opacity`. Do not transition `width`, `height`, `margin`, `box-shadow` or
   `top/left`; they re-lay out or repaint every frame. The desktop sidebar collapses instantly for this reason.
 - No scroll or resize listeners: use an IntersectionObserver (see the topbar `.scrolled` marker in app.js) or a

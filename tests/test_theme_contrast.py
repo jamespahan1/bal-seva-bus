@@ -1,7 +1,8 @@
-"""WCAG AA contrast check for every token pair, in every palette (School Bus, Monsoon, Clear Glass), light and dark.
+"""WCAG AA contrast check for every token pair, in every palette (School Bus, Monsoon, Clear Glass, Rose, Marigold,
+Sandstone), light and dark.
 
-Translucent tokens are composited the way the browser paints them: a card (--surface) over the brightest
-part of the background mesh, an input (--field-bg) over a card, a pill (--success-soft) over a card, and so on.
+Translucent tokens are composited the way the browser paints them: a card (--surface) over the flat
+page ground, an input (--field-bg) over a card, a pill (--success-soft) over a card, and so on.
 Text needs 4.5:1, large/graphical things (status dots, chart series, icons, focus ring, input borders) 3:1.
 
 Run `python tests/test_theme_contrast.py` to print every pair with its ratio.
@@ -15,7 +16,7 @@ CSS = Path(__file__).resolve().parents[1] / "balseva" / "static" / "css" / "toke
 
 
 # ------------------------------------------------------------------ parsing
-PALETTES = ("bus", "monsoon", "clear")
+PALETTES = ("bus", "monsoon", "clear", "rose", "marigold", "stone")
 DEFAULT = "bus"
 COMBOS = [(p, m) for p in PALETTES for m in ("light", "dark")]
 
@@ -105,9 +106,9 @@ def pairs(env, theme):
     """Yield (label, foreground, background, minimum)."""
     c = lambda name: rgba(env[name], env)  # noqa: E731
     bg = c("--bg")
-    # Worst case canvas: the strongest mesh glow at full strength over the base colour.
-    mesh_peak = over(c("--mesh-1"), bg)
-    canvases = {"bg": bg, "mesh": mesh_peak}
+    # The ground is one flat colour (no glows or washes since item 24).
+    ground = bg
+    canvases = {"bg": bg}
     surfaces = {}
     for cname, canvas in canvases.items():
         card = over(c("--surface"), canvas)
@@ -134,7 +135,7 @@ def pairs(env, theme):
     surfaces["table-head"] = c("--table-head-bg")
     surfaces["seg-on"] = c("--seg-on-bg")
     surfaces["field-on-overlay"] = over(c("--field-bg"), c("--overlay-bg"))
-    surfaces["chart-tooltip"] = over(c("--chart-tooltip-bg"), over(c("--surface"), mesh_peak))
+    surfaces["chart-tooltip"] = over(c("--chart-tooltip-bg"), over(c("--surface"), ground))
     surfaces["autofill"] = c("--field-autofill-bg")
 
     for s_name, s in surfaces.items():
@@ -152,13 +153,13 @@ def pairs(env, theme):
     # Lead figure card (yellow in School Bus, the water level in Monsoon): every stop of its fill.
     lead = rgba(env["--lead-bg"], env)
     for i, stop in enumerate(lead if isinstance(lead, list) else [lead]):
-        base = over(stop, mesh_peak)
+        base = over(stop, ground)
         for t in ("--lead-text", "--lead-text-2"):
             fg = c(t)
             yield f"{t} on --lead-bg stop {i}", (fg if fg[3] == 1 else over(fg, base)), base, TEXT
         yield f"--lead-fill on --lead-track stop {i}", c("--lead-fill"), over(c("--lead-track"), base), UI
-    # Text on its own soft pill / alert fill, over a card on the mesh.
-    card = over(c("--surface"), mesh_peak)
+    # Text on its own soft pill / alert fill, over a card.
+    card = over(c("--surface"), ground)
     for k in ("success", "warning", "danger", "info", "neutral"):
         yield f"--{k} on --{k}-soft", c(f"--{k}"), over(c(f"--{k}-soft"), card), TEXT
         yield f"--{k} on card", c(f"--{k}"), card, TEXT
@@ -173,13 +174,15 @@ def pairs(env, theme):
     yield "--danger-hover-text on --danger-hover-bg", c("--danger-hover-text"), over(c("--danger-hover-bg"), card), TEXT
     yield "--on-primary on --primary", c("--on-primary"), c("--primary"), TEXT
     yield "--on-primary on --primary-strong", c("--on-primary"), c("--primary-strong"), TEXT
-    yield "--on-primary on --btn-primary-top", c("--on-primary"), c("--btn-primary-top"), TEXT
     yield "--mark-fg on --mark-bg (brand mark)", c("--mark-fg"), c("--mark-bg"), UI
     yield "white text on --success-btn (approve button)", (255, 255, 255, 1), c("--success-btn"), TEXT
     yield "white text on --danger-btn (reverse button)", (255, 255, 255, 1), c("--danger-btn"), TEXT
     yield "white icon on --success-fill (toast)", (255, 255, 255, 1), c("--success-fill"), UI
     yield "white icon on --danger-fill (toast)", (255, 255, 255, 1), c("--danger-fill"), UI
     yield "--on-primary icon on --primary (toast)", c("--on-primary"), c("--primary"), UI
+    # Stat-card icon tiles: soft tints, or Marigold's solid coloured tiles.
+    for k in ("primary", "success", "warning", "danger", "info", "violet"):
+        yield f"--ico-{k}-fg on --ico-{k}-bg", c(f"--ico-{k}-fg"), over(c(f"--ico-{k}-bg"), card), UI
     yield "--wa-text on --wa-bg", c("--wa-text"), c("--wa-bg"), TEXT
     yield "--chart-axis on card", c("--chart-axis"), card, TEXT
     for i in range(1, 6):
@@ -189,8 +192,8 @@ def pairs(env, theme):
     yield "--focus (focus ring) on overlay", c("--focus"), c("--overlay-bg"), UI
     for n in range(1, 5):
         stops = rgba(env[f"--avatar-{n}-bg"], env)
-        for stop in stops:
-            yield f"--avatar-{n}-fg on its gradient", c(f"--avatar-{n}-fg"), stop, TEXT
+        for stop in (stops if isinstance(stops, list) else [stops]):
+            yield f"--avatar-{n}-fg on its fill", c(f"--avatar-{n}-fg"), stop, TEXT
     # Graphical contrast (WCAG 1.4.11): input borders.
     yield "--field-border on card", over(c("--field-border"), card), card, (UI if theme == "dark" else 1.3)
     yield "--seg-on-bg vs --seg-track (selected segment)", c("--seg-on-bg"), over(c("--seg-track"), card), 1.0

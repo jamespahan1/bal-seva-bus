@@ -1,4 +1,4 @@
-{# Palette (School Bus / Monsoon / Clear Glass) and theme (Light / Dark / System), applied before first paint so no
+{# Palette (School Bus / Monsoon / Clear Glass / Rose / Marigold / Sandstone) and theme (Light / Dark / System), applied before first paint so no
    page flashes the wrong colours. Included at the top of <head> on every page. The signed-in user's saved choice
    wins (and is copied to localStorage so the login and offline pages match); otherwise this device's choice;
    otherwise School Bus and the system setting. Pages that must not touch the user (offline copy, 500 page) set
@@ -11,7 +11,7 @@
 (function () {
   var d = document.documentElement, saved = {{ _theme_saved|tojson }}, pref = saved,
       savedPal = {{ _palette_saved|tojson }}, pal = savedPal,
-      TC = {"bus": {"light": "#eef0f2", "dark": "#100f0b"}, "monsoon": {"light": "#e8f0f0", "dark": "#071517"}, "clear": {"light": "#eef0f5", "dark": "#121419"}};
+      TC = {"bus": {"light": "#eef0f2", "dark": "#100f0b"}, "monsoon": {"light": "#e8f0f0", "dark": "#071517"}, "clear": {"light": "#eef0f5", "dark": "#121419"}, "rose": {"light": "#f4f4f6", "dark": "#121214"}, "marigold": {"light": "#f7f5f2", "dark": "#141210"}, "stone": {"light": "#e8e5df", "dark": "#2a2925"}};
   try {
     if (saved) localStorage.setItem('theme', saved); else pref = localStorage.getItem('theme');
     if (savedPal) localStorage.setItem('palette', savedPal); else pal = localStorage.getItem('palette');
@@ -28,7 +28,8 @@
     return t;
   }
   // Fetch this palette's UI font now, before the stylesheets ask for it (no late swap, no layout shift).
-  var FONT = {"bus": "archivo-latin.woff2", "monsoon": "figtree-latin.woff2", "clear": "inter-latin-400-normal.woff2"};
+  var FONT = {"bus": "archivo-latin.woff2", "monsoon": "figtree-latin.woff2", "clear": "inter-latin-400-normal.woff2",
+              "rose": "manrope-latin.woff2", "marigold": "onest-latin.woff2", "stone": "hanken-grotesk-latin.woff2"};
   try { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.crossOrigin = '';
         l.href = '/static/fonts/' + FONT[pal]; document.head.appendChild(l); } catch (e) {}
   var api = window.BalSevaTheme = {

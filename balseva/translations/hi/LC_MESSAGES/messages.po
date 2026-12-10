@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 10:32+0530\n"
+"POT-Creation-Date: 2026-12-10 10:54+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -1909,6 +1909,10 @@ msgstr "%(label)s में बदलाव की अनुमति है। 
 msgid "Changing the amount, date, bus or paid-from account reverses the old expense and posts the corrected one. Removing the amount reverses it."
 msgstr "राशि, तारीख़, बस या भुगतान खाता बदलने पर पुराना खर्च रद्द होकर सही खर्च दर्ज होता है। राशि हटाने पर खर्च रद्द हो जाता है।"
 
+#: balseva/blueprints/prefs.py
+msgid "Charcoal and warm stone with a khaki accent. Calm, and at its best in dark."
+msgstr "चारकोल और गर्म पत्थर जैसा रंग, खाकी के साथ। शांत, और डार्क में सबसे अच्छा।"
+
 #: balseva/templates/payments/collect.html
 msgid "Charge"
 msgstr "चार्ज"
@@ -2304,8 +2308,8 @@ msgid "Continues"
 msgstr "जारी"
 
 #: balseva/blueprints/prefs.py
-msgid "Cool rain-grey glass with a deep teal; money fills up like a water level."
-msgstr "बारिश जैसा ठंडा धूसर शीशा और गहरा हरा-नीला; पैसा पानी के स्तर की तरह भरता है।"
+msgid "Cool rain-grey with a deep teal."
+msgstr "बारिश जैसा ठंडा धूसर और गहरा हरा-नीला।"
 
 #: balseva/i18n.py
 msgid "Copied"
@@ -2412,6 +2416,10 @@ msgstr "पहले एक शैक्षणिक सत्र बनाए�
 #, python-format
 msgid "Creates a reversal of #%(id)s and a new approved expense with the corrected values."
 msgstr "#%(id)s का रिवर्सल और सुधारे गए मानों के साथ एक नया मंज़ूर ख़र्च बनाता है।"
+
+#: balseva/blueprints/prefs.py
+msgid "Crisp white on light grey with a rose accent and light, airy numbers."
+msgstr "हल्के धूसर पर साफ़ सफ़ेद, गुलाबी रंग और हल्के, खुले अंक।"
 
 #: balseva/i18n.py balseva/templates/sessions/_switch.html
 #: balseva/templates/sessions/index.html
@@ -4006,6 +4014,10 @@ msgstr "केवल देखने योग्य बनाएँ"
 #: balseva/templates/sessions/_switch.html
 msgid "Manage sessions"
 msgstr "सत्र प्रबंधित करें"
+
+#: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
+msgid "Marigold"
+msgstr "गेंदा"
 
 #: balseva/templates/notifications/_panel.html
 #: balseva/templates/notifications/index.html
@@ -6040,6 +6052,10 @@ msgstr "रोड टैक्स"
 msgid "Role"
 msgstr "भूमिका"
 
+#: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
+msgid "Rose"
+msgstr "रोज़"
+
 #: balseva/blueprints/masters.py balseva/blueprints/students.py
 #: balseva/services/bulk.py balseva/services/stopfees.py
 #: balseva/templates/fees/stop_fees.html balseva/templates/students/detail.html
@@ -6099,6 +6115,10 @@ msgstr "चल रहा है"
 #: balseva/templates/fuel/odometer.html
 msgid "Same as the current reading."
 msgstr "अभी की रीडिंग जैसी ही।"
+
+#: balseva/blueprints/prefs.py balseva/templates/_palette_switch.html
+msgid "Sandstone"
+msgstr "सैंडस्टोन"
 
 #: balseva/templates/accounts/modes.html
 #: balseva/templates/admin/daily_summary.html
@@ -7492,6 +7512,10 @@ msgstr "अंत की रीडिंग का इंतज़ार"
 #, python-format
 msgid "Waiting to send (%(n)s)"
 msgstr "भेजना बाकी (%(n)s)"
+
+#: balseva/blueprints/prefs.py
+msgid "Warm off-white with a marigold-orange accent and colourful icon tiles."
+msgstr "गर्म हल्का सफ़ेद, गेंदे जैसा नारंगी रंग और रंगीन आइकन टाइलें।"
 
 #: balseva/templates/driver/fuel_new.html
 msgid "We read the bill and odometer for you. You check the numbers on the next screen."

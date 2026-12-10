@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "balseva" / "static" / "css" / "tokens.css"
-PALETTES = ("bus", "monsoon", "clear")
+PALETTES = ("bus", "monsoon", "clear", "rose", "marigold", "stone")
 DEFAULT = "bus"
 
 
@@ -38,6 +38,8 @@ def mix(h1, h2, t):
 
 def solid_over(rgba_str, bg):
     """An rgba() colour composited over an opaque hex background, as hex."""
+    if rgba_str.startswith("#"):
+        return rgba_str
     r, g, b, al = [float(x) for x in rgba_str[5:-1].split(",")]
     return mix("#{:02x}{:02x}{:02x}".format(round(r), round(g), round(b)), bg, al)
 
@@ -53,11 +55,11 @@ def arrow(h):
 P = {
   ("bus", "light"): dict(
     name="School Bus", font='"Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
-    bg="#eceef1", mesh=(a("#ffcd28", .50), a("#f6e3a6", .42), a("#d4d8df", .50), a("#f2f3f5", .90)),
+    bg="#eceef1",
     surface=a("#ffffff", .70), raised=a("#ffffff", .90), solid="#f8f8f7", overlay="#f7f7f5", overlay_dim="#f1f1ee",
     topbar=a("#f3f4f6", .70), topbar_scrolled=a("#f5f6f7", .94), tabbar=a("#fafaf9", .94),
     text="#17140d", text2="#4a4436", text3="#5e5747", disabled="#9a937f",
-    primary="#f7b500", primary_top="#ffc629", primary_strong="#e6a600", on_primary="#1a1300",
+    primary="#f7b500", primary_strong="#e6a600", on_primary="#1a1300",
     primary_text="#7a4800", focus="#9a5c00", selection=a("#f7b500", .35),
     side=a("#17140d", .92), side_text="#f6f0e0", side_text2="#cdc2a4", side_hover=a("#ffffff", .07),
     side_active="#f7b500", side_active_text="#1a1300", side_icon="#ffc21a", side_edge=a("#ffd23f", .16), side_line=a("#ffffff", .12),
@@ -65,18 +67,18 @@ P = {
     success="#13703e", warning="#b23f08", danger="#b3261e", info="#0b6a80", neutral="#55503f",
     success_fill="#1e9e5a", warning_fill="#ea6a1a", danger_fill="#dc3a30", info_fill="#0e9ab8",
     violet="#5a3fd0",
-    chart=("#2b2112", "#1e9e5a", "#d85a0c", "#7a5af5", "#0e9ab8"), chart_muted="#dcd8cc", chart_now="#f7b500", chart_style="flat",
+    chart=("#2b2112", "#1e9e5a", "#d85a0c", "#7a5af5", "#0e9ab8"), chart_muted="#dcd8cc", chart_now="#f7b500",
     lead_bg="#f7b500", lead_text="#1a1300", lead_text2=a("#1a1300", .78), lead_track=a("#1a1300", .14), lead_fill="#1a1300",
     livery="inset 0 -3px 0 #f7b500", mark_bg="#f7b500", mark_fg="#1a1300", avatar1=("#fdeeb8", "#fdeeb8", "#6b4200"),
-    meter_fill="var(--chart-1)", bar_gloss="none",
-    auth_blobs=("#ffd84d", "#f7b500", "#c9ccd2"), blob_opacity=.5, theme_color="#eef0f2",
+    meter_fill="var(--chart-1)",
+    theme_color="#eef0f2",
   ),
   ("bus", "dark"): dict(
-    bg="#0e0d0a", mesh=(a("#6e5200", .40), a("#3d3110", .35), a("#26231c", .45), a("#0e0d0a", .95)),
+    bg="#0e0d0a",
     surface=a("#221f18", .78), raised=a("#2c281f", .96), solid="#1d1a14", overlay="#24201a", overlay_dim="#1f1c16",
     topbar=a("#100f0b", .72), topbar_scrolled=a("#13110d", .95), tabbar=a("#1f1c16", .97),
     text="#f4efe2", text2="#cfc6ae", text3="#aba28a", disabled="#6f6858",
-    primary="#ffc21a", primary_top="#ffcf45", primary_strong="#f0b000", on_primary="#1a1300",
+    primary="#ffc21a", primary_strong="#f0b000", on_primary="#1a1300",
     primary_text="#ffd257", focus="#ffc21a", selection=a("#ffc21a", .30),
     side=a("#120f09", .80), side_text="#f4efe2", side_text2="#c3b89c", side_hover=a("#ffffff", .06),
     side_active="#ffc21a", side_active_text="#1a1300", side_icon="#ffc21a", side_edge=a("#ffd23f", .13), side_line=a("#ffffff", .10),
@@ -84,19 +86,19 @@ P = {
     success="#62d394", warning="#ff9e66", danger="#ff8a7e", info="#5ccde6", neutral="#b8af99",
     success_fill="#24a05e", warning_fill="#f07a33", danger_fill="#ef5a4f", info_fill="#1fa9c7",
     violet="#b9a8ff",
-    chart=("#c9981c", "#34bf78", "#f07a33", "#9a84ff", "#2fb6d3"), chart_muted="#3b362b", chart_now="#ffc21a", chart_style="flat",
+    chart=("#c9981c", "#34bf78", "#f07a33", "#9a84ff", "#2fb6d3"), chart_muted="#3b362b", chart_now="#ffc21a",
     lead_bg="#ffc21a", lead_text="#1a1300", lead_text2=a("#1a1300", .78), lead_track=a("#1a1300", .16), lead_fill="#1a1300",
     livery="inset 0 -3px 0 #ffc21a", mark_bg="#ffc21a", mark_fg="#1a1300", avatar1=("#3d3112", "#3d3112", "#ffd257"),
-    meter_fill="var(--chart-1)", bar_gloss="none",
-    auth_blobs=("#8a6700", "#5c4500", "#2e2a22"), blob_opacity=.28, theme_color="#100f0b",
+    meter_fill="var(--chart-1)",
+    theme_color="#100f0b",
   ),
   ("monsoon", "light"): dict(
     name="Monsoon", font='"Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
-    bg="#e4eced", mesh=(a("#9fc9c6", .60), a("#bdd6e4", .55), a("#d6e4e2", .50), a("#eceae3", .90)),
+    bg="#e4eced",
     surface=a("#ffffff", .62), raised=a("#ffffff", .90), solid="#f3f7f7", overlay="#f2f6f6", overlay_dim="#ecf2f2",
     topbar=a("#ecf4f4", .66), topbar_scrolled=a("#eff5f5", .94), tabbar=a("#f6f9f9", .94),
     text="#0c2a2f", text2="#38575d", text3="#4c6a70", disabled="#8aa0a4",
-    primary="#0a6b67", primary_top="#0f7a75", primary_strong="#075955", on_primary="#ffffff",
+    primary="#0a6b67", primary_strong="#075955", on_primary="#ffffff",
     primary_text="#08605c", focus="#0a6b67", selection=a("#0a6b67", .20),
     side=a("#eef6f6", .60), side_text="#0c2a2f", side_text2="#38575d", side_hover=a("#0c2a2f", .05),
     side_active=a("#0a6b67", .12), side_active_text="#07524f", side_icon="#08605c", side_edge=a("#ffffff", .70), side_line=a("#0c2a2f", .10),
@@ -104,20 +106,19 @@ P = {
     success="#13703e", warning="#7d4b00", danger="#b0261b", info="#0b6385", neutral="#4b6266",
     success_fill="#1e9e5a", warning_fill="#d18a10", danger_fill="#dc3a30", info_fill="#2b8fd0",
     violet="#5a3fd0",
-    chart=("#0a6b67", "#18904f", "#c46a1b", "#7a5af5", "#2b8fd0"), chart_muted="#c3d8d7", chart_now="#0a6b67", chart_style="tube",
-    lead_bg="linear-gradient(to top, rgba(10, 107, 103, 0.12) 0 34%, rgba(255, 255, 255, 0.62) 34%)",
+    chart=("#0a6b67", "#18904f", "#c46a1b", "#7a5af5", "#2b8fd0"), chart_muted="#c3d8d7", chart_now="#0a6b67",
+    lead_bg="#e3eeed",
     lead_text="#0c2a2f", lead_text2="#2f4d52", lead_track=a("#0a6b67", .12), lead_fill="#0a6b67",
     livery="0 0 0 0 transparent", mark_bg="#0a6b67", mark_fg="#ffffff",
-    meter_fill="linear-gradient(to top, var(--chart-1), color-mix(in srgb, var(--chart-1) 78%, white))",
-    bar_gloss="inset 0 2px 0 rgba(255, 255, 255, 0.55)",
-    auth_blobs=("#8cc4c0", "#b4d3e6", "#d7e6e3"), blob_opacity=.8, theme_color="#e8f0f0",
+    meter_fill="var(--chart-1)",
+    theme_color="#e8f0f0",
   ),
   ("monsoon", "dark"): dict(
-    bg="#061214", mesh=(a("#0f4f50", .55), a("#0c2c40", .50), a("#0a1e22", .50), a("#061214", .95)),
+    bg="#061214",
     surface=a("#11292d", .74), raised=a("#163236", .96), solid="#10262a", overlay="#142d31", overlay_dim="#11272b",
     topbar=a("#071517", .70), topbar_scrolled=a("#091a1d", .95), tabbar=a("#12292d", .97),
     text="#e2eeef", text2="#a9c0c3", text3="#8ea9ad", disabled="#58716f",
-    primary="#43c2b6", primary_top="#56cdc1", primary_strong="#34b0a4", on_primary="#03201d",
+    primary="#43c2b6", primary_strong="#34b0a4", on_primary="#03201d",
     primary_text="#6fd6cb", focus="#43c2b6", selection=a("#43c2b6", .30),
     side=a("#09191c", .62), side_text="#e2eeef", side_text2="#a9c0c3", side_hover=a("#ffffff", .05),
     side_active=a("#43c2b6", .16), side_active_text="#8fe3da", side_icon="#6fd6cb", side_edge=a("#ffffff", .07), side_line=a("#ffffff", .09),
@@ -125,21 +126,20 @@ P = {
     success="#5fd394", warning="#f2b75a", danger="#ff8a7e", info="#6cc4f0", neutral="#a7bbbe",
     success_fill="#24a05e", warning_fill="#e0a030", danger_fill="#ef5a4f", info_fill="#3aa0dd",
     violet="#b9a8ff",
-    chart=("#43c2b6", "#34bf78", "#f0a35e", "#9a84ff", "#4fb0e8"), chart_muted="#1f4145", chart_now="#43c2b6", chart_style="tube",
-    lead_bg="linear-gradient(to top, rgba(67, 194, 182, 0.14) 0 34%, rgba(17, 41, 45, 0.74) 34%)",
+    chart=("#43c2b6", "#34bf78", "#f0a35e", "#9a84ff", "#4fb0e8"), chart_muted="#1f4145", chart_now="#43c2b6",
+    lead_bg="#12302f",
     lead_text="#e2eeef", lead_text2="#a9c0c3", lead_track=a("#43c2b6", .18), lead_fill="#43c2b6",
     livery="0 0 0 0 transparent", mark_bg="#43c2b6", mark_fg="#03201d",
-    meter_fill="linear-gradient(to top, var(--chart-1), color-mix(in srgb, var(--chart-1) 70%, white))",
-    bar_gloss="inset 0 2px 0 rgba(255, 255, 255, 0.35)",
-    auth_blobs=("#0f5a57", "#123c55", "#0c2a2e"), blob_opacity=.6, theme_color="#071517",
+    meter_fill="var(--chart-1)",
+    theme_color="#071517",
   ),
   ("clear", "light"): dict(
     name="Clear Glass", font='"Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif',
-    bg="#eceef4", mesh=(a("#b4c8f5", .60), a("#d7cdf0", .50), a("#e1e6f0", .50), a("#f2f3f7", .90)),
+    bg="#eceef4",
     surface=a("#ffffff", .72), raised=a("#ffffff", .90), solid="#f8f9fc", overlay="#f6f7fa", overlay_dim="#f0f1f5",
     topbar=a("#f0f2f7", .68), topbar_scrolled=a("#f3f5f9", .94), tabbar=a("#fafbfd", .94),
     text="#101521", text2="#465064", text3="#555f73", disabled="#8f98aa",
-    primary="#0a63d1", primary_top="#1871e0", primary_strong="#0852b0", on_primary="#ffffff",
+    primary="#0a63d1", primary_strong="#0852b0", on_primary="#ffffff",
     primary_text="#0957b8", focus="#0a63d1", selection=a("#0a63d1", .18),
     side=a("#f4f5fa", .62), side_text="#101521", side_text2="#465064", side_hover=a("#101521", .05),
     side_active=a("#0a63d1", .12), side_active_text="#0850aa", side_icon="#0957b8", side_edge=a("#ffffff", .70), side_line=a("#101521", .09),
@@ -147,18 +147,18 @@ P = {
     success="#15703f", warning="#8f5200", danger="#b42318", info="#076a82", neutral="#4a566d",
     success_fill="#16a35e", warning_fill="#e69614", danger_fill="#dc3a30", info_fill="#0e9ab8",
     violet="#5a3fd0",
-    chart=("#0a63d1", "#13924f", "#c96a04", "#7a5af5", "#0e9ab8"), chart_muted="#cdd9ee", chart_now="#0a63d1", chart_style="flat",
+    chart=("#0a63d1", "#13924f", "#c96a04", "#7a5af5", "#0e9ab8"), chart_muted="#cdd9ee", chart_now="#0a63d1",
     lead_bg=a("#ffffff", .72), lead_text="#101521", lead_text2="#465064", lead_track=a("#0a63d1", .14), lead_fill="#0a63d1",
     livery="0 0 0 0 transparent", mark_bg="#0a63d1", mark_fg="#ffffff",
-    meter_fill="var(--chart-1)", bar_gloss="none",
-    auth_blobs=("#b9d0ff", "#d9cdf8", "#cfe8f2"), blob_opacity=.8, theme_color="#eef0f5",
+    meter_fill="var(--chart-1)",
+    theme_color="#eef0f5",
   ),
   ("clear", "dark"): dict(
-    bg="#121419", mesh=(a("#284a8c", .40), a("#3a2d6e", .32), a("#1b1e26", .50), a("#121419", .95)),
+    bg="#121419",
     surface=a("#1e2129", .78), raised=a("#262a34", .96), solid="#1b1e25", overlay="#22252e", overlay_dim="#1d2028",
     topbar=a("#121419", .70), topbar_scrolled=a("#15171d", .95), tabbar=a("#20232b", .97),
     text="#ebeef5", text2="#b4bbc9", text3="#959fb1", disabled="#606a7c",
-    primary="#2a6ddf", primary_top="#2a6ddf", primary_strong="#1f5fd0", on_primary="#ffffff",
+    primary="#2a6ddf", primary_strong="#1f5fd0", on_primary="#ffffff",
     primary_text="#82b4ff", focus="#4d9bff", selection=a("#4d9bff", .32),
     side=a("#181a21", .64), side_text="#ebeef5", side_text2="#b4bbc9", side_hover=a("#ffffff", .05),
     side_active=a("#4d9bff", .17), side_active_text="#b0d0ff", side_icon="#82b4ff", side_edge=a("#ffffff", .07), side_line=a("#ffffff", .09),
@@ -166,11 +166,140 @@ P = {
     success="#5fd394", warning="#f2b75a", danger="#ff8a7e", info="#5ccde6", neutral="#a9b2c4",
     success_fill="#24a05e", warning_fill="#e9a12e", danger_fill="#ef5a4f", info_fill="#1fa9c7",
     violet="#b9a8ff",
-    chart=("#4d8ff7", "#34bf78", "#f0a83c", "#9a84ff", "#2fb6d3"), chart_muted="#323a4c", chart_now="#4d9bff", chart_style="flat",
+    chart=("#4d8ff7", "#34bf78", "#f0a83c", "#9a84ff", "#2fb6d3"), chart_muted="#323a4c", chart_now="#4d9bff",
     lead_bg=a("#1e2129", .78), lead_text="#ebeef5", lead_text2="#b4bbc9", lead_track=a("#4d9bff", .18), lead_fill="#4d9bff",
     livery="0 0 0 0 transparent", mark_bg="#2a6ddf", mark_fg="#ffffff",
-    meter_fill="var(--chart-1)", bar_gloss="none",
-    auth_blobs=("#2c5bb8", "#4a3c96", "#1b3f55"), blob_opacity=.45, theme_color="#121419",
+    meter_fill="var(--chart-1)",
+    theme_color="#121419",
+  ),
+  # Rose: bright white panes on a very light grey, hairline edges, a berry-rose accent, light figures and
+  # striped meters. Danger leans orange-red here so it never reads as the accent.
+  ("rose", "light"): dict(
+    name="Rose", font='"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+    bg="#f4f4f6",
+    surface="#ffffff", raised="#ffffff", solid="#ffffff", overlay="#ffffff", overlay_dim="#f8f8fa",
+    topbar=a("#f4f4f6", .86), topbar_scrolled=a("#f6f6f8", .96), tabbar=a("#ffffff", .96),
+    text="#18181b", text2="#4c4c56", text3="#5f5f6a", disabled="#a1a1aa",
+    primary="#c2347a", primary_strong="#a82a68", on_primary="#ffffff",
+    primary_text="#ad2c6b", focus="#c2347a", selection=a("#c2347a", .16),
+    side="#ffffff", side_text="#18181b", side_text2="#4c4c56", side_hover=a("#18181b", .04),
+    side_active=a("#c2347a", .09), side_active_text="#9e2660", side_icon="#ad2c6b", side_edge=a("#18181b", .07), side_line=a("#18181b", .08),
+    side_scheme="light",
+    success="#15703f", warning="#8a5300", danger="#b2361a", info="#0b6385", neutral="#55555f",
+    success_fill="#16a35e", warning_fill="#e0960f", danger_fill="#e04a26", info_fill="#2b8fd0",
+    violet="#5a3fd0",
+    chart=("#d75a92", "#3e9a6c", "#c07219", "#8a6fe0", "#3b8fc4"), chart_muted="#efdbe5", chart_now="#a82a68",
+    lead_bg="#ffffff", lead_text="#18181b", lead_text2="#4c4c56", lead_track=a("#c2347a", .12), lead_fill="#c2347a",
+    livery="0 0 0 0 transparent", mark_bg="#c2347a", mark_fg="#ffffff", avatar1=("#fbe4ef", "#fbe4ef", "#8f1f57"),
+    meter_fill="repeating-linear-gradient(90deg, var(--chart-1) 0 2px, transparent 2px 4px)",
+    lead_meter="repeating-linear-gradient(90deg, var(--lead-fill) 0 2px, transparent 2px 4px)",
+    figure_weight=500,
+    theme_color="#f4f4f6",
+  ),
+  ("rose", "dark"): dict(
+    bg="#121214",
+    surface="#1b1b1f", raised="#222227", solid="#1b1b1f", overlay="#202025", overlay_dim="#1b1b1f",
+    topbar=a("#121214", .86), topbar_scrolled=a("#141417", .96), tabbar=a("#1e1e22", .97),
+    text="#ededf0", text2="#b6b6c0", text3="#9a9aa6", disabled="#5f5f6a",
+    primary="#ec77a9", primary_strong="#e0619a", on_primary="#22061a",
+    primary_text="#f497bd", focus="#ec77a9", selection=a("#ec77a9", .28),
+    side="#161619", side_text="#ededf0", side_text2="#b6b6c0", side_hover=a("#ffffff", .05),
+    side_active=a("#ec77a9", .15), side_active_text="#f9bdd6", side_icon="#f497bd", side_edge=a("#ffffff", .06), side_line=a("#ffffff", .08),
+    side_scheme="dark",
+    success="#5fd394", warning="#f2b75a", danger="#ff9273", info="#6cc4f0", neutral="#a9a9b4",
+    success_fill="#24a05e", warning_fill="#e9a12e", danger_fill="#ef5f3a", info_fill="#3aa0dd",
+    violet="#b9a8ff",
+    chart=("#e0679c", "#34bf78", "#e9a24a", "#9a84ff", "#4fb0e8"), chart_muted="#33282e", chart_now="#ffb8d5",
+    lead_bg="#1b1b1f", lead_text="#ededf0", lead_text2="#b6b6c0", lead_track=a("#ec77a9", .18), lead_fill="#ec77a9",
+    livery="0 0 0 0 transparent", mark_bg="#ec77a9", mark_fg="#22061a", avatar1=("#3d1f2e", "#3d1f2e", "#f9bdd6"),
+    meter_fill="repeating-linear-gradient(90deg, var(--chart-1) 0 2px, transparent 2px 4px)",
+    lead_meter="repeating-linear-gradient(90deg, var(--lead-fill) 0 2px, transparent 2px 4px)",
+    figure_weight=500,
+    theme_color="#121214",
+  ),
+  # Marigold: warm off-white, crisp white panes, a marigold-orange accent with soft orange tints for the current
+  # page, and solid coloured icon tiles on stat cards. Pending is golden yellow here, so it never reads as the accent.
+  ("marigold", "light"): dict(
+    name="Marigold", font='"Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+    bg="#f7f5f2",
+    surface="#ffffff", raised="#ffffff", solid="#ffffff", overlay="#ffffff", overlay_dim="#faf8f5",
+    topbar=a("#f7f5f2", .86), topbar_scrolled=a("#f9f7f4", .96), tabbar=a("#ffffff", .96),
+    text="#1c1915", text2="#524b43", text3="#655d54", disabled="#a39b91",
+    primary="#c84a09", primary_strong="#b04007", on_primary="#ffffff",
+    primary_text="#b0430a", focus="#c84a09", selection=a("#f26a1b", .20),
+    side="#ffffff", side_text="#1c1915", side_text2="#524b43", side_hover=a("#1c1915", .04),
+    side_active=a("#f26a1b", .12), side_active_text="#a33e06", side_icon="#b8470b", side_edge=a("#1c1915", .07), side_line=a("#1c1915", .08),
+    side_scheme="light",
+    success="#15703f", warning="#7f5600", danger="#b42318", info="#0b6385", neutral="#575047",
+    success_fill="#16a35e", warning_fill="#e3a60c", danger_fill="#dc3a30", info_fill="#2b8fd0",
+    violet="#5a3fd0",
+    chart=("#8a8076", "#13924f", "#2b84c2", "#7a5af5", "#a87600"), chart_muted="#ece4da", chart_now="#e8600f",
+    lead_bg="#ffffff", lead_text="#1c1915", lead_text2="#524b43", lead_track=a("#f26a1b", .14), lead_fill="#e2580d",
+    livery="0 0 0 0 transparent", mark_bg="#e2580d", mark_fg="#ffffff", avatar1=("#ffe6d5", "#ffe6d5", "#963805"),
+    meter_fill="var(--chart-now)",
+    ico_tiles="solid", ico_dark="#2a1f00",
+    theme_color="#f7f5f2",
+  ),
+  ("marigold", "dark"): dict(
+    bg="#141210",
+    surface="#1d1a17", raised="#25211d", solid="#1d1a17", overlay="#221f1b", overlay_dim="#1d1a17",
+    topbar=a("#141210", .86), topbar_scrolled=a("#161411", .96), tabbar=a("#1f1c18", .97),
+    text="#f2ede6", text2="#c7beb2", text3="#a89e91", disabled="#665d53",
+    primary="#ff7a2e", primary_strong="#f06a1d", on_primary="#1f0d00",
+    primary_text="#ff9d62", focus="#ff8a45", selection=a("#ff7a2e", .28),
+    side="#181512", side_text="#f2ede6", side_text2="#c7beb2", side_hover=a("#ffffff", .05),
+    side_active=a("#ff7a2e", .16), side_active_text="#ffb88c", side_icon="#ff9d62", side_edge=a("#ffffff", .06), side_line=a("#ffffff", .08),
+    side_scheme="dark",
+    success="#5fd394", warning="#f5c84c", danger="#ff8a7e", info="#6cc4f0", neutral="#b0a699",
+    success_fill="#24a05e", warning_fill="#e0b020", danger_fill="#ef5a4f", info_fill="#2f8fcc",
+    violet="#b9a8ff",
+    chart=("#a39a8e", "#34bf78", "#4fb0e8", "#9a84ff", "#e9b84a"), chart_muted="#3a332c", chart_now="#ff7a2e",
+    lead_bg="#1d1a17", lead_text="#f2ede6", lead_text2="#c7beb2", lead_track=a("#ff7a2e", .18), lead_fill="#ff7a2e",
+    livery="0 0 0 0 transparent", mark_bg="#ff7a2e", mark_fg="#1f0d00", avatar1=("#4a2a14", "#4a2a14", "#ffc39b"),
+    meter_fill="var(--chart-now)",
+    ico_tiles="solid", ico_dark="#2a1f00",
+    theme_color="#141210",
+  ),
+  # Sandstone: charcoal panes on warm stone, a khaki accent with charcoal text, sage and sand as secondary
+  # tones, off-white chart bars. Dark is its natural look; light keeps the charcoal sidebar and lead card.
+  ("stone", "light"): dict(
+    name="Sandstone", font='"Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+    bg="#e8e5df",
+    surface="#fbfaf7", raised="#ffffff", solid="#fbfaf7", overlay="#fbfaf7", overlay_dim="#f4f2ee",
+    topbar=a("#e8e5df", .86), topbar_scrolled=a("#ebe8e2", .96), tabbar=a("#fbfaf7", .96),
+    text="#1d1c19", text2="#4b4840", text3="#5d5950", disabled="#9e998e",
+    primary="#cdbd8c", primary_strong="#b8a774", on_primary="#1d1a12",
+    primary_text="#66561f", focus="#75652c", selection=a("#cdbd8c", .40),
+    side="#1f1e1b", side_text="#f0ece3", side_text2="#bdb6a7", side_hover=a("#ffffff", .06),
+    side_active="#d8c99b", side_active_text="#1d1a12", side_icon="#d8c99b", side_edge=a("#1d1c19", .10), side_line=a("#ffffff", .10),
+    side_scheme="dark",
+    success="#15703f", warning="#a2470a", danger="#b3261e", info="#1f6a86", neutral="#575349",
+    success_fill="#1e9e5a", warning_fill="#e0782a", danger_fill="#dc3a30", info_fill="#3a98c8",
+    violet="#5a3fd0",
+    chart=("#3a3832", "#5e8a5a", "#a8743a", "#7c6bb8", "#3f86a6"), chart_muted="#dcd7cb", chart_now="#9a8740",
+    lead_bg="#1f1e1b", lead_text="#f0ece3", lead_text2="#c9c2b3", lead_track=a("#ffffff", .14), lead_fill="#d8c99b",
+    livery="0 0 0 0 transparent", mark_bg="#cdbd8c", mark_fg="#1d1a12", avatar1=("#ece5cc", "#ece5cc", "#5a4b1b"),
+    meter_fill="var(--chart-1)",
+    theme_color="#e8e5df",
+  ),
+  ("stone", "dark"): dict(
+    bg="#2a2925",
+    surface="#181715", raised="#201f1c", solid="#181715", overlay="#1e1d1a", overlay_dim="#1a1917",
+    topbar=a("#2a2925", .88), topbar_scrolled=a("#2a2925", .97), tabbar=a("#1e1d1a", .97),
+    text="#f0ece3", text2="#c4beb1", text3="#a8a295", disabled="#6a655c",
+    primary="#d8c99b", primary_strong="#c9b986", on_primary="#1d1a12",
+    primary_text="#e3d6ac", focus="#d8c99b", selection=a("#d8c99b", .28),
+    side="#181715", side_text="#f0ece3", side_text2="#b8b1a2", side_hover=a("#ffffff", .05),
+    side_active="#d8c99b", side_active_text="#1d1a12", side_icon="#d8c99b", side_edge=a("#ffffff", .05), side_line=a("#ffffff", .08),
+    side_scheme="dark",
+    success="#6fd09a", warning="#f2a65a", danger="#ff8a7e", info="#7cc0e0", neutral="#ada798",
+    success_fill="#2f9e62", warning_fill="#e08a2e", danger_fill="#ef5a4f", info_fill="#3a98c8",
+    violet="#b9a8ff",
+    chart=("#e4dfd2", "#9fb59a", "#d9a066", "#a99bd6", "#7fb3c9"), chart_muted="#34322d", chart_now="#d8c99b",
+    lead_bg="#181715", lead_text="#f0ece3", lead_text2="#c4beb1", lead_track=a("#d8c99b", .18), lead_fill="#d8c99b",
+    livery="0 0 0 0 transparent", mark_bg="#d8c99b", mark_fg="#1d1a12", avatar1=("#3a3627", "#3a3627", "#e3d6ac"),
+    meter_fill="var(--chart-1)",
+    theme_color="#2a2925",
   ),
 }
 # dark modes inherit the name and font of their palette
@@ -188,8 +317,6 @@ def derive(c, mode):
     t["--display-stretch"] = "92%" if c["font"].startswith('"Archivo"') else "100%"
     t["--figure-stretch"] = "88%" if c["font"].startswith('"Archivo"') else "100%"
     t["--bg"] = c["bg"]
-    for i, m in enumerate(c["mesh"], 1):
-        t[f"--mesh-{i}"] = m
     t["--surface"] = c["surface"]
     t["--surface-frost"] = c["topbar"]
     t["--surface-raised"] = c["raised"]
@@ -204,13 +331,12 @@ def derive(c, mode):
     t["--surface-sunken"] = a(c["text"], .05) if L else a("#000000", .26)
     t["--surface-hover"] = a(c["primary_text"], .06 if L else .08)
     t["--hairline"] = a(c["text"], .09 if L else .10)
-    t["--border-glass"] = a("#ffffff", .80) if L else a("#ffffff", .08)
+    t["--border-glass"] = a(c["text"], .08) if L else a("#ffffff", .07)   # card edge: a hairline, never a white shine
     t["--border-strong"] = a(c["text"], .16 if L else .22)
-    t["--highlight"] = a("#ffffff", .92) if L else a("#ffffff", .06)
     t["--text"], t["--text-2"], t["--text-3"], t["--text-disabled"] = c["text"], c["text2"], c["text3"], c["disabled"]
     t["--text-rgb"] = rgb(c["text"])
     t["--primary"], t["--primary-strong"], t["--primary-text"] = c["primary"], c["primary_strong"], c["primary_text"]
-    t["--on-primary"], t["--btn-primary-top"], t["--focus"] = c["on_primary"], c["primary_top"], c["focus"]
+    t["--on-primary"], t["--focus"] = c["on_primary"], c["focus"]
     t["--primary-rgb"], t["--primary-text-rgb"] = rgb(c["primary"]), rgb(c["primary_text"])
     t["--primary-soft"] = a(c["primary"], .16 if c["primary"] in ("#f7b500", "#ffc21a") else (.10 if L else .16))
     t["--primary-ring"] = a(c["focus"], .30 if L else .45)
@@ -234,7 +360,6 @@ def derive(c, mode):
         t[f"--chart-{i}"] = col
     t["--chart-muted"] = c["chart_muted"]
     t["--chart-now"] = c["chart_now"]
-    t["--chart-style"] = c["chart_style"]
     t["--now-legend"] = "inline" if c["chart_now"] != c["chart"][0] else "none"  # a separate "This month" key
     t["--chart-grid"] = a(c["text"], .07 if L else .10)
     t["--chart-axis"] = c["text3"]
@@ -288,38 +413,50 @@ def derive(c, mode):
     t["--alert-bg"] = a("#ffffff", .70) if L else a("#ffffff", .05)
     for k in ("success", "danger", "warning", "info"):
         t[f"--alert-{k}-bg"] = a(c[f"{k}_fill"], .10)
-    t["--empty-ic-bg"] = (f"linear-gradient(160deg, #ffffff, {mix(c['primary'], '#ffffff', .14)})" if L
-                          else f"linear-gradient(160deg, {mix('#ffffff', c['solid'], .10)}, {c['solid']})")
+    t["--empty-ic-bg"] = mix(c["primary"], "#ffffff", .10) if L else mix("#ffffff", c["solid"], .06)
     av = [("#e3edff", "#c9dafc", "#1d4fa8"), ("#e1f6ea", "#c5ecd6", "#0f6b3e"), ("#fff0d9", "#fde0b0", "#7f4600"), ("#ece6ff", "#d9cffd", "#4b33b5")] if L else \
          [("#27406e", "#1d335c", "#b5d0ff"), ("#1e4a37", "#17392b", "#a6ecc4"), ("#54401c", "#423115", "#fbd79b"), ("#3b3170", "#2f2759", "#d4c9ff")]
     if c.get("avatar1"):  # the palette's own flat tint for the default avatar (School Bus: warm yellow, no blue)
         av[0] = c["avatar1"]
     for i, (s1, s2, fg) in enumerate(av, 1):
-        t[f"--avatar-{i}-bg"] = f"linear-gradient(160deg, {s1}, {s2})"
+        t[f"--avatar-{i}-bg"] = s1
         t[f"--avatar-{i}-fg"] = fg
     t["--avatar-ring"] = a(c["primary_text"], .12 if L else .18)
     t["--wa-bg"], t["--wa-text"], t["--wa-line"] = ("#e3f7d9", "#10301b", a("#16a35e", .22)) if L else ("#1c3a2b", "#d9f5e3", a("#34c778", .30))
     t["--ai-answer-bg"] = a("#ffffff", .84) if L else a(c["solid"], .85)
     t["--auth-card-bg"] = a("#ffffff", .70) if L else a(c["solid"], .80)
-    for i, col in enumerate(c["auth_blobs"], 1):
-        t[f"--auth-blob-{i}"] = f"radial-gradient(circle at 35% 35%, {mix('#ffffff', col, .25)}, {col})"
-    t["--auth-blob-opacity"] = str(c["blob_opacity"])
     # Signatures
     t["--lead-bg"], t["--lead-text"], t["--lead-text-2"] = c["lead_bg"], c["lead_text"], c["lead_text2"]
     t["--lead-track"], t["--lead-fill"] = c["lead_track"], c["lead_fill"]
     t["--livery"] = c["livery"]
     t["--mark-bg"], t["--mark-fg"] = c["mark_bg"], c["mark_fg"]
-    t["--meter-fill"], t["--bar-gloss"] = c["meter_fill"], c["bar_gloss"]
+    t["--meter-fill"] = c["meter_fill"]
+    t["--lead-meter"] = c.get("lead_meter", "var(--lead-fill)")
+    # Figures: bold everywhere except Rose, whose numbers are set light.
+    t["--figure-weight"] = str(c.get("figure_weight", 700))
+    # Icon tiles on stat cards: a soft tint of the status colour (default) or, in Marigold, a solid coloured tile
+    # with a white (on yellow: dark) glyph.
+    solid = c.get("ico_tiles") == "solid"
+    for k, fill, fg in (("primary", c["primary"], c["primary_text"]), ("success", c["success_fill"], c["success"]),
+                        ("warning", c["warning_fill"], c["warning"]), ("danger", c["danger_fill"], c["danger"]),
+                        ("info", c["info_fill"], c["info"]), ("violet", "#7a5af5", c["violet"])):
+        if solid:
+            t[f"--ico-{k}-bg"] = fill
+            t[f"--ico-{k}-fg"] = c["on_primary"] if k == "primary" else (c["ico_dark"] if k == "warning" else "#ffffff")
+        else:
+            soft = {"primary": "--primary-soft", "violet": "--violet-soft"}.get(k, f"--{k}-soft")
+            t[f"--ico-{k}-bg"] = t[soft]
+            t[f"--ico-{k}-fg"] = fg
     t["--theme-color"] = c["theme_color"]
     # Depth
     if L:
         s = c["text"]
-        t["--shadow-1"] = f"0 1px 2px {a(s, .05)}, 0 6px 20px -10px {a(s, .16)}"
+        t["--shadow-1"] = f"0 1px 2px {a(s, .04)}"
         t["--shadow-2"] = f"0 2px 6px {a(s, .06)}, 0 18px 40px -14px {a(s, .24)}"
         t["--shadow-3"] = f"0 4px 12px {a(s, .08)}, 0 36px 80px -20px {a(s, .36)}"
         t["--scrim"] = a(s, .24)
     else:
-        t["--shadow-1"] = "0 1px 2px rgba(0, 0, 0, 0.30), 0 6px 20px -10px rgba(0, 0, 0, 0.55)"
+        t["--shadow-1"] = "0 1px 2px rgba(0, 0, 0, 0.24)"
         t["--shadow-2"] = "0 2px 6px rgba(0, 0, 0, 0.32), 0 18px 40px -14px rgba(0, 0, 0, 0.65)"
         t["--shadow-3"] = "0 4px 12px rgba(0, 0, 0, 0.36), 0 36px 80px -20px rgba(0, 0, 0, 0.75)"
         t["--scrim"] = "rgba(0, 0, 0, 0.55)"
@@ -403,11 +540,18 @@ BOOTSTRAP = """\
 
 FONTS = """\
 /* UI faces, self-hosted (SIL OFL; variable weight, from Google Fonts). A face is only downloaded when its palette
-   is on; the -ext file carries the rupee sign. Inter stays for Clear Glass. */
+   is on; the -ext file carries the rupee sign. Inter stays for Clear Glass; Manrope is Rose, Onest
+   Marigold, Hanken Grotesk Sandstone. */
 @font-face { font-family: "Archivo"; font-weight: 400 800; font-display: swap; src: url("../fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Archivo"; font-weight: 400 800; font-display: swap; src: url("../fonts/archivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Figtree"; font-weight: 400 800; font-display: swap; src: url("../fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Figtree"; font-weight: 400 800; font-display: swap; src: url("../fonts/figtree-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url("../fonts/manrope-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url("../fonts/manrope-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap; src: url("../fonts/onest-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap; src: url("../fonts/onest-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 100 900; font-display: swap; src: url("../fonts/hanken-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }

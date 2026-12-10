@@ -93,7 +93,7 @@ def test_theme_color_matches_tokens():
 def test_dark_tokens_are_screen_only_so_print_stays_light():
     tokens = (STATIC / "css" / "tokens.css").read_text()
     sels = [m.start() for m in re.finditer(r':root[^{]*\[data-theme="dark"\] \{|:root:not\(\[data-theme\]\) \{', tokens)]
-    assert len(sels) == 4  # three palettes + the no-JS system copy
+    assert len(sels) == 7  # six palettes + the no-JS system copy
     for pos in sels:
         assert _enclosing_block(tokens, pos).startswith("@media screen"), tokens[pos:pos + 60]
     for css in ("glass.css", "app.css"):
@@ -108,7 +108,7 @@ def test_palette_saved_per_user(world, db, client):
     assert db.session.scalar(db.select(User).where(User.username == "office")).palette == "monsoon"
     assert client.post("/prefs/palette", data={"palette": "purple"}).status_code == 400
     html = client.get("/prefs/appearance").get_data(as_text=True)
-    for key in ("bus", "monsoon", "clear"):
+    for key in ("bus", "monsoon", "clear", "rose", "marigold", "stone"):
         assert f'data-palette-choice="{key}"' in html
     assert '"monsoon"' in client.get("/dashboard").get_data(as_text=True)  # head script starts in the saved palette
     r = client.post("/prefs/palette", data={"palette": "clear", "back": "1"})  # no-JS button on the Appearance page
@@ -132,7 +132,7 @@ def test_phone_appearance_lives_in_account_menu(world, db, client):
     assert 'class="icon-btn desktop-only" type="button" id="themeQuick"' in html
     assert 'class="dropdown-item appearance-open"' in html and 'data-bs-target="#appearanceSheet"' in html
     sheet = html.split('id="appearanceSheet"', 1)[1].split("<script", 1)[0]
-    for key in ("bus", "monsoon", "clear"):
+    for key in ("bus", "monsoon", "clear", "rose", "marigold", "stone"):
         assert f'data-palette-choice="{key}"' in sheet
     for key in ("light", "dark", "system"):
         assert f'data-theme-choice="{key}"' in sheet

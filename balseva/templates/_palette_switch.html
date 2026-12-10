@@ -1,9 +1,9 @@
-{# Palette quick switch (user menu on desktop, Appearance sheet on phones): School Bus / Monsoon / Clear Glass. app.js applies it at once and
+{# Palette quick switch (user menu on desktop, Appearance sheet on phones): the six palettes, in two rows of three. app.js applies it at once and
    saves it on the user; Settings > Appearance has the full picker. #}
 <div class="theme-switch" data-palette-url="{{ url_for('prefs.set_palette') }}">
   <div class="theme-switch-label">{{ _('Colours') }}</div>
   <div class="pal-mini" role="group" aria-label="{{ _('Colours') }}">
-    {% for key, label in [('bus', _('School Bus')), ('monsoon', _('Monsoon')), ('clear', _('Clear Glass'))] %}
+    {% for key, label in [('bus', _('School Bus')), ('monsoon', _('Monsoon')), ('clear', _('Clear Glass')), ('rose', _('Rose')), ('marigold', _('Marigold')), ('stone', _('Sandstone'))] %}
     <button type="button" data-palette-choice="{{ key }}" aria-pressed="false"><span class="swatch {{ key }}" aria-hidden="true"><i class="s-side"></i><i class="s-main"><i class="s-top"></i><i class="s-body"></i></i></span>{{ label }}</button>
     {% endfor %}
   </div>

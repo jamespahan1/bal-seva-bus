@@ -32,6 +32,24 @@
         "value": "bs beng",
         "createdAt": "2026-12-08T08:33:45.524Z",
         "reason": "agent decision: self-hosted Noto Devanagari/Bengali faces for Hindi and Bangla text (docs/I18N.md), scoped by unicode-range"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "manrope",
+        "createdAt": "2026-12-10T05:50:36.153Z",
+        "reason": "agent: palette face declared in DESIGN.md Typography prose (item 24 palettes Rose/Marigold/Sandstone)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "onest",
+        "createdAt": "2026-12-10T05:50:36.170Z",
+        "reason": "agent: palette face declared in DESIGN.md Typography prose (item 24 palettes Rose/Marigold/Sandstone)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-10T05:50:36.187Z",
+        "reason": "agent: palette face declared in DESIGN.md Typography prose (item 24 palettes Rose/Marigold/Sandstone)"
       }
     ]
   }

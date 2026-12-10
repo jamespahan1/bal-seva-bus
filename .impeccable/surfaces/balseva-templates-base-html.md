@@ -19,9 +19,9 @@ default of a white SaaS shell with a blue accent and a pastel mesh.
 
 OWN-WORLD: Chrome-yellow (#f7b500 light, #ffc21a dark) carries primary actions, the selected menu item, the lead
 figure and the current month; black text on yellow. The sidebar is dark smoked glass (window tint) in both themes,
-the top bar is frosted glass with a 3 px yellow livery stripe along its bottom edge. Ground: cool grey with one
-warm yellow field top-left (light) / near-black warm (dark). Cards are translucent panes with a 1 px top highlight,
-no blur. Text links and receipt numbers in dark amber-brown on light, yellow on dark. Status: green paid, orange
+the top bar is frosted glass with a 3 px yellow livery stripe along its bottom edge. Ground: flat cool grey (light) /
+near-black warm (dark); no glows or washes (item 24, the No Spotlight Rule). Cards are near-solid panes with a
+hairline edge, no blur, no shine. Text links and receipt numbers in dark amber-brown on light, yellow on dark. Status: green paid, orange
 pending (never yellow), red due. Archivo, narrowed (wdth 90) for figures and headings.
 
 STORY: Staff see what came in, what is due and what waits for them, then act: collect, approve, review.

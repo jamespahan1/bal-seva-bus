@@ -77,7 +77,7 @@ body.is-offline .offline-banner { display: block; }
 .theme-switch .seg button { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 8px; }
 .card-x .theme-switch { padding: 0; }
 .card-x .theme-switch .seg button { padding: 9px 8px; font-size: 14px; }
-.pal-mini { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.pal-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .pal-mini button { display: grid; justify-items: center; gap: 5px; padding: 7px 4px 6px; border-radius: 10px; border: 1px solid var(--hairline); background: var(--control-bg); color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer; transition: border-color var(--dur-fast), background-color var(--dur-fast); }
 .pal-mini button:hover { color: var(--text); }
 .pal-mini button.on { border-color: var(--focus); color: var(--text); box-shadow: 0 0 0 1px var(--focus); }
@@ -90,18 +90,26 @@ body.is-offline .offline-banner { display: block; }
 .swatch .s-side::before, .swatch .s-side::after { content: ""; height: 7px; border-radius: 3px; background: var(--sw-acc); opacity: .95; }
 .swatch .s-side::after { background: rgba(127, 127, 127, .45); }
 .swatch .s-main { display: grid; grid-template-rows: 18% 1fr; }
-.swatch .s-top { box-shadow: inset 0 -2px 0 var(--sw-line); background: rgba(255, 255, 255, .35); }
+.swatch .s-top { box-shadow: inset 0 -2px 0 var(--sw-line); background: var(--sw-bar, rgba(255, 255, 255, .35)); }
 .swatch .s-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; padding: 9%; align-content: start; }
-.swatch .s-body::before { content: ""; height: 26px; border-radius: 5px; background: var(--sw-acc); }
+.swatch .s-body::before { content: ""; height: 26px; border-radius: 5px; background: var(--sw-lead, var(--sw-acc)); box-shadow: inset 0 -5px 0 var(--sw-acc); }
 .swatch .s-body::after { content: ""; height: 26px; border-radius: 5px; background: var(--sw-pane); opacity: .85; }
 .pal-mini .swatch { width: 44px; border-radius: 6px; }
 .pal-mini .swatch .s-body::before, .pal-mini .swatch .s-body::after { height: 7px; border-radius: 2px; }
+.pal-mini .swatch .s-body::before { box-shadow: inset 0 -2px 0 var(--sw-acc); }
 .swatch.bus { --sw-side: #1a160e; --sw-ground: #eceef1; --sw-acc: #f7b500; --sw-pane: #ffffff; --sw-line: #f7b500; }
 .swatch.monsoon { --sw-side: #dde9e9; --sw-ground: #cfe0e0; --sw-acc: #0a6b67; --sw-pane: #ffffff; --sw-line: transparent; }
 .swatch.clear { --sw-side: #eef0f6; --sw-ground: #dfe4f2; --sw-acc: #0a63d1; --sw-pane: #ffffff; --sw-line: transparent; }
 .dark-sw .swatch.bus, .swatch.bus.dark { --sw-side: #120f09; --sw-ground: #1d1a14; --sw-acc: #ffc21a; --sw-pane: #2c281f; --sw-line: #ffc21a; }
 .dark-sw .swatch.monsoon, .swatch.monsoon.dark { --sw-side: #0b1c1f; --sw-ground: #0f2a2d; --sw-acc: #43c2b6; --sw-pane: #163236; }
 .dark-sw .swatch.clear, .swatch.clear.dark { --sw-side: #181a21; --sw-ground: #1e2129; --sw-acc: #4d9bff; --sw-pane: #262a34; }
+/* Rose, Marigold, Sandstone: the lead card is a pane with the accent as its meter (Sandstone light: a charcoal card). */
+.swatch.rose { --sw-side: #ffffff; --sw-ground: #f4f4f6; --sw-acc: #c2347a; --sw-lead: #ffffff; --sw-pane: #ffffff; --sw-line: transparent; }
+.swatch.marigold { --sw-side: #ffffff; --sw-ground: #f7f5f2; --sw-acc: #e2580d; --sw-lead: #ffffff; --sw-pane: #ffffff; --sw-line: transparent; }
+.swatch.stone { --sw-side: #1f1e1b; --sw-ground: #e8e5df; --sw-acc: #cdbd8c; --sw-lead: #1f1e1b; --sw-pane: #fbfaf7; --sw-line: transparent; }
+.dark-sw .swatch.rose, .swatch.rose.dark { --sw-side: #161619; --sw-ground: #121214; --sw-acc: #ec77a9; --sw-lead: #1b1b1f; --sw-pane: #222227; --sw-bar: rgba(255, 255, 255, .04); }
+.dark-sw .swatch.marigold, .swatch.marigold.dark { --sw-side: #181512; --sw-ground: #141210; --sw-acc: #ff7a2e; --sw-lead: #1d1a17; --sw-pane: #25211d; --sw-bar: rgba(255, 255, 255, .04); }
+.dark-sw .swatch.stone, .swatch.stone.dark { --sw-side: #181715; --sw-ground: #2a2925; --sw-acc: #d8c99b; --sw-lead: #181715; --sw-pane: #181715; --sw-bar: rgba(255, 255, 255, .04); }
 .pal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .pal-card { position: relative; display: grid; gap: 10px; padding: 12px 12px 14px; border-radius: var(--radius); border: 1px solid var(--hairline); background: var(--well-bg); cursor: pointer; text-align: left; color: var(--text); transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease); }
 .pal-card:hover { border-color: var(--border-strong); }
@@ -121,7 +129,7 @@ body.is-offline .offline-banner { display: block; }
    System with thumb-sized targets (48 px+), applied at once by app.js like everywhere else. */
 .dropdown-menu .appearance-open { min-height: 48px; font-size: 15px; }
 .offcanvas.appearance-sheet { --bs-offcanvas-height: auto; max-height: 85vh; color: var(--text); background: var(--overlay-bg);
-  border: 1px solid var(--border-glass); border-bottom: 0; border-radius: 24px 24px 0 0; box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-3); }
+  border: 1px solid var(--border-glass); border-bottom: 0; border-radius: 24px 24px 0 0; box-shadow: var(--shadow-3); }
 .appearance-sheet .offcanvas-header { padding: 18px 20px 6px; border: 0; }
 .appearance-sheet .offcanvas-title { font-size: 18px; font-weight: 700; letter-spacing: var(--tracking-tight); margin: 0; }
 .appearance-sheet .btn-close { width: 44px; height: 44px; padding: 0; margin: -10px -10px -10px auto; }
@@ -145,7 +153,7 @@ body.is-offline .offline-banner { display: block; }
 .dash-strip a:first-child { border-left: 0; }
 .dash-strip a:hover { background: var(--surface-hover); color: var(--text); }
 .dash-strip span { font-size: 13px; color: var(--text-2); font-weight: 550; }
-.dash-strip b { font-size: 20px; font-weight: 700; letter-spacing: var(--tracking-tight); }
+.dash-strip b { font-size: 20px; font-weight: var(--figure-weight); letter-spacing: var(--tracking-tight); }
 .dash-strip small { font-size: 12.5px; color: var(--text-3); }
 @media (max-width: 1199.98px) { .dash-strip { grid-template-columns: 1fr 1fr; } .dash-strip a:nth-child(3) { border-left: 0; } .dash-strip a:nth-child(n+3) { border-top: 1px solid var(--hairline); } }
 .mode-row { display: grid; grid-template-columns: 1fr 3ch auto; gap: 12px; align-items: center; font-size: 13.5px; padding: 6px 0; border-bottom: 1px solid var(--hairline); }
@@ -379,12 +387,12 @@ body.is-offline .offline-banner { display: block; }
 .odo-add { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
 
 .odo-stats { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 12px; padding: 0 20px 16px; }
-.odo-total { display: grid; grid-template-rows: auto auto 1fr; gap: 2px; padding: 15px 20px 14px; border-radius: var(--radius-lg); background: var(--lead-bg); color: var(--lead-text); border: 1px solid var(--border-glass); box-shadow: inset 0 1px 0 var(--highlight); }
+.odo-total { display: grid; grid-template-rows: auto auto 1fr; gap: 2px; padding: 15px 20px 14px; border-radius: var(--radius-lg); background: var(--lead-bg); color: var(--lead-text); border: 1px solid var(--border-glass); }
 .odo-total-lbl, .odo-total-sub { font-size: 13px; font-weight: 550; color: var(--lead-text-2); }
 .odo-total-sub { align-self: end; padding-top: 10px; }
 .odo-total-gap { display: block; margin-top: 2px; }
 .odo-total-val { line-height: 1.05; font-variant-numeric: tabular-nums; }
-.odo-total-val strong { font-size: 40px; font-weight: 750; letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
+.odo-total-val strong { font-size: 40px; font-weight: calc(var(--figure-weight) + 50); letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
 .odo-total-val span { font-size: 17px; font-weight: 650; color: var(--lead-text-2); }
 .odo-avg { white-space: nowrap; }
 
@@ -474,7 +482,7 @@ body.is-offline .offline-banner { display: block; }
 dialog.odo-dlg {
   padding: 0; width: min(540px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain;
   color: var(--text); background: var(--overlay-bg); border: 1px solid var(--border-glass); border-radius: var(--radius-xl);
-  box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-3);
+  box-shadow: var(--shadow-3);
 }
 dialog.odo-dlg::backdrop { background: var(--scrim-solid); }
 dialog.odo-dlg[open] { animation: odoIn 220ms var(--ease) both; }
@@ -497,7 +505,7 @@ dialog.odo-dlg.is-closing::backdrop { animation: odoFadeOut 140ms var(--ease) bo
 .odo-now { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--radius); background: var(--well-bg); border: 1px solid var(--hairline); }
 .odo-now-lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-3); }
 .odo-now-val { font-size: 14px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.odo-now-val strong { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
+.odo-now-val strong { font-size: 26px; font-weight: var(--figure-weight); color: var(--text); letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
 .odo-input { height: 50px; font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .odo-hint { margin-top: 6px; min-height: 1.45em; font-size: 13px; color: var(--text-2); }
 .odo-hint .is-warn, .odo-hint.is-warn { color: var(--warning); font-weight: 550; }
@@ -522,7 +530,7 @@ dialog.odo-light { width: min(1180px, calc(100vw - 32px)); }
 .odo-stage.is-loading img { opacity: 0; }
 .odo-light-info { display: grid; align-content: start; gap: 16px; }
 .odo-light-km { font-variant-numeric: tabular-nums; color: var(--text-2); font-size: 15px; font-weight: 600; }
-.odo-light-km strong { font-size: 34px; font-weight: 750; color: var(--text); letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
+.odo-light-km strong { font-size: 34px; font-weight: calc(var(--figure-weight) + 50); color: var(--text); letter-spacing: var(--tracking-display); font-stretch: var(--figure-stretch); }
 .odo-facts { margin: 0; display: grid; gap: 10px; padding: 12px 14px; border-radius: var(--radius); background: var(--well-bg); border: 1px solid var(--hairline); }
 .odo-facts dt { font-size: 12px; font-weight: 600; color: var(--text-3); }
 .odo-facts dd { margin: 1px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }

@@ -1,6 +1,6 @@
 ---
 name: Bal Seva
-description: The office and driver tool of a school bus operator. One glass layout, three palettes, light and dark.
+description: The office and driver tool of a school bus operator. One clean layout, six palettes, light and dark.
 colors:
   bus-chrome-yellow: "#f7b500"
   bus-chrome-yellow-night: "#ffc21a"
@@ -20,6 +20,16 @@ colors:
   clear-ink: "#101521"
   clear-ground: "#eceef4"
   clear-night-ground: "#121419"
+  rose-berry: "#c2347a"
+  rose-night: "#ec77a9"
+  rose-ground: "#f4f4f6"
+  marigold-orange: "#c84a09"
+  marigold-tint: "#f26a1b"
+  marigold-ground: "#f7f5f2"
+  sandstone-khaki: "#d8c99b"
+  sandstone-charcoal: "#181715"
+  sandstone-stone-night: "#2a2925"
+  sandstone-stone: "#e8e5df"
   pane-white: "rgba(255, 255, 255, 0.70)"
   paid-green: "#13703e"
   paid-green-fill: "#1e9e5a"
@@ -132,14 +142,14 @@ components:
 
 Bal Seva wears the bus. The default palette, School Bus, paints the app in chrome yellow and smoked window glass. Yellow marks what you act on. The sidebar is a dark tinted window in both modes. A thin yellow stripe runs under the top bar, like the band on the side of a bus.
 
-Two more palettes share the same layout and the same parts. Monsoon is cool rain-grey glass with a deep teal; money fills like a water level. Clear Glass is neutral glass with a system blue, the familiar Mac and iPhone look. A user picks a palette and a mode (light, dark or system). Only colour tokens, the UI face and a few signature tokens change. Type scale, spacing, radii, motion and component anatomy never change.
+Five more palettes share the same layout and the same parts. Monsoon is cool rain-grey with a deep teal. Clear Glass is neutral grey with a system blue, the familiar Mac and iPhone look. Rose is bright white panes on a very light grey with a berry-rose accent, light figures and striped meters. Marigold is warm off-white with a marigold-orange accent, soft orange tints and solid coloured icon tiles. Sandstone is charcoal panes on warm stone with a khaki accent and sage and sand secondaries; dark is its natural look, and light keeps the charcoal sidebar and lead card. A user picks a palette and a mode (light, dark or system). Only colour tokens, the UI face and a few signature tokens change. Type scale, spacing, radii, motion and component anatomy never change.
 
-The glass is calm and cheap to draw. Cards are translucent panes with a bright top edge and no blur. Real blur sits only on small fixed layers. Density is office-grade: 14px body, tabular figures, tables you can scan. The system rejects the category default of a white SaaS shell with a blue accent and a pastel mesh; Clear Glass is that look on purpose, as the plain option, never the default.
+The look is clean and sober. The ground is one flat colour. Cards are a solid or near-solid surface with a hairline edge and at most a soft neutral shadow. There is no decorative light anywhere: no glows, washes, spotlights, shine edges or glossy gradients (The No Spotlight Rule). Real blur sits only where it does a job: the sticky top bar, the phone tab bar, menus and toasts. Density is office-grade: 14px body, tabular figures, tables you can scan. The system rejects the category default of a white SaaS shell with a blue accent and a pastel mesh; Clear Glass is that look on purpose, as the plain option, never the default.
 
 **Key Characteristics:**
-- One layout, three palettes, each light and dark. Six token sets, one component sheet.
+- One layout, six palettes, each light and dark. Twelve token sets, one component sheet.
 - Chrome yellow with black text for primary action in School Bus.
-- Translucent panes over a painted mesh ground; blur only on small fixed layers.
+- Flat grounds, hairline-edged panes, no decorative light; blur only on the top bar, tab bar, menus and toasts.
 - Figures first: large, tabular, narrowed in School Bus.
 - Status colours mean one thing in every palette: green paid, orange or amber pending, red due.
 - WCAG AA in every palette and mode, checked by a test.
@@ -151,39 +161,42 @@ Each palette sets a few base colours per mode in `scripts/build_tokens.py`. Ever
 ### Primary
 - **Chrome Yellow** (bus-chrome-yellow; bus-chrome-yellow-night in dark): School Bus primary. Primary buttons, the selected sidebar item, the lead dashboard card, the current month's chart bar, the livery stripe, the avatars and the status tile on the offline and error pages. Always with near-black text (bus-on-yellow).
 - **Amber Ink** (bus-amber-ink): School Bus link and receipt-number colour on light. Yellow itself is never text on a light ground. In dark, links use a pale yellow (`--primary-text`).
-- **Deep Teal** (monsoon-deep-teal; monsoon-lagoon in dark): Monsoon primary, with white text on light. Fills the lead card's water level, meters and chart bars.
+- **Deep Teal** (monsoon-deep-teal; monsoon-lagoon in dark): Monsoon primary, with white text on light. Tints the lead card and fills meters and chart bars.
 - **System Blue** (clear-system-blue; clear-night-blue as focus and accent in dark): Clear Glass primary, with white text.
+- **Rose Berry** (rose-berry; rose-night in dark, with dark text): Rose primary. Leans toward magenta so it never reads as due red; Rose's danger leans orange-red for the same reason.
+- **Marigold Orange** (marigold-orange for buttons with white text; marigold-tint for the soft current-page tint, the meter and the current month): Marigold primary. Pending is golden yellow in Marigold, never orange.
+- **Khaki** (sandstone-khaki): Sandstone primary, always with charcoal text: buttons, the selected menu pill, the current month, meters. Links are a deep olive on light, pale khaki on dark. Pending is orange in Sandstone, so it never reads as khaki.
 
 ### Secondary
-- **Smoked Glass** (bus-smoked-glass): the School Bus sidebar and collapsed-rail flyout, in both modes. Monsoon and Clear Glass use a light frost sidebar instead (`--side-bg`), dark frost in dark mode.
+- **Smoked Glass** (bus-smoked-glass): the School Bus sidebar and collapsed-rail flyout, in both modes. Sandstone's sidebar is charcoal in both modes. The others use a light sidebar in light mode and a dark one in dark mode. The sidebar is always solid (`--side-solid`).
 
 ### Tertiary
 - **Status set.** Paid green (paid-green text, paid-green-fill for dots and bars). Pending: orange in School Bus (pending-orange, pending-orange-fill), amber in Monsoon and Clear Glass (pending-amber and its fill). Due red (due-red, due-red-fill). Info teal for "upcoming". Each status has a text colour, a `-fill`, a `-soft` background and a `-line` border token.
 
 ### Neutral
-- **Grounds**: bus-cool-ground, monsoon-rain-ground and clear-ground in light; bus-night-ground, monsoon-night-ground and clear-night-ground in dark. Each ground carries a four-stop radial mesh (`--mesh-1..4`): one warm yellow field top-left in School Bus, rain teal and blue in Monsoon, soft blue and lilac in Clear Glass.
+- **Grounds**: one flat colour per palette and mode (`--bg`): bus-cool-ground, monsoon-rain-ground, clear-ground, rose-ground, marigold-ground and sandstone-stone in light; near-black grounds in dark, and sandstone-stone-night (lighter than its charcoal panes) in Sandstone dark. No mesh, wash or glow sits on any ground.
 - **Inks**: bus-road-ink, monsoon-ink, clear-ink for text; `--text-2` and `--text-3` for secondary and tertiary text.
-- **Panes**: pane-white (70% white in School Bus light; 62% in Monsoon, 72% in Clear Glass). Dark panes are the ground tinted at 74 to 78%.
+- **Panes**: pane-white (70% white in School Bus light; 62% in Monsoon, 72% in Clear Glass; solid white in Rose and Marigold, warm white in Sandstone light). Dark panes are the ground tinted at 74 to 78%, or solid in the three newer palettes (charcoal in Sandstone).
 - **Photo stage**: `--media-stage`, a near-black tinted by the palette's ink (light) or ground (dark), behind photos in a viewer (the odometer lightbox) in every mode, so a dark dial photo is never framed in white. `--media-bg` stays for thumbnails.
-- **Lines**: `--hairline` (text at 9 to 10%) for dividers; `--border-glass` (white at 80% light, 8% dark) for pane edges; `--border-strong` for ghost buttons and fields.
+- **Lines**: `--hairline` (text at 9 to 10%) for dividers; `--border-glass` (ink at 8% light, white at 7% dark) for pane edges, a hairline, never a white shine; `--border-strong` for ghost buttons and fields.
 
 ### Named Rules
 **The Livery Rule.** In School Bus, yellow marks only what you act on or what matters now: primary actions, the current page, the lead figure, the current month. Text on yellow is near-black. Pending is orange, never yellow, so status never reads as brand.
 
-**The Palette-Blind Component Rule.** Components read tokens only. Each palette's signature is a token too (`--livery`, `--side-bg`, `--lead-bg`, `--meter-fill`, `--bar-gloss`, `--chart-style`, `--chart-now`). No CSS rule checks which palette is on.
+**The Palette-Blind Component Rule.** Components read tokens only. Each palette's signature is a token too (`--livery`, `--side-bg`, `--lead-bg`, `--meter-fill`, `--lead-meter`, `--figure-weight`, `--ico-*-bg` / `--ico-*-fg`, `--chart-now`). No CSS rule checks which palette is on.
 
-**The One Meaning Rule.** Green is paid, orange or amber is pending, red is due, in every palette and mode. Brand colour never stands in for a status.
+**The One Meaning Rule.** Green is paid, orange or amber is pending, red is due, in every palette and mode. Brand colour never stands in for a status, and no status looks like the accent: pending is orange in School Bus and Sandstone, golden yellow in Marigold; due leans orange-red in Rose.
 
-**The AA Per Palette Rule.** Every text and background pair passes WCAG AA in all six palette and mode sets: 4.5:1 for text, 3:1 for status dots, chart series, icons, the focus ring and field borders. Pairs are measured over the brightest part of the mesh. `tests/test_theme_contrast.py` enforces it.
+**The AA Per Palette Rule.** Every text and background pair passes WCAG AA in all twelve palette and mode sets: 4.5:1 for text, 3:1 for status dots, chart series, icons, icon tiles, the focus ring and field borders. `tests/test_theme_contrast.py` enforces it.
 
 ## Typography
 
-**Display Font:** Archivo in School Bus, Figtree in Monsoon, Inter in Clear Glass (with -apple-system, Segoe UI, system-ui)
+**Display Font:** Archivo in School Bus, Figtree in Monsoon, Inter in Clear Glass, Manrope in Rose, Onest in Marigold, Hanken Grotesk in Sandstone (with -apple-system, Segoe UI, system-ui). All self-hosted; a face downloads only when its palette is on.
 **Body Font:** the same face as display; one face per palette
 **Label/Mono Font:** ui-monospace stack, for receipt numbers only
 **Indic faces:** Noto Sans Devanagari and Noto Sans Bengali sit in front of the UI face (`--font-sans`), limited by unicode-range
 
-**Character:** One sans per palette, carried by weight and size, not by pairing. School Bus narrows Archivo for headings (92% width) and figures (88%), like bus lettering. The other palettes keep normal width.
+**Character:** One sans per palette, carried by weight and size, not by pairing. School Bus narrows Archivo for headings (92% width) and figures (88%), like bus lettering. The other palettes keep normal width. Rose sets figures at 500 (`--figure-weight`), light and airy; the rest at 700.
 
 ### Hierarchy
 - **Display** (700, 28px, 1.15, -0.025em): page titles. 24px on phones. The driver home greeting uses 30px.
@@ -213,17 +226,19 @@ The layout breakpoints are Bootstrap's: 768px, 992px and 1200px.
 
 ## Elevation & Depth
 
-Depth comes from translucency over a painted ground, plus soft, diffuse shadows. The mesh is painted once on a fixed `body::before` layer. Panes are translucent with a 1px white top highlight (`inset 0 1px 0 var(--highlight)`) and a glass edge. In light mode, shadows are tinted with the palette's ink; in dark mode they are black.
+Depth comes from flat tones and hairlines, plus at most a soft neutral shadow. The ground is one flat colour on `body`; panes are a solid or near-solid surface with a 1px hairline edge (`--border-glass`). In light mode, shadows are tinted with the palette's ink; in dark mode they are black.
 
 ### Shadow Vocabulary
-- **Rest** (`--shadow-1`: `0 1px 2px` ink 5%, `0 6px 20px -10px` ink 16%): cards, empty-state icons, thumbnails.
+- **Rest** (`--shadow-1`: `0 1px 2px` ink 4%; dark: black 24%): cards, empty-state icons, thumbnails. A whisper, not a lift.
 - **Float** (`--shadow-2`: `0 2px 6px` ink 6%, `0 18px 40px -14px` ink 24%): toasts, the phone tab bar, the offline banner.
 - **Overlay** (`--shadow-3`: `0 4px 12px` ink 8%, `0 36px 80px -20px` ink 36%): menus, the flyout, sheets, the login card, the phone drawer.
 
 ### Named Rules
-**The Small Fixed Layer Rule.** Backdrop blur (20px, saturate 160%) goes only on small fixed layers that nothing large scrolls through. On desktop: the sidebar, the top bar, the collapsed-rail flyout, dropdown menus, toasts and the login card. On phones: the top bar and the tab bar. Never on cards, tables or anything that scrolls.
+**The No Spotlight Rule.** No decorative light, in any palette: no radial glows, colour washes behind the page header, spotlight blobs, glowing or coloured halo shadows, white shine edges (`inset 0 1px 0` highlights) or glossy gradients on buttons, bars and meters. Grounds are flat; buttons are flat `--primary`; chart bars are flat colours. Pattern is allowed where it carries meaning (Rose's striped meters), light is not.
 
-**The Solid Slider Rule.** Large sliding layers are solid. The phone drawer uses `--side-solid`, the phone account menu uses `--overlay-bg`, the Assistant panel uses `--overlay-dim-bg`. A blur under the phone drawer doubled its raster time on a throttled phone.
+**The Functional Blur Rule.** Backdrop blur (20px, saturate 160%) goes only where content passes under a layer: the sticky top bar, the phone tab bar, dropdown menus and toasts. The sidebar, the collapsed-rail flyout and the login card are solid. Never on cards, tables or anything that scrolls.
+
+**The Solid Slider Rule.** Large sliding layers are solid. The sidebar and phone drawer use `--side-solid`, the phone account menu uses `--overlay-bg`, the Assistant panel uses `--overlay-dim-bg`. A blur under the phone drawer doubled its raster time on a throttled phone.
 
 **The Solid Fallback Rule.** Every blurred layer has a solid token behind it. It is used when `backdrop-filter` is missing and under `prefers-reduced-transparency`. Under reduced transparency, cards turn solid too.
 
@@ -233,16 +248,16 @@ Depth comes from translucency over a painted ground, plus soft, diffuse shadows.
 
 Soft, consistent corners. Radii come from one scale shared by every palette: 8px for small items (sub-menu links, menu items), 10px for icon buttons, nav rows and the search box, 11px for buttons and fields, 14px for menus, alerts and wells, 16px for cards and toasts, 22px for sheets and the tab bar, 24px for the login card and the top of phone sheets. Pills (999px) are for status badges, chips, the user button and quick-amount chips. Avatars are circles.
 
-Borders are 1px. Hairlines divide; glass edges outline panes. A dashed 1.5px border in `--primary-dash` marks a photo drop zone. The School Bus livery stripe is a 3px inset bottom shadow on the top bar, not a border.
+Borders are 1px. Hairlines divide and outline panes. A dashed 1.5px border in `--primary-dash` marks a photo drop zone. The School Bus livery stripe is a 3px inset bottom shadow on the top bar, not a border.
 
 ## Components
 
 ### Buttons
 Tactile and quiet. They press in and never bounce.
 - **Shape:** 11px radius; 38px tall (small 30px, 9px radius; large 52px, 14px radius).
-- **Primary** (`.btn-brand`): a gentle top-to-bottom gradient from `--btn-primary-top` to `--primary`, a 1px `--primary-strong` edge, a white inner highlight. Text is `--on-primary`: near-black in School Bus, white in Monsoon and Clear Glass. 600 weight, 14px, padding 8px 15px.
+- **Primary** (`.btn-brand`): flat `--primary` with a 1px `--primary-strong` edge, no gradient and no highlight. Text is `--on-primary`: near-black in School Bus and Sandstone (and the dark modes of Rose and Marigold), white elsewhere. 600 weight, 14px, padding 8px 15px.
 - **Hover / Focus:** brightness 1.05. Active: flat `--primary-strong` and scale 0.97. Focus is a 2px `--focus` outline, 2px offset.
-- **Ghost** (`.btn-ghost`): `--btn-ghost-bg` with a `--border-strong` edge and the top highlight. Used for every secondary action.
+- **Ghost** (`.btn-ghost`): `--btn-ghost-bg` with a `--border-strong` edge. Used for every secondary action.
 - **Plain, danger ghost, solid success:** plain is text in `--primary-text`; danger ghost uses the danger soft fill and line; solid green (`--success-btn`, white text) is for approve.
 
 ### Chips and badges
@@ -251,13 +266,16 @@ Tactile and quiet. They press in and never bounce.
 
 ### Cards / Containers
 - **Corner Style:** 16px.
-- **Background:** `--surface`, translucent, no blur.
-- **Shadow Strategy:** Rest shadow plus the inner top highlight.
-- **Border:** 1px `--border-glass`.
+- **Background:** `--surface`, solid or near-solid, no blur.
+- **Shadow Strategy:** Rest shadow only.
+- **Border:** 1px `--border-glass` (a hairline).
 - **Internal Padding:** header 16px 20px 12px, body 4px 20px 20px, footer 11px 20px on a soft well.
 
 ### Lead stat card
-The signature card (`.stat.lead-card`; not `.lead`, which is a Bootstrap class): the first KPI on a dashboard and the driver's pending total. School Bus: solid chrome yellow with near-black text and a black meter. Monsoon: a water level, a teal fill up to 34% of the pane with clear glass above. Clear Glass: a plain pane with a blue meter. All three come from `--lead-bg`, `--lead-text`, `--lead-track` and `--lead-fill`.
+The signature card (`.stat.lead-card`; not `.lead`, which is a Bootstrap class): the first KPI on a dashboard and the driver's pending total. School Bus: solid chrome yellow with near-black text and a black meter. Monsoon: a flat soft-teal pane with a teal meter. Clear Glass: a plain pane with a blue meter. Rose: a white pane with a striped rose meter (`--lead-meter`). Marigold: a white pane with an orange meter. Sandstone: a charcoal card with a khaki meter, in both modes. All come from `--lead-bg`, `--lead-text`, `--lead-track`, `--lead-fill` and `--lead-meter`.
+
+### Stat icon tiles
+The 28px tile beside a stat label (`.stat .ico`, coloured by `.accent-green|amber|red|cyan|violet`). A soft tint of the status colour with the status ink, from `--ico-*-bg` and `--ico-*-fg`. In Marigold the tiles are solid colour with a white glyph (dark on yellow).
 
 ### Inputs / Fields
 - **Style:** 40px tall, 11px radius, `--field-bg` (white 86% light, black 28% dark), 1px `--field-border`.
@@ -269,14 +287,14 @@ The signature card (`.stat.lead-card`; not `.lead`, which is a Bootstrap class):
 - **Sidebar:** grouped sections. Each section is a 40px row: icon, label, count, chevron. One section is open at a time. The current page's section opens on load. The sub-menu hangs from a 1px guide line, with 34px links at 13.5px.
 - **States:** hover `--side-hover`. The current page is a filled pill in `--side-active-bg` (yellow with black text in School Bus; a soft tint in the others). Counts are warning pills; they hide when their section is open.
 - **Collapsed rail:** icons only. A section opens a flyout of its links: a small fixed panel in `--side-solid`, 14px radius, Overlay shadow, growing from its trigger.
-- **Top bar:** breadcrumb and page name, search with a `/` key hint, session chip, assistant, theme and user menu. School Bus adds the livery stripe.
+- **Top bar:** breadcrumb and page name, search with a `/` key hint, session chip, assistant, theme and user menu. School Bus adds the livery stripe (a brand stripe, not a light effect).
 - **Phone:** the sidebar becomes a solid drawer. Drivers get the floating tab bar; the active tab icon sits in a primary pill.
 
 ### Palette swatch
-A tiny drawing of the app (sidebar, top bar, lead card) in each palette's own colours. Used on Settings, Appearance as full cards, and as 44px swatches in the user menu (text only on phones). The selected card gets a 1px `--focus` ring and a filled check.
+A tiny drawing of the app (sidebar, top bar, lead card with its meter) in each palette's own colours, light and dark. Used on Settings, Appearance as six full cards (three per row), and as 44px swatches in the user menu, two rows of three (text only on phones; the phone Appearance sheet shows them). The selected card gets a 1px `--focus` ring and a filled check.
 
 ### Charts
-Chart.js reads the chart tokens (`--chart-1..5`, `--chart-now`, `--chart-grid`, `--chart-axis`). Bars have 6px corners. School Bus bars are dark ink with the current month in yellow. Monsoon bars are glass tubes: a gradient lightening to the top and a bright 2px meniscus line. Upcoming months are hollow outlines. Charts never animate in. They recolour in place when the palette or mode changes.
+Chart.js reads the chart tokens (`--chart-1..5`, `--chart-now`, `--chart-grid`, `--chart-axis`). Bars have 6px corners and are flat colours. School Bus bars are dark ink with the current month in yellow; Marigold warm grey with the month in orange; Sandstone charcoal (light) or off-white (dark) with the month in khaki; Rose mid-rose with the month in deep berry (light) or pale pink (dark). Upcoming months are hollow outlines. Charts never animate in. They recolour in place when the palette or mode changes.
 
 ### Motion
 Ease-out quint (`cubic-bezier(.23, 1, .32, 1)`) at 140ms for hover and press, 200ms for menus, the accordion and the flyout, 320ms for sheets, toasts and the drawer. Only transform and opacity move. The desktop sidebar collapses instantly. Reduced motion cuts all of it to 1ms. Switching palette or mode turns transitions off for one frame.
@@ -284,17 +302,19 @@ Ease-out quint (`cubic-bezier(.23, 1, .32, 1)`) at 140ms for hover and press, 20
 ## Do's and Don'ts
 
 ### Do:
-- **Do** take every colour from a token. To add one, edit `scripts/build_tokens.py`: add a derived value in `derive()`, or a base colour to all six palette and mode entries in `P`. Then run `.venv/bin/python scripts/build_tokens.py`. Never edit `tokens.css` by hand; `tests/test_theme_contrast.py` fails when it is stale.
+- **Do** take every colour from a token. To add one, edit `scripts/build_tokens.py`: add a derived value in `derive()`, or a base colour to all twelve palette and mode entries in `P`. Then run `.venv/bin/python scripts/build_tokens.py`. Never edit `tokens.css` by hand; `tests/test_theme_contrast.py` fails when it is stale.
 - **Do** run `tests/test_theme_contrast.py` after any colour change. It must pass in all six sets.
 - **Do** make a new palette signature a token, so `glass.css` stays palette-blind.
 - **Do** put dark-only CSS inside `@media screen { :root[data-theme="dark"] ... }`, so print stays light.
-- **Do** keep blur on small fixed layers, with a solid token behind each one.
+- **Do** keep blur on the top bar, tab bar, menus and toasts only, with a solid token behind each one.
+- **Do** keep grounds flat and panes hairline-edged in every palette, new ones included.
 - **Do** animate only transform and opacity, 140 to 320ms, ease-out.
 - **Do** use `--primary-text` for links and text accents; `--primary` is for fills.
 - **Do** test long Hindi and Bangla labels in pills, buttons and nav rows.
 
 ### Don't:
-- **Don't** put a backdrop blur on cards, tables, scrolling content, the phone drawer, the phone account menu or the Assistant panel.
+- **Don't** add decorative light: radial glows, washes behind the page header, spotlight blobs, glowing shadows, white shine edges or glossy gradients (The No Spotlight Rule).
+- **Don't** put a backdrop blur on cards, tables, scrolling content, the sidebar, the phone drawer, the phone account menu or the Assistant panel.
 - **Don't** use `background-attachment: fixed` or animate the background.
 - **Don't** transition width, height, margin, top/left or box-shadow.
 - **Don't** use yellow for pending or warnings in School Bus. Pending is orange.

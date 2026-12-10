@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T07:45:57+00:00",
+  "generatedAt": "2026-12-10T05:51:17+00:00",
   "title": "Design System: Bal Seva",
   "extensions": {
     "colorMeta": {
@@ -381,6 +381,46 @@
           "#a3dbed",
           "#cdf7ff"
         ]
+      },
+      "rose-berry": {
+        "role": "primary",
+        "displayName": "Rose Berry"
+      },
+      "rose-night": {
+        "role": "primary",
+        "displayName": "Rose (night)"
+      },
+      "rose-ground": {
+        "role": "neutral",
+        "displayName": "Rose Ground"
+      },
+      "marigold-orange": {
+        "role": "primary",
+        "displayName": "Marigold Orange"
+      },
+      "marigold-tint": {
+        "role": "primary",
+        "displayName": "Marigold Tint"
+      },
+      "marigold-ground": {
+        "role": "neutral",
+        "displayName": "Marigold Ground"
+      },
+      "sandstone-khaki": {
+        "role": "primary",
+        "displayName": "Khaki"
+      },
+      "sandstone-charcoal": {
+        "role": "secondary",
+        "displayName": "Charcoal"
+      },
+      "sandstone-stone-night": {
+        "role": "neutral",
+        "displayName": "Stone (night)"
+      },
+      "sandstone-stone": {
+        "role": "neutral",
+        "displayName": "Stone"
       }
     },
     "typographyMeta": {
@@ -428,14 +468,36 @@
         "name": "Monsoon",
         "default": false,
         "font": "Figtree",
-        "signature": "Light frost sidebar; lead card and bars fill like a water level (tube gradient plus a white meniscus line); amber pending."
+        "signature": "Light sidebar; a flat soft-teal lead card; teal meters and flat chart bars; amber pending."
       },
       {
         "id": "clear",
         "name": "Clear Glass",
         "default": false,
         "font": "Inter",
-        "signature": "Neutral glass with system blue; the plain Mac and iPhone look; amber pending."
+        "signature": "Neutral grey with system blue; the plain Mac and iPhone look; amber pending."
+      },
+      {
+        "id": "rose",
+        "name": "Rose",
+        "default": false,
+        "font": "Manrope",
+        "figureWeight": 500,
+        "signature": "White panes on very light grey, hairline edges, berry-rose accent, light (500) figures, striped meters; due leans orange-red so it never reads as the accent."
+      },
+      {
+        "id": "marigold",
+        "name": "Marigold",
+        "default": false,
+        "font": "Onest",
+        "signature": "Warm off-white, white panes, marigold-orange buttons, soft orange tint on the current page, solid coloured stat icon tiles, warm-grey bars with the current month in orange; golden-yellow pending."
+      },
+      {
+        "id": "stone",
+        "name": "Sandstone",
+        "default": false,
+        "font": "Hanken Grotesk",
+        "signature": "Charcoal panes on warm stone (dark is its natural look), khaki pills and buttons with charcoal text, sage and sand secondaries, off-white bars in dark; charcoal sidebar and lead card in light; orange pending."
       }
     ],
     "tokenSource": {
@@ -447,8 +509,8 @@
     "shadows": [
       {
         "name": "shadow-1 (rest)",
-        "value": "0 1px 2px rgba(23,20,13,.05), 0 6px 20px -10px rgba(23,20,13,.16)",
-        "purpose": "Cards, empty-state icons, thumbnails. Ink-tinted in light; black (0.30 / 0.55) in dark."
+        "value": "0 1px 2px rgba(<ink>,.04)",
+        "purpose": "Cards, empty-state icons, thumbnails. A whisper; black 24% in dark."
       },
       {
         "name": "shadow-2 (float)",
@@ -459,11 +521,6 @@
         "name": "shadow-3 (overlay)",
         "value": "0 4px 12px rgba(23,20,13,.08), 0 36px 80px -20px rgba(23,20,13,.36)",
         "purpose": "Menus, the flyout, sheets, the login card, the phone drawer."
-      },
-      {
-        "name": "pane-highlight",
-        "value": "inset 0 1px 0 var(--highlight)",
-        "purpose": "The bright top edge on every glass pane."
       },
       {
         "name": "livery",
@@ -525,6 +582,12 @@
       {
         "name": "xl (4-up KPI row)",
         "value": "1200px"
+      }
+    ],
+    "rules": [
+      {
+        "name": "The No Spotlight Rule",
+        "text": "No decorative light in any palette: no radial glows, washes, spotlight blobs, glowing shadows, white shine edges or glossy gradients. Flat grounds, hairline-edged panes, flat buttons and bars."
       }
     ]
   },

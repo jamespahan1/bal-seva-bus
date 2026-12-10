@@ -396,6 +396,7 @@ Changes,,बदलाव,,পরিবর্তন,,templates/admin/audit.html
 Changes allowed,,बदलाव की अनुमति है,,পরিবর্তনের অনুমতি আছে,,templates/sessions/index.html
 Changes to %(label)s are allowed. Switch it off again when the correction is done.,,%(label)s में बदलाव की अनुमति है। सुधार होने पर इसे फिर बंद करें।,,%(label)s-এ পরিবর্তনের অনুমতি আছে। সংশোধন হলে আবার বন্ধ করুন।,,blueprints/sessions.py
 "Changing the amount, date, bus or paid-from account reverses the old expense and posts the corrected one. Removing the amount reverses it.",,"राशि, तारीख़, बस या भुगतान खाता बदलने पर पुराना खर्च रद्द होकर सही खर्च दर्ज होता है। राशि हटाने पर खर्च रद्द हो जाता है।",,"টাকা, তারিখ, বাস বা পরিশোধের অ্যাকাউন্ট বদলালে পুরনো খরচ বাতিল হয়ে সংশোধিত খরচ লেখা হয়। টাকা মুছলে খরচটি বাতিল হয়।",,templates/maintenance/form.html
+"Charcoal and warm stone with a khaki accent. Calm, and at its best in dark.",,"चारकोल और गर्म पत्थर जैसा रंग, खाकी के साथ। शांत, और डार्क में सबसे अच्छा।",,"চারকোল আর উষ্ণ পাথরের রং, সঙ্গে খাকি। শান্ত, আর ডার্কে সবচেয়ে ভালো।",,blueprints/prefs.py
 Charge,,चार्ज,,চার্জ,,templates/payments/collect.html
 check %(pct)s%%,,जाँचें %(pct)s%%,,দেখে নিন %(pct)s%%,,templates/driver/_conf.html
 Check fuel fill,,फ़्यूल एंट्री जाँचें,,ফুয়েল এন্ট্রি দেখে নিন,,templates/driver/fuel_review.html
@@ -493,7 +494,7 @@ Confirm reject,,अस्वीकार की पुष्टि करें,
 Confirm: approve & issue receipt,,पुष्टि करें: मंज़ूर करें और रसीद दें,,নিশ্চিত করুন: অনুমোদন করে রসিদ দিন,,templates/ai/_answer.html
 Confirmed,,पुष्टि हुई,,নিশ্চিত,,i18n.py
 Continues,,जारी,,থাকবে,,templates/sessions/new.html
-Cool rain-grey glass with a deep teal; money fills up like a water level.,,बारिश जैसा ठंडा धूसर शीशा और गहरा हरा-नीला; पैसा पानी के स्तर की तरह भरता है।,,বৃষ্টির মতো ঠান্ডা ধূসর কাচ আর গাঢ় সবুজ-নীল; টাকা জলের স্তরের মতো ভরে ওঠে।,,blueprints/prefs.py
+Cool rain-grey with a deep teal.,,बारिश जैसा ठंडा धूसर और गहरा हरा-नीला।,,বৃষ্টির মতো ঠান্ডা ধূসর আর গাঢ় সবুজ-নীল।,,blueprints/prefs.py
 Copied,,कॉपी हो गया,,কপি হয়েছে,,i18n.py
 Copies to Google Drive are not set up on this server; backups stay on the server only.,,इस सर्वर पर Google Drive की कॉपी सेट नहीं है; बैकअप सिर्फ़ सर्वर पर रहते हैं।,,এই সার্ভারে Google Drive-এ কপি চালু করা নেই; ব্যাকআপ শুধু সার্ভারেই থাকে।,,templates/admin/data_reset.html
 Copy WhatsApp text,,WhatsApp टेक्स्ट कॉपी करें,,WhatsApp লেখা কপি করুন,,templates/reports/collection.html
@@ -520,6 +521,7 @@ Create %(next)s as upcoming,,%(next)s को आने वाले सत्र
 Create an academic session first,,पहले एक शैक्षणिक सत्र बनाएँ,,আগে একটা শিক্ষাবর্ষ (সেশন) তৈরি করুন,,blueprints/sessions.py services/payments.py services/sessions.py
 Creates a reversal of #%(id)s and a new approved expense with the corrected values.,,#%(id)s का रिवर्सल और सुधारे गए मानों के साथ एक नया मंज़ूर ख़र्च बनाता है।,,"#%(id)s রিভার্স করে, ঠিক করা মান দিয়ে একটা নতুন অনুমোদিত খরচ তৈরি করে।",,templates/expenses/detail.html
 credit refund,,जमा राशि का रिफ़ंड,,জমার রিফান্ড,,services/accounts.py
+"Crisp white on light grey with a rose accent and light, airy numbers.",,"हल्के धूसर पर साफ़ सफ़ेद, गुलाबी रंग और हल्के, खुले अंक।",,"হালকা ধূসরের ওপর ঝকঝকে সাদা, গোলাপি রং আর হালকা, খোলামেলা সংখ্যা।",,blueprints/prefs.py
 Current,,चालू,,চালু,,i18n.py templates/sessions/_switch.html templates/sessions/index.html
 Current fee,,मौजूदा फ़ीस,,বর্তমান ফি,,services/stopfees.py
 Current fee (%(month)s),,मौजूदा फ़ीस (%(month)s),,বর্তমান ফি (%(month)s),,templates/fees/stop_fees.html
@@ -929,6 +931,7 @@ Make a service entry,,सर्विस एंट्री बनाएँ,,স
 Make read-only,,केवल देखने योग्य बनाएँ,,শুধু দেখার জন্য করুন,,templates/sessions/_banner.html templates/sessions/index.html
 Manage sessions,,सत्र प्रबंधित करें,,সেশন পরিচালনা,,templates/sessions/_switch.html
 mapped,,मैप किया,,ম্যাপ করা,,templates/whatsapp/templates.html
+Marigold,,गेंदा,,গাঁদা,,blueprints/prefs.py templates/_palette_switch.html
 Mark all read,,सब पढ़ा हुआ करें,,সব পড়া হয়েছে করুন,,templates/notifications/_panel.html templates/notifications/index.html
 Mark read,,पढ़ा हुआ करें,,পড়া হয়েছে করুন,,templates/notifications/_item.html
 "Marked ""Added by office"" with your name, and saved to the audit log.",,"आपके नाम के साथ ""ऑफ़िस ने जोड़ा"" लिखा जाएगा और ऑडिट लॉग में सेव होगा।",,"আপনার নামসহ ""অফিস যোগ করেছে"" চিহ্নিত হবে এবং অডিট লগে সেভ হবে।",,templates/fuel/odometer.html
@@ -1442,6 +1445,7 @@ Review recipients & send,,पाने वाले देखें और भ�
 Reviewed,,जाँचा गया,,দেখা হয়েছে,,templates/fuel/detail.html
 Road tax,,रोड टैक्स,,রোড ট্যাক্স,,models.py
 Role,,भूमिका,,ভূমিকা,,templates/admin/user_form.html templates/admin/users.html
+Rose,,रोज़,,রোজ,,blueprints/prefs.py templates/_palette_switch.html
 Route,,रूट,,রুট,,blueprints/masters.py blueprints/students.py services/bulk.py services/stopfees.py …
 Route name,,रूट का नाम,,রুটের নাম,,blueprints/masters.py
 Routes,,रूट,,রুট,,blueprints/masters.py
@@ -1455,6 +1459,7 @@ Row %(n)s: unknown student ID %(id)s,,पंक्ति %(n)s: अनजान 
 Rs / km,,Rs / km,,Rs / km,,templates/fuel/mileage.html
 Running,,चल रहा है,,চলছে,,i18n.py
 Same as the current reading.,,अभी की रीडिंग जैसी ही।,,বর্তমান রিডিংয়ের মতোই।,,templates/fuel/odometer.html
+Sandstone,,सैंडस्टोन,,স্যান্ডস্টোন,,blueprints/prefs.py templates/_palette_switch.html
 Save,,सेव करें,,সেভ করুন,,templates/accounts/modes.html templates/admin/daily_summary.html templates/admin/user_form.html templates/documents/form.html …
 Save & issue receipt,,सेव करें और रसीद दें,,সেভ করে রসিদ দিন,,templates/payments/collect.html
 Save anyway,,फिर भी सेव करें,,তবুও সেভ করুন,,templates/payments/collect.html
@@ -1790,6 +1795,7 @@ Waiting for approval,,मंज़ूरी की प्रतीक्षा �
 waiting for approval,,मंज़ूरी बाकी,,অনুমোদনের অপেক্ষায়,,services/notifications.py
 Waiting for the end reading,,अंत की रीडिंग का इंतज़ार,,শেষের রিডিংয়ের অপেক্ষা,,templates/fuel/odometer.html
 Waiting to send (%(n)s),,भेजना बाकी (%(n)s),,পাঠানো বাকি (%(n)s),,i18n.py
+Warm off-white with a marigold-orange accent and colourful icon tiles.,,"गर्म हल्का सफ़ेद, गेंदे जैसा नारंगी रंग और रंगीन आइकन टाइलें।",,"উষ্ণ হালকা সাদা, গাঁদার মতো কমলা রং আর রঙিন আইকন টাইল।",,blueprints/prefs.py
 We read the bill and odometer for you. You check the numbers on the next screen.,,हम बिल और ओडोमीटर आपके लिए पढ़ लेते हैं। अगली स्क्रीन पर आप नंबर जाँच लें।,,আমরা বিল আর ওডোমিটার আপনার হয়ে পড়ে নিই। পরের পাতায় সংখ্যাগুলো মিলিয়ে নিন।,,templates/driver/fuel_new.html
 We'll tell you when the office approves or rejects your entries.,,ऑफ़िस आपकी एंट्री मंज़ूर या अस्वीकार करेगा तो हम आपको बताएँगे।,,অফিস আপনার এন্ট্রি অনুমোদন বা বাতিল করলে আমরা জানাব।,,templates/driver/home.html
 What to send to my phone,,मेरे फ़ोन पर क्या भेजें,,আমার ফোনে কী পাঠাবে,,templates/notifications/settings.html

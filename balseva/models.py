@@ -100,7 +100,8 @@ class User(UserMixin, db.Model):
     deleted_by = relationship("User", foreign_keys="User.deleted_by_id", remote_side="User.id")
     # Appearance: 'light' | 'dark' | 'system'; NULL = not chosen yet (the device's saved choice, else system).
     theme: Mapped[str | None] = mapped_column(String(6))
-    # Colour palette: 'bus' (School Bus, the default) | 'monsoon' | 'clear'; NULL = not chosen yet.
+    # Colour palette: 'bus' (School Bus, the default) | 'monsoon' | 'clear' | 'rose' | 'marigold' | 'stone' (Sandstone);
+    # NULL = not chosen yet. Keys stay within 8 characters.
     palette: Mapped[str | None] = mapped_column(String(8))
     # Deleted login (item 19). A login that records point at is never removed: it becomes a tombstone that cannot
     # sign in, is hidden from the users list and every picker, and gives its username back (username becomes
