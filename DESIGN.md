@@ -299,6 +299,9 @@ Chart.js reads the chart tokens (`--chart-1..5`, `--chart-now`, `--chart-grid`, 
 ### Motion
 Ease-out quint (`cubic-bezier(.23, 1, .32, 1)`) at 140ms for hover and press, 200ms for menus, the accordion and the flyout, 320ms for sheets, toasts and the drawer. Only transform and opacity move. The desktop sidebar collapses instantly. Reduced motion cuts all of it to 1ms. Switching palette or mode turns transitions off for one frame.
 
+### Login scene
+The one place the app plays (item 25). Beside the sign-in card on desktop (a side panel, 1.5 : 1 with the form) and as a 184px band above it on phones (240px on tablets), a school bus drives its round through a flat, layered village: clouds, distant hills, houses and a school, the road. It stops now and then at a bus stop where a child walks to the door and boards; a tap or click shows a small honk mark and a short burst of speed; the layers lean a few pixels with the mouse or an Android phone's tilt. Day in light mode (a flat sun), night in dark (a flat moon, stars, lit windows). Colours come from `--scene-*`, `--bus-*` and `--kid-*` tokens derived from each palette's ground and status colours; the bus stays school-bus yellow with black bands, like the app icon. Flat fills only. It is decorative (`aria-hidden`), sits after the form in the page with a deferred script, moves only transform and opacity from one rAF loop (no layout or paint per frame), pauses when the tab is hidden or the scene is off screen, and is a still picture (the bus waiting at the stop) with reduced motion or without JavaScript. Markup `templates/auth/_bus_scene.html`, styles `static/css/scene.css`, motion `static/js/bus-scene.js`.
+
 ## Do's and Don'ts
 
 ### Do:

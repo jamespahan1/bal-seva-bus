@@ -459,6 +459,61 @@ def derive(c, mode):
             soft = {"primary": "--primary-soft", "violet": "--violet-soft"}.get(k, f"--{k}-soft")
             t[f"--ico-{k}-bg"] = t[soft]
             t[f"--ico-{k}-fg"] = fg
+    # Login scene (item 25): a flat, layered road scene drawn from the palette's own ground and status colours, so it
+    # sits in every palette; day in light mode, night in dark. Flat fills only (The No Spotlight Rule). The bus itself
+    # stays school-bus yellow with black bands in every palette.
+    bg, ink = c["bg"], c["text"] if L else "#ffffff"
+    if L:
+        t["--scene-sky"] = mix(bg, "#ffffff", .55)
+        t["--scene-orb"] = mix("#ffc21a", bg, .62)              # the sun: a flat disc
+        t["--scene-cloud"] = "#ffffff"
+        t["--scene-farther"] = mix(c["info_fill"], bg, .2)
+        t["--scene-far"] = mix(c["success_fill"], bg, .16)
+        t["--scene-mid"] = mix(c["success_fill"], bg, .30)
+        t["--scene-ground"] = mix(c["success_fill"], bg, .42)
+        t["--scene-tree"] = mix(c["success"], bg, .62)
+        t["--scene-trunk"] = mix(c["text2"], bg, .70)
+        t["--scene-wall"] = mix("#ffffff", bg, .72)
+        t["--scene-wall-2"] = mix("#ffd9a8", bg, .60)
+        t["--scene-roof"] = mix(c["warning_fill"], bg, .62)
+        t["--scene-roof-2"] = mix(c["danger_fill"], bg, .50)
+        t["--scene-window"] = mix(c["text"], bg, .30)
+        t["--scene-road"] = mix(c["text"], bg, .64)
+        t["--scene-kerb"] = mix(c["text"], bg, .16)
+        t["--scene-lane"] = mix("#ffffff", bg, .85)
+        t["--scene-star"] = "transparent"
+        t["--bus-yellow"] = "#f7b500"
+        t["--bus-glass"] = "#2b2f36"
+        t["--bus-lamp"] = "#fff1c2"
+    else:
+        t["--scene-sky"] = mix(c["solid"], bg, .55)
+        t["--scene-orb"] = mix("#fff4d6", c["solid"], .80)      # the moon: a flat disc
+        t["--scene-cloud"] = mix(ink, c["solid"], .10)
+        t["--scene-farther"] = mix(ink, c["solid"], .07)
+        t["--scene-far"] = mix(c["success_fill"], bg, .12)
+        t["--scene-mid"] = mix(c["success_fill"], bg, .20)
+        t["--scene-ground"] = mix(c["success_fill"], bg, .28)
+        t["--scene-tree"] = mix(c["success_fill"], bg, .40)
+        t["--scene-trunk"] = mix(ink, bg, .18)
+        t["--scene-wall"] = mix(ink, bg, .20)
+        t["--scene-wall-2"] = mix("#ffd9a8", bg, .22)
+        t["--scene-roof"] = mix(c["warning_fill"], bg, .34)
+        t["--scene-roof-2"] = mix(c["danger_fill"], bg, .32)
+        t["--scene-window"] = "#ffd36b"                         # lit windows at night: a flat fill, no glow
+        t["--scene-road"] = mix(ink, bg, .10)
+        t["--scene-kerb"] = mix(ink, bg, .26)
+        t["--scene-lane"] = mix(ink, bg, .55)
+        t["--scene-star"] = mix(ink, bg, .70)
+        t["--bus-yellow"] = "#ffc21a"
+        t["--bus-glass"] = "#4a4433"                            # a warm, lit cabin at night (flat)
+        t["--bus-lamp"] = "#ffe9a8"
+    t["--bus-ink"] = "#1a1300"
+    t["--bus-arch"] = "#5c4500"
+    t["--bus-hub"] = "#c9cdd3"
+    t["--kid-skin"] = "#b9784f"
+    t["--kid-shirt"] = "#ffffff" if L else "#e8e3d6"
+    t["--kid-pants"] = "#25407a"
+    t["--kid-bag"] = c["danger_fill"]
     t["--theme-color"] = c["theme_color"]
     # Depth
     if L:

@@ -10,9 +10,10 @@
 <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 <link rel="stylesheet" href="{{ asset('css/i18n.css') }}">
 {% include "_icons_head.html" %}
+{% block head %}{% endblock %}
 </head><body>
-<div class="auth-wrap">
-  
+<div class="auth-wrap{% block wrap_class %}{% endblock %}">
+  <div class="auth-main">
   <div class="auth-card fade-in">
     <h1>Bal Seva</h1>
     <p class="lede">{{ _('Bus Management & Accounts') }}</p>
@@ -22,5 +23,7 @@
     {% block content %}{% endblock %}
   </div>
   <div class="auth-lang">{% include "_lang_switch.html" %}</div>
+  </div>
   <div class="auth-foot">{{ school_name }}</div>
-</div></body></html>
+  {% block scene %}{% endblock %}
+</div>{% block scripts %}{% endblock %}</body></html>

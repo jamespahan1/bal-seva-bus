@@ -1,0 +1,93 @@
+/* =====================================================================
+   Login scene (item 25): a school bus on its round, beside the sign-in form.
+   Markup: templates/auth/_bus_scene.html. Motion: js/bus-scene.js (transforms and opacity only).
+   Colours are tokens (--scene-*, --bus-*, --kid-*, from scripts/build_tokens.py): flat fills, no light effects.
+   Scene units: the scene box is 400 units tall, so 1 unit = 0.25cqh.
+   ===================================================================== */
+
+.bus-scene {
+  position: relative; overflow: hidden; background: var(--scene-sky);
+  border-radius: var(--radius-xl); border: 1px solid var(--border-glass);
+  container-type: size; contain: layout paint style;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  --bus-left: 30%;
+}
+.bus-scene svg { display: block; overflow: visible; }
+
+/* Sky: a flat sun by day, a flat moon and a few stars by night. */
+.sc-sky { position: absolute; top: 0; right: 0; width: min(58%, 520px); height: auto; aspect-ratio: 400 / 120; }
+.sc-orb { fill: var(--scene-orb); }
+.sc-stars { fill: var(--scene-star); }
+
+.sc-box { position: absolute; left: 0; right: 0; bottom: 0; height: min(72cqh, 74cqw); container-type: size; }
+
+/* Moving layers: three tiles wide; the script slides each by whole tiles' worth of its own depth. */
+.sc-lyr { position: absolute; left: 0; width: auto; backface-visibility: hidden; will-change: transform; }
+.sc-clouds { top: 14cqh; height: clamp(34px, 13cqh, 130px); aspect-ratio: 3600 / 110; fill: var(--scene-cloud); }   /* in the sky, above the box */
+.sc-clouds-hi { top: 4cqh; height: clamp(24px, 8cqh, 84px); }
+.sc-farther { top: 27.5cqh; height: 47.5cqh; aspect-ratio: 3600 / 190; fill: var(--scene-farther); }
+.sc-far    { top: 42.5cqh; height: 32.5cqh; aspect-ratio: 3600 / 130; fill: var(--scene-far); }
+.sc-mid    { top: 37.5cqh; height: 42.5cqh; aspect-ratio: 3600 / 170; }
+.sc-road   { top: 75cqh; height: 25.2cqh; aspect-ratio: 3600 / 100; }
+
+.f-mid { fill: var(--scene-mid); }
+.f-ground { fill: var(--scene-ground); }
+.f-tree { fill: var(--scene-tree); }
+.f-trunk { fill: var(--scene-trunk); }
+.f-wall { fill: var(--scene-wall); }
+.f-wall2 { fill: var(--scene-wall-2); }
+.f-roof { fill: var(--scene-roof); }
+.f-roof2 { fill: var(--scene-roof-2); }
+.f-win { fill: var(--scene-window); }
+.f-road { fill: var(--scene-road); }
+.f-kerb { fill: var(--scene-kerb); }
+.f-lane { fill: var(--scene-lane); }
+.f-bus { fill: var(--bus-yellow); }
+.f-ink { fill: var(--bus-ink); }
+.f-glass { fill: var(--bus-glass); }
+.f-lamp { fill: var(--bus-lamp); }
+.f-tail { fill: var(--danger-fill); }
+.f-arch { fill: var(--bus-arch); }
+.f-hub { fill: var(--bus-hub); }
+.f-skin { fill: var(--kid-skin); }
+.f-shirt { fill: var(--kid-shirt); }
+.f-pants { fill: var(--kid-pants); }
+.f-bag { fill: var(--kid-bag); }
+
+/* The stop sits on the far verge, just ahead of where the bus halts (bus front at 214 units + 30). */
+.sc-stop { position: absolute; left: calc(var(--bus-left) + 61cqh); top: 59cqh; width: 14cqh; height: 21cqh; will-change: transform; }
+.sc-post { position: absolute; left: 7.5cqh; bottom: 0; height: 21cqh; width: auto; aspect-ratio: 24 / 84; }
+.sc-kid { position: absolute; left: 0; bottom: .5cqh; height: 11.5cqh; width: auto; aspect-ratio: 22 / 46; will-change: transform, opacity; }
+
+/* The bus: 2.1 units per icon unit, wheels resting on the far lane at y 350. */
+.sc-bus { position: absolute; left: var(--bus-left); top: 55.5cqh; height: 33.6cqh; aspect-ratio: 104 / 64; cursor: pointer; }
+.sc-body { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.sc-wheel { position: absolute; top: 65.625%; width: 19.23%; height: 31.25%; will-change: transform; }
+.sc-wheel-a { left: 13.46%; }
+.sc-wheel-b { left: 69.23%; }
+.sc-honk {
+  position: absolute; left: 99%; top: -6%; width: 22%; height: auto; aspect-ratio: 1;
+  fill: none; stroke: var(--text-2); stroke-width: 2.4; stroke-linecap: round; opacity: 0; transform-origin: 0 60%;
+}
+
+/* ---------- Layout: a side panel on desktop, a band above the form on phones ---------- */
+@media (min-width: 992px) {
+  .auth-wrap.has-scene {
+    grid-template-columns: minmax(0, 1.5fr) minmax(460px, 1fr); grid-template-rows: 1fr auto;
+    padding: 16px; height: 100vh; height: 100dvh; min-height: 620px;
+  }
+  .has-scene .bus-scene { grid-column: 1; grid-row: 1 / -1; align-self: stretch; justify-self: stretch; }
+  .has-scene .auth-main { grid-column: 2; grid-row: 1; }
+  .has-scene .auth-foot { position: static; grid-column: 2; grid-row: 2; padding: 0 0 4px; }
+}
+@media (max-width: 991.98px) {
+  .auth-wrap.has-scene { display: flex; flex-direction: column; align-items: center; padding: 16px; }
+  .has-scene .bus-scene { order: -1; flex: none; width: 100%; height: 184px; margin-bottom: 20px; border-radius: var(--radius-lg); --bus-left: 18%; }
+  .has-scene .bus-scene .sc-box { height: 100%; }
+  .has-scene .bus-scene .sc-sky { width: min(46%, 300px); }
+  .has-scene .bus-scene .sc-clouds-hi { display: none; }
+  .has-scene .auth-foot { position: static; margin-top: auto; padding-top: 22px; }
+}
+@media (min-width: 600px) and (max-width: 991.98px) {
+  .has-scene .bus-scene { height: 240px; --bus-left: 26%; }
+}

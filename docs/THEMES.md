@@ -51,6 +51,9 @@ checks the distance (ΔE 28 or more) for every palette and mode.
 
 - Never hard-code a colour in CSS, templates or inline styles: use a token, or add one to `build_tokens.py`
   (`derive()` for a derived value, or the palette table for a base colour in all twelve palette × mode entries).
+- The login scene (item 25) reads `--scene-*` (sky, hills, ground, trees, walls, roofs, windows, road), `--bus-*`
+  and `--kid-*`, all derived in `derive()`: day colours in light mode, night colours in dark. The bus is the same
+  yellow in every palette.
 - Dark-only CSS rules go inside `@media screen { :root[data-theme="dark"] … }`.
 - `tests/test_theme_contrast.py` checks every text/background pair in every palette and mode against WCAG AA
   (4.5:1 text, 3:1 graphics), composited over the flat ground, including the sidebar, the lead card, the stat icon

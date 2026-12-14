@@ -1,4 +1,9 @@
 {% extends "auth/_auth_base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ asset('css/scene.css') }}">{% endblock %}
+{% block wrap_class %}{{ " has-scene" }}{% endblock %}
+{# The moving bus (item 25) comes after the form in the page and its script is deferred: the form never waits for it. #}
+{% block scene %}{% include "auth/_bus_scene.html" %}{% endblock %}
+{% block scripts %}<script defer src="{{ asset('js/bus-scene.js') }}"></script>{% endblock %}
 {% block content %}
 <form method="post" data-once class="d-grid gap-3">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

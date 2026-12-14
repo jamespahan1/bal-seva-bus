@@ -471,6 +471,8 @@ a.card-x.stat:hover { color: var(--text); }
 .auth-card h1 { text-align: center; font-size: 25px; font-weight: 700; letter-spacing: var(--tracking-display); margin: 0; }
 .auth-card .lede { text-align: center; color: var(--text-2); font-size: 14px; margin: 5px 0 22px; }
 .auth-foot { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 13px; color: var(--text-3); }
+.auth-main { width: 100%; max-width: 410px; position: relative; z-index: 1; }   /* card + language switch */
+.auth-main .auth-lang { width: min(400px, 100%); }
 
 /* ================= Phone ================= */
 .mobile-only { display: none; }
