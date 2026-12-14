@@ -647,20 +647,6 @@ dialog.odo-light { width: min(1180px, calc(100vw - 32px)); }
 .collect-paid { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--text-3); padding: 0 11px; }
 .stu-table tbody tr > td { transition: background-color 900ms var(--ease); }
 .stu-table tbody tr.is-just-changed > td { background: var(--primary-soft); transition: none; }
-dialog.collect-dlg { width: min(560px, calc(100vw - 32px)); }
-.collect-dlg .odo-dlg-head h3:focus { outline: none; }
-.collect-dlg .odo-dlg-head h3:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.collect-loading { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 160px; color: var(--text-2); }
-.collect-months { list-style: none; margin: 0; padding: 0 12px; max-height: 172px; overflow: auto; overscroll-behavior: contain;
-  border-radius: var(--radius); background: var(--well-bg); border: 1px solid var(--hairline); }
-.collect-months li { display: grid; grid-template-columns: minmax(0, 1fr) auto 9ch; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; border-bottom: 1px solid var(--hairline); }
-.collect-months li:last-child { border-bottom: 0; }
-.collect-months li.text-muted { display: block; text-align: center; }
-.collect-two { grid-template-columns: 1fr 1fr; }
-.collect-dlg .mode-pills { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
-.collect-dlg legend { float: none; width: auto; margin-bottom: .5rem; }
-.collect-more summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--primary-text); }
-.collect-more[open] summary { margin-bottom: 10px; }
 .collect-ok { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; color: var(--success); background: var(--success-soft); border: 1px solid var(--success-line); }
 .collect-facts { grid-template-columns: 1fr 1fr; }
 .collect-facts .wide { grid-column: 1 / -1; }
@@ -689,23 +675,56 @@ dialog.collect-dlg { width: min(560px, calc(100vw - 32px)); }
   .stu-table .c-act { grid-column: 2; grid-row: 4 / span 2; align-self: center; width: auto; }
   .stu-table .c-act .collect-btn { min-height: 44px; padding: 0 18px; font-size: 14.5px; }
   .stu-table .collect-paid { display: none; }
-  dialog.collect-dlg { width: 100vw; }
-  .collect-two { grid-template-columns: 1fr; }
-  .collect-more summary { min-height: 44px; }
   .collect-share .btn { flex: 1 1 calc(50% - 4px); justify-content: center; min-height: 44px; }
   .collect-facts { grid-template-columns: 1fr 1fr; }
 }
-.collect-more summary { list-style: none; gap: 6px; }
-.collect-more summary::-webkit-details-marker { display: none; }
-.collect-more summary i { font-size: 12px; transition: transform var(--dur-fast) var(--ease); }
-.collect-more[open] summary i { transform: rotate(90deg); }
-.collect-dlg .odo-dlg-foot .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 @media (max-width: 767.98px) {
   .collect-share .btn.wide { flex-basis: 100%; }
-  .collect-dlg .odo-dlg-foot .btn-ghost:not(:only-child) { flex: 0 1 auto; padding-inline: 20px; }
 }
 @media (max-width: 767.98px) {
   .stu-table tbody tr { transition: background-color 900ms var(--ease); }
   .stu-table tbody tr.is-just-changed { background: var(--primary-soft); transition: none; }
   .stu-table tbody tr.is-just-changed > td { background: none; }
+}
+
+/* ---------------------------------------------------------------- Collect fee in a floating window (item 27)
+   The Collect fee page itself (embed_base.html) in an iframe: a large centred window on desktop, a full-screen sheet
+   with Back on phones. The window has a fixed size, so nothing moves while the page loads or after saving. */
+dialog.collect-dlg { width: min(1280px, calc(100vw - 48px)); height: calc(100dvh - 48px); max-height: none; overflow: hidden;
+  display: none; flex-direction: column; }
+dialog.collect-dlg[open] { display: flex; }
+.collect-bar { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 22px; border-bottom: 1px solid var(--hairline); }
+.collect-bar h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: var(--tracking-tight); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.collect-bar .collect-x { margin-left: auto; width: 40px; height: 40px; padding: 0; background-size: 14px; border-radius: 50%; }
+.collect-back { display: none; }
+.collect-frame { position: relative; flex: 1; min-height: 0; background: var(--bg); }
+.collect-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+.collect-frame iframe.is-loading { visibility: hidden; }
+.collect-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text-2); }
+.collect-loading[hidden] { display: none; }
+.collect-preview { position: sticky; top: 76px; }
+/* The card body is a one-column grid that may shrink below the month table's width (the table scrolls in its wrap). */
+.collect-main > .bd { grid-template-columns: minmax(0, 1fr); }
+.embed .collect-preview { top: 16px; }
+.embed .content { padding: 20px 24px 32px; }
+.embed .page-head { margin-bottom: 0; }
+.embed .page-head p { margin: 0; }
+.collect-done { max-width: 640px; width: 100%; margin-inline: auto; }
+.collect-done-head { display: flex; align-items: center; gap: 12px; padding: 20px 20px 4px; }
+.collect-done-head h2 { margin: 0; font-size: 19px; font-weight: 700; }
+.collect-done-head h2:focus { outline: none; }
+.collect-done-head p { margin: 2px 0 0; color: var(--text-2); font-size: 13.5px; }
+.collect-done .bd { padding: 16px 20px 20px; }
+.collect-done-btn { min-height: 48px; }
+@media (max-width: 767.98px) {
+  dialog.collect-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; border: 0;
+    padding-bottom: 0; padding-top: env(safe-area-inset-top); }
+  .collect-bar { padding: 8px 8px 8px 6px; gap: 4px; }
+  .collect-bar .collect-x { display: none; }
+  .collect-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 12px; font-weight: 600; }
+  .collect-bar h2 { font-size: 16px; }
+  .embed .content { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); }
+  .collect-preview { position: static; }
+  .collect-done-head { padding: 16px 16px 2px; }
+  .collect-done .bd { padding: 14px 16px 16px; }
 }

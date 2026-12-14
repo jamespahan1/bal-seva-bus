@@ -4,6 +4,7 @@ from __future__ import annotations
 from ..i18n import _
 import uuid
 from datetime import date
+from functools import partial
 
 from flask import Blueprint, abort, flash, redirect, render_template, request, send_file, url_for
 from flask_login import current_user
@@ -27,23 +28,22 @@ bp = Blueprint("payments", __name__, url_prefix="/payments")
 @bp.route("/collect", methods=["GET", "POST"])
 @require("payments.collect")
 def collect():
-    """Counter collection. `embed=1` is the same flow inside the Students list's Collect dialog (item 26): the form
-    and the saved receipt come back as dialog fragments instead of pages, with the list row to update in place."""
+    """Counter collection. `embed=1` is the same page inside the Students list's floating window (item 27): it is
+    rendered on embed_base.html (no menu or top bar), and after saving the window shows the receipt with the list
+    row to update in place."""
     student = db.session.get(Student, request.values.get("student_id", type=int) or 0)
     form = request.form
     embed = request.values.get("embed") == "1"
     back = _safe_back(request.values.get("back"))
-    page = "payments/_collect_dialog.html" if embed else "payments/collect.html"
+    page = partial(render_template, "payments/collect.html", embed=embed, back=back)
     if embed:
-        if student is None:
-            abort(404)
         locked = _viewing_locked_session()
-        if locked:  # POSTs are refused by the app's guard before they get here; this covers opening the dialog
-            return render_template(page, student=student, locked=locked), 409
+        if locked:  # POSTs are refused by the app's guard before they get here; this covers opening the window
+            return page(student=student, locked=locked), 409
     if request.method == "POST":
         if student is None:
             flash(_('Choose a student.'), "danger")
-            return redirect(url_for("payments.collect"))
+            return redirect(url_for("payments.collect", embed=1 if embed else None, back=back))
         try:
             paid_on = date.fromisoformat(form.get("paid_on")) if form.get("paid_on") else today()
             result = record_payment_safely(
@@ -56,20 +56,18 @@ def collect():
             else:
                 msg, kind = _('Payment saved. Receipt %(receipt_no)s.', receipt_no=result.payment.receipt_no), "success"
             if embed:
-                return _collect_done(result.payment, msg, kind)
+                return _collect_done(result.payment, msg, kind, back)
             flash(msg, kind)
             return redirect(url_for("payments.view", payment_id=result.payment.id, back=back))
         except DuplicateWarning as dup:
             db.session.rollback()
-            return render_template(page, student=student, form=form, duplicate=dup.existing, back=back,
-                                   **_collect_context(student, form.get("idempotency_key"))), 409
+            return page(student=student, form=form, duplicate=dup.existing,
+                        **_collect_context(student, form.get("idempotency_key"))), 409
         except (PaymentError, ValueError) as exc:
             db.session.rollback()
-            if not embed:
-                flash(str(exc), "danger")
-            return render_template(page, student=student, form=form, duplicate=None, error=str(exc), back=back,
-                                   **_collect_context(student, form.get("idempotency_key"))), 400
-    return render_template(page, student=student, form={}, duplicate=None, back=back, **_collect_context(student))
+            flash(str(exc), "danger")
+            return page(student=student, form=form, duplicate=None, **_collect_context(student, form.get("idempotency_key"))), 400
+    return page(student=student, form={}, duplicate=None, **_collect_context(student))
 
 
 def _safe_back(url):
@@ -86,11 +84,11 @@ def _viewing_locked_session():
     return None
 
 
-def _collect_done(payment, msg, kind):
+def _collect_done(payment, msg, kind, back):
     from .students import list_row_html
-    return render_template("payments/_collect_done.html", payment=payment, breakdown=payment_breakdown(payment),
-                           wa=_wa_context(payment), toast=msg, toast_kind=kind,
-                           row_html=list_row_html(payment.student, request.form.get("back")))
+    return render_template("payments/collect_done.html", payment=payment, breakdown=payment_breakdown(payment),
+                           wa=_wa_context(payment), toast=msg, toast_kind=kind, embed=True,
+                           row_html=list_row_html(payment.student, back))
 
 
 def _collect_context(student, key=None):
@@ -113,7 +111,8 @@ def student_search():
         results = db.session.scalars(select(Student).where(or_(
             Student.name.ilike(like), Student.admission_no.ilike(like), Student.parent_phone.ilike(like)))
             .order_by(Student.status, Student.name).limit(15)).all()
-    return render_template("payments/_search_results.html", results=results)
+    return render_template("payments/_search_results.html", results=results, embed=request.args.get("embed") == "1",
+                           back=_safe_back(request.args.get("back")))
 
 
 @bp.route("/")

@@ -20,12 +20,20 @@
   </table></div>
 </div>
 {% if can('payments.collect') and not (sess and sess.read_only) %}
-{# Collect from the list (item 26): the counter collect form for one student, in a dialog over the list. The form
-   comes from payments.collect?embed=1 and posts there (same service, receipt numbering, audit, notifications). #}
+{# Collect from the list (items 26, 27): the Collect fee page itself (payments.collect?embed=1) for one student, in a
+   large floating window over the list (a full-screen sheet on phones). Same form, service, receipts and audit. #}
 <dialog class="odo-dlg collect-dlg" id="collectDlg" aria-labelledby="collectDlgTitle">
-  <div data-collect-body><div class="collect-loading" role="status"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> {{ _('Loading…') }}</div></div>
+  <div class="collect-bar">
+    <button type="button" class="btn btn-ghost collect-back" data-collect-close><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ _('Back') }}</button>
+    <h2 id="collectDlgTitle">{{ _('Collect fee') }}</h2>
+    <button type="button" class="btn-close collect-x" data-collect-close aria-label="{{ _('Close') }}"></button>
+  </div>
+  <div class="collect-frame">
+    <div class="collect-loading" role="status" data-collect-loading><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> {{ _('Loading…') }}</div>
+    <iframe title="{{ _('Collect fee') }}" data-collect-frame></iframe>
+  </div>
 </dialog>
-<script type="application/json" id="collectText">{{ {'error': _('Could not reach the server. Check the connection and try again.'), 'loading': _('Loading…'), 'title': _('Collect fee'), 'close': _('Close')}|tojson }}</script>
+<script type="application/json" id="collectText">{{ {'error': _('Could not reach the server. Check the connection and try again.'), 'discard': _('Close without saving? The amount and details you entered will be lost.')}|tojson }}</script>
 {% endif %}
 {% endblock %}
 {% block scripts %}{% if can('payments.collect') and not (sess and sess.read_only) %}<script defer src="{{ asset('js/collect.js') }}"></script>{% endif %}{% endblock %}

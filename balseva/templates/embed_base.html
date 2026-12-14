@@ -1,0 +1,22 @@
+<!doctype html>
+{# A page shown inside a floating window over another page (item 27: Collect fee over the Students list). The same
+   page, blocks and assets as base.html, without the menu and top bar: the window around it has the title and close.
+   A page uses it with {% extends "embed_base.html" if embed else "base.html" %}. #}
+<html lang="{{ current_lang() }}" class="is-embed">
+<head>
+{% include "_head.html" %}
+  <title>{% block title %}{% endblock %} · Bal Seva</title>
+</head>
+<body class="embed {% block body_class %}{% endblock %}">
+<main class="content" id="main" tabindex="-1">
+  {% block page_head %}{% if self.lede()|trim or self.head_actions()|trim %}<div class="page-head">{% if self.lede()|trim %}<div>{% block lede %}{% endblock %}</div>{% endif %}{% block head_actions %}{% endblock %}</div>{% endif %}{% endblock %}
+  {% block content %}{% endblock %}
+</main>
+{% include "_flashes.html" %}
+<script>window.I18N = {{ js_catalog()|tojson }};</script>
+<script defer src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script defer src="{{ asset('vendor/htmx/htmx.min.js') }}"></script>
+<script defer src="{{ asset('js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

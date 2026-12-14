@@ -1,12 +1,15 @@
-{# The Collect dialog after saving (item 26): the receipt with print and share, the list row to update, a toast. #}
-<div data-collect-view="done" data-student="{{ payment.student_id }}" data-toast="{{ toast }}" data-toast-kind="{{ toast_kind }}">
-  <div class="odo-dlg-head">
+{% extends "embed_base.html" %}
+{# Collect fee in the Students list's floating window, after saving (item 27): the receipt with print and share,
+   then Done. The window updates the list row from the template below and shows the toast as it closes. #}
+{% block title %}{{ _('Receipt %(receipt_no)s', receipt_no=payment.receipt_no) }}{% endblock %}
+{% block content %}
+<div class="card-x collect-done" data-collect-view="done" data-student="{{ payment.student_id }}" data-toast="{{ toast }}" data-toast-kind="{{ toast_kind }}">
+  <div class="collect-done-head">
     <span class="collect-ok" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
-    <div><h3 id="collectDlgTitle" tabindex="-1">{{ _('Receipt %(receipt_no)s', receipt_no=payment.receipt_no) }}</h3>
+    <div><h2 id="collectDoneTitle" tabindex="-1">{{ _('Receipt %(receipt_no)s', receipt_no=payment.receipt_no) }}</h2>
       <p>{{ _('This payment was already saved (duplicate submit ignored).') if toast_kind == 'info' else _('Payment saved.') }}</p></div>
-    <button type="button" class="btn-close" data-collect-close aria-label="{{ _('Close') }}"></button>
   </div>
-  <div class="odo-dlg-body">
+  <div class="bd d-grid gap-3">
     <dl class="odo-facts collect-facts">
       <div><dt>{{ _('Student') }}</dt><dd>{{ payment.student.name }}</dd></div>
       <div><dt>{{ _('Amount') }}</dt><dd>{{ payment.amount|inr }}</dd></div>
@@ -20,9 +23,10 @@
       <a class="btn btn-brand wide" href="{{ url_for('payments.receipt', payment_id=payment.id) }}" target="_blank" rel="noopener" data-collect-first><i class="bi bi-printer" aria-hidden="true"></i> {{ _('PDF receipt') }}</a>
       {% if wa.manual %}<a class="btn btn-ghost wide" href="{{ wa.manual }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> {{ _('Share via WhatsApp (manual)') }}</a>{% endif %}
       <a class="btn btn-ghost" href="{{ url_for('payments.receipt', payment_id=payment.id, download=1) }}"><i class="bi bi-download" aria-hidden="true"></i> {{ _('Download') }}</a>
-      <a class="btn btn-ghost" href="{{ url_for('payments.view', payment_id=payment.id) }}"><i class="bi bi-receipt" aria-hidden="true"></i> {{ _('Open receipt') }}</a>
+      <a class="btn btn-ghost" href="{{ url_for('payments.view', payment_id=payment.id) }}" target="_blank" rel="noopener"><i class="bi bi-receipt" aria-hidden="true"></i> {{ _('Open receipt') }}</a>
     </div>
+    <button type="button" class="btn btn-ghost btn-lg collect-done-btn" data-collect-close>{{ _('Done') }}</button>
   </div>
-  <div class="odo-dlg-foot"><button type="button" class="btn btn-ghost" data-collect-close>{{ _('Done') }}</button></div>
   <template data-collect-row>{{ row_html|safe }}</template>
 </div>
+{% endblock %}

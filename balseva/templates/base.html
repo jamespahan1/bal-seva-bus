@@ -1,20 +1,8 @@
 <!doctype html>
 <html lang="{{ current_lang() }}">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="csrf-token" content="{{ csrf_token() }}">
-  {% include "_theme_head.html" %}
+{% include "_head.html" %}
   <title>{% block title %}{% endblock %} · Bal Seva</title>
-  <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
-  <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/glass.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/i18n.css') }}">
-  {% include "_icons_head.html" %}
-  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Bal Seva">
   <script>try { if (localStorage.getItem('sidebar-mini') === '1' && matchMedia('(min-width: 992px)').matches) document.documentElement.classList.add('sidebar-mini'); } catch (e) {}</script>
 </head>
 {% set is_driver = current_user.is_authenticated and current_user.role == 'driver' %}
@@ -109,13 +97,7 @@
     </main>
   </div>
 </div>
-{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}
-<div class="toast-stack" role="status" aria-live="polite">
-  {% for cat, msg in messages %}{% set kind = {'success': 'ok', 'danger': 'err', 'warning': 'warn'}.get(cat, 'info') %}
-  <div class="toast-x {{ kind }}" data-autohide="{{ 'no' if kind == 'err' else 'yes' }}"><span class="ti"><i class="bi {{ {'ok': 'bi-check-lg', 'err': 'bi-exclamation-lg', 'warn': 'bi-exclamation-lg'}.get(kind, 'bi-info-lg') }}"></i></span>
-    <div class="flex-grow-1">{{ msg }}</div><button type="button" class="x" aria-label="{{ _('Dismiss') }}">&times;</button></div>
-  {% endfor %}
-</div>{% endif %}{% endwith %}
+{% include "_flashes.html" %}
 {% if is_driver %}
 <nav class="bottom-nav" aria-label="{{ _('Driver menu') }}">
   {% set ep = request.endpoint or '' %}

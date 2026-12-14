@@ -1,0 +1,8 @@
+{# Flash messages as toasts (base.html and embed_base.html). #}
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}
+<div class="toast-stack" role="status" aria-live="polite">
+  {% for cat, msg in messages %}{% set kind = {'success': 'ok', 'danger': 'err', 'warning': 'warn'}.get(cat, 'info') %}
+  <div class="toast-x {{ kind }}" data-autohide="{{ 'no' if kind == 'err' else 'yes' }}"><span class="ti"><i class="bi {{ {'ok': 'bi-check-lg', 'err': 'bi-exclamation-lg', 'warn': 'bi-exclamation-lg'}.get(kind, 'bi-info-lg') }}"></i></span>
+    <div class="flex-grow-1">{{ msg }}</div><button type="button" class="x" aria-label="{{ _('Dismiss') }}">&times;</button></div>
+  {% endfor %}
+</div>{% endif %}{% endwith %}

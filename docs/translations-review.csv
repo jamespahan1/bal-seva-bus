@@ -208,8 +208,8 @@ Admission no,,एडमिशन नं.,,ভর্তি নং,,blueprints/stu
 Admission no %(adm)s is already used by another student,,एडमिशन नं. %(adm)s पहले से किसी दूसरे छात्र का है,,ভর্তি নং %(adm)s আগে থেকেই অন্য ছাত্রছাত্রীর,,services/bulk.py
 admission no %(adm)s repeats row %(seen_adm)s,,एडमिशन नं. %(adm)s पंक्ति %(seen_adm)s में दोबारा है,,ভর্তি নং %(adm)s সারি %(seen_adm)s-এ আবার আছে,,services/bulk.py
 Advance %(credit)s,,एडवांस %(credit)s,,অগ্রিম %(credit)s,,templates/students/_row.html
-Advance credit,,एडवांस जमा,,অগ্রিম জমা,,services/receipts.py templates/payments/_collect_dialog.html templates/payments/collect.html templates/students/detail.html
-advance credit %(amount)s,,एडवांस जमा %(amount)s,,অগ্রিম জমা %(amount)s,,services/receipts.py templates/payments/_collect_done.html templates/payments/view.html
+Advance credit,,एडवांस जमा,,অগ্রিম জমা,,services/receipts.py templates/payments/collect.html templates/students/detail.html
+advance credit %(amount)s,,एडवांस जमा %(amount)s,,অগ্রিম জমা %(amount)s,,services/receipts.py templates/payments/collect_done.html templates/payments/view.html
 Advance credit now,,अब एडवांस जमा,,এখন অগ্রিম জমা,,templates/approvals/index.html
 AI assistant questions,,AI सहायक से पूछे गए सवाल,,AI সহকারীকে করা প্রশ্ন,,services/users.py
 AI audit,,AI ऑडिट,,AI অডিট,,nav.py templates/ai/audit.html
@@ -248,7 +248,7 @@ Amount in words: %(words)s,,शब्दों में रकम: %(words)s,,�
 Amount must be between 0 and the held credit (%(held)s),,रकम 0 से रोकी गई जमा राशि (%(held)s) के बीच होनी चाहिए,,টাকা 0 থেকে আটকে রাখা জমার (%(held)s) মধ্যে হতে হবে,,services/heldcredit.py
 Amount must be between 0 and the held credit (%(unallocated)s),,रकम 0 से रोकी गई जमा राशि (%(unallocated)s) के बीच होनी चाहिए,,টাকা 0 থেকে আটকে রাখা জমার (%(unallocated)s) মধ্যে হতে হবে,,services/heldcredit.py
 Amount paid,,जमा की गई रकम,,জমা দেওয়া টাকা,,services/receipts.py
-Amount received,,मिली रकम,,পাওয়া টাকা,,templates/driver/collect.html templates/payments/_collect_dialog.html templates/payments/collect.html
+Amount received,,मिली रकम,,পাওয়া টাকা,,templates/driver/collect.html templates/payments/collect.html
 Amount Rs,,रकम Rs,,টাকা Rs,,templates/driver/expense_new.html templates/driver/fuel_review.html templates/expenses/_fields.html templates/maintenance/form.html
 An entry with an amount is added to Expenses (category Maintenance) automatically.,,राशि वाली एंट्री अपने-आप खर्च में जुड़ जाती है (श्रेणी: मरम्मत)।,,টাকার অঙ্কসহ এন্ট্রি নিজে থেকেই খরচে যোগ হয় (বিভাগ: রক্ষণাবেক্ষণ)।,,templates/maintenance/form.html
 and %(n)s more,,और %(n)s,,আরও %(n)sটি,,services/notifications.py
@@ -292,7 +292,7 @@ Audit log entries,,ऑडिट लॉग प्रविष्टियाँ,,
 Authorised Signature,,अधिकृत हस्ताक्षर,,অনুমোদিত স্বাক্ষর,,services/receipts.py
 Average %(km)s km a day,,औसत %(km)s किमी रोज़,,গড়ে দিনে %(km)s কিমি,,templates/fuel/odometer.html
 Awaiting approval,,मंज़ूरी बाकी,,অনুমোদনের অপেক্ষায়,,templates/approvals/index.html
-Back,,वापस,,ফিরে যান,,templates/bulk/import_errors.html
+Back,,वापस,,ফিরে যান,,templates/bulk/import_errors.html templates/students/index.html
 Back to %(label)s,,%(label)s पर लौटें,,%(label)s-এ ফিরুন,,templates/sessions/_banner.html
 Back to Students,,छात्रों की सूची पर वापस,,ছাত্রছাত্রীদের তালিকায় ফিরুন,,templates/payments/collect.html templates/payments/view.html
 Backup,,बैकअप,,ব্যাকআপ,,templates/admin/backups.html
@@ -300,13 +300,13 @@ Backup failed,,बैकअप नहीं हुआ,,ব্যাকআপ ব
 Backups,,बैकअप,,ব্যাকআপ,,nav.py templates/admin/backups.html templates/admin/data_reset.html templates/dashboard.html
 Bal Seva Bus,,बाल सेवा बस,,বাল সেবা বাস,,blueprints/push_pwa.py
 Bal Seva notifications work,,बाल सेवा की सूचनाएँ काम कर रही हैं,,বাল সেবার বিজ্ঞপ্তি কাজ করছে,,services/notifications.py
-Balance after,,बाद का बैलेंस,,পরের ব্যালান্স,,templates/approvals/index.html templates/payments/_collect_done.html templates/payments/view.html
+Balance after,,बाद का बैलेंस,,পরের ব্যালান্স,,templates/approvals/index.html templates/payments/collect_done.html templates/payments/view.html
 Balance before,,पहले का बैलेंस,,আগের ব্যালান্স,,templates/payments/view.html
 Balances,,बैलेंस,,ব্যালান্স,,templates/accounts/_nav.html
 Balances & transfers,,बैलेंस और ट्रांसफर,,ব্যালান্স ও ট্রান্সফার,,nav.py
 Balances are worked out from every posting; nothing is typed in by hand.,,बैलेंस हर पोस्टिंग से निकाले जाते हैं; कुछ भी हाथ से नहीं भरा जाता।,,ব্যালান্স প্রতিটি পোস্টিং থেকে হিসাব হয়; হাতে কিছু লেখা হয় না।,,templates/accounts/index.html
 "Balances shown are estimates for the whole of %(cur)s (all 11 months billed, payments and advances used). The exact amounts are worked out when the session starts.",,"दिखाए गए बकाया पूरे %(cur)s के अनुमान हैं (सभी 11 महीने बिल किए गए, भुगतान और अग्रिम घटाए गए)। सही राशि सत्र शुरू होने पर निकाली जाती है।",,"দেখানো বকেয়া পুরো %(cur)s-এর আনুমানিক হিসাব (১১ মাসই বিল করা, পেমেন্ট ও অগ্রিম বাদ দিয়ে)। সঠিক অঙ্ক সেশন শুরু হলে হিসাব হয়।",,templates/sessions/new.html
-Bank,,बैंक,,ব্যাংক,,services/ledger.py templates/driver/collect.html templates/payments/_collect_dialog.html templates/payments/collect.html
+Bank,,बैंक,,ব্যাংক,,services/ledger.py templates/driver/collect.html templates/payments/collect.html
 Bank Transfer,,बैंक ट्रांसफ़र,,ব্যাংক ট্রান্সফার,,models.py services/ledger.py
 Batch %(batch)s,,बैच %(batch)s,,ব্যাচ %(batch)s,,templates/whatsapp/batch.html
 Batteries,,बैटरी,,ব্যাটারি,,services/expenses.py
@@ -461,13 +461,14 @@ Clear transactions,,लेन-देन हटाएँ,,লেনদেন ম�
 "Clear transactions first, then clear drivers.",,"पहले लेन-देन हटाएँ, फिर ड्राइवर हटाएँ।",,"আগে লেনদেন মুছুন, তারপর ড্রাইভার মুছুন।",,templates/admin/data_reset.html
 click a bar to remind parents,,अभिभावकों को याद दिलाने के लिए बार पर क्लिक करें,,অভিভাবকদের মনে করাতে বারে ক্লিক করুন,,templates/dashboard.html
 Click for the monthly statement,,मासिक विवरण के लिए क्लिक करें,,মাসিক বিবরণী দেখতে ক্লিক করুন,,i18n.py
-Close,,बंद करें,,বন্ধ করুন,,templates/base.html templates/fuel/odometer.html templates/payments/_collect_dialog.html templates/payments/_collect_done.html …
+Close,,बंद करें,,বন্ধ করুন,,templates/base.html templates/fuel/odometer.html templates/students/index.html
+Close without saving? The amount and details you entered will be lost.,,सहेजे बिना बंद करें? आपकी भरी हुई राशि और विवरण हट जाएँगे।,,সেভ না করে বন্ধ করবেন? আপনার লেখা টাকার অঙ্ক ও বিবরণ মুছে যাবে।,,templates/students/index.html
 Closed,,बंद,,বন্ধ,,i18n.py templates/sessions/_switch.html templates/sessions/index.html
 Closing,,अंतिम,,শেষ,,services/accounts.py
 Code,,कोड,,কোড,,templates/accounts/modes.html
 Collect,,वसूली,,আদায়,,templates/base.html templates/driver/home.html templates/students/_row.html
 collect,,वसूलें,,আদায়,,templates/driver/students.html
-Collect fee,,फ़ीस वसूलें,,ফি আদায়,,nav.py templates/dashboard.html templates/payments/_collect_dialog.html templates/payments/collect.html …
+Collect fee,,फ़ीस वसूलें,,ফি আদায়,,nav.py templates/dashboard.html templates/payments/collect.html templates/students/detail.html …
 Collect fee from %(name)s,,%(name)s से फ़ीस वसूलें,,%(name)s-এর ফি আদায় করুন,,templates/students/_row.html
 Collected,,वसूल हुआ,,আদায় হয়েছে,,i18n.py templates/dashboard.html templates/reports/daily_summary.html
 Collected %(amount)s from %(n)s receipts,,%(n)s रसीदों से %(amount)s जमा,,%(n)sটি রসিদে %(amount)s জমা,,services/notifications.py
@@ -547,7 +548,6 @@ Data used: %(title)s (%(rows)s rows),,इस्तेमाल हुआ डे�
 Date,,तारीख,,তারিখ,,blueprints/fuel.py services/accounts.py templates/accounts/index.html templates/dashboard.html …
 Date cannot be in the future,,तारीख आगे की नहीं हो सकती,,তারিখ ভবিষ্যতের হতে পারে না,,services/accounts.py services/payments.py
 date not set,,तारीख नहीं,,তারিখ নেই,,templates/fuel/detail.html
-"Date, discount and note",,"तारीख, छूट और नोट",,"তারিখ, ছাড় ও নোট",,templates/payments/_collect_dialog.html
 Days,,दिन,,দিন,,templates/fuel/odometer.html
 Deactivate,,बंद करें,,নিষ্ক্রিয় করুন,,templates/masters/list.html
 Deactivate this %(thing)s?,,यह %(thing)s बंद करें?,,এই %(thing)s নিষ্ক্রিয় করবেন?,,templates/masters/list.html
@@ -579,11 +579,11 @@ Diesel/Petrol,,डीज़ल/पेट्रोल,,ডিজেল/পেট�
 Difference,,अंतर,,পার্থক্য,,services/stopfees.py templates/accounts/index.html
 Director account,,डायरेक्टर खाता,,ডিরেক্টর অ্যাকাউন্ট,,services/ledger.py
 Disabled,,बंद,,বন্ধ,,templates/admin/users.html
-Discount,,छूट,,ছাড়,,services/receipts.py services/reports.py templates/approvals/index.html templates/payments/_collect_done.html …
-Discount (optional),,छूट (ज़रूरी नहीं),,ছাড় (ঐচ্ছিক),,templates/payments/_collect_dialog.html templates/payments/collect.html
+Discount,,छूट,,ছাড়,,services/receipts.py services/reports.py templates/approvals/index.html templates/payments/collect_done.html …
+Discount (optional),,छूट (ज़रूरी नहीं),,ছাড় (ঐচ্ছিক),,templates/payments/collect.html
 Discount / month,,छूट / महीना,,ছাড় / মাস,,templates/students/detail.html
 Discount cannot exceed the amount due (%(due)s),,छूट बकाया रकम (%(due)s) से ज़्यादा नहीं हो सकती,,ছাড় বকেয়ার (%(due)s) বেশি হতে পারে না,,services/payments.py
-Dismiss,,हटाएँ,,সরান,,i18n.py templates/base.html
+Dismiss,,हटाएँ,,সরান,,i18n.py templates/_flashes.html
 Distance,,दूरी,,দূরত্ব,,templates/fuel/mileage.html templates/masters/fee_slabs.html templates/students/detail.html
 Distance (km),,दूरी (km),,দূরত্ব (km),,blueprints/students.py
 Distance and order must be numbers.,,दूरी और क्रम अंकों में होने चाहिए।,,দূরত্ব আর ক্রম সংখ্যায় দিতে হবে।,,blueprints/masters.py
@@ -600,9 +600,9 @@ Document saved.,,दस्तावेज़ सेव हो गया।,,ন�
 Documents,,दस्तावेज़,,নথি,,nav.py templates/documents/bus.html templates/documents/index.html templates/masters/_bus_tabs.html …
 Documents expiring,,ख़त्म होने वाले दस्तावेज़,,মেয়াদ ফুরোচ্ছে এমন কাগজপত্র,,templates/dashboard.html templates/reports/daily_summary.html
 Does not update a bus document,,बस का कोई दस्तावेज़ अपडेट नहीं करता,,বাসের কোনো কাগজ আপডেট করে না,,templates/expenses/categories.html
-Done,,पूरा,,শেষ,,i18n.py templates/payments/_collect_done.html
+Done,,पूरा,,শেষ,,i18n.py templates/payments/collect_done.html
 Done. A backup of everything before this was saved as %(name)s; restore it below to undo.,,हो गया। इससे पहले की हर चीज़ का बैकअप %(name)s नाम से सहेजा गया है; वापस लेने के लिए उसे नीचे से रिस्टोर करें।,,হয়ে গেছে। এর আগের সব কিছুর ব্যাকআপ %(name)s নামে রাখা হয়েছে; ফিরিয়ে আনতে নিচ থেকে সেটি রিস্টোর করুন।,,blueprints/admin.py
-Download,,डाउनलोड,,ডাউনলোড,,templates/_macros.html templates/payments/_collect_done.html
+Download,,डाउनलोड,,ডাউনলোড,,templates/_macros.html templates/payments/collect_done.html
 Download all buses,,सभी बसें डाउनलोड करें,,সব বাস ডাউনলোড করুন,,templates/bulk/index.html
 Download stop list,,स्टॉप सूची डाउनलोड करें,,স্টপ তালিকা ডাউনলোড করুন,,templates/fees/stop_fees.html
 Download this bus,,यह बस डाउनलोड करें,,এই বাস ডাউনলোড করুন,,templates/bulk/index.html
@@ -631,7 +631,7 @@ Drop only,,सिर्फ़ छोड़ना,,শুধু নামান�
 Drop stop,,छोड़ने का स्टॉप,,নামানোর স্টপ,,blueprints/students.py
 Due,,बकाया,,বকেয়া,,i18n.py templates/students/_row.html
 due %(date)s,,%(date)s को होनी है,,%(date)s তারিখে বাকি,,services/notifications.py
-Due as of today,,आज तक बकाया,,আজ পর্যন্ত বকেয়া,,templates/payments/_collect_dialog.html templates/payments/collect.html templates/students/detail.html
+Due as of today,,आज तक बकाया,,আজ পর্যন্ত বকেয়া,,templates/payments/collect.html templates/students/detail.html
 due at %(km)s km,,%(km)s कि.मी. पर होनी है,,%(km)s কিমিতে বাকি,,services/notifications.py
 due minus credit,,बकाया में से जमा घटाकर,,বকেয়া থেকে জমা বাদ দিয়ে,,templates/students/detail.html
 Due soon,,जल्द बाकी,,শীঘ্রই বাকি,,templates/maintenance/_due.html
@@ -730,7 +730,7 @@ Fee differs from stop fee,,फ़ीस स्टॉप फ़ीस से अ�
 Fee history,,फ़ीस इतिहास,,ফি-র ইতিহাস,,templates/students/detail.html
 Fee income,,फ़ीस आय,,ফি থেকে আয়,,services/accounts.py
 Fee month(s) settled,,चुकता फ़ीस महीने,,মেটানো ফি-র মাস,,services/receipts.py
-Fee months,,फ़ीस के महीने,,ফি-র মাস,,templates/payments/_collect_done.html templates/payments/view.html templates/sessions/index.html
+Fee months,,फ़ीस के महीने,,ফি-র মাস,,templates/payments/collect_done.html templates/payments/view.html templates/sessions/index.html
 Fee override,,अलग फ़ीस,,আলাদা ফি,,templates/students/detail.html
 "Fee payments, driver updates, vehicle reminders and system messages as they happen. Kept for 90 days.",,"फ़ीस भुगतान, ड्राइवरों की जानकारी, गाड़ियों के रिमाइंडर और सिस्टम संदेश, जैसे ही होते हैं। 90 दिन तक रखे जाते हैं।",,"ফি পেমেন্ট, চালকদের আপডেট, গাড়ির রিমাইন্ডার আর সিস্টেম বার্তা, ঘটার সঙ্গে সঙ্গে। ৯০ দিন রাখা হয়।",,templates/notifications/index.html
 Fee reminder,,फ़ीस रिमाइंडर,,ফি রিমাইন্ডার,,templates/students/detail.html
@@ -971,7 +971,7 @@ Monthly fee reminder,,मासिक फ़ीस रिमाइंडर,,ম
 Monthly income vs expenses %(session)s,,मासिक आय बनाम ख़र्च %(session)s,,মাসিক আয় বনাম খরচ %(session)s,,services/accounts.py
 Monthly statement,,मासिक विवरण,,মাসিক বিবরণী,,templates/dashboard.html
 "Months after %(month)s are upcoming, not due",,"%(month)s के बाद के महीने आने वाले हैं, अभी देय नहीं",,"%(month)s-এর পরের মাসগুলো আসছে, এখনও দেয় নয়",,templates/students/detail.html
-More than the due is kept as advance credit.,,बकाया से ज़्यादा रकम एडवांस जमा में रखी जाती है।,,বকেয়ার বেশি টাকা অগ্রিম জমা হিসেবে থাকে।,,templates/payments/_collect_dialog.html templates/payments/collect.html
+More than the due is kept as advance credit.,,बकाया से ज़्यादा रकम एडवांस जमा में रखी जाती है।,,বকেয়ার বেশি টাকা অগ্রিম জমা হিসেবে থাকে।,,templates/payments/collect.html
 Moved from the bus record,,बस के रिकॉर्ड से लाया गया,,বাসের রেকর্ড থেকে আনা,,templates/documents/detail.html
 moved to the next session as its opening balance,,अगले सत्र में शुरुआती बकाया के रूप में गया,,পরের সেশনে প্রারম্ভিক বকেয়া হিসেবে গেছে,,templates/students/detail.html
 moves down.,,नीचे जाता है।,,নিচে নামে।,,templates/fees/stop_fees.html
@@ -1027,7 +1027,7 @@ No backups on the server yet,,सर्वर पर अभी कोई बै�
 No bill file (legacy record),,बिल की फ़ाइल नहीं (पुराना रिकॉर्ड),,বিলের ফাইল নেই (পুরনো রেকর্ড),,templates/fuel/detail.html
 No bills yet,,अभी कोई बिल नहीं,,এখনও কোনো বিল নেই,,templates/driver/expense_list.html
 No bus,,कोई बस नहीं,,বাস নেই,,services/dashboard.py services/reports.py
-no bus,,कोई बस नहीं,,বাস নেই,,templates/payments/_collect_dialog.html templates/payments/_search_results.html templates/payments/collect.html
+no bus,,कोई बस नहीं,,বাস নেই,,templates/payments/_search_results.html templates/payments/collect.html
 No bus assigned yet,,अभी कोई बस नहीं दी गई,,এখনও কোনো বাস দেওয়া হয়নি,,templates/driver/home.html
 No bus is assigned to you. Ask the office.,,आपको कोई बस नहीं दी गई है। ऑफ़िस से पूछें।,,আপনাকে কোনো বাস দেওয়া হয়নি। অফিসে জিজ্ঞেস করুন।,,templates/driver/fuel_new.html templates/driver/odometer_new.html
 No buses,,कोई बस नहीं,,কোনো বাস নেই,,templates/fuel/mileage.html templates/reports/daily_summary.html
@@ -1132,7 +1132,7 @@ Nothing here yet,,यहाँ अभी कुछ नहीं,,এখানে
 Nothing in this period,,इस अवधि में कुछ नहीं,,এই সময়ে কিছু নেই,,templates/accounts/report.html
 "Nothing is changed automatically. To move a student to the stop fee, add new fee terms on the student page with the override left blank.",,अपने-आप कुछ नहीं बदलता। किसी छात्र को स्टॉप फ़ीस पर लाने के लिए छात्र पेज पर अलग फ़ीस ख़ाली छोड़कर नई फ़ीस शर्तें जोड़ें।,,নিজে থেকে কিছু বদলায় না। কাউকে স্টপ ফি-তে আনতে ছাত্রের পাতায় আলাদা ফি খালি রেখে নতুন ফি-র শর্ত যোগ করুন।,,services/stopfees.py
 Nothing is waiting for you,,आपके लिए कुछ भी बाकी नहीं है,,আপনার জন্য কিছুই অপেক্ষায় নেই,,templates/dashboard.html
-Nothing open,,कुछ खुला नहीं,,কিছু খোলা নেই,,templates/payments/_collect_dialog.html templates/payments/collect.html
+Nothing open,,कुछ खुला नहीं,,কিছু খোলা নেই,,templates/payments/collect.html
 Nothing submitted yet,,अभी कुछ नहीं भेजा,,এখনও কিছু পাঠানো হয়নি,,templates/driver/home.html
 Nothing was saved,,कुछ भी सेव नहीं हुआ,,কিছুই সেভ হয়নি,,templates/bulk/import_errors.html
 Notification settings saved.,,सूचना सेटिंग सहेजी गई।,,বিজ্ঞপ্তির সেটিং সংরক্ষিত।,,blueprints/notifications.py
@@ -1202,9 +1202,9 @@ Only with fees due today,,सिर्फ़ जिनकी आज फ़ीस
 Open,,खोलें,,খুলুন,,i18n.py templates/documents/bus.html templates/documents/index.html templates/expenses/index.html …
 Open documents,,दस्तावेज़ खोलें,,নথি খুলুন,,templates/masters/form.html
 Open full size,,पूरे आकार में खोलें,,পুরো মাপে খুলুন,,templates/fuel/detail.html
-Open months,,खुले महीने,,খোলা মাস,,templates/payments/_collect_dialog.html templates/payments/collect.html
+Open months,,खुले महीने,,খোলা মাস,,templates/payments/collect.html
 Open original,,मूल फ़ोटो खोलें,,মূল ছবি খুলুন,,templates/fuel/odometer.html
-Open receipt,,रसीद खोलें,,রসিদ খুলুন,,templates/payments/_collect_done.html
+Open receipt,,रसीद खोलें,,রসিদ খুলুন,,templates/payments/collect_done.html
 Open service entry,,सर्विस एंट्री खोलें,,সার্ভিস এন্ট্রি খুলুন,,templates/expenses/detail.html
 Open the current one,,मौजूदा खोलें,,বর্তমানটি খুলুন,,templates/documents/detail.html
 "Open this page on your phone and turn on notifications. On iPhone, first add the app to the Home Screen.",,यह पेज अपने फ़ोन पर खोलें और सूचनाएँ चालू करें। iPhone पर पहले ऐप को होम स्क्रीन पर जोड़ें।,,এই পেজটি আপনার ফোনে খুলুন এবং বিজ্ঞপ্তি চালু করুন। iPhone-এ আগে অ্যাপটি হোম স্ক্রিনে যোগ করুন।,,templates/admin/daily_summary.html
@@ -1248,7 +1248,7 @@ Paid by,,भुगतान का तरीका,,কীভাবে দিয
 Paid from,,किस खाते से दिया,,কোন অ্যাকাউন্ট থেকে দেওয়া,,services/accounts.py templates/expenses/_fields.html templates/expenses/detail.html templates/expenses/index.html …
 Paid from (payment mode),,किससे भुगतान (भुगतान का तरीका),,কোথা থেকে পরিশোধ (পেমেন্টের ধরন),,templates/maintenance/form.html
 Paid on,,भुगतान की तारीख,,পেমেন্টের তারিখ,,templates/approvals/index.html
-Paid up,,पूरा जमा,,পুরো জমা,,templates/driver/collect.html templates/payments/_collect_dialog.html templates/payments/collect.html templates/students/_row.html
+Paid up,,पूरा जमा,,পুরো জমা,,templates/driver/collect.html templates/payments/collect.html templates/students/_row.html
 Parent,,अभिभावक,,অভিভাবক,,services/receipts.py templates/students/detail.html templates/students/index.html templates/whatsapp/send.html
 Parent copy,,अभिभावक प्रति,,অভিভাবকের কপি,,services/receipts.py
 Parent name,,अभिभावक का नाम,,অভিভাবকের নাম,,blueprints/students.py services/bulk.py
@@ -1263,7 +1263,7 @@ Paused,,रुका हुआ,,স্থগিত,,i18n.py
 Paused months,,रुके हुए महीने,,স্থগিত মাস,,templates/students/detail.html
 Payment confirmation,,भुगतान की पुष्टि,,পেমেন্টের নিশ্চিতকরণ,,services/whatsapp.py
 Payment Date,,भुगतान की तारीख,,পেমেন্টের তারিখ,,services/receipts.py
-Payment date,,भुगतान की तारीख,,পেমেন্টের তারিখ,,templates/payments/_collect_dialog.html templates/payments/collect.html
+Payment date,,भुगतान की तारीख,,পেমেন্টের তারিখ,,templates/payments/collect.html
 Payment date cannot be in the future,,भुगतान की तारीख आगे की नहीं हो सकती,,পেমেন্টের তারিখ ভবিষ্যতের হতে পারে না,,services/payments.py
 Payment details,,भुगतान का विवरण,,পেমেন্টের বিবরণ,,templates/payments/collect.html
 Payment mode corrected. Receipt %(receipt_no)s keeps its number.,,भुगतान मोड सुधारा गया। रसीद %(receipt_no)s का नंबर वही रहेगा।,,পেমেন্ট মোড ঠিক করা হয়েছে। রসিদ %(receipt_no)s-এর নম্বর একই থাকবে।,,blueprints/payments.py
@@ -1272,15 +1272,15 @@ Payment modes & accounts,,भुगतान मोड और खाते,,প�
 Payment modes & which account each posts to,,भुगतान मोड और हर मोड किस खाते में जाता है,,পেমেন্ট মোড আর প্রতিটি মোড কোন অ্যাকাউন্টে যায়,,templates/accounts/index.html
 Payment recorded,,भुगतान दर्ज हुआ,,পেমেন্ট নথিভুক্ত,,services/notifications.py
 Payment reversed,,भुगतान रद्द हुआ,,পেমেন্ট বাতিল,,services/notifications.py
-Payment saved.,,भुगतान सेव हो गया।,,পেমেন্ট সেভ হয়েছে।,,templates/payments/_collect_done.html
+Payment saved.,,भुगतान सेव हो गया।,,পেমেন্ট সেভ হয়েছে।,,templates/payments/collect_done.html
 Payment saved. Receipt %(receipt_no)s.,,भुगतान सेव हुआ। रसीद %(receipt_no)s।,,পেমেন্ট সেভ হয়েছে। রসিদ %(receipt_no)s।,,blueprints/payments.py
 Payments,,भुगतान,,পেমেন্ট,,nav.py templates/payments/index.html templates/students/detail.html
 Payments and receipts,,भुगतान और रसीदें,,পেমেন্ট ও রসিদ,,services/users.py
 Payments needing a mode,,जिन भुगतानों का मोड तय नहीं,,যে পেমেন্টের মোড ঠিক নেই,,nav.py templates/payments/needs_mode.html
-payments settle the oldest first,,भुगतान सबसे पुराने महीने से चुकता होता है,,পেমেন্ট সবচেয়ে পুরনো মাস থেকে মেটে,,templates/payments/_collect_dialog.html templates/payments/collect.html
+payments settle the oldest first,,भुगतान सबसे पुराने महीने से चुकता होता है,,পেমেন্ট সবচেয়ে পুরনো মাস থেকে মেটে,,templates/payments/collect.html
 PDF,,PDF,,PDF,,templates/_macros.html templates/maintenance/detail.html
 PDF bill,,PDF बिल,,PDF বিল,,i18n.py
-PDF receipt,,PDF रसीद,,PDF রসিদ,,templates/payments/_collect_done.html templates/payments/index.html templates/payments/view.html
+PDF receipt,,PDF रसीद,,PDF রসিদ,,templates/payments/collect_done.html templates/payments/index.html templates/payments/view.html
 Pending,,बाकी,,বাকি,,i18n.py services/reports.py templates/reports/collection.html
 Pending approvals,,बाकी मंज़ूरियाँ,,অপেক্ষায় থাকা অনুমোদন,,templates/ai/_chat.html templates/dashboard.html
 Pending fees on Bus 1,,Bus 1 पर बाकी फ़ीस,,Bus 1-এ বাকি ফি,,templates/ai/_chat.html
@@ -1302,7 +1302,7 @@ Please set a new password before continuing.,,आगे बढ़ने से �
 Please sign in to open this page.,,यह पेज खोलने के लिए लॉग इन करें।,,এই পাতা খুলতে লগইন করুন।,,__init__.py
 "Please upload a photo (JPEG/PNG), not a PDF",,"कृपया फ़ोटो (JPEG/PNG) अपलोड करें, PDF नहीं",,"অনুগ্রহ করে ছবি (JPEG/PNG) আপলোড করুন, PDF নয়",,services/uploads.py
 Possible duplicate of fuel entry %(entries)s,Possible duplicate of fuel entries %(entries)s,फ़्यूल एंट्री %(entries)s का संभावित डुप्लिकेट,फ़्यूल एंट्री %(entries)s का संभावित डुप्लिकेट,ফুয়েল এন্ট্রি %(entries)s-এর সম্ভাব্য ডুপ্লিকেট,ফুয়েল এন্ট্রি %(entries)s-এর সম্ভাব্য ডুপ্লিকেট,services/fuel.py
-Possible duplicate.,,संभावित डुप्लिकेट।,,সম্ভাব্য ডুপ্লিকেট।,,templates/payments/_collect_dialog.html templates/payments/collect.html
+Possible duplicate.,,संभावित डुप्लिकेट।,,সম্ভাব্য ডুপ্লিকেট।,,templates/payments/collect.html
 Posts to account,,किस खाते में जाता है,,কোন অ্যাকাউন্টে যায়,,templates/accounts/modes.html
 Prev. balance,,पिछला बैलेंस,,আগের ব্যালান্স,,services/reports.py templates/reports/collection.html
 Preview,,पूर्वावलोकन,,প্রিভিউ,,templates/admin/daily_summary.html templates/whatsapp/templates.html
@@ -1353,8 +1353,8 @@ Receipt,,रसीद,,রসিদ,,services/accounts.py templates/dashboard.ht
 receipt %(no)s,,रसीद %(no)s,,রসিদ %(no)s,,services/notifications.py
 "Receipt %(no)s reversed (%(amount)s, %(student)s)",,"रसीद %(no)s रद्द (%(amount)s, %(student)s)",,"রসিদ %(no)s বাতিল (%(amount)s, %(student)s)",,services/notifications.py
 Receipt %(number)s,,रसीद %(number)s,,রসিদ %(number)s,,services/receipts.py
-Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment.,,रसीद %(receipt)s में इस छात्र के लिए %(date)s को %(mode)s से %(amount)s पहले से दर्ज है। सिर्फ़ तभी दोबारा सेव करें जब यह अलग भुगतान हो।,,রসিদ %(receipt)s-এ এই ছাত্রছাত্রীর জন্য %(date)s তারিখে %(mode)s-এ %(amount)s আগেই লেখা আছে। এটা আলাদা পেমেন্ট হলে তবেই আবার সেভ করুন।,,templates/payments/_collect_dialog.html templates/payments/collect.html
-Receipt %(receipt_no)s,,रसीद %(receipt_no)s,,রসিদ %(receipt_no)s,,templates/payments/_collect_done.html templates/payments/view.html
+Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment.,,रसीद %(receipt)s में इस छात्र के लिए %(date)s को %(mode)s से %(amount)s पहले से दर्ज है। सिर्फ़ तभी दोबारा सेव करें जब यह अलग भुगतान हो।,,রসিদ %(receipt)s-এ এই ছাত্রছাত্রীর জন্য %(date)s তারিখে %(mode)s-এ %(amount)s আগেই লেখা আছে। এটা আলাদা পেমেন্ট হলে তবেই আবার সেভ করুন।,,templates/payments/collect.html
+Receipt %(receipt_no)s,,रसीद %(receipt_no)s,,রসিদ %(receipt_no)s,,templates/payments/collect_done.html templates/payments/view.html
 Receipt %(receipt_no)s cancelled. A reversal record was kept.,,रसीद %(receipt_no)s रद्द हुई। रिवर्सल का रिकॉर्ड रखा गया।,,রসিদ %(receipt_no)s বাতিল হয়েছে। রিভার্সালের রেকর্ড রাখা হয়েছে।,,blueprints/payments.py
 Receipt %(v)s,,रसीद %(v)s,,রসিদ %(v)s,,templates/driver/submissions.html
 Receipt / reason,,रसीद / कारण,,রসিদ / কারণ,,templates/approvals/index.html
@@ -1395,7 +1395,7 @@ Records that stay:,,जो रिकॉर्ड बने रहेंगे:,,
 Ref,,रेफ़.,,রেফ.,,services/receipts.py
 Reference,,रेफ़रेंस,,রেফারেন্স,,templates/accounts/index.html templates/approvals/index.html
 reference (if needed),,रेफ़रेंस (ज़रूरत हो तो),,রেফারেন্স (দরকার হলে),,templates/payments/view.html
-Reference (UPI / cheque / bank),,रेफ़रेंस (UPI / चेक / बैंक),,রেফারেন্স (UPI / চেক / ব্যাংক),,templates/payments/_collect_dialog.html templates/payments/collect.html
+Reference (UPI / cheque / bank),,रेफ़रेंस (UPI / चेक / बैंक),,রেফারেন্স (UPI / চেক / ব্যাংক),,templates/payments/collect.html
 Reference fee,,संदर्भ फ़ीस,,রেফারেন্স ফি,,blueprints/masters.py
 Reference fee (info only),,संदर्भ फ़ीस (सिर्फ़ जानकारी के लिए),,রেফারেন্স ফি (শুধু তথ্যের জন্য),,blueprints/masters.py
 Reference required,,रेफ़रेंस ज़रूरी,,রেফারেন্স লাগবে,,templates/accounts/modes.html
@@ -1430,7 +1430,7 @@ reply,,जवाब,,উত্তর,,templates/students/detail.html
 Report,,रिपोर्ट,,রিপোর্ট,,services/accounts.py
 Reported,,बताई गई,,জানানো,,templates/approvals/index.html
 Reports,,रिपोर्ट,,রিপোর্ট,,nav.py
-Required for cheque and bank transfer,,चेक और बैंक ट्रांसफ़र के लिए ज़रूरी,,চেক আর ব্যাংক ট্রান্সফারে লাগবে,,templates/payments/_collect_dialog.html templates/payments/collect.html
+Required for cheque and bank transfer,,चेक और बैंक ट्रांसफ़र के लिए ज़रूरी,,চেক আর ব্যাংক ট্রান্সফারে লাগবে,,templates/payments/collect.html
 Reset everything,,सब कुछ रीसेट करें,,সব কিছু রিসেট করুন,,templates/admin/data_reset.html
 Resolved,,निपटाया,,নিষ্পত্তি,,templates/approvals/index.html
 rest of the session,,सत्र के बाकी महीने,,সেশনের বাকি মাস,,templates/students/detail.html
@@ -1468,8 +1468,8 @@ Running,,चल रहा है,,চলছে,,i18n.py
 Same as the current reading.,,अभी की रीडिंग जैसी ही।,,বর্তমান রিডিংয়ের মতোই।,,templates/fuel/odometer.html
 Sandstone,,सैंडस्टोन,,স্যান্ডস্টোন,,blueprints/prefs.py templates/_palette_switch.html
 Save,,सेव करें,,সেভ করুন,,templates/accounts/modes.html templates/admin/daily_summary.html templates/admin/user_form.html templates/documents/form.html …
-Save & issue receipt,,सेव करें और रसीद दें,,সেভ করে রসিদ দিন,,templates/payments/_collect_dialog.html templates/payments/collect.html
-Save anyway,,फिर भी सेव करें,,তবুও সেভ করুন,,templates/payments/_collect_dialog.html templates/payments/collect.html
+Save & issue receipt,,सेव करें और रसीद दें,,সেভ করে রসিদ দিন,,templates/payments/collect.html
+Save anyway,,फिर भी सेव करें,,তবুও সেভ করুন,,templates/payments/collect.html
 Save billing settings,,बिलिंग सेटिंग सेव करें,,বিলিং সেটিং সেভ করুন,,templates/students/detail.html
 Save changed fees,,बदली फ़ीस सेव करें,,বদলানো ফি সেভ করুন,,templates/fees/stop_fees.html
 Save changes,,बदलाव सेव करें,,পরিবর্তন সেভ করুন,,templates/driver/odometer_edit.html
@@ -1536,7 +1536,7 @@ Sessions (June – May),,सत्र (जून – मई),,সেশন (জ�
 Setting saved.,,सेटिंग सेव हुई।,,সেটিং সেভ হয়েছে।,,blueprints/admin.py blueprints/feeadmin.py
 Settings,,सेटिंग्स,,সেটিংস,,nav.py templates/notifications/_panel.html templates/notifications/index.html
 Settled,,चुकता,,মেটানো,,i18n.py templates/reports/collection.html
-Share via WhatsApp (manual),,WhatsApp से भेजें (हाथ से),,WhatsApp-এ শেয়ার (হাতে),,templates/payments/_collect_done.html templates/payments/view.html templates/students/detail.html
+Share via WhatsApp (manual),,WhatsApp से भेजें (हाथ से),,WhatsApp-এ শেয়ার (হাতে),,templates/payments/collect_done.html templates/payments/view.html templates/students/detail.html
 "short code, e.g. card",,"छोटा कोड, जैसे card",,"ছোট কোড, যেমন card",,templates/accounts/modes.html
 Show,,दिखाएँ,,দেখান,,templates/accounts/report.html templates/fuel/mileage.html templates/fuel/odometer.html templates/reports/collection.html …
 Show deleted (%(num)s),,हटाए गए दिखाएँ (%(num)s),,মুছে ফেলা দেখান (%(num)s),,templates/admin/users.html
@@ -1693,7 +1693,7 @@ This month's collections,,इस महीने की वसूली,,এই 
 This month's income vs expenses,,इस महीने की आय बनाम ख़र्च,,এই মাসের আয় বনাম খরচ,,templates/ai/_chat.html
 This payment has no held credit,,इस भुगतान में कोई रोकी गई जमा नहीं है,,এই পেমেন্টে কোনো আটকে রাখা জমা নেই,,services/heldcredit.py
 This payment is already reversed,,यह भुगतान पहले ही रिवर्स हो चुका है,,এই পেমেন্ট আগেই রিভার্স হয়ে গেছে,,services/payments.py
-This payment was already saved (duplicate submit ignored).,,यह भुगतान पहले ही सेव हो चुका था (दोबारा भेजना अनदेखा किया)।,,এই পেমেন্ট আগেই সেভ হয়েছিল (আবার পাঠানোটা বাদ দেওয়া হয়েছে)।,,blueprints/payments.py templates/payments/_collect_done.html
+This payment was already saved (duplicate submit ignored).,,यह भुगतान पहले ही सेव हो चुका था (दोबारा भेजना अनदेखा किया)।,,এই পেমেন্ট আগেই সেভ হয়েছিল (আবার পাঠানোটা বাদ দেওয়া হয়েছে)।,,blueprints/payments.py templates/payments/collect_done.html
 This phone,,यह फ़ोन,,এই ফোন,,templates/notifications/settings.html
 This student is not on your bus,,यह छात्र आपकी बस में नहीं है,,এই ছাত্রছাত্রী আপনার বাসে নেই,,services/payments.py
 This submission has already been resolved,,इस एंट्री का फ़ैसला पहले ही हो चुका है,,এই এন্ট্রির নিষ্পত্তি আগেই হয়ে গেছে,,services/payments.py

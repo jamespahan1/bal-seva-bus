@@ -1,22 +1,27 @@
-{% extends "base.html" %}
+{# Collect fee. The same page opens in the Students list's floating window (embed=1, item 27): embed_base.html
+   instead of base.html, so everything on this page is there too. -#}
+{% extends "embed_base.html" if embed else "base.html" %}
 {% from "_macros.html" import badge, csrf %}
 {% block title %}{{ _('Collect fee') }}{% endblock %}
 {% block lede %}<p>{{ _('Office counter receipt: issued immediately, no approval needed.') }}</p>{% endblock %}
-{% block head_actions %}{% if back %}<div class="actions"><a class="btn btn-ghost" href="{{ back }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ _('Back to Students') }}</a></div>{% endif %}{% endblock %}
+{% block head_actions %}{% if back and not embed %}<div class="actions"><a class="btn btn-ghost" href="{{ back }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ _('Back to Students') }}</a></div>{% endif %}{% endblock %}
 {% block content %}
-<div class="row g-3">
+{% if locked %}
+<div class="alert alert-danger" role="alert" data-collect-view="locked"><i class="bi bi-lock" aria-hidden="true"></i><div>{{ locked }}</div></div>
+{% else %}
+<div class="row g-3"{% if embed %} data-collect-view="form"{% if form %} data-collect-unsaved{% endif %}{% endif %}>
   <div class="col-xl-7">
-    <div class="card-x">
+    <div class="card-x collect-main">
       <div class="hd"><h2>{{ _('Payment details') }}</h2></div>
       <div class="bd d-grid gap-3">
         <div class="position-relative"><label class="form-label" for="studentSearch">{{ _('Student') }}</label>
           <div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span>
           <input class="form-control" id="studentSearch" type="search" name="q" placeholder="{{ _('Type a name, admission no or phone…') }}" autocomplete="off" {{ 'autofocus' if not student }}
-                 hx-get="{{ url_for('payments.student_search') }}" hx-trigger="input changed delay:200ms" hx-target="#results"></div>
+                 hx-get="{{ url_for('payments.student_search', embed=1, back=back) if embed else url_for('payments.student_search') }}" hx-trigger="input changed delay:200ms" hx-target="#results"></div>
           <div id="results"></div></div>
         {% if student %}
         <div class="amount-hero"><span class="avatar">{{ student.name|initials }}</span>
-          <div><a class="fw-semibold text-reset" href="{{ url_for('students.detail', student_id=student.id) }}">{{ student.name }}</a>
+          <div><a class="fw-semibold text-reset" href="{{ url_for('students.detail', student_id=student.id) }}"{% if embed %} target="_blank" rel="noopener"{% endif %}>{{ student.name }}</a>
             <div class="small text-muted">{{ student.class_division }} · {{ student.bus.name if student.bus else _('no bus') }} · {{ student.parent_phone or _('no phone') }}</div></div>
           <div class="end">{% if balance.net_due > 0 %}<span class="due-pill">{{ _('%(net_due)s due', net_due=balance.net_due|inr) }}</span>{% else %}<span class="due-pill ok">{{ _('Paid up') }}</span>{% endif %}</div></div>
         <div><div class="form-label">{{ _('Open months') }} <span class="text-muted fw-normal">· {{ _('payments settle the oldest first') }}</span></div>
@@ -24,10 +29,10 @@
           {% for r in rows %}<tr><td>{{ r.label }}</td><td>{{ badge(r.status) }}</td><td class="num">{{ r.billed|inr }}</td><td class="num {{ 'text-danger' if r.status in ('due', 'partial') }}">{{ r.outstanding|inr }}</td></tr>
           {% else %}<tr><td colspan="4" class="text-muted text-center py-3">{{ _('Nothing open') }}</td></tr>{% endfor %}</tbody></table></div></div></div>
         {% if duplicate %}
-        <div class="alert alert-warning"><i class="bi bi-exclamation-triangle"></i><div><strong>{{ _('Possible duplicate.') }}</strong> {{ _('Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment.', receipt=('<a href="' ~ url_for('payments.view', payment_id=duplicate.id) ~ '">' ~ duplicate.receipt_no ~ '</a>')|safe, amount=duplicate.amount|inr, mode=duplicate.mode_label, date=duplicate.paid_on|d) }}</div></div>
+        <div class="alert alert-warning"><i class="bi bi-exclamation-triangle"></i><div><strong>{{ _('Possible duplicate.') }}</strong> {{ _('Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment.', receipt=('<a href="' ~ url_for('payments.view', payment_id=duplicate.id) ~ ('" target="_blank" rel="noopener">' if embed else '">') ~ duplicate.receipt_no ~ '</a>')|safe, amount=duplicate.amount|inr, mode=duplicate.mode_label, date=duplicate.paid_on|d) }}</div></div>
         {% endif %}
         <form method="post" id="collectForm" class="d-grid gap-3" data-once>{{ csrf() }}
-          <input type="hidden" name="student_id" value="{{ student.id }}"><input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">{% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+          <input type="hidden" name="student_id" value="{{ student.id }}"><input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">{% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}{% if embed %}<input type="hidden" name="embed" value="1">{% endif %}
           {% if duplicate %}<input type="hidden" name="confirm_duplicate" value="1">{% endif %}
           <div class="row g-3">
             <div class="col-md-6"><label class="form-label" for="amt">{{ _('Amount received') }}</label>
@@ -49,7 +54,7 @@
   </div>
   <div class="col-xl-5">
     {% if student %}
-    <div class="card-x" style="position:sticky;top:76px">
+    <div class="card-x collect-preview">
       <div class="hd"><h2>{{ _('Receipt preview') }}</h2><span class="right"><span class="badge-x b-brand">{{ _('Draft') }}</span></span></div>
       <div class="bd d-grid gap-3">
         <dl class="facts">
@@ -67,4 +72,5 @@
     {% endif %}
   </div>
 </div>
+{% endif %}
 {% endblock %}

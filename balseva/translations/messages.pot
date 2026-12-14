@@ -1143,8 +1143,7 @@ msgstr ""
 msgid "Advance %(credit)s"
 msgstr ""
 
-#: balseva/services/receipts.py balseva/templates/payments/_collect_dialog.html
-#: balseva/templates/payments/collect.html
+#: balseva/services/receipts.py balseva/templates/payments/collect.html
 #: balseva/templates/students/detail.html
 msgid "Advance credit"
 msgstr ""
@@ -1280,7 +1279,7 @@ msgstr ""
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 #: balseva/templates/maintenance/index.html
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html balseva/templates/students/detail.html
@@ -1318,7 +1317,6 @@ msgid "Amount paid"
 msgstr ""
 
 #: balseva/templates/driver/collect.html
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Amount received"
 msgstr ""
@@ -1490,6 +1488,7 @@ msgid "Awaiting approval"
 msgstr ""
 
 #: balseva/templates/bulk/import_errors.html
+#: balseva/templates/students/index.html
 msgid "Back"
 msgstr ""
 
@@ -1524,7 +1523,7 @@ msgid "Bal Seva notifications work"
 msgstr ""
 
 #: balseva/templates/approvals/index.html
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/view.html
 msgid "Balance after"
 msgstr ""
@@ -1554,7 +1553,6 @@ msgid ""
 msgstr ""
 
 #: balseva/services/ledger.py balseva/templates/driver/collect.html
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Bank"
 msgstr ""
@@ -1851,7 +1849,6 @@ msgstr ""
 #: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/expenses/new.html balseva/templates/fuel/odometer.html
 #: balseva/templates/maintenance/form.html balseva/templates/masters/form.html
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/sessions/new.html balseva/templates/students/form.html
 msgid "Cancel"
 msgstr ""
@@ -2225,10 +2222,12 @@ msgid "Click for the monthly statement"
 msgstr ""
 
 #: balseva/templates/base.html balseva/templates/fuel/odometer.html
-#: balseva/templates/payments/_collect_dialog.html
-#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/students/index.html
 msgid "Close"
+msgstr ""
+
+#: balseva/templates/students/index.html
+msgid "Close without saving? The amount and details you entered will be lost."
 msgstr ""
 
 #: balseva/i18n.py balseva/templates/sessions/_switch.html
@@ -2250,7 +2249,6 @@ msgid "Collect"
 msgstr ""
 
 #: balseva/nav.py balseva/templates/dashboard.html
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 #: balseva/templates/students/detail.html balseva/templates/students/index.html
 msgid "Collect fee"
@@ -2592,7 +2590,7 @@ msgstr ""
 #: balseva/templates/maintenance/detail.html
 #: balseva/templates/maintenance/form.html
 #: balseva/templates/maintenance/index.html
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html
@@ -2603,10 +2601,6 @@ msgstr ""
 
 #: balseva/services/accounts.py balseva/services/payments.py
 msgid "Date cannot be in the future"
-msgstr ""
-
-#: balseva/templates/payments/_collect_dialog.html
-msgid "Date, discount and note"
 msgstr ""
 
 #: balseva/templates/fuel/odometer.html
@@ -2741,14 +2735,13 @@ msgstr ""
 
 #: balseva/services/receipts.py balseva/services/reports.py
 #: balseva/templates/approvals/index.html
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/index.html balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/students/detail.html
 msgid "Discount"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Discount (optional)"
 msgstr ""
@@ -2762,7 +2755,7 @@ msgstr ""
 msgid "Discount cannot exceed the amount due (%(due)s)"
 msgstr ""
 
-#: balseva/i18n.py balseva/templates/base.html
+#: balseva/i18n.py balseva/templates/_flashes.html
 msgid "Dismiss"
 msgstr ""
 
@@ -2837,7 +2830,7 @@ msgstr ""
 msgid "Does not update a bus document"
 msgstr ""
 
-#: balseva/i18n.py balseva/templates/payments/_collect_done.html
+#: balseva/i18n.py balseva/templates/payments/collect_done.html
 msgid "Done"
 msgstr ""
 
@@ -2848,7 +2841,7 @@ msgid ""
 "it below to undo."
 msgstr ""
 
-#: balseva/templates/_macros.html balseva/templates/payments/_collect_done.html
+#: balseva/templates/_macros.html balseva/templates/payments/collect_done.html
 msgid "Download"
 msgstr ""
 
@@ -2976,7 +2969,6 @@ msgstr ""
 msgid "Due"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 #: balseva/templates/students/detail.html
 msgid "Due as of today"
@@ -3373,7 +3365,7 @@ msgstr ""
 msgid "Fee month(s) settled"
 msgstr ""
 
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/view.html balseva/templates/sessions/index.html
 msgid "Fee months"
 msgstr ""
@@ -4301,9 +4293,8 @@ msgstr ""
 #: balseva/blueprints/accounts.py balseva/services/accounts.py
 #: balseva/services/receipts.py balseva/templates/approvals/index.html
 #: balseva/templates/dashboard.html balseva/templates/fees/held_credit.html
-#: balseva/templates/payments/_collect_dialog.html
-#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/collect.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/index.html balseva/templates/payments/view.html
 #: balseva/templates/students/detail.html
 msgid "Mode"
@@ -4366,7 +4357,6 @@ msgstr ""
 msgid "Months after %(month)s are upcoming, not due"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "More than the due is kept as advance credit."
 msgstr ""
@@ -4897,9 +4887,7 @@ msgstr ""
 
 #: balseva/blueprints/fuel.py balseva/templates/accounts/index.html
 #: balseva/templates/driver/collect.html balseva/templates/fuel/mileage.html
-#: balseva/templates/fuel/odometer.html
-#: balseva/templates/payments/_collect_dialog.html
-#: balseva/templates/payments/collect.html
+#: balseva/templates/fuel/odometer.html balseva/templates/payments/collect.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html balseva/templates/whatsapp/send.html
 msgid "Note"
@@ -4956,7 +4944,6 @@ msgstr ""
 msgid "Nothing is waiting for you"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Nothing open"
 msgstr ""
@@ -5261,7 +5248,6 @@ msgstr ""
 msgid "Open full size"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Open months"
 msgstr ""
@@ -5270,7 +5256,7 @@ msgstr ""
 msgid "Open original"
 msgstr ""
 
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 msgid "Open receipt"
 msgstr ""
 
@@ -5415,7 +5401,7 @@ msgstr ""
 msgid "PDF bill"
 msgstr ""
 
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/index.html balseva/templates/payments/view.html
 msgid "PDF receipt"
 msgstr ""
@@ -5475,7 +5461,6 @@ msgid "Paid on"
 msgstr ""
 
 #: balseva/templates/driver/collect.html
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html balseva/templates/students/_row.html
 msgid "Paid up"
 msgstr ""
@@ -5540,7 +5525,6 @@ msgstr ""
 msgid "Payment confirmation"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Payment date"
 msgstr ""
@@ -5579,7 +5563,7 @@ msgstr ""
 msgid "Payment reversed"
 msgstr ""
 
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 msgid "Payment saved."
 msgstr ""
 
@@ -5686,7 +5670,6 @@ msgid_plural "Possible duplicate of fuel entries %(entries)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Possible duplicate."
 msgstr ""
@@ -5891,7 +5874,6 @@ msgstr ""
 msgid "Receipt %(number)s"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 #, python-format
 msgid ""
@@ -5899,7 +5881,7 @@ msgid ""
 "for this student. Save again only if this is a separate payment."
 msgstr ""
 
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/view.html
 #, python-format
 msgid "Receipt %(receipt_no)s"
@@ -6072,7 +6054,6 @@ msgstr ""
 msgid "Reference"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Reference (UPI / cheque / bank)"
 msgstr ""
@@ -6214,7 +6195,6 @@ msgstr ""
 msgid "Reports"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Required for cheque and bank transfer"
 msgstr ""
@@ -6387,12 +6367,10 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Save & issue receipt"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Save anyway"
 msgstr ""
@@ -6686,7 +6664,7 @@ msgstr ""
 msgid "Settled"
 msgstr ""
 
-#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/view.html balseva/templates/students/detail.html
 msgid "Share via WhatsApp (manual)"
 msgstr ""
@@ -6897,8 +6875,8 @@ msgstr ""
 #: balseva/services/reports.py balseva/services/stopfees.py
 #: balseva/templates/approvals/index.html balseva/templates/bulk/index.html
 #: balseva/templates/dashboard.html balseva/templates/driver/collect.html
-#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/collect.html
+#: balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html
@@ -7397,7 +7375,7 @@ msgstr ""
 msgid "This payment is already reversed"
 msgstr ""
 
-#: balseva/blueprints/payments.py balseva/templates/payments/_collect_done.html
+#: balseva/blueprints/payments.py balseva/templates/payments/collect_done.html
 msgid "This payment was already saved (duplicate submit ignored)."
 msgstr ""
 
@@ -8095,7 +8073,7 @@ msgstr ""
 msgid "admission no %(adm)s repeats row %(seen_adm)s"
 msgstr ""
 
-#: balseva/services/receipts.py balseva/templates/payments/_collect_done.html
+#: balseva/services/receipts.py balseva/templates/payments/collect_done.html
 #: balseva/templates/payments/view.html
 #, python-format
 msgid "advance credit %(amount)s"
@@ -8416,7 +8394,6 @@ msgstr ""
 msgid "next student · saves automatically"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/_search_results.html
 #: balseva/templates/payments/collect.html
 msgid "no bus"
@@ -8513,7 +8490,6 @@ msgstr ""
 msgid "opted out"
 msgstr ""
 
-#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "payments settle the oldest first"
 msgstr ""

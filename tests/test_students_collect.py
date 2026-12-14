@@ -1,5 +1,6 @@
-"""Collect from the Students list (item 26): the Collect button beside each due, shown by role, due and session
-state, and the dialog flow that goes through the one counter-collection path. Synthetic data only."""
+"""Collect from the Students list (items 26, 27): the Collect button beside each due, shown by role, due and session
+state, and the floating window that shows the Collect fee page itself (embed=1) and goes through the one
+counter-collection path. Synthetic data only."""
 import re
 
 import pytest
@@ -69,33 +70,57 @@ def test_nothing_due_shows_a_quiet_paid_state(world, db, client):
     assert _has_collect(_row(client.get("/students/").get_data(as_text=True), world["b"]))
 
 
-# ---------------------------------------------------------------- the dialog flow
+# ---------------------------------------------------------------- the floating window
 
-def test_dialog_form_is_prefilled_with_the_due(world, db, client):
+def test_window_shows_the_whole_collect_fee_page_prefilled(world, db, client):
     a = world["a"]
     login(client, "accounts")
-    r = client.get(f"/payments/collect?student_id={a.id}&embed=1&back=/students/%3Fbus%3D1", headers=HX)
+    r = client.get(f"/payments/collect?student_id={a.id}&embed=1&back=/students/%3Fbus%3D1")
     html = r.get_data(as_text=True)
-    assert r.status_code == 200 and "<html" not in html and 'data-collect-view="form"' in html
+    assert r.status_code == 200 and html.startswith("<!doctype html>") and 'class="is-embed"' in html
+    # The page frame without the app's menu and top bar...
+    assert 'id="sidebar"' not in html and 'class="topbar"' not in html and "Back to Students" not in html
+    # ...and everything the Collect fee page has: student search, student, month grid, form and receipt preview.
+    page = client.get(f"/payments/collect?student_id={a.id}").get_data(as_text=True)
+    for part in ('id="studentSearch"', "amount-hero", ">Charge<", ">Outstanding<", 'id="collectForm"', 'name="paid_on"',
+                 'name="discount"', 'name="notes"', 'name="reference"', "Receipt preview", "Advance credit",
+                 "Upcoming (not yet due)", "issue receipt"):
+        assert part in html and part in page, part
     due = student_balance(a).net_due
     assert f'value="{due}"' in html and 'name="embed" value="1"' in html and 'name="back" value="/students/?bus=1"' in html
+    assert 'data-collect-view="form"' in html and "data-collect-unsaved" not in html
     assert "Jun 2026" in html or "June 2026" in html  # open months are listed
-    assert 'id="collectDlgTitle"' in html
+    # Changing the student keeps the window: the search and its results stay embedded.
+    assert "/payments/student-search?embed=1&amp;back=" in html
+    res = client.get("/payments/student-search?q=Synth&embed=1&back=/students/").get_data(as_text=True)
+    assert f"/payments/collect?student_id={a.id}&amp;embed=1&amp;back=/students/" in res
+    assert "embed=1" not in client.get("/payments/student-search?q=Synth").get_data(as_text=True)
+    # Without a student the window is the page's own search.
+    r = client.get("/payments/collect?embed=1")
+    assert r.status_code == 200 and "Find a student" in r.get_data(as_text=True)
 
 
-def test_collecting_from_the_list_records_one_payment_and_updates_the_row(world, db, client):
+def test_the_students_list_has_the_floating_window(world, db, client):
+    login(client, "office")
+    html = client.get("/students/").get_data(as_text=True)
+    dlg = re.search(r'<dialog[^>]*id="collectDlg".*?</dialog>', html, re.S).group(0)
+    assert "<iframe" in dlg and "data-collect-frame" in dlg and 'aria-labelledby="collectDlgTitle"' in dlg
+    assert dlg.count("data-collect-close") == 2 and ">Back<" in dlg.replace("</i> ", ">")  # X and the phone's Back
+
+
+def test_collecting_in_the_window_records_one_payment_and_updates_the_row(world, db, client):
     a, b = world["a"], world["b"]
     login(client, "office")
     due = student_balance(a).net_due
     form = {"student_id": a.id, "amount": "2400", "mode": "upi", "reference": "UTR-9", "paid_on": "2026-11-12",
             "idempotency_key": "list-1", "embed": "1", "back": "/students/?q=Asha"}
-    r = client.post("/payments/collect", data=form, headers=HX)
+    r = client.post("/payments/collect", data=form)
     html = r.get_data(as_text=True)
-    assert r.status_code == 200 and 'data-collect-view="done"' in html
+    assert r.status_code == 200 and 'data-collect-view="done"' in html and 'class="is-embed"' in html
     pays = db.session.scalars(db.select(Payment)).all()
     assert len(pays) == 1 and pays[0].student_id == a.id and pays[0].amount == D(2400) and pays[0].mode == "upi"
     assert pays[0].receipt_no in html and f"/payments/{pays[0].id}/receipt.pdf" in html  # print / download
-    assert "Payment saved. Receipt" in html  # the toast text
+    assert "Payment saved. Receipt" in html and "data-collect-close" in html and ">Done<" in html
     # The list row comes back with the new due, and the Collect link keeps the list's filters.
     tpl = re.search(r"<template data-collect-row>(.*?)</template>", html, re.S).group(1)
     assert f'id="stu-{a.id}"' in tpl and (due - D(2400)).__format__(",f").split(".")[0] in tpl.replace("₹", "")
@@ -106,22 +131,24 @@ def test_collecting_from_the_list_records_one_payment_and_updates_the_row(world,
     # Same audit and receipt trail as the Collect fee page.
     assert db.session.scalar(db.select(AuditLog).where(AuditLog.entity_type == "payments", AuditLog.action == "create"))
     # A double submit is a replay, not a second payment.
-    r2 = client.post("/payments/collect", data=form, headers=HX)
+    r2 = client.post("/payments/collect", data=form)
     assert r2.status_code == 200 and "already saved" in r2.get_data(as_text=True)
     assert _payments(db) == 1
 
 
-def test_dialog_errors_and_duplicates_stay_in_the_dialog(world, db, client):
+def test_window_errors_and_duplicates_stay_in_the_window(world, db, client):
     a = world["a"]
     login(client, "office")
     base = {"student_id": a.id, "amount": "1200", "mode": "cash", "paid_on": "2026-11-12", "embed": "1"}
-    r = client.post("/payments/collect", data={**base, "mode": "", "idempotency_key": "e1"}, headers=HX)
-    assert r.status_code == 400 and 'data-collect-view="form"' in r.get_data(as_text=True) and _payments(db) == 0
-    assert client.post("/payments/collect", data={**base, "idempotency_key": "e2"}, headers=HX).status_code == 200
-    r = client.post("/payments/collect", data={**base, "idempotency_key": "e3"}, headers=HX)
+    r = client.post("/payments/collect", data={**base, "mode": "", "idempotency_key": "e1"})
+    html = r.get_data(as_text=True)
+    assert r.status_code == 400 and 'data-collect-view="form"' in html and "data-collect-unsaved" in html
+    assert 'class="is-embed"' in html and "toast-x err" in html and _payments(db) == 0
+    assert client.post("/payments/collect", data={**base, "idempotency_key": "e2"}).status_code == 200
+    r = client.post("/payments/collect", data={**base, "idempotency_key": "e3"})
     html = r.get_data(as_text=True)
     assert r.status_code == 409 and "Possible duplicate" in html and 'name="confirm_duplicate"' in html
-    assert _payments(db) == 1
+    assert 'class="is-embed"' in html and 'target="_blank"' in html and _payments(db) == 1
 
 
 def test_the_collect_page_fallback_links_back_to_the_list(world, db, client):
@@ -167,8 +194,11 @@ def test_read_only_past_session_hides_collect_and_refuses_payment(world, db, cli
     row = _row(html, world["a"])
     assert "₹900" in row and not _has_collect(row) and 'id="collectDlg"' not in html
     a = world["a"]
-    r = client.get(f"/payments/collect?student_id={a.id}&embed=1", headers=HX)
+    r = client.get(f"/payments/collect?student_id={a.id}&embed=1")
     assert r.status_code == 409 and 'data-collect-view="locked"' in r.get_data(as_text=True)
+    r = client.post("/payments/collect", data={"student_id": a.id, "amount": "900", "mode": "cash", "embed": "1",
+                                               "idempotency_key": "past-0"})
+    assert r.status_code == 302 and _payments(db) == 0
     r = client.post("/payments/collect", data={"student_id": a.id, "amount": "900", "mode": "cash", "embed": "1",
                                                "idempotency_key": "past-1"}, headers=HX)
     assert r.status_code == 409 and _payments(db) == 0
