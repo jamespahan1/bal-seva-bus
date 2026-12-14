@@ -1,16 +1,15 @@
 /* =====================================================================
-   Login scene (item 25): a school bus on its round, beside the sign-in form.
+   Login scene (item 25): a school bus on its round, full screen behind the sign-in card.
    Markup: templates/auth/_bus_scene.html. Motion: js/bus-scene.js (transforms and opacity only).
    Colours are tokens (--scene-*, --bus-*, --kid-*, from scripts/build_tokens.py): flat fills, no light effects.
    Scene units: the scene box is 400 units tall, so 1 unit = 0.25cqh.
    ===================================================================== */
 
 .bus-scene {
-  position: relative; overflow: hidden; background: var(--scene-sky);
-  border-radius: var(--radius-xl); border: 1px solid var(--border-glass);
-  container-type: size; contain: layout paint style;
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--scene-sky);
+  container-type: size; contain: strict;
   -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-  --bus-left: 30%;
+  --bus-left: 12%;
 }
 .bus-scene svg { display: block; overflow: visible; }
 
@@ -19,7 +18,7 @@
 .sc-orb { fill: var(--scene-orb); }
 .sc-stars { fill: var(--scene-star); }
 
-.sc-box { position: absolute; left: 0; right: 0; bottom: 0; height: min(72cqh, 74cqw); container-type: size; }
+.sc-box { position: absolute; left: 0; right: 0; bottom: 0; height: min(60cqh, 46cqw); container-type: size; }
 
 /* Moving layers: three tiles wide; the script slides each by whole tiles' worth of its own depth. */
 .sc-lyr { position: absolute; left: 0; width: auto; backface-visibility: hidden; will-change: transform; }
@@ -70,24 +69,49 @@
   fill: none; stroke: var(--text-2); stroke-width: 2.4; stroke-linecap: round; opacity: 0; transform-origin: 0 60%;
 }
 
-/* ---------- Layout: a side panel on desktop, a band above the form on phones ---------- */
-@media (min-width: 992px) {
-  .auth-wrap.has-scene {
-    grid-template-columns: minmax(0, 1.5fr) minmax(460px, 1fr); grid-template-rows: 1fr auto;
-    padding: 16px; height: 100vh; height: 100dvh; min-height: 620px;
-  }
-  .has-scene .bus-scene { grid-column: 1; grid-row: 1 / -1; align-self: stretch; justify-self: stretch; }
-  .has-scene .auth-main { grid-column: 2; grid-row: 1; }
-  .has-scene .auth-foot { position: static; grid-column: 2; grid-row: 2; padding: 0 0 4px; }
+/* ---------- Layout: the scene fills the screen; the card floats in front ----------
+   Wide screens: the card sits right of centre and the bus drives along the lower left, clear of it.
+   Tall screens (phones, portrait tablets): the card sits at the top and the road and bus run along the bottom. */
+.auth-wrap.has-scene { min-height: 100vh; min-height: 100dvh; overflow: visible; pointer-events: none; z-index: 1; }
+.has-scene .auth-main, .has-scene .auth-foot, .has-scene .bus-scene { pointer-events: auto; }
+/* Readable in front of a moving picture: a solid card (no blur over moving layers), hairline edge, neutral shadow. */
+.has-scene .auth-card { background: var(--overlay-bg); box-shadow: var(--shadow-2); }
+.has-scene .auth-lang .lang-switch button:not(.on) { background: var(--overlay-bg); border-color: var(--border-glass); }
+.has-scene .auth-foot {
+  position: fixed; z-index: 2; left: 50%; right: auto; bottom: 12px; transform: translateX(-50%); white-space: nowrap;
+  padding: 4px 12px; border-radius: var(--radius-pill); background: var(--overlay-bg); border: 1px solid var(--border-glass); color: var(--text-2);
 }
-@media (max-width: 991.98px) {
-  .auth-wrap.has-scene { display: flex; flex-direction: column; align-items: center; padding: 16px; }
-  .has-scene .bus-scene { order: -1; flex: none; width: 100%; height: 184px; margin-bottom: 20px; border-radius: var(--radius-lg); --bus-left: 18%; }
-  .has-scene .bus-scene .sc-box { height: 100%; }
-  .has-scene .bus-scene .sc-sky { width: min(46%, 300px); }
-  .has-scene .bus-scene .sc-clouds-hi { display: none; }
-  .has-scene .auth-foot { position: static; margin-top: auto; padding-top: 22px; }
+
+@media (orientation: landscape) and (min-width: 700px) {
+  .auth-wrap.has-scene { justify-items: end; padding: 24px clamp(16px, 9vw, 200px) 56px 24px; }
+  .has-scene .auth-foot { left: auto; right: clamp(16px, 9vw, 200px); transform: none; }
+  .bus-scene .sc-sky { right: auto; left: 0; }   /* the sun or moon stays in the open sky, not behind the card */
 }
-@media (min-width: 600px) and (max-width: 991.98px) {
-  .has-scene .bus-scene { height: 240px; --bus-left: 26%; }
+@media (orientation: portrait), (max-width: 699.98px) {
+  .auth-wrap.has-scene { align-content: start; padding: 16px 16px 24px; }
+  .bus-scene { --bus-left: 7%; }
+  .bus-scene .sc-box { height: min(40cqh, 88cqw); }
+  /* The card covers the top of the screen: the sun or moon and the clouds sit in the open sky above the hills. */
+  .bus-scene .sc-sky { top: auto; bottom: 25cqh; width: min(46%, 300px); }
+  .bus-scene .sc-clouds { top: auto; bottom: 29cqh; }
+  /* The footer follows the language switch, in the open sky, clear of the bus. */
+  .has-scene .auth-foot { position: static; transform: none; justify-self: center; margin-top: 12px; }
+  .bus-scene .sc-clouds-hi { display: none; }
+}
+/* Short landscape screens (phones turned sideways): a compact card so it fits without scrolling. */
+@media (orientation: landscape) and (max-height: 560px) {
+  .auth-wrap.has-scene { padding-top: 12px; padding-bottom: 12px; }
+  .has-scene .auth-main { max-width: 480px; }
+  .has-scene .auth-card { max-width: 480px; padding: 14px 22px 14px; }
+  .has-scene .auth-card h1 { font-size: 19px; }
+  .has-scene .auth-card .lede { margin: 0 0 8px; font-size: 12.5px; }
+  .has-scene .auth-card form { gap: .45rem !important; }
+  .has-scene .auth-card .form-label { margin-bottom: 2px; }
+  .has-scene .auth-card .form-control, .has-scene .auth-card .btn { min-height: 0; padding-top: 6px; padding-bottom: 6px; }
+  .has-scene .auth-card .alert { padding: 6px 12px; font-size: 12px; }
+  /* The language switch moves to the open sky at the top left. */
+  .has-scene .auth-lang { position: fixed; z-index: 2; top: 12px; left: 16px; width: auto; margin: 0; }
+  .has-scene .auth-foot { display: none; }
+  .bus-scene .sc-clouds-hi { display: none; }
+  .bus-scene .sc-sky { width: 34%; }
 }

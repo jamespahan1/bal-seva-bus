@@ -58,6 +58,18 @@ def test_scene_assets_are_light_and_composite_only():
     written = set(re.findall(r'put\([^,]+, "(\w+)"', js))
     assert written == {"transform", "opacity"}
     assert not re.search(r"\.style\.(left|top|width|height|margin)", js)
-    # Flat colours from tokens only: no gradients, glows or literal colours in the scene's sheet.
-    assert not re.search(r"gradient|drop-shadow|box-shadow|filter:|#[0-9a-fA-F]{3,6}\b|rgba?\(", css)
-    assert len(js) < 12_000 and len(css) < 8_000
+    # Flat colours from tokens only: no gradients, glows or literal colours (the card uses the neutral shadow tokens).
+    assert not re.search(r"gradient|drop-shadow|box-shadow: (?!var\(--shadow-)|filter:|#[0-9a-fA-F]{3,6}\b|rgba?\(", css)
+    assert len(js) < 12_000 and len(css) < 10_000
+
+
+def test_scene_is_a_full_screen_background_behind_the_card():
+    css = (STATIC / "css" / "scene.css").read_text()
+    scene = re.search(r"\.bus-scene \{([^}]*)\}", css).group(1)
+    assert "position: fixed" in scene and "inset: 0" in scene and "z-index: 0" in scene
+    # The page layer lets taps through to the scene except on the card, the language switch and the footer.
+    assert re.search(r"\.auth-wrap\.has-scene \{[^}]*pointer-events: none", css)
+    assert re.search(r"\.has-scene \.auth-main, \.has-scene \.auth-foot, \.has-scene \.bus-scene \{ pointer-events: auto; \}", css)
+    # The card is solid in front of the moving picture: no blur, no glow.
+    card = re.search(r"\.has-scene \.auth-card \{([^}]*)\}", css).group(1)
+    assert "var(--overlay-bg)" in card and "backdrop-filter" not in card
