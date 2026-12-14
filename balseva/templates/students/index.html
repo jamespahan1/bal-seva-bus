@@ -14,9 +14,18 @@
       <div class="seg" role="radiogroup" aria-label="{{ _('Status') }}">{% for v, l in [('active', _('Active')), ('left', _('Left')), ('all', _('All'))] %}<input type="radio" name="status" id="st-{{ v }}" value="{{ v }}" {{ 'checked' if status == v }}><label for="st-{{ v }}">{{ l }}</label>{% endfor %}</div>
     </form>
   </div>
-  <div class="table-wrap"><table class="table-x">
-    <thead><tr><th>{{ _('Student') }}</th><th>{{ _('Class') }}</th><th>{{ _('Bus · route') }}</th><th>{{ _('Parent') }}</th>{% if sess and sess.is_closed %}<th class="num">{{ _('Unpaid') }}</th><th class="num">{{ _('Brought forward') }}</th>{% else %}<th class="num">{{ _('Due today') }}</th><th class="num">{{ _('Upcoming') }}</th>{% endif %}<th>{{ _('Status') }}</th></tr></thead>
+  <div class="table-wrap"><table class="table-x stu-table">
+    <thead><tr><th>{{ _('Student') }}</th><th>{{ _('Class') }}</th><th>{{ _('Bus · route') }}</th><th>{{ _('Parent') }}</th><th class="num">{{ _('Unpaid') if sess and sess.is_closed else _('Due today') }}</th><th class="c-act"><span class="visually-hidden">{{ _('Collect fee') }}</span></th><th class="num">{{ _('Brought forward') if sess and sess.is_closed else _('Upcoming') }}</th><th>{{ _('Status') }}</th></tr></thead>
     <tbody id="rows">{% include "students/_rows.html" %}</tbody>
   </table></div>
 </div>
+{% if can('payments.collect') and not (sess and sess.read_only) %}
+{# Collect from the list (item 26): the counter collect form for one student, in a dialog over the list. The form
+   comes from payments.collect?embed=1 and posts there (same service, receipt numbering, audit, notifications). #}
+<dialog class="odo-dlg collect-dlg" id="collectDlg" aria-labelledby="collectDlgTitle">
+  <div data-collect-body><div class="collect-loading" role="status"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> {{ _('Loading…') }}</div></div>
+</dialog>
+<script type="application/json" id="collectText">{{ {'error': _('Could not reach the server. Check the connection and try again.'), 'loading': _('Loading…'), 'title': _('Collect fee'), 'close': _('Close')}|tojson }}</script>
+{% endif %}
 {% endblock %}
+{% block scripts %}{% if can('payments.collect') and not (sess and sess.read_only) %}<script defer src="{{ asset('js/collect.js') }}"></script>{% endif %}{% endblock %}

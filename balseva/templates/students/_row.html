@@ -1,0 +1,18 @@
+{# One row of the Students list (students/_rows.html; re-rendered alone after a payment from the list).
+   Needs s (student), b (balance), e (enrolment or none), sess. #}
+{% set past = sess and sess.is_closed %}{% set st_status = e.status if e else s.status %}
+{% set can_collect = can('payments.collect') and not (sess and sess.read_only) %}
+<tr id="stu-{{ s.id }}" data-student="{{ s.id }}">
+  <td class="c-name"><a class="d-flex align-items-center gap-2 text-reset" href="{{ url_for('students.detail', student_id=s.id) }}"><span class="avatar sm c{{ (s.id % 4) + 1 if s.id % 4 else '' }}">{{ s.name|initials }}</span>
+    <span><strong>{{ s.name }}</strong>{% if s.admission_no %}<span class="sub">{{ s.admission_no }}</span>{% endif %}</span></a></td>
+  <td class="c-class">{{ e.class_name if e and e.class_name and not (sess and sess.is_current) else s.class_division }}</td>
+  {% set eb = e.bus if e and e.bus and not (sess and sess.is_current) else s.bus %}{% set er = e.route if e and e.route and not (sess and sess.is_current) else s.route %}
+  <td class="c-bus"><span class="c-ph">{% set _cls = e.class_name if e and e.class_name and not (sess and sess.is_current) else s.class_division %}{% if _cls and _cls != '-' %}{{ _cls }} · {% endif %}</span>{{ eb.name if eb else '-' }}{% if er %} · {{ er.name }}{% endif %}</td>
+  <td class="c-parent">{% if s.parent_phone %}<a href="tel:{{ s.parent_phone }}">{{ s.parent_phone }}</a>{% if s.parent_name %}<span class="sub">{{ s.parent_name }}</span>{% endif %}{% else %}<span class="text-muted">{{ _('— missing') }}</span>{% endif %}</td>
+  <td class="num c-due {{ 'text-danger' if b.net_due > 0 }}"><span class="c-lbl">{{ _('Unpaid') if past else _('Due today') }}</span> {{ b.net_due|inr }}</td>
+  <td class="c-act">{% if can_collect and b.net_due > 0 %}<a class="btn btn-ghost btn-sm collect-btn" href="{{ url_for('payments.collect', student_id=s.id, back=list_url or request.full_path) }}" data-collect="{{ url_for('payments.collect', student_id=s.id, embed=1) }}" aria-haspopup="dialog" aria-label="{{ _('Collect fee from %(name)s', name=s.name) }}"><i class="bi bi-cash-coin" aria-hidden="true"></i> {{ _('Collect') }}</a>
+    {%- elif can_collect and not past %}<span class="collect-paid"><i class="bi bi-check2" aria-hidden="true"></i> {{ _('Paid') }}</span>{% endif %}</td>
+  <td class="num text-muted c-up"><span class="c-lbl">{{ _('Brought forward') if past else _('Upcoming') }}</span> {{ (b.carried if past else b.upcoming)|inr }}</td>
+  <td class="c-status">{% if st_status == 'left' %}<span class="badge-x b-left">{{ _('Left') }}</span>{% elif past and b.net_due <= 0 and b.carried > 0 %}<span class="badge-x b-carried">{{ _('Brought forward') }}</span>{% elif b.net_due > 0 %}<span class="badge-x b-due">{{ _('Due') }}</span>{% else %}<span class="badge-x b-paid">{{ _('Paid up') }}</span>{% endif %}
+    {% if b.credit > 0 %} <span class="badge-x b-upcoming">{{ _('Advance %(credit)s', credit=b.credit|inr) }}</span>{% endif %}{% if b.held_credit > 0 %} <span class="badge-x b-pending">{{ _('Held %(held_credit)s', held_credit=b.held_credit|inr) }}</span>{% endif %}</td>
+</tr>

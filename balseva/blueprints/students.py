@@ -86,6 +86,16 @@ def index():
                            status=status, sess=sess, enrolments=enrolments)
 
 
+def list_row_html(student: Student, list_url: str | None = None) -> str:
+    """One row of the Students list, as the list shows it for the session in the top bar (used to update a row in
+    place after a payment from the list)."""
+    sess = current_session()
+    balances = balances_for([student], session=sess)
+    enrolments = {student.id: enrolment_for(student, sess)} if sess is not None else {}
+    return render_template("students/_row.html", s=student, b=balances[student.id], e=enrolments.get(student.id),
+                           sess=sess, list_url=list_url)
+
+
 def _sync_current_enrolment(student: Student, join_month: date | None = None):
     sess = current_session()
     if sess is None:

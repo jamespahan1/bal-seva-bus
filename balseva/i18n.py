@@ -148,6 +148,7 @@ def js_catalog() -> dict:
     """Small JSON catalog for app.js / offline.js / pwa.js / charts (window.I18N)."""
     return {
         "saving": _("Saving…"),
+        "dismiss": _("Dismiss"),
         "waiting_to_send": _("Waiting to send (%(n)s)", n="{n}"),
         "submission": _("Submission"),
         "push_unsupported": _("This browser cannot show notifications. On iPhone, first add the app to the "

@@ -1,0 +1,60 @@
+{# Collect dialog of the Students list (item 26): payments.collect?embed=1. The same fields as the Collect fee page. #}
+{% from "_macros.html" import badge, csrf %}
+{% if locked %}
+<div data-collect-view="locked">
+  <div class="odo-dlg-head"><div><h3 id="collectDlgTitle">{{ _('Collect fee') }}</h3><p>{{ student.name }}</p></div>
+    <button type="button" class="btn-close" data-collect-close aria-label="{{ _('Close') }}"></button></div>
+  <div class="odo-dlg-body"><div class="odo-err" role="alert">{{ locked }}</div></div>
+  <div class="odo-dlg-foot"><button type="button" class="btn btn-ghost" data-collect-close>{{ _('Close') }}</button></div>
+</div>
+{% else %}
+<form method="post" action="{{ url_for('payments.collect') }}" data-collect-form data-collect-view="form" data-student="{{ student.id }}">
+  {{ csrf() }}<input type="hidden" name="student_id" value="{{ student.id }}"><input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+  <input type="hidden" name="embed" value="1">{% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
+  {% if duplicate %}<input type="hidden" name="confirm_duplicate" value="1">{% endif %}
+  <div class="odo-dlg-head">
+    <div><h3 id="collectDlgTitle">{{ _('Collect fee') }}</h3>
+      <p>{{ student.name }} · {{ student.class_division }} · {{ student.bus.name if student.bus else _('no bus') }}</p></div>
+    <button type="button" class="btn-close" data-collect-close aria-label="{{ _('Close') }}"></button>
+  </div>
+  <div class="odo-dlg-body">
+    <div class="odo-now">
+      <div><span class="odo-now-lbl">{{ _('Due as of today') }}</span><span class="odo-now-val"><strong>{{ balance.net_due|inr }}</strong></span></div>
+      {% if balance.net_due <= 0 %}<span class="due-pill ok">{{ _('Paid up') }}</span>{% endif %}
+    </div>
+    {% set open_rows = rows|selectattr('status', 'in', ['due', 'partial'])|list %}
+    <div>
+      <div class="form-label">{{ _('Open months') }} <span class="text-muted fw-normal">· {{ _('payments settle the oldest first') }}</span></div>
+      <ul class="collect-months">
+        {% for r in open_rows %}<li><span>{{ r.label }}</span>{{ badge(r.status) }}<span class="num text-danger">{{ r.outstanding|inr }}</span></li>
+        {% else %}<li class="text-muted">{{ _('Nothing open') }}</li>{% endfor %}
+      </ul>
+      {% if balance.credit > 0 %}<div class="form-text">{{ _('Advance credit') }}: {{ balance.credit|inr }}</div>{% endif %}
+    </div>
+    {% if duplicate %}
+    <div class="alert alert-warning mb-0" role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><div><strong>{{ _('Possible duplicate.') }}</strong> {{ _('Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment.', receipt=duplicate.receipt_no, amount=duplicate.amount|inr, mode=duplicate.mode_label, date=duplicate.paid_on|d) }}</div></div>
+    {% endif %}
+    {% if error %}<div class="odo-err" role="alert">{{ error }}</div>{% endif %}
+    <div class="odo-two collect-two">
+      <div><label class="form-label" for="cdAmt">{{ _('Amount received') }}</label>
+        <div class="money-input"><span class="cur">₹</span><input class="form-control big-input" id="cdAmt" type="number" name="amount" min="0" step="0.01" inputmode="decimal" value="{{ form.get('amount', balance.net_due if balance.net_due > 0 else '') }}" required aria-describedby="cdAmtHelp"></div>
+        <div class="form-text" id="cdAmtHelp">{{ _('More than the due is kept as advance credit.') }}</div></div>
+      <div><label class="form-label" for="cdRef">{{ _('Reference (UPI / cheque / bank)') }}</label><input class="form-control" id="cdRef" name="reference" value="{{ form.get('reference', '') }}" placeholder="{{ _('Required for cheque and bank transfer') }}"></div>
+    </div>
+    <fieldset><legend class="form-label">{{ _('Mode') }}</legend>
+      <div class="mode-pills">{% for v, l in modes %}<input type="radio" name="mode" id="cdm{{ v }}" value="{{ v }}" {{ 'checked' if form.get('mode') == v }} required><label for="cdm{{ v }}"><i class="bi {{ {'cash': 'bi-cash', 'upi': 'bi-qr-code', 'bank_transfer': 'bi-bank', 'cheque': 'bi-journal-check'}.get(v, 'bi-credit-card') }}" aria-hidden="true"></i>{{ _('Bank') if v == 'bank_transfer' else l|tr }}</label>{% endfor %}</div></fieldset>
+    <details class="collect-more" {{ 'open' if form.get('discount') or form.get('notes') or (form.get('paid_on') and form.get('paid_on') != today.isoformat()) }}>
+      <summary><i class="bi bi-chevron-right" aria-hidden="true"></i> {{ _('Date, discount and note') }}</summary>
+      <div class="odo-two collect-two">
+        <div><label class="form-label" for="cdDate">{{ _('Payment date') }}</label><input class="form-control" id="cdDate" type="date" name="paid_on" value="{{ form.get('paid_on', today.isoformat()) }}" max="{{ today.isoformat() }}"></div>
+        <div><label class="form-label" for="cdDisc">{{ _('Discount (optional)') }}</label><input class="form-control" id="cdDisc" type="number" name="discount" min="0" step="0.01" value="{{ form.get('discount', '') }}"></div>
+      </div>
+      <div class="mt-3"><label class="form-label" for="cdNote">{{ _('Note') }}</label><input class="form-control" id="cdNote" name="notes" value="{{ form.get('notes', '') }}"></div>
+    </details>
+  </div>
+  <div class="odo-dlg-foot">
+    <button type="button" class="btn btn-ghost" data-collect-close>{{ _('Cancel') }}</button>
+    <button type="submit" class="btn btn-brand"><i class="bi bi-check2-circle" aria-hidden="true"></i> {{ _('Save anyway') if duplicate else _('Save & issue receipt') }}</button>
+  </div>
+</form>
+{% endif %}

@@ -637,3 +637,75 @@ dialog.odo-light { width: min(1180px, calc(100vw - 32px)); }
 @keyframes odoUp { from { transform: translateY(100%); } }
 @keyframes odoDown { to { transform: translateY(100%); } }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) { dialog.odo-dlg[open], dialog.odo-dlg.is-closing { animation: fade 1ms both; } }
+
+/* ---------------------------------------------------------------- Students list: Collect from the row (item 26)
+   A compact Collect button beside the due; it opens the counter collect form in a dialog (the odometer dialog's
+   parts, a bottom sheet on phones). On phones each student is a card and the button is thumb-sized. */
+.stu-table .c-lbl, .stu-table .c-ph { display: none; }
+.stu-table td.c-act, .stu-table th.c-act { width: 1%; white-space: nowrap; padding-left: 0; }
+.collect-btn { gap: 5px; display: inline-flex; align-items: center; }
+.collect-paid { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--text-3); padding: 0 11px; }
+.stu-table tbody tr > td { transition: background-color 900ms var(--ease); }
+.stu-table tbody tr.is-just-changed > td { background: var(--primary-soft); transition: none; }
+dialog.collect-dlg { width: min(560px, calc(100vw - 32px)); }
+.collect-dlg .odo-dlg-head h3:focus { outline: none; }
+.collect-dlg .odo-dlg-head h3:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.collect-loading { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 160px; color: var(--text-2); }
+.collect-months { list-style: none; margin: 0; padding: 0 12px; max-height: 172px; overflow: auto; overscroll-behavior: contain;
+  border-radius: var(--radius); background: var(--well-bg); border: 1px solid var(--hairline); }
+.collect-months li { display: grid; grid-template-columns: minmax(0, 1fr) auto 9ch; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; border-bottom: 1px solid var(--hairline); }
+.collect-months li:last-child { border-bottom: 0; }
+.collect-months li.text-muted { display: block; text-align: center; }
+.collect-two { grid-template-columns: 1fr 1fr; }
+.collect-dlg .mode-pills { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
+.collect-dlg legend { float: none; width: auto; margin-bottom: .5rem; }
+.collect-more summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--primary-text); }
+.collect-more[open] summary { margin-bottom: 10px; }
+.collect-ok { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; color: var(--success); background: var(--success-soft); border: 1px solid var(--success-line); }
+.collect-facts { grid-template-columns: 1fr 1fr; }
+.collect-facts .wide { grid-column: 1 / -1; }
+.collect-share { display: flex; flex-wrap: wrap; gap: 8px; }
+.collect-share .btn { display: inline-flex; align-items: center; gap: 6px; }
+
+@media (max-width: 767.98px) {
+  .stu-table, .stu-table tbody { display: block; }
+  .stu-table thead { display: none; }
+  .stu-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: center;
+    padding: 14px 16px; border-bottom: 1px solid var(--hairline); }
+  .stu-table tbody tr:last-child { border-bottom: 0; }
+  .stu-table tbody tr > td { display: block; padding: 0; border: 0; min-width: 0; }
+  .stu-table tbody tr > td[colspan] { grid-column: 1 / -1; }
+  .stu-table .c-name { grid-column: 1; grid-row: 1; }
+  .stu-table .c-status { grid-column: 2; grid-row: 1; text-align: right; }
+  .stu-table .c-class { display: none !important; }
+  .stu-table .c-ph { display: inline; }
+  .stu-table :is(.c-bus, .c-parent, .c-due, .c-up) { grid-column: 1; padding-left: 38px; font-size: 13.5px; }
+  .stu-table .c-bus { grid-column: 1 / -1; grid-row: 2; color: var(--text-2); }
+  .stu-table .c-parent { grid-column: 1 / -1; grid-row: 3; }
+  .stu-table .c-parent .sub { display: inline; margin-left: 6px; }
+  .stu-table .c-due { grid-row: 4; margin-top: 6px; text-align: left; font-size: 17px; font-weight: 700; }
+  .stu-table .c-up { grid-row: 5; text-align: left; }
+  .stu-table .c-lbl { display: inline; margin-right: 6px; font-size: 12.5px; font-weight: 600; color: var(--text-3); }
+  .stu-table .c-act { grid-column: 2; grid-row: 4 / span 2; align-self: center; width: auto; }
+  .stu-table .c-act .collect-btn { min-height: 44px; padding: 0 18px; font-size: 14.5px; }
+  .stu-table .collect-paid { display: none; }
+  dialog.collect-dlg { width: 100vw; }
+  .collect-two { grid-template-columns: 1fr; }
+  .collect-more summary { min-height: 44px; }
+  .collect-share .btn { flex: 1 1 calc(50% - 4px); justify-content: center; min-height: 44px; }
+  .collect-facts { grid-template-columns: 1fr 1fr; }
+}
+.collect-more summary { list-style: none; gap: 6px; }
+.collect-more summary::-webkit-details-marker { display: none; }
+.collect-more summary i { font-size: 12px; transition: transform var(--dur-fast) var(--ease); }
+.collect-more[open] summary i { transform: rotate(90deg); }
+.collect-dlg .odo-dlg-foot .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+@media (max-width: 767.98px) {
+  .collect-share .btn.wide { flex-basis: 100%; }
+  .collect-dlg .odo-dlg-foot .btn-ghost:not(:only-child) { flex: 0 1 auto; padding-inline: 20px; }
+}
+@media (max-width: 767.98px) {
+  .stu-table tbody tr { transition: background-color 900ms var(--ease); }
+  .stu-table tbody tr.is-just-changed { background: var(--primary-soft); transition: none; }
+  .stu-table tbody tr.is-just-changed > td { background: none; }
+}

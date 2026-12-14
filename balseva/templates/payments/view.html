@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import badge, csrf %}
 {% block title %}{{ _('Receipt %(receipt_no)s', receipt_no=payment.receipt_no) }}{% endblock %}
+{% block head_actions %}{% if back %}<div class="actions"><a class="btn btn-ghost" href="{{ back }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ _('Back to Students') }}</a></div>{% endif %}{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-lg-7"><div class="card-x">

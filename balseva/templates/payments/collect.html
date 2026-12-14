@@ -2,6 +2,7 @@
 {% from "_macros.html" import badge, csrf %}
 {% block title %}{{ _('Collect fee') }}{% endblock %}
 {% block lede %}<p>{{ _('Office counter receipt: issued immediately, no approval needed.') }}</p>{% endblock %}
+{% block head_actions %}{% if back %}<div class="actions"><a class="btn btn-ghost" href="{{ back }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {{ _('Back to Students') }}</a></div>{% endif %}{% endblock %}
 {% block content %}
 <div class="row g-3">
   <div class="col-xl-7">
@@ -26,7 +27,7 @@
         <div class="alert alert-warning"><i class="bi bi-exclamation-triangle"></i><div><strong>{{ _('Possible duplicate.') }}</strong> {{ _('Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment.', receipt=('<a href="' ~ url_for('payments.view', payment_id=duplicate.id) ~ '">' ~ duplicate.receipt_no ~ '</a>')|safe, amount=duplicate.amount|inr, mode=duplicate.mode_label, date=duplicate.paid_on|d) }}</div></div>
         {% endif %}
         <form method="post" id="collectForm" class="d-grid gap-3" data-once>{{ csrf() }}
-          <input type="hidden" name="student_id" value="{{ student.id }}"><input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+          <input type="hidden" name="student_id" value="{{ student.id }}"><input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">{% if back %}<input type="hidden" name="back" value="{{ back }}">{% endif %}
           {% if duplicate %}<input type="hidden" name="confirm_duplicate" value="1">{% endif %}
           <div class="row g-3">
             <div class="col-md-6"><label class="form-label" for="amt">{{ _('Amount received') }}</label>

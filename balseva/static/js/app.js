@@ -173,11 +173,29 @@
 
   // ---------------------------------------------------------------- Feedback
   // Flash toasts: success/info hide after 6 s; errors stay until dismissed.
-  document.querySelectorAll('.toast-x').forEach(function (t) {
+  var wireToast = function (t) {
     var hide = function () { t.classList.add('hide'); setTimeout(function () { t.remove(); }, 260); };
     var x = t.querySelector('.x'); if (x) x.addEventListener('click', hide);
     if (t.getAttribute('data-autohide') === 'yes') setTimeout(hide, 6000);
-  });
+  };
+  document.querySelectorAll('.toast-x').forEach(wireToast);
+  // The same toast from script (kind: ok | info | warn | err), for actions that save without a page load.
+  window.BalSevaToast = function (msg, kind) {
+    kind = kind || 'ok';
+    var stack = document.querySelector('.toast-stack');
+    if (!stack) {
+      stack = document.createElement('div'); stack.className = 'toast-stack';
+      stack.setAttribute('role', 'status'); stack.setAttribute('aria-live', 'polite');
+      body.appendChild(stack);
+    }
+    var t = document.createElement('div');
+    t.className = 'toast-x ' + kind; t.setAttribute('data-autohide', kind === 'err' ? 'no' : 'yes');
+    t.innerHTML = '<span class="ti"><i class="bi ' + (kind === 'ok' ? 'bi-check-lg' : kind === 'info' ? 'bi-info-lg' : 'bi-exclamation-lg') +
+      '"></i></span><div class="flex-grow-1"></div><button type="button" class="x">&times;</button>';
+    t.querySelector('.flex-grow-1').textContent = msg;
+    t.querySelector('.x').setAttribute('aria-label', L.dismiss || 'Dismiss');
+    stack.appendChild(t); wireToast(t);
+  };
   // CSRF header for HTMX requests.
   body.addEventListener('htmx:configRequest', function (evt) { evt.detail.headers['X-CSRFToken'] = csrf(); });
   // Prevent double submits on forms marked data-once.

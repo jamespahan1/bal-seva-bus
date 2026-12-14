@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 10:54+0530\n"
+"POT-Creation-Date: 2026-12-14 10:29+0530\n"
 "PO-Revision-Date: 2026-12-07 19:02+0530\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hi\n"
@@ -1116,12 +1116,13 @@ msgstr "एडमिशन नं."
 msgid "Admission no %(adm)s is already used by another student"
 msgstr "एडमिशन नं. %(adm)s पहले से किसी दूसरे छात्र का है"
 
-#: balseva/templates/students/_rows.html
+#: balseva/templates/students/_row.html
 #, python-format
 msgid "Advance %(credit)s"
 msgstr "एडवांस %(credit)s"
 
-#: balseva/services/receipts.py balseva/templates/payments/collect.html
+#: balseva/services/receipts.py balseva/templates/payments/_collect_dialog.html
+#: balseva/templates/payments/collect.html
 #: balseva/templates/students/detail.html
 msgid "Advance credit"
 msgstr "एडवांस जमा"
@@ -1254,6 +1255,7 @@ msgstr "पहले ही रिवर्स हो चुका"
 #: balseva/templates/fees/held_credit.html balseva/templates/fuel/detail.html
 #: balseva/templates/fuel/index.html balseva/templates/fuel/mileage.html
 #: balseva/templates/maintenance/index.html
+#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html balseva/templates/students/detail.html
@@ -1291,6 +1293,7 @@ msgid "Amount paid"
 msgstr "जमा की गई रकम"
 
 #: balseva/templates/driver/collect.html
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Amount received"
 msgstr "मिली रकम"
@@ -1466,6 +1469,10 @@ msgstr "वापस"
 msgid "Back to %(label)s"
 msgstr "%(label)s पर लौटें"
 
+#: balseva/templates/payments/collect.html balseva/templates/payments/view.html
+msgid "Back to Students"
+msgstr "छात्रों की सूची पर वापस"
+
 #: balseva/templates/admin/backups.html
 msgid "Backup"
 msgstr "बैकअप"
@@ -1487,7 +1494,9 @@ msgstr "बाल सेवा बस"
 msgid "Bal Seva notifications work"
 msgstr "बाल सेवा की सूचनाएँ काम कर रही हैं"
 
-#: balseva/templates/approvals/index.html balseva/templates/payments/view.html
+#: balseva/templates/approvals/index.html
+#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/view.html
 msgid "Balance after"
 msgstr "बाद का बैलेंस"
 
@@ -1513,6 +1522,7 @@ msgid "Balances shown are estimates for the whole of %(cur)s (all 11 months bill
 msgstr "दिखाए गए बकाया पूरे %(cur)s के अनुमान हैं (सभी 11 महीने बिल किए गए, भुगतान और अग्रिम घटाए गए)। सही राशि सत्र शुरू होने पर निकाली जाती है।"
 
 #: balseva/services/ledger.py balseva/templates/driver/collect.html
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Bank"
 msgstr "बैंक"
@@ -1673,7 +1683,7 @@ msgstr "बॉडी का काम"
 msgid "Brakes"
 msgstr "ब्रेक"
 
-#: balseva/templates/sessions/new.html balseva/templates/students/_rows.html
+#: balseva/templates/sessions/new.html balseva/templates/students/_row.html
 #: balseva/templates/students/detail.html balseva/templates/students/index.html
 msgid "Brought forward"
 msgstr "आगे लाया गया"
@@ -1803,6 +1813,7 @@ msgstr "%(day)s से शुरू किया जा सकता है"
 #: balseva/templates/driver/odometer_edit.html
 #: balseva/templates/expenses/new.html balseva/templates/fuel/odometer.html
 #: balseva/templates/maintenance/form.html balseva/templates/masters/form.html
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/sessions/new.html balseva/templates/students/form.html
 msgid "Cancel"
 msgstr "रद्द करें"
@@ -2164,6 +2175,9 @@ msgid "Click for the monthly statement"
 msgstr "मासिक विवरण के लिए क्लिक करें"
 
 #: balseva/templates/base.html balseva/templates/fuel/odometer.html
+#: balseva/templates/payments/_collect_dialog.html
+#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/students/index.html
 msgid "Close"
 msgstr "बंद करें"
 
@@ -2181,14 +2195,21 @@ msgid "Code"
 msgstr "कोड"
 
 #: balseva/templates/base.html balseva/templates/driver/home.html
+#: balseva/templates/students/_row.html
 msgid "Collect"
 msgstr "वसूली"
 
 #: balseva/nav.py balseva/templates/dashboard.html
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
-#: balseva/templates/students/detail.html
+#: balseva/templates/students/detail.html balseva/templates/students/index.html
 msgid "Collect fee"
 msgstr "फ़ीस वसूलें"
+
+#: balseva/templates/students/_row.html
+#, python-format
+msgid "Collect fee from %(name)s"
+msgstr "%(name)s से फ़ीस वसूलें"
 
 #: balseva/i18n.py balseva/templates/dashboard.html
 #: balseva/templates/reports/daily_summary.html
@@ -2382,6 +2403,10 @@ msgstr "प्रति km ख़र्च"
 msgid "Could not reach the AI service. Try again in a moment."
 msgstr "AI सेवा से संपर्क नहीं हो पाया। थोड़ी देर में फिर कोशिश करें।"
 
+#: balseva/templates/students/index.html
+msgid "Could not reach the server. Check the connection and try again."
+msgstr "सर्वर से संपर्क नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।"
+
 #: balseva/templates/fuel/odometer.html
 msgid "Could not save. Check your connection and try again."
 msgstr "सेव नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।"
@@ -2513,6 +2538,7 @@ msgstr "इस्तेमाल हुआ डेटा: %(title)s (%(rows)s प
 #: balseva/templates/maintenance/detail.html
 #: balseva/templates/maintenance/form.html
 #: balseva/templates/maintenance/index.html
+#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html
@@ -2524,6 +2550,10 @@ msgstr "तारीख"
 #: balseva/services/accounts.py balseva/services/payments.py
 msgid "Date cannot be in the future"
 msgstr "तारीख आगे की नहीं हो सकती"
+
+#: balseva/templates/payments/_collect_dialog.html
+msgid "Date, discount and note"
+msgstr "तारीख, छूट और नोट"
 
 #: balseva/templates/fuel/odometer.html
 msgid "Days"
@@ -2646,13 +2676,15 @@ msgid "Disabled"
 msgstr "बंद"
 
 #: balseva/services/receipts.py balseva/services/reports.py
-#: balseva/templates/approvals/index.html balseva/templates/payments/index.html
-#: balseva/templates/payments/view.html
+#: balseva/templates/approvals/index.html
+#: balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/index.html balseva/templates/payments/view.html
 #: balseva/templates/reports/collection.html
 #: balseva/templates/students/detail.html
 msgid "Discount"
 msgstr "छूट"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Discount (optional)"
 msgstr "छूट (ज़रूरी नहीं)"
@@ -2666,7 +2698,7 @@ msgstr "छूट / महीना"
 msgid "Discount cannot exceed the amount due (%(due)s)"
 msgstr "छूट बकाया रकम (%(due)s) से ज़्यादा नहीं हो सकती"
 
-#: balseva/templates/base.html
+#: balseva/i18n.py balseva/templates/base.html
 msgid "Dismiss"
 msgstr "हटाएँ"
 
@@ -2741,7 +2773,7 @@ msgstr "ख़त्म होने वाले दस्तावेज़"
 msgid "Does not update a bus document"
 msgstr "बस का कोई दस्तावेज़ अपडेट नहीं करता"
 
-#: balseva/i18n.py
+#: balseva/i18n.py balseva/templates/payments/_collect_done.html
 msgid "Done"
 msgstr "पूरा"
 
@@ -2750,7 +2782,7 @@ msgstr "पूरा"
 msgid "Done. A backup of everything before this was saved as %(name)s; restore it below to undo."
 msgstr "हो गया। इससे पहले की हर चीज़ का बैकअप %(name)s नाम से सहेजा गया है; वापस लेने के लिए उसे नीचे से रिस्टोर करें।"
 
-#: balseva/templates/_macros.html
+#: balseva/templates/_macros.html balseva/templates/payments/_collect_done.html
 msgid "Download"
 msgstr "डाउनलोड"
 
@@ -2862,10 +2894,11 @@ msgstr "सिर्फ़ छोड़ना"
 msgid "Drop stop"
 msgstr "छोड़ने का स्टॉप"
 
-#: balseva/i18n.py balseva/templates/students/_rows.html
+#: balseva/i18n.py balseva/templates/students/_row.html
 msgid "Due"
 msgstr "बकाया"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 #: balseva/templates/students/detail.html
 msgid "Due as of today"
@@ -2875,7 +2908,8 @@ msgstr "आज तक बकाया"
 msgid "Due soon"
 msgstr "जल्द बाकी"
 
-#: balseva/templates/students/index.html balseva/templates/whatsapp/send.html
+#: balseva/templates/students/_row.html balseva/templates/students/index.html
+#: balseva/templates/whatsapp/send.html
 msgid "Due today"
 msgstr "आज बकाया"
 
@@ -3241,6 +3275,7 @@ msgstr "फ़ीस आय"
 msgid "Fee month(s) settled"
 msgstr "चुकता फ़ीस महीने"
 
+#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/view.html balseva/templates/sessions/index.html
 msgid "Fee months"
 msgstr "फ़ीस के महीने"
@@ -3645,7 +3680,7 @@ msgstr "रोकी गई"
 msgid "Held %(held)s"
 msgstr "रोकी गई %(held)s"
 
-#: balseva/templates/students/_rows.html
+#: balseva/templates/students/_row.html
 #, python-format
 msgid "Held %(held_credit)s"
 msgstr "रोकी गई %(held_credit)s"
@@ -3918,7 +3953,7 @@ msgstr "आख़िरी रसीद नंबर से आगे चलन�
 msgid "Ledger"
 msgstr "खाता-बही"
 
-#: balseva/i18n.py balseva/templates/students/_rows.html
+#: balseva/i18n.py balseva/templates/students/_row.html
 #: balseva/templates/students/detail.html balseva/templates/students/index.html
 #: balseva/templates/whatsapp/send.html
 msgid "Left"
@@ -3967,6 +4002,10 @@ msgstr "%(days)s दिन या %(km)s किमी के भीतर बा
 #: balseva/templates/reports/daily_summary.html
 msgid "Litres"
 msgstr "लीटर"
+
+#: balseva/templates/students/index.html
+msgid "Loading…"
+msgstr "लोड हो रहा है…"
 
 #: balseva/templates/admin/users.html
 msgid "Logins"
@@ -4109,6 +4148,8 @@ msgstr "कमी: %(missing)s। %(doc)s देखें (Meta Business अक�
 #: balseva/blueprints/accounts.py balseva/services/accounts.py
 #: balseva/services/receipts.py balseva/templates/approvals/index.html
 #: balseva/templates/dashboard.html balseva/templates/fees/held_credit.html
+#: balseva/templates/payments/_collect_dialog.html
+#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/collect.html
 #: balseva/templates/payments/index.html balseva/templates/payments/view.html
 #: balseva/templates/students/detail.html
@@ -4172,6 +4213,7 @@ msgstr "मासिक विवरण"
 msgid "Months after %(month)s are upcoming, not due"
 msgstr "%(month)s के बाद के महीने आने वाले हैं, अभी देय नहीं"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "More than the due is kept as advance credit."
 msgstr "बकाया से ज़्यादा रकम एडवांस जमा में रखी जाती है।"
@@ -4694,7 +4736,9 @@ msgstr "बिलिंग में इस्तेमाल नहीं ह�
 
 #: balseva/blueprints/fuel.py balseva/templates/accounts/index.html
 #: balseva/templates/driver/collect.html balseva/templates/fuel/mileage.html
-#: balseva/templates/fuel/odometer.html balseva/templates/payments/collect.html
+#: balseva/templates/fuel/odometer.html
+#: balseva/templates/payments/_collect_dialog.html
+#: balseva/templates/payments/collect.html
 #: balseva/templates/payments/needs_mode.html
 #: balseva/templates/payments/view.html balseva/templates/whatsapp/send.html
 msgid "Note"
@@ -4747,6 +4791,7 @@ msgstr "अपने-आप कुछ नहीं बदलता। किस�
 msgid "Nothing is waiting for you"
 msgstr "आपके लिए कुछ भी बाकी नहीं है"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Nothing open"
 msgstr "कुछ खुला नहीं"
@@ -5040,6 +5085,7 @@ msgstr "दस्तावेज़ खोलें"
 msgid "Open full size"
 msgstr "पूरे आकार में खोलें"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Open months"
 msgstr "खुले महीने"
@@ -5047,6 +5093,10 @@ msgstr "खुले महीने"
 #: balseva/templates/fuel/odometer.html
 msgid "Open original"
 msgstr "मूल फ़ोटो खोलें"
+
+#: balseva/templates/payments/_collect_done.html
+msgid "Open receipt"
+msgstr "रसीद खोलें"
 
 #: balseva/templates/expenses/detail.html
 msgid "Open service entry"
@@ -5182,6 +5232,7 @@ msgstr "PDF"
 msgid "PDF bill"
 msgstr "PDF बिल"
 
+#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/index.html balseva/templates/payments/view.html
 msgid "PDF receipt"
 msgstr "PDF रसीद"
@@ -5218,7 +5269,7 @@ msgstr "पहले से सेव पेज"
 
 #: balseva/i18n.py balseva/services/reports.py
 #: balseva/templates/reports/collection.html
-#: balseva/templates/students/detail.html
+#: balseva/templates/students/_row.html balseva/templates/students/detail.html
 msgid "Paid"
 msgstr "जमा"
 
@@ -5241,8 +5292,8 @@ msgid "Paid on"
 msgstr "भुगतान की तारीख"
 
 #: balseva/templates/driver/collect.html
-#: balseva/templates/payments/collect.html
-#: balseva/templates/students/_rows.html
+#: balseva/templates/payments/_collect_dialog.html
+#: balseva/templates/payments/collect.html balseva/templates/students/_row.html
 msgid "Paid up"
 msgstr "पूरा जमा"
 
@@ -5306,6 +5357,7 @@ msgstr "भुगतान की तारीख"
 msgid "Payment confirmation"
 msgstr "भुगतान की पुष्टि"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Payment date"
 msgstr "भुगतान की तारीख"
@@ -5343,6 +5395,10 @@ msgstr "भुगतान दर्ज हुआ"
 #: balseva/services/notifications.py
 msgid "Payment reversed"
 msgstr "भुगतान रद्द हुआ"
+
+#: balseva/templates/payments/_collect_done.html
+msgid "Payment saved."
+msgstr "भुगतान सेव हो गया।"
 
 #: balseva/blueprints/payments.py
 #, python-format
@@ -5447,6 +5503,7 @@ msgid_plural "Possible duplicate of fuel entries %(entries)s"
 msgstr[0] "फ़्यूल एंट्री %(entries)s का संभावित डुप्लिकेट"
 msgstr[1] "फ़्यूल एंट्री %(entries)s का संभावित डुप्लिकेट"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Possible duplicate."
 msgstr "संभावित डुप्लिकेट।"
@@ -5651,11 +5708,13 @@ msgstr "रसीद %(no)s रद्द (%(amount)s, %(student)s)"
 msgid "Receipt %(number)s"
 msgstr "रसीद %(number)s"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 #, python-format
 msgid "Receipt %(receipt)s already records %(amount)s by %(mode)s on %(date)s for this student. Save again only if this is a separate payment."
 msgstr "रसीद %(receipt)s में इस छात्र के लिए %(date)s को %(mode)s से %(amount)s पहले से दर्ज है। सिर्फ़ तभी दोबारा सेव करें जब यह अलग भुगतान हो।"
 
+#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/view.html
 #, python-format
 msgid "Receipt %(receipt_no)s"
@@ -5822,6 +5881,7 @@ msgstr "रेफ़."
 msgid "Reference"
 msgstr "रेफ़रेंस"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Reference (UPI / cheque / bank)"
 msgstr "रेफ़रेंस (UPI / चेक / बैंक)"
@@ -5961,6 +6021,7 @@ msgstr "बताई गई"
 msgid "Reports"
 msgstr "रिपोर्ट"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Required for cheque and bank transfer"
 msgstr "चेक और बैंक ट्रांसफ़र के लिए ज़रूरी"
@@ -6131,10 +6192,12 @@ msgstr "सैंडस्टोन"
 msgid "Save"
 msgstr "सेव करें"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Save & issue receipt"
 msgstr "सेव करें और रसीद दें"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "Save anyway"
 msgstr "फिर भी सेव करें"
@@ -6421,6 +6484,7 @@ msgstr "सेटिंग्स"
 msgid "Settled"
 msgstr "चुकता"
 
+#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/view.html balseva/templates/students/detail.html
 msgid "Share via WhatsApp (manual)"
 msgstr "WhatsApp से भेजें (हाथ से)"
@@ -6627,6 +6691,7 @@ msgstr "स्टॉप · %(name)s"
 #: balseva/services/reports.py balseva/services/stopfees.py
 #: balseva/templates/approvals/index.html balseva/templates/bulk/index.html
 #: balseva/templates/dashboard.html balseva/templates/driver/collect.html
+#: balseva/templates/payments/_collect_done.html
 #: balseva/templates/payments/collect.html
 #: balseva/templates/payments/index.html
 #: balseva/templates/payments/needs_mode.html
@@ -7081,7 +7146,7 @@ msgstr "इस भुगतान में कोई रोकी गई जम
 msgid "This payment is already reversed"
 msgstr "यह भुगतान पहले ही रिवर्स हो चुका है"
 
-#: balseva/blueprints/payments.py
+#: balseva/blueprints/payments.py balseva/templates/payments/_collect_done.html
 msgid "This payment was already saved (duplicate submit ignored)."
 msgstr "यह भुगतान पहले ही सेव हो चुका था (दोबारा भेजना अनदेखा किया)।"
 
@@ -7300,7 +7365,8 @@ msgstr "अनजान टेम्पलेट %(key)s"
 msgid "Unmatched"
 msgstr "मेल नहीं खाया"
 
-#: balseva/templates/students/detail.html balseva/templates/students/index.html
+#: balseva/templates/students/_row.html balseva/templates/students/detail.html
+#: balseva/templates/students/index.html
 msgid "Unpaid"
 msgstr "बकाया"
 
@@ -7326,7 +7392,8 @@ msgid "Unticked students are marked as left. If they still owe money, the balanc
 msgstr "जिन छात्रों से टिक हटाया गया वे 'छोड़ चुके' माने जाते हैं। अगर उन पर बकाया है, तो वह फिर भी आगे लाया जाता है (केवल पुराना बकाया, कोई नई मासिक फ़ीस नहीं)।"
 
 #: balseva/i18n.py balseva/templates/sessions/_switch.html
-#: balseva/templates/sessions/index.html balseva/templates/students/index.html
+#: balseva/templates/sessions/index.html balseva/templates/students/_row.html
+#: balseva/templates/students/index.html
 msgid "Upcoming"
 msgstr "आने वाला"
 
@@ -7665,7 +7732,7 @@ msgstr "आप %(label)s देख रहे हैं, एक पिछला �
 msgid "You are viewing %(label)s, the upcoming session."
 msgstr "आप %(label)s देख रहे हैं, आने वाला सत्र।"
 
-#: balseva/__init__.py
+#: balseva/__init__.py balseva/blueprints/payments.py
 #, python-format
 msgid "You are viewing %(label)s, which is closed. Switch to the current session to make changes."
 msgstr "आप %(label)s देख रहे हैं, जो बंद है। बदलाव के लिए चालू सत्र पर जाएँ।"
@@ -7744,7 +7811,8 @@ msgstr "ज़ूम घटाएँ"
 msgid "admission no %(adm)s repeats row %(seen_adm)s"
 msgstr "एडमिशन नं. %(adm)s पंक्ति %(seen_adm)s में दोबारा है"
 
-#: balseva/services/receipts.py balseva/templates/payments/view.html
+#: balseva/services/receipts.py balseva/templates/payments/_collect_done.html
+#: balseva/templates/payments/view.html
 #, python-format
 msgid "advance credit %(amount)s"
 msgstr "एडवांस जमा %(amount)s"
@@ -8060,6 +8128,7 @@ msgstr "अगला ख़ाना"
 msgid "next student · saves automatically"
 msgstr "अगला छात्र · अपने-आप सेव होता है"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/_search_results.html
 #: balseva/templates/payments/collect.html
 msgid "no bus"
@@ -8156,6 +8225,7 @@ msgstr "शुरुआती %(ob)s"
 msgid "opted out"
 msgstr "मना किया"
 
+#: balseva/templates/payments/_collect_dialog.html
 #: balseva/templates/payments/collect.html
 msgid "payments settle the oldest first"
 msgstr "भुगतान सबसे पुराने महीने से चुकता होता है"
@@ -8287,7 +8357,7 @@ msgstr "मंज़ूरी बाकी"
 msgid "why duplicate"
 msgstr "डुप्लिकेट क्यों"
 
-#: balseva/templates/students/_rows.html
+#: balseva/templates/students/_row.html
 msgid "— missing"
 msgstr "— नहीं है"
 

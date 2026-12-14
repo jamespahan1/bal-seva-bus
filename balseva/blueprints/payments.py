@@ -27,8 +27,19 @@ bp = Blueprint("payments", __name__, url_prefix="/payments")
 @bp.route("/collect", methods=["GET", "POST"])
 @require("payments.collect")
 def collect():
+    """Counter collection. `embed=1` is the same flow inside the Students list's Collect dialog (item 26): the form
+    and the saved receipt come back as dialog fragments instead of pages, with the list row to update in place."""
     student = db.session.get(Student, request.values.get("student_id", type=int) or 0)
     form = request.form
+    embed = request.values.get("embed") == "1"
+    back = _safe_back(request.values.get("back"))
+    page = "payments/_collect_dialog.html" if embed else "payments/collect.html"
+    if embed:
+        if student is None:
+            abort(404)
+        locked = _viewing_locked_session()
+        if locked:  # POSTs are refused by the app's guard before they get here; this covers opening the dialog
+            return render_template(page, student=student, locked=locked), 409
     if request.method == "POST":
         if student is None:
             flash(_('Choose a student.'), "danger")
@@ -41,21 +52,45 @@ def collect():
                 idempotency_key=form.get("idempotency_key") or None,
                 confirm_duplicate=form.get("confirm_duplicate") == "1", notes=form.get("notes") or None)
             if result.replayed:
-                flash(_('This payment was already saved (duplicate submit ignored).'), "info")
+                msg, kind = _('This payment was already saved (duplicate submit ignored).'), "info"
             else:
-                flash(_('Payment saved. Receipt %(receipt_no)s.', receipt_no=result.payment.receipt_no), "success")
-            return redirect(url_for("payments.view", payment_id=result.payment.id))
+                msg, kind = _('Payment saved. Receipt %(receipt_no)s.', receipt_no=result.payment.receipt_no), "success"
+            if embed:
+                return _collect_done(result.payment, msg, kind)
+            flash(msg, kind)
+            return redirect(url_for("payments.view", payment_id=result.payment.id, back=back))
         except DuplicateWarning as dup:
             db.session.rollback()
-            return render_template("payments/collect.html", student=student, form=form, duplicate=dup.existing,
+            return render_template(page, student=student, form=form, duplicate=dup.existing, back=back,
                                    **_collect_context(student, form.get("idempotency_key"))), 409
         except (PaymentError, ValueError) as exc:
             db.session.rollback()
-            flash(str(exc), "danger")
-            return render_template("payments/collect.html", student=student, form=form, duplicate=None,
+            if not embed:
+                flash(str(exc), "danger")
+            return render_template(page, student=student, form=form, duplicate=None, error=str(exc), back=back,
                                    **_collect_context(student, form.get("idempotency_key"))), 400
-    return render_template("payments/collect.html", student=student, form={}, duplicate=None,
-                           **_collect_context(student))
+    return render_template(page, student=student, form={}, duplicate=None, back=back, **_collect_context(student))
+
+
+def _safe_back(url):
+    """A way back to the Students list (its filters kept): a local path only."""
+    return url if url and url.startswith("/students") and "//" not in url and "\\" not in url else None
+
+
+def _viewing_locked_session():
+    from ..services.sessions import viewed_session
+    sess = viewed_session()
+    if sess is not None and sess.read_only:
+        return _("You are viewing %(label)s, which is closed. Switch to the current session to make changes.",
+                 label=sess.label)
+    return None
+
+
+def _collect_done(payment, msg, kind):
+    from .students import list_row_html
+    return render_template("payments/_collect_done.html", payment=payment, breakdown=payment_breakdown(payment),
+                           wa=_wa_context(payment), toast=msg, toast_kind=kind,
+                           row_html=list_row_html(payment.student, request.form.get("back")))
 
 
 def _collect_context(student, key=None):
@@ -125,7 +160,8 @@ def _load(payment_id) -> Payment:
 def view(payment_id):
     payment = _load(payment_id)
     return render_template("payments/view.html", payment=payment, breakdown=payment_breakdown(payment),
-                           modes=books.selectable_modes(), wa=_wa_context(payment))
+                           modes=books.selectable_modes(), wa=_wa_context(payment),
+                           back=_safe_back(request.args.get("back")))
 
 
 @bp.route("/<int:payment_id>/receipt.pdf")
